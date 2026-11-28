@@ -48,6 +48,9 @@ jobs:
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
 
+      - name: 生成 HTV 专用纯净 m3u
+        run: python make_htv_m3u.py --input output/iptv.m3u --out output/htv.m3u
+
       - name: 生成 TVBoxOSC 直播配置(远程m3u引用，官方版可用)
         run: python m3u_to_tvbox.py --out output/tvbox_live.json
 
@@ -57,6 +60,8 @@ jobs:
       - name: 校验产物
         run: |
           test -s output/iptv.m3u || { echo "m3u 为空，终止提交"; exit 1; }
+          test -s output/htv.m3u || { echo "htv.m3u 为空，终止提交"; exit 1; }
+          grep -q '^#EXTINF' output/htv.m3u || { echo "htv.m3u 无频道，终止提交"; exit 1; }
           test -s output/tvbox_live.json || { echo "tvbox_live.json 为空，终止提交"; exit 1; }
           test -s output/tvbox_full.json || { echo "tvbox_full.json 为空，终止提交"; exit 1; }
           python -c "import json;d=json.load(open('output/tvbox_full.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites';assert all('url' in g for g in d['lives']),'lives 需为远程url引用'"
@@ -66,7 +71,7 @@ jobs:
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv.m3u output/report.md output/tvbox_live.json output/tvbox_full.json
+          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/tvbox_live.json output/tvbox_full.json
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else
