@@ -24,9 +24,9 @@ CST = timezone(timedelta(hours=8))
 
 # 直播线路：3 条 CDN 备份，指向同一份无台标 m3u
 LIVE_LINES = [
-    ("主线路-jsDelivr", "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u"),
-    ("备用-Fastly", "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u"),
-    ("源站-Raw", "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u"),
+    ("主线路-jsDelivr", "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2.m3u"),
+    ("备用-Fastly", "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2.m3u"),
+    ("源站-Raw", "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv2.m3u"),
 ]
 
 

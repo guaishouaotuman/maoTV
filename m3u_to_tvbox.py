@@ -32,7 +32,7 @@ URL_RE = re.compile(r"^(https?|rtsp|rtmp)://", re.I)
 TS_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 REPO = "guaishouaotuman/maoTV"
-M3U_PATH = "output/iptv.m3u"
+M3U_PATH = "output/iptv2.m3u"
 
 # 多条线路：App 的「线路选择」里可切换，主线路为国内最快的 jsDelivr
 LIVE_LINES = [
@@ -193,7 +193,7 @@ def convert(m3u_path, out_path, max_urls=3, mode="url"):
 
 def main():
     ap = argparse.ArgumentParser(description="生成电视端直播配置（FongMi / TVBoxOSC）")
-    ap.add_argument("--m3u", default="output/iptv.m3u", help="输入 m3u 路径")
+    ap.add_argument("--m3u", default="output/iptv2.m3u", help="输入 m3u 路径")
     ap.add_argument("--out", default="output/tvbox_live.json", help="输出 JSON 路径")
     ap.add_argument("--max-urls", type=int, default=3, help="内嵌模式下每频道备用线路数")
     ap.add_argument("--mode", default="url", choices=["url", "proxy", "embed"],

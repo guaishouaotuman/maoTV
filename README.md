@@ -23,7 +23,7 @@
 | `sources.json` / `vod/vod_sources.json` | 直播 / 点播源清单（自动维护） |
 | `.github/workflows/update.yml` | 直播工作流（每小时，北京时间每小时第 5 分钟） |
 | `.github/workflows/update_vod.yml` | 点播工作流（每 4 小时） |
-| `output/iptv.m3u` | 无台标直播 m3u（8 组，供上面直播配置引用） |
+| `output/iptv2.m3u` | 无台标直播 m3u（8 组，供上面直播配置引用；新文件名绕开 jsDelivr 对旧 `iptv.m3u` 的顽固缓存） |
 | `output/report.md` | 统计报告 |
 
 ## 一、部署信息（已部署）

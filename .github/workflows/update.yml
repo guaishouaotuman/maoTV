@@ -41,7 +41,7 @@ jobs:
         run: |
           python merge_iptv.py \
             --config sources.json \
-            --out output/iptv.m3u \
+            --out output/iptv2.m3u \
             --report output/report.md \
             --workers 40 \
             --timeout 10 \
@@ -49,9 +49,12 @@ jobs:
             --max-urls 8 \
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
+          # iptv2.m3u 是新文件名：jsDelivr 对旧 iptv.m3u 缓存顽固(purge 无效)，
+          # 换新名才能让用户立刻拿到无台标版本；旧名保留作镜像兼容。
+          cp output/iptv2.m3u output/iptv.m3u
 
       - name: 生成 HTV 专用纯净 m3u
-        run: python make_htv_m3u.py --input output/iptv.m3u --out output/htv.m3u
+        run: python make_htv_m3u.py --input output/iptv2.m3u --out output/htv.m3u
 
       - name: 生成电视端 4 个分离配置(TVBox/FongMi 各直播+点播, 严格分开不合集)
         # 直播配置只有 lives、点播配置只有 sites，互不夹杂，避免直播软件识别异常。
@@ -60,7 +63,7 @@ jobs:
 
       - name: 校验产物
         run: |
-          test -s output/iptv.m3u || { echo "m3u 为空，终止提交"; exit 1; }
+          test -s output/iptv2.m3u || { echo "m3u 为空，终止提交"; exit 1; }
           test -s output/htv.m3u || { echo "htv.m3u 为空，终止提交"; exit 1; }
           grep -q '^#EXTINF' output/htv.m3u || { echo "htv.m3u 无频道，终止提交"; exit 1; }
           for f in fongmi_live.json tvbox_live.json fongmi_vod.json tvbox_vod.json; do
@@ -71,14 +74,14 @@ jobs:
           python -c "import json;d=json.load(open('output/tvbox_live.json'));assert d.get('lives') and 'sites' not in d;assert 'proxy://' in json.dumps(d['lives'])"
           python -c "import json;[ (lambda d,n:(d.get('sites') and 'lives' not in d) or (_ for _ in ()).throw(AssertionError(n+' 非纯点播')))(json.load(open('output/'+n+'_vod.json')),n) for n in ('fongmi','tvbox')]"
           # 台标必须全部取消，列表才整齐
-          ! grep -q 'tvg-logo' output/iptv.m3u || { echo "m3u 仍有台标，终止"; exit 1; }
-          echo "生成行数: $(wc -l < output/iptv.m3u)"
+          ! grep -q 'tvg-logo' output/iptv2.m3u || { echo "m3u 仍有台标，终止"; exit 1; }
+          echo "生成行数: $(wc -l < output/iptv2.m3u)"
 
       - name: 提交更新
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/fongmi_live.json output/tvbox_live.json output/fongmi_vod.json output/tvbox_vod.json build_final.py
+          git add sources.json output/iptv2.m3u output/iptv.m3u output/htv.m3u output/report.md output/fongmi_live.json output/tvbox_live.json output/fongmi_vod.json output/tvbox_vod.json build_final.py
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else
