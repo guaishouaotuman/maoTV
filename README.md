@@ -10,10 +10,12 @@
 | `merge_iptv.py` | 主脚本（纯标准库，Python 3.8+） |
 | `auto_sync.py` | GitHub 上自动发现新源、验证后写回清单 |
 | `m3u_to_tvbox.py` | 把 `iptv.m3u` 转成 TVBoxOSC 的 `lives` JSON |
+| `build_tvbox_full.py` | 把直播 lives 注入点播配置，生成完整配置 |
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
 | `output/iptv.m3u` | 生成的合并源（HTV 订阅这个） |
-| `output/tvbox_live.json` | 生成的 TVBoxOSC 直播配置（TVBox 系订阅这个） |
+| `output/tvbox_live.json` | 纯直播配置（TVBoxOSC 精简版用） |
+| `output/tvbox_full.json` | 直播+点播合一完整配置（TVBoxOSC 官方原版订阅这个） |
 | `output/report.md` | 每次生成的统计报告 |
 
 ## 一、部署信息（已部署）
@@ -40,19 +42,23 @@ https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
 > 提示：raw.githubusercontent.com 在国内经常被污染/超时。jsDelivr 缓存约 1 小时刷新一次，而产物本身每小时才生成一次，延迟基本无感。若 jsDelivr 也偶尔抽风，可再试 GitHub 代理前缀：
 > `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u`
 
-### TVBox / TVBoxOSC 直播源（已同步生成）
+### TVBox / TVBoxOSC 配置地址（直播+点播合一，推荐）
 
-TVBox 系不认 m3u 订阅作为配置地址，需要 `lives` 格式的 JSON。工作流已自动从同一份 `iptv.m3u` 生成，分组顺序、频道、备用线路完全一致，每小时随直播一起更新。
-
-在 TVBoxOSC 的「设置 → 直播配置地址 / 配置地址」填入（镜像地址，约 1 秒返回）：
+**只填一个地址即可，直播和点播都有：**
 
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json
 ```
 
-源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live.json`
+- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（13 组 / 556 直播频道）**，TVBoxOSC 官方原版的「配置地址」入口能正常解析。
+- 之前单独给的 `tvbox_live.json` 只有 `lives`，部分 TVBoxOSC 版本会判为无效配置、拉取不到源——**电视端请改用上面的 `tvbox_full.json`**。
+- 直播分组顺序与 HTV 版一致，频道带多条备用线路；点播站点每次点播工作流更新。
+- 源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_full.json`
+- 备用镜像：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json`
 
-> 这份只含直播（`lives`），不含点播站点。若想直播+点播用一个地址，点播那边的 `单仓聚合.json` 仍单独填在「配置地址」；两个地址互不冲突。生成脚本：`m3u_to_tvbox.py`。
+> 若 jsDelivr 缓存未及时刷新（约 1 小时），在地址末尾加 `?v=1`（或任意数字）强制取最新。
+> 只需直播、且用的是 pharaoh2012「看电视」等精简版时，可继续用纯直播配置 `output/tvbox_live.json`。
+> 生成脚本：`m3u_to_tvbox.py`（m3u→lives）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
 
 ### 只显示自定义源（屏蔽 HTV 自带频道）
 
