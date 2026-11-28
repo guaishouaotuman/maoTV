@@ -8,7 +8,8 @@
 | 文件 | 作用 |
 |---|---|
 | `merge_iptv.py` | 主脚本（纯标准库，Python 3.8+） |
-| `sources.json` | **源清单 —— 以后加新源只改这个文件** |
+| `auto_sync.py` | GitHub 上自动发现新源、验证后写回清单 |
+| `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每天 4 次，北京时间 06/12/18/23 点） |
 | `output/iptv.m3u` | 生成的合并源（电视订阅这个） |
 | `output/report.md` | 每次生成的统计报告 |
@@ -48,47 +49,22 @@ HTV 的自定义源是**追加**到内置源后面的，只填自定义地址不
 
 如果之前开通过内置增值源，也要在这里关掉；否则列表里仍会混有内置频道。
 
-## 三、加新源 / 停用源（推荐用同步工具）
+## 三、自动同步机制（已开启，无需手动维护）
 
-仓库里附带了 `sync_sources.py`，**加源一条命令搞定**：改本地清单 → 自动同步到仓库 → 立即触发定时任务 → 等待运行完成。
+之前的 `sync_sources.py` 是**本地手动工具**，不会自己发现新源。现已改成 GitHub 上自动运行：
 
-先配置令牌（一次即可，二选一）：
-- 设环境变量 `GITHUB_PAT` 为你的 PAT；或
-- 在脚本同目录放一个 `.pat` 文件，里面只写一行令牌（**不要提交到仓库**）
+- `auto_sync.py` 每次在 Actions 中搜索近期活跃的 IPTV 仓库、读取固定索引页，提取 m3u/m3u8 地址，实际拉取验证（含 `#EXTM3U` 且频道数达标）后**自动写回 `sources.json`**。
+- `merge_iptv.py --write-health` 会记录每个源的失败次数：**连续 3 次拉不到就自动停用并冷却 3 天**，到期自动重新启用重试。完全不用你手动加源/停源。
+- 工作流每小时跑一次（北京时间每小时第 5 分钟左右），GitHub 调度是尽力而为，高峰期可能延迟几分钟。
+- 自动发现参数在 `sources.json` 的 `auto` 对象里：可开关、限制单次新增数量、候选数量、自动源上限等。
 
-然后：
+`sync_sources.py` / 手动编辑 `sources.json` 仍然保留，但只作为**可选覆盖手段**：比如你想强行加入某个特定源，或立刻停用某源，才需要用。平时不用管。
+
 ```bash
-# 加一个新源（自动同步 + 立即触发运行）
-python sync_sources.py add "新源名字" "https://example.com/playlist.m3u" --note "备注"
-
-# 停用某源（按 name 匹配）：先 remove 再用 --disabled 加回
+# 可选：手动强制加源（会自动同步 + 触发一次运行）
+python sync_sources.py add "源名字" "https://example.com/playlist.m3u"
 python sync_sources.py remove "源名字"
-python sync_sources.py add "源名字" "原URL" --disabled
-
-# 其它命令
-python sync_sources.py list          # 列出所有源及开关状态
-python sync_sources.py status        # 对比本地与仓库是否一致
-python sync_sources.py sync          # 手动同步（内容一致时自动跳过）
-python sync_sources.py sync --no-trigger  # 只同步文件，不触发运行
 ```
-
-`add` / `remove` 默认会同步 + 触发；加 `--no-sync` 可只改本地、稍后统一 `sync`。
-
-也可以直接编辑 `sources.json`，在 `sources` 数组里追加一条：
-
-```json
-{
-  "name": "新源名字",
-  "url": "https://example.com/playlist.m3u",
-  "enabled": true,
-  "note": "备注"
-}
-```
-
-- `name`：随便起，用于报告里识别
-- `url`：m3u / m3u8 订阅地址（txt 格式需先转 m3u）
-- `enabled`：设为 `false` 可临时停用，不想删就改这个
-- 改完用 `python sync_sources.py sync` 推上去，下次定时任务自动纳入
 
 ## 四、本地手动运行（可选）
 
@@ -110,6 +86,7 @@ python merge_iptv.py --no-probe
 | `--max-urls` | 3 | 每个频道最多保留几个源 URL（低配电视建议 2~3） |
 | `--no-probe` | 关 | 跳过测活，纯合并（最快，但可能含失效源） |
 | `--exclude-groups` | 读取 sources.json | 排除点播类分组，避免点播内容混进直播列表；设为空字符串则不排除 |
+| `--write-health` | 关 | 把源健康度写回 sources.json（自动停用失效源、到期重试） |
 
 ## 五、实现逻辑
 
@@ -117,7 +94,7 @@ python merge_iptv.py --no-probe
 2. **解析**：提取 `#EXTINF` 的 tvg-name/id/logo/group-title 和下一行 URL
 3. **去重**：按频道名归一化（去空格、去 4K/HD 后缀）分组；同名频道合并多个 URL 作为备份源
 4. **测活**：并发对每个 URL 发 GET 请求读前 512 字节，能读到数据即视为存活（兼容 m3u8 和 ts/flv 二进制流）
-5. **输出**：只保留有存活 URL 的频道，按固定顺序 **中央台 → 4K源 → 卫视 → 地方台 → 影视 → 港澳台 → 国际 → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
+5. **输出**：只保留有存活 URL 的频道，按主流直播 App 常见顺序 **央视 → 卫视 → 地方 → 港澳台 → 国际 → 体育 → 少儿 → 影视 → 新闻 → 纪录片 → 音乐 → 4K → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
 
 分组顺序和排除规则都在 `sources.json` 的 `category_order` / `exclude_groups` 里，改完同步即可生效，不用动脚本。
 
