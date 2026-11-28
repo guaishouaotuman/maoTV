@@ -52,12 +52,17 @@ jobs:
       - name: 生成 HTV 专用纯净 m3u
         run: python make_htv_m3u.py --input output/iptv.m3u --out output/htv.m3u
 
-      - name: 生成 TVBoxOSC 直播配置(proxy经典格式)
-        run: python m3u_to_tvbox.py --mode proxy --out output/tvbox_live.json
+      - name: 生成 FongMi 直播配置(远程m3u引用, 电视端主推)
+        # FongMi/FengMI 只认 lives[i].url 为 http 直链, proxy:// 内嵌它读不到
+        run: python m3u_to_tvbox.py --mode url --out output/tvbox_live.json
+
+      - name: 生成 TVBoxOSC 直播配置(proxy经典格式, 老设备备用)
+        run: python m3u_to_tvbox.py --mode proxy --out output/tvbox_live_tvbox.json
 
       - name: 生成 TVBox 配置(纯点播 + 合一版)
         run: |
-          python build_tvbox_full.py --live output/tvbox_live.json --vod vod/output/单仓聚合.json --out output/tvbox.json --vod-out output/tvbox_vod.json
+          # 合一版走 proxy 格式 lives, 供 TVBoxOSC"一个地址通吃"用
+          python build_tvbox_full.py --live output/tvbox_live_tvbox.json --vod vod/output/单仓聚合.json --out output/tvbox.json --vod-out output/tvbox_vod.json
           cp output/tvbox.json output/tvbox_full.json
 
       - name: 校验产物
@@ -66,9 +71,12 @@ jobs:
           test -s output/htv.m3u || { echo "htv.m3u 为空，终止提交"; exit 1; }
           grep -q '^#EXTINF' output/htv.m3u || { echo "htv.m3u 无频道，终止提交"; exit 1; }
           test -s output/tvbox_live.json || { echo "tvbox_live.json 为空，终止提交"; exit 1; }
+          test -s output/tvbox_live_tvbox.json || { echo "tvbox_live_tvbox.json 为空，终止提交"; exit 1; }
           test -s output/tvbox_vod.json || { echo "tvbox_vod.json 为空，终止提交"; exit 1; }
           test -s output/tvbox.json || { echo "tvbox.json 为空，终止提交"; exit 1; }
-          python -c "import json;d=json.load(open('output/tvbox.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites';assert 'proxy://' in json.dumps(d['lives']),'lives 需为 proxy 经典格式'"
+          # FongMi 主推直播配置: lives[i].url 必须是 http 直链, 不能含 proxy://
+          python -c "import json;d=json.load(open('output/tvbox_live.json',encoding='utf-8'));ls=d.get('lives');assert ls,'lives 为空';assert all(str(g.get('url','')).startswith('http') for g in ls),'FongMi lives 需为 http 直链';assert 'proxy://' not in json.dumps(d),'FongMi 不应含 proxy://'"
+          python -c "import json;d=json.load(open('output/tvbox.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites';assert 'proxy://' in json.dumps(d['lives']),'合一版 lives 需为 proxy 经典格式'"
           python -c "import json;d=json.load(open('output/tvbox_vod.json',encoding='utf-8'));assert d.get('sites'),'纯点播 sites 为空';assert not d.get('lives'),'纯点播不应含 lives'"
           echo "生成行数: $(wc -l < output/iptv.m3u)"
 
@@ -76,7 +84,7 @@ jobs:
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/tvbox_live.json output/tvbox_vod.json output/tvbox.json output/tvbox_full.json
+          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/tvbox_live.json output/tvbox_live_tvbox.json output/tvbox_vod.json output/tvbox.json output/tvbox_full.json
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else
