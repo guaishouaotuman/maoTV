@@ -199,6 +199,34 @@
       "note": "自动发现并验证通过",
       "last_ok": "2026-11-28",
       "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_0e043c5a",
+      "name": "自动-DC-0e04",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "http://xhztv.top/DC.txt"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_e7e86b1e",
+      "name": "自动-dm-e7e8",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://www.yingm.cc/dm/dm.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     }
   ]
 }

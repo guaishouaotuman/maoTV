@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-28 11:35:38 CST
+- 生成时间: 2026-11-28 21:25:56 CST
 - 源配置数: 15
-- 成功源: 13
-- 展开后单仓数: 16
-- 原始站点数: 1409，去重合并后: 1406
+- 成功源: 15
+- 展开后单仓数: 18
+- 原始站点数: 1510，去重合并后: 1193
 
 ## 各源拉取情况
 
@@ -15,21 +15,19 @@
 | 4K小盒子 | 53 | http://xhztv.top/4k.json | OK |
 | 小盒子单仓 | 54 | http://xhztv.top/xhz | OK |
 | 挺好分享多仓 | 32 | https://ztha.top/TVBox/GYCK.json | OK |
-| 王二小 | 95 | https://d.kstore.dev/download/9280/wex.json | OK |
+| 王二小 | 95 | https://9280.kstore.vip/newwex.json | OK |
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
-| 饭太硬 | 0 | - | http://www.饭太硬.net/tv -> JSONDecodeError |
-| 讴歌 | 0 | - | http://tv.nxog.top/m/ -> HTTP 403; https |
 | 自动-XYQTVBox | 48 | https://raw.githubusercontent.com/xyq254245/x | OK |
 | 自动-0 | 48 | https://dxawi.github.io/0/0.json | OK |
-| 自动-000 | 165 | https://raw.githubusercontent.com/maoystv/6/m | OK |
+| 自动-000 | 162 | https://raw.githubusercontent.com/maoystv/6/m | OK |
 | 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
 | 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |
+| 自动-DC-0e04 | 12 | http://xhztv.top/DC.txt | OK |
+| 自动-dm-e7e8 | 27 | https://www.yingm.cc/dm/dm.json | OK |
 
 ## 订阅地址
 
-- 点播专用配置（推荐，只有 sites）：
-  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_vod.json`
 - 多仓订阅（推荐，App 内可切换各源）：
   `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/多仓订阅.json`
 - 单仓聚合（所有站点合并，开箱即用）：

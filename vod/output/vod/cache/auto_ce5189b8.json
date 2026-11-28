@@ -188,15 +188,13 @@
       "filterable": 0
     },
     {
-      "key": "南瓜JS",
-      "name": "💝分享西瓜",
+      "key": "cy_xsx",
+      "name": "💝分享视讯",
       "type": 3,
-      "api": "./PY/南瓜影视.py",
+      "api": "./PY/分享者新视讯.py",
       "searchable": 1,
-      "changeable": 1,
       "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
+      "filterable": 1
     },
     {
       "key": "qkyy",
@@ -532,27 +530,6 @@
       }
     },
     {
-      "key": "请勿扒取",
-      "name": "💝分享亢龙",
-      "type": 1,
-      "api": "http://110.42.66.100:12678/api.php",
-      "playUrl": "json:http://110.42.66.100:5666/api/?key=c31bfd818ac47875ab4922f03834afcc&url=",
-      "playerType": 2,
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "header": "json",
-      "categories": [
-        "电视剧",
-        "电影",
-        "动漫",
-        "综艺",
-        "日韩剧",
-        "美剧",
-        "少儿"
-      ]
-    },
-    {
       "key": "好好看",
       "name": "💝分享好看",
       "type": 3,
@@ -684,12 +661,6 @@
         "catesSet": "电影&电视剧&综艺&动漫&纪录片",
         "tabsSet": "极速蓝光"
       }
-    },
-    {
-      "key": "剧下饭",
-      "name": "💝分享下饭",
-      "type": 3,
-      "api": "https://mpimg.cn/down.php/ca87da089f336f8e507562ecfe213e25.py"
     },
     {
       "key": "枫叶,影院",
@@ -901,28 +872,6 @@
       "name": "💝分享咖啡",
       "type": 4,
       "api": "http://8.134.205.252:39466/pz/co4k.php/api.php/provide/vod/?ac=list"
-    },
-    {
-      "key": "雄鹰",
-      "name": "💝分享雄鹰",
-      "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/JS/get.js",
-      "ext": {
-        "host": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/JS/xly.txt",
-        "key": "ca94b06ca359d80e",
-        "init": "V120",
-        "api": 2,
-        "ua": "okhttp/3.10.0"
-      },
-      "categories": [
-        "动漫",
-        "电视剧",
-        "电影",
-        "综艺",
-        "短剧",
-        "少儿",
-        "纪录片"
-      ]
     },
     {
       "key": "csp_七猫",
@@ -1675,6 +1624,11 @@
       "name": "Json轮询",
       "type": 2,
       "url": "Sequence"
+    },
+    {
+      "name": "💝分享者解析",
+      "type": 1,
+      "url": "http://sspa8.top:8100/api/?key=酷喵专享&url="
     },
     {
       "name": "💝分享者解析0",
