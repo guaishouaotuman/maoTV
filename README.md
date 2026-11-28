@@ -13,13 +13,11 @@
 | `build_tvbox_full.py` | 把直播 lives 注入点播配置，生成合一完整配置 |
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
-| `output/iptv.m3u` | 生成的合并源（FongMi / HTV 直播源入口订阅这个） |
-| `output/fongmi_live.json` | **FongMi 影视直播配置（主推，订阅这个）**：lives 为 http 直链引用；新文件名避开 jsDelivr 对旧文件的缓存 |
-| `output/tvbox_live.json` | FongMi 直播配置（内容同上，旧文件名，镜像可能缓存旧格式，仅兼容旧引用） |
-| `output/tvbox_live_tvbox.json` | TVBoxOSC 老版本直播配置（proxy 经典格式，备用） |
-| `output/tvbox_vod.json` | 纯点播配置（只有 sites，FongMi / TVBox / 影视仓通用） |
-| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 全功能入口用，proxy lives） |
+| `output/iptv.m3u` | **唯一主推直播源**：FongMi 影视 / HTV 直播「直播源地址」直接填这个（8 个分组） |
+| `output/tvbox_vod.json` | 点播配置（只有 sites），需要点播时再填 |
 | `output/report.md` | 每次生成的统计报告 |
+
+> 其余 JSON（`fongmi_live.json` / `tvbox*.json` 等）为自动生成的兼容/备用文件，**电视端不用管**，只订阅上面的 `iptv.m3u` 即可。
 
 ## 一、部署信息（已部署）
 
@@ -28,65 +26,24 @@
 - 已声明 `permissions: contents: write`，提交产物无需额外改仓库设置
 - 如需手动验证：进入仓库 **Actions** 标签 → "更新 IPTV 合并源" → **Run workflow**
 
-## 二、电视上订阅（电视端主推 FongMi 影视）
+## 二、电视上订阅（只看这一段就够）
 
-> **选型结论**：电视端推荐用 **FongMi 影视**（FengMI / 蜂蜜影视，开源仓库 `FongMi/TV`）。
-> 它会自动跳过失效线路——正好弥补本仓库直播源存活率约 40% 的短板；且生态持续活跃、
-> 直播点播功能最全、向下兼容 TVBox 点播接口。以下地址以 FongMi 为主配置，TVBoxOSC 老设备见文末备用。
+电视端推荐 **FongMi 影视**（FengMI / 蜂蜜影视，开源仓库 `FongMi/TV`），它会自动跳过失效线路，最省心。
 
-FongMi 的**直播和点播是两个独立入口**，分开填（这也是本仓库做配置分离的原因）：
-
-### ① FongMi 直播入口（主推）
-
-FongMi「设置 → 直播 → 配置地址」填：
-
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live.json
-```
-
-> **务必用 `fongmi_live.json` 这个新文件名**：旧的 `tvbox_live.json` 曾被 jsDelivr 缓存成 proxy 老格式
-> （FongMi 读不到、直播列表空白），`?v=` 参数实测无效，换新文件名才能立刻拿到正确内容。
-
-这个 JSON 的 `lives` 是 FongMi 认识的 **http 直链远程引用**格式（`{"name","url":"<m3u地址>"}`），
-内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路切换」里可切换。
-
-> **为什么不用 proxy 格式**：FongMi 源码 `LiveConfig.initLive()` 把 `lives` 元素解析成 `Live`
-> 对象，只读 `name/url/api/ext`，且 `LiveParser.getText()` 要求 `url` 以 http 开头。
-> 老配置里的 `proxy://do=live&ext=...` 藏在它不读的层级里，所以直播列表为空。
-
-**更简做法**：FongMi 也支持直接在「设置 → 直播 → 直播源地址」填 m3u 直链（无需走配置 JSON）：
+**直播只需填一个地址**。FongMi「设置 → 直播 → 直播源地址」填：
 
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
 ```
 
-### ② FongMi 点播入口
+这个 m3u 只有 8 个分组：**央视 / 卫视 / 地方 / 港澳台 / 国际 / 新闻 / 少儿 / 影视**，头部自带 EPG 节目单地址。
 
-FongMi「设置 → 点播 → 配置地址」填（只有 `sites`，TVBox / 影视仓 / OK 影视同样通用）：
+- **点播**（可选）：FongMi「设置 → 点播 → 配置地址」填 `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json`
+- **屏蔽内置频道**：FongMi 自定义源是追加的，需到设置里把「默认源服务 / 内置源」清空或选「无」，重启生效。
+- **失效源**：FongMi 自动跳过播放失败的线路，配合每小时测活，体验比 TVBox 原版省心。
+- **缓存**：若刚改完分组电视端没刷新，jsDelivr 缓存约 1 小时后自动更新（`?v=` 参数实测无效）。
 
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json
-```
-
-### ③ FongMi 的 EPG 与体验建议
-
-- **EPG 节目单**：本仓库的 `iptv.m3u` 头部已写入 `x-tvg-url`（脚本从各直播源自动提取），FongMi 解析 m3u 时会自动带上节目单；也可在 FongMi「设置 → 直播 → EPG 地址」手动指定。
-- **失效源**：FongMi 会自动跳过播放失败的线路，配合本仓库每小时测活，体验比 TVBox 原版更省心。
-- **解码**：FongMi 用 EXO 播放器支持软/硬解，若个别频道音画不同步，到「播放设置」切换解码方式即可。
-
-### 备用：TVBoxOSC / 老版本电视盒子
-
-如果家里还有 TVBoxOSC 等只认 `proxy://` 经典格式的设备：
-
-- **TVBoxOSC 直播配置**（proxy 经典格式）：
-  ```
-  https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_tvbox.json
-  ```
-- **TVBoxOSC 合一版**（`sites` + `lives`，一个地址通吃）：
-  ```
-  https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json
-  ```
-- pharaoh2012「看电视」等精简版用旧的内嵌格式，需 `m3u_to_tvbox.py --mode embed` 单独生成。
+> 老 TVBoxOSC 设备才需要 `tvbox_live_tvbox.json` / `tvbox.json`（proxy 经典格式），FongMi 用户不用管这些文件。
 
 ### 地址通用说明
 
@@ -145,7 +102,7 @@ python merge_iptv.py --no-probe
 3. **去重**：按频道名归一化（去空格、去 4K/HD 后缀）分组；同名频道合并多个 URL 作为备份源
 4. **测活**：并发对每个 URL 发 GET 请求读前 512 字节，能读到数据即视为存活（兼容 m3u8 和 ts/flv 二进制流）；失败重试 1 次、不支持 Range 的流自动退回普通 GET，降低境外测国内源的误杀
 5. **EPG**：自动从各直播源头部的 `x-tvg-url` 提取节目单地址（https 优先、按提供的源数投票），写入 m3u 头部；也可在 `sources.json` 里手动设 `epg_url` 覆盖
-6. **输出**：只保留有存活 URL 的频道，按主流直播 App 常见顺序 **央视 → 卫视 → 地方 → 港澳台 → 国际 → 体育 → 少儿 → 影视 → 新闻 → 纪录片 → 音乐 → 4K → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
+6. **输出**：只保留有存活 URL 的频道，按 8 个大众化分组 **央视 → 卫视 → 地方 → 港澳台 → 国际 → 新闻 → 少儿 → 影视** 写入总 m3u（纪录片/音乐/专题/体育/4K 并入影视，教育并入少儿，零散台按内容兜底，不单设「其他」；组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
 
 分组顺序和排除规则都在 `sources.json` 的 `category_order` / `exclude_groups` 里，改完同步即可生效，不用动脚本。
 

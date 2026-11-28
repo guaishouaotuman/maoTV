@@ -28,11 +28,39 @@ from urllib.parse import urlparse
 
 CST = timezone(timedelta(hours=8))
 
-# 输出分组顺序：参考电视家/TiviMate 等主流直播 App
-# 先按频道来源/地区（央视→卫视→地方→港澳台→国际），
-# 再按内容类型（体育→少儿→影视→新闻→纪录片→音乐），4K 作为画质补充组。
-CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "国际", "体育", "少儿",
-                  "影视", "新闻", "纪录片", "音乐", "4K", "其他"]
+# 输出分组顺序：精简为 8 个大众化分组（与电视家/TiviMate/FongMi 常见分类一致）
+# 央视→卫视→地方→港澳台→国际→新闻→少儿→影视
+# 合并规则：纪录片/音乐/专题/体育/4K 并入「影视」，教育并入「少儿」，
+#          未识别的零散台按内容兜底到「国际/地方/影视」，不再单设「其他」。
+CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "国际", "新闻", "少儿", "影视"]
+
+# 港澳台识别：地区名 + 港台常见台标 + 经典港剧名（这些剧只在港台组出现）
+HKMO_KW = ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB", "翡翠", "明珠", "东森",
+           "民视", "纬来", "靖天", "龙华", "美亚", "三立", "华视", "八大", "中视",
+           "台视", "公视", "ViuTV", "HOY", "RTHK", "港台", "Now", "有線", "有线电视",
+           "亚洲电视", "亚视", "TVBS", "中天", "年代", "壹电视", "大爱电视", "慈济",
+           "台湾Plus", "Taiwan Plus", "新唐人亚太"]
+# 经典港剧/台剧名（归入港澳台影视，避免落在"其他"）
+HKMO_DRAMA = ["使徒行者", "金枝欲孽", "陀枪师姐", "鉴证实录", "法政先锋", "洗冤录",
+              "刑事侦缉档案", "创世纪", "笑看风云", "谈判专家", "扫黄先锋", "妙手仁心",
+              "倚天屠龙记", "射雕英雄传", "神雕侠侣", "笑傲江湖", "鹿鼎记", "封神榜",
+              "寻秦记", "大唐双龙传", "大时代", "楚汉骄雄", "铁探", "使徒"]
+
+# 国际/海外台：境外媒体与多语种频道
+INTL_KW = ["CGTN", "CGNT", "DW", "美国之音", "VOA", "新唐人", "明慧", "法轮",
+           "ASTRO", "新加坡", "马来西亚", "Momo", "KPop", "Love Nature", "National Geographic",
+           "Discover", "BBC", "CNN", "NHK", "FOX", "CNBC", "Bloomberg", "France24", "Arirang",
+           "中国旅游", "环球电视", "亚洲武侠", "天映", "佳艺", "Sundance", "Setanta",
+           "RT ", "RT Arabic", "RT DE", "RT Español", "RT Français", "CNA", "meWATCH",
+           "LLBN", "ABN ", "Wild Earth", "金砖国家"]
+# 教育/少儿启蒙
+EDU_KW = ["CETV", "中国教育", "科教", "教育", "育儿", "宝宝", "婴幼儿", "BabyFirst",
+          "Genius", "亲子", "启蒙"]
+# 专题垂类：购物/旅游/宗教/戏曲/宠物/汽车等
+TOPIC_KW = ["购物", "商城", "ET Mall", "电视购物", "旅游", "文旅", "美丽人生", "宠物", "Pet Club",
+            "钓鱼", "四海钓鱼", "车迷", "数码时代", "梨园", "秦腔", "戏曲", "好消息", "信大",
+            "天使电视", "无上师", "Supreme Master", "Peace TV", "God Stands", "大爱", "慈济",
+            "法政", "使徒行者"]
 
 # 默认排除的低价值/点播类分组关键词（可用 sources.json 或命令行覆盖）
 DEFAULT_EXCLUDE = ["春晚", "历年春晚", "点播电影", "电视剧频道", "虎牙影视",
@@ -44,6 +72,14 @@ PROVINCES = [
     "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
     "广东", "广西", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海",
     "宁夏", "新疆", "西藏", "内蒙古", "香港", "澳门", "台湾",
+]
+# 常见县级市/地区台名（不含省名但确属地方台，用于兜底归类）
+CITY_KW = [
+    "九台", "双辽", "敦化", "柳河", "桦甸", "汪清", "白山", "磐石", "通化", "靖宇",
+    "龙井", "珲春", "安图", "和龙", "图们", "四平", "白城", "大安", "洮南", "扶余",
+    "东丰", "昌图", "开原", "铁岭", "朝阳", "凌源", "北票", "兴城", "葫芦岛", "营口",
+    "大石桥", "盖州", "瓦房店", "庄河", "海城", "台山", "开平", "鹤山", "恩平",
+    "潮州", "青岛", "宜昌", "兰州", "南国都市", "梅河口", "辽源", "松原", "白城",
 ]
 
 # ---------------------------------------------------------------------------
@@ -199,23 +235,18 @@ def clean_display(name, display):
 
 def classify_channel(name, display, groups):
     """
-    按主流直播 App 习惯归类：
-    先按来源/地区（央视→卫视→地方→港澳台→国际），
-    再按内容类型（体育/少儿/影视/新闻/纪录片/音乐），4K 作为画质补充组。
-    返回 CATEGORY_ORDER 中的一个。
+    精简为 8 个大众化分组：央视→卫视→地方→港澳台→国际→新闻→少儿→影视。
+    合并规则：纪录片/音乐/专题/体育/4K 并入「影视」，教育并入「少儿」，
+    零散台按内容兜底（国际/地方/影视），不再单设「其他」。
     """
-    text = " ".join([x for x in [name, display] + list(groups) if x])
+    # 用频道名+显示名判定（源分组 group-title 常是 emoji 乱标签，仅作弱参考）
     base = (name or "") + " " + (display or "")
-    low = text.lower()
+    low = base.lower()
+    gtext = " ".join(list(groups) if groups else [])
 
-    # 画质组：只看频道名，避免同名频道因某个 4K 线路整组跑进 4K
-    if re.search(r"(4k|8k|2160p|超高清|uhd)", (name or "").lower()):
-        return "4K"
-
-    # 港澳台优先于卫视（凤凰卫视等不该进卫视组）
-    if any(k in base for k in ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB",
-                               "翡翠", "明珠", "东森", "民视", "纬来", "靖天",
-                               "龙华", "美亚"]):
+    # 港澳台优先：地区名/台标/经典港台剧（凤凰卫视等不该进卫视组）
+    if (any(k in base for k in HKMO_KW) or any(k in base for k in HKMO_DRAMA)
+            or "卫视" in gtext and any(k in base for k in ["凤凰", "香港", "台湾"])):
         return "港澳台"
 
     # 央视只看频道名/显示名，避免源分组「央视频道」把卫视误判进来
@@ -223,36 +254,46 @@ def classify_channel(name, display, groups):
             r"(cctv|央视|中央电视台|中央)", base, re.I):
         return "央视"
 
-    if "卫视" in text or "卫星" in text:
+    if "卫视" in base or "卫星" in base:
         return "卫视"
 
-    # 国际/海外频道
-    if (any(k in text for k in ["国际", "海外", "国家地理"])
-            or any(k in low for k in ["bbc", "cnn", "nhk", "fox", "discovery"])):
+    # 新闻（放在地方/影视之前，避免「北京新闻」被当地方台）
+    if any(k in base for k in ["新闻", "资讯"]) or "news" in low:
+        return "新闻"
+
+    # 少儿（含教育/育儿启蒙：CETV/科教/宝宝/动漫）
+    if any(k in base for k in ["少儿", "卡通", "动画", "动漫", "儿童", "青少",
+                               "七龙珠", "柯南", "哆啦A梦", "喜羊羊", "猫和老鼠",
+                               "宝可梦", "灌篮高手", "中华小当家", "小当家"]) or any(
+            k in base for k in EDU_KW):
+        return "少儿"
+
+    # 国际/海外频道（境外媒体、多语种）
+    if (any(k in base for k in INTL_KW)
+            or any(k in base for k in ["国际", "海外", "国家地理"])
+            or any(k in low for k in ["bbc", "cnn", "nhk", "fox", "discovery", "voa"])):
         return "国际"
 
-    # 内容类型分组（与电视家、TiviMate 常见分类对齐）
-    if any(k in text for k in ["体育", "足球", "篮球", "赛事", "乒羽", "网球",
-                               "斯诺克", "nba", "cba"]) or any(
-            k in low for k in ["sports", "football", "basketball"]):
-        return "体育"
-    if any(k in text for k in ["少儿", "卡通", "动画", "动漫", "儿童"]):
-        return "少儿"
-    if any(k in text for k in ["新闻", "资讯"]) or "news" in low:
-        return "新闻"
-    if any(k in text for k in ["纪录", "纪实"]):
-        return "纪录片"
-    if "音乐" in text or "music" in low:
-        return "音乐"
-    if any(k in text for k in ["电影", "影视", "剧场", "电视剧", "综艺",
-                               "影院", "影剧"]):
+    # 影视大类：体育/纪录片/音乐/剧场/影视剧/专题垂类全部并入
+    if (any(k in base for k in ["体育", "足球", "篮球", "赛事", "乒羽", "网球",
+                                "斯诺克", "nba", "cba", "围棋", "垂钓", "斗地主",
+                                "纪录", "纪实", "发现中国", "Love Nature",
+                                "电影", "影视", "剧场", "电视剧", "综艺",
+                                "影院", "影剧", "戏剧", "音乐", "KPop"])
+            or any(k in low for k in ["sports", "football", "basketball", "music"])
+            or any(k in base for k in ["西游记", "无心法师", "活佛济公", "武侠", "亲家",
+                                       "天龙八部", "水浒传", "闯关东", "重温经典", "大时代"])
+            or any(k in base for k in TOPIC_KW)):
         return "影视"
 
-    # 其余按地区归入地方台
-    if any(p in text for p in PROVINCES) or "地方" in text or "城市" in text:
+    # 地方台：省份/城市关键词，或源分组本身标注为"地方"（覆盖县级市频道）
+    if (any(p in base for p in PROVINCES) or any(p in base for p in CITY_KW)
+            or "地方" in base or "城市" in base or "电视台" in base
+            or "地方" in gtext):
         return "地方"
 
-    return "其他"
+    # 兜底：零散境外/未识别台并入「影视」，不再单设「其他」
+    return "影视"
 
 
 def natural_key(s):
