@@ -67,9 +67,14 @@ def main():
         json.dump(cfg, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
 
-    log("完成: %s (%d 点播站点 / %d 直播组 / %d 频道, %d 字节)" % (
-        args.out, len(cfg.get("sites", [])), len(lives), n_ch,
-        os.path.getsize(args.out)))
+    # 新版 lives 是远程 m3u 引用（每条含 url），旧版是内嵌 group/channels
+    is_ref = all("url" in g for g in lives)
+    if is_ref:
+        log("完成: %s (%d 点播站点 / %d 条直播线路[远程m3u], %d 字节)" % (
+            args.out, len(cfg.get("sites", [])), len(lives), os.path.getsize(args.out)))
+    else:
+        log("完成: %s (%d 点播站点 / %d 直播组 / %d 频道, %d 字节)" % (
+            args.out, len(cfg.get("sites", [])), len(lives), n_ch, os.path.getsize(args.out)))
     return 0
 
 
