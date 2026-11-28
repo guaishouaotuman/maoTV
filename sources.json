@@ -94,13 +94,13 @@
       "url": "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
       "enabled": true,
       "note": "带台标，无EPG",
-      "fail_count": 2,
+      "fail_count": 1,
       "last_check": "2026-11-28"
     },
     {
       "name": "iptv-org-cn",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "enabled": true,
+      "enabled": false,
       "note": "国际库中国频道，境外源多、国内电视未必能播，默认停用",
       "fail_count": 0,
       "last_ok": "2026-11-28",
