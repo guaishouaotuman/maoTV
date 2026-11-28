@@ -27,7 +27,8 @@ def main():
     ap = argparse.ArgumentParser(description="合并点播单仓 + 直播 lives 为 TVBoxOSC 完整配置")
     ap.add_argument("--vod", default="vod/output/单仓聚合.json", help="点播单仓配置")
     ap.add_argument("--live", default="output/tvbox_live.json", help="直播 lives 配置")
-    ap.add_argument("--out", default="output/tvbox_full.json", help="输出完整配置")
+    ap.add_argument("--out", default="output/tvbox.json",
+                    help="输出完整配置（tvbox.json 为新文件名，避开 jsDelivr 对旧文件的缓存）")
     args = ap.parse_args()
 
     # 读直播 lives
@@ -67,14 +68,18 @@ def main():
         json.dump(cfg, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
 
-    # 新版 lives 是远程 m3u 引用（每条含 url），旧版是内嵌 group/channels
-    is_ref = all("url" in g for g in lives)
-    if is_ref:
-        log("完成: %s (%d 点播站点 / %d 条直播线路[远程m3u], %d 字节)" % (
-            args.out, len(cfg.get("sites", [])), len(lives), os.path.getsize(args.out)))
+    # 新版 lives 是 proxy:// 经典格式或远程 m3u 引用（每条线路可切换），
+    # 旧版是内嵌 group/channels
+    s = json.dumps(lives, ensure_ascii=False)
+    if "proxy://" in s:
+        kind = "proxy 经典格式"
+    elif all("url" in g for g in lives):
+        kind = "远程m3u引用"
     else:
-        log("完成: %s (%d 点播站点 / %d 直播组 / %d 频道, %d 字节)" % (
-            args.out, len(cfg.get("sites", [])), len(lives), n_ch, os.path.getsize(args.out)))
+        kind = "内嵌 channels"
+    log("完成: %s (%d 点播站点 / %d 条直播线路[%s], %d 字节)" % (
+        args.out, len(cfg.get("sites", [])), len(lives), kind,
+        os.path.getsize(args.out)))
     return 0
 
 
