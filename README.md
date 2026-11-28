@@ -37,6 +37,17 @@ https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/mai
 > 提示：raw.githubusercontent.com 在国内偶尔被污染或变慢。若电视上打不开，可改用 jsDelivr：
 > `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u`
 
+### 只显示自定义源（屏蔽 HTV 自带频道）
+
+HTV 的自定义源是**追加**到内置源后面的，只填自定义地址不会屏蔽内置频道。正确做法：
+
+1. 打开 HTV → **设置 → 直播源 → 默认源服务**
+2. 把默认源服务**清空 / 选择无**（不要选内置源）
+3. 在 **设置 → 自定义直播源** 填入上面的订阅地址
+4. 退出并重新打开 HTV 生效
+
+如果之前开通过内置增值源，也要在这里关掉；否则列表里仍会混有内置频道。
+
 ## 三、加新源 / 停用源（推荐用同步工具）
 
 仓库里附带了 `sync_sources.py`，**加源一条命令搞定**：改本地清单 → 自动同步到仓库 → 立即触发定时任务 → 等待运行完成。
@@ -98,7 +109,7 @@ python merge_iptv.py --no-probe
 | `--source-timeout` | 25 | 拉取单个源的超时（秒） |
 | `--max-urls` | 3 | 每个频道最多保留几个源 URL（低配电视建议 2~3） |
 | `--no-probe` | 关 | 跳过测活，纯合并（最快，但可能含失效源） |
-| `--exclude-groups` | 春晚,电影,电视剧,综艺,动漫 | 排除点播类分组，避免点播内容混进直播列表；设为空字符串则不排除 |
+| `--exclude-groups` | 读取 sources.json | 排除点播类分组，避免点播内容混进直播列表；设为空字符串则不排除 |
 
 ## 五、实现逻辑
 
@@ -106,7 +117,9 @@ python merge_iptv.py --no-probe
 2. **解析**：提取 `#EXTINF` 的 tvg-name/id/logo/group-title 和下一行 URL
 3. **去重**：按频道名归一化（去空格、去 4K/HD 后缀）分组；同名频道合并多个 URL 作为备份源
 4. **测活**：并发对每个 URL 发 GET 请求读前 512 字节，能读到数据即视为存活（兼容 m3u8 和 ts/flv 二进制流）
-5. **输出**：只保留有存活 URL 的频道，写入总 m3u；同时生成 `report.md` 统计报告
+5. **输出**：只保留有存活 URL 的频道，按固定顺序 **中央台 → 4K源 → 卫视 → 地方台 → 影视 → 港澳台 → 国际 → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
+
+分组顺序和排除规则都在 `sources.json` 的 `category_order` / `exclude_groups` 里，改完同步即可生效，不用动脚本。
 
 ## 六、注意事项
 
