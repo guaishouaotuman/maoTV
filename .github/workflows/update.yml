@@ -48,8 +48,8 @@ jobs:
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
 
-      - name: 生成 TVBoxOSC 直播配置
-        run: python m3u_to_tvbox.py --m3u output/iptv.m3u --out output/tvbox_live.json --max-urls 3
+      - name: 生成 TVBoxOSC 直播配置(远程m3u引用，官方版可用)
+        run: python m3u_to_tvbox.py --out output/tvbox_live.json
 
       - name: 生成 TVBoxOSC 完整配置(直播+点播合一)
         run: python build_tvbox_full.py --live output/tvbox_live.json --vod vod/output/单仓聚合.json --out output/tvbox_full.json
@@ -59,7 +59,7 @@ jobs:
           test -s output/iptv.m3u || { echo "m3u 为空，终止提交"; exit 1; }
           test -s output/tvbox_live.json || { echo "tvbox_live.json 为空，终止提交"; exit 1; }
           test -s output/tvbox_full.json || { echo "tvbox_full.json 为空，终止提交"; exit 1; }
-          python -c "import json;d=json.load(open('output/tvbox_full.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites'"
+          python -c "import json;d=json.load(open('output/tvbox_full.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites';assert all('url' in g for g in d['lives']),'lives 需为远程url引用'"
           echo "生成行数: $(wc -l < output/iptv.m3u)"
 
       - name: 提交更新
