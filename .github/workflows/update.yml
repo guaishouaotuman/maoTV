@@ -1,0 +1,60 @@
+name: 更新 IPTV 合并源
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC。北京时间 = UTC+8。
+    # 每天 06:00 / 12:00 / 18:00 / 23:00（北京时间）各跑一次
+    - cron: '0 22 * * *'   # 北京时间 06:00
+    - cron: '0 4 * * *'    # 北京时间 12:00
+    - cron: '0 10 * * *'   # 北京时间 18:00
+    - cron: '0 15 * * *'   # 北京时间 23:00
+  workflow_dispatch:      # 允许在 Actions 页面手动点击运行
+
+permissions:
+  contents: write         # 需要写权限才能把生成的 m3u 提交回仓库
+
+concurrency:
+  group: iptv-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30    # 逐频道测活可能较慢，给足时间
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行聚合脚本
+        run: |
+          python merge_iptv.py \
+            --config sources.json \
+            --out output/iptv.m3u \
+            --report output/report.md \
+            --workers 40 \
+            --timeout 8 \
+            --max-urls 3 \
+            --exclude-groups "春晚,电影,电视剧,综艺,动漫"
+
+      - name: 校验产物
+        run: |
+          test -s output/iptv.m3u || { echo "m3u 为空，终止提交"; exit 1; }
+          echo "生成行数: $(wc -l < output/iptv.m3u)"
+
+      - name: 提交更新
+        run: |
+          git config user.name "iptv-bot"
+          git config user.email "iptv-bot@users.noreply.github.com"
+          git add output/iptv.m3u output/report.md
+          if git diff --cached --quiet; then
+            echo "内容无变化，跳过提交"
+          else
+            git commit -m "chore: 自动更新 IPTV 合并源 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
