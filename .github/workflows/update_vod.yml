@@ -10,8 +10,9 @@ permissions:
   contents: write         # 需要写权限把生成的配置提交回仓库
 
 concurrency:
-  group: vod-update
-  cancel-in-progress: true
+  # 与直播工作流共用并发组：排队执行，避免两者同时 push main 产生冲突
+  group: maotv-update
+  cancel-in-progress: false
 
 jobs:
   update:
