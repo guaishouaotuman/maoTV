@@ -14,8 +14,9 @@
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
 | `output/iptv.m3u` | 生成的合并源（HTV 订阅这个） |
-| `output/tvbox_live.json` | 纯直播配置（TVBoxOSC 精简版用） |
-| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 订阅这个，新文件名避开镜像缓存） |
+| `output/tvbox_live.json` | 纯直播配置（只有 lives，直播专用软件订阅这个） |
+| `output/tvbox_vod.json` | 纯点播配置（只有 sites，点播专用软件订阅这个） |
+| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 全功能入口用，新文件名避开镜像缓存） |
 | `output/report.md` | 每次生成的统计报告 |
 
 ## 一、部署信息（已部署）
@@ -42,30 +43,43 @@ https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
 > 提示：raw.githubusercontent.com 在国内经常被污染/超时。jsDelivr 缓存约 1 小时刷新一次，而产物本身每小时才生成一次，延迟基本无感。若 jsDelivr 也偶尔抽风，可再试 GitHub 代理前缀：
 > `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u`
 
-### TVBox / TVBoxOSC 配置地址（直播+点播合一，推荐）
+### TVBox 配置地址（直播 / 点播已分离，推荐）
 
-**只填一个地址即可，直播和点播都有：**
+为避免**直播专用软件**（HTV、看电视等）误读 `sites` 导致直播列表识别异常，
+直播与点播已拆成**两个独立配置**，各填各的入口：
+
+**① 直播专用**（只有 `lives`，无任何点播站点，直播软件不会识别异常）：
+
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json
+```
+
+**② 点播专用**（只有 `sites`，供 TVBox / 影视仓 / OK 影视等点播入口）：
+
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json
+```
+
+**③ 合一版**（同时含 `sites` + `lives`，仅给需要"一个地址通吃"的 TVBoxOSC 完整配置用）：
 
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json
 ```
 
-- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（proxy 经典格式直播）**。
 - **直播格式说明**：`lives` 用 TVBox 经典的 `proxy://do=live&type=txt&ext=<m3u地址>` 写法——依据官方源码 `ApiConfig.loadLiveApi`，App 在 lives 元素里搜到 `proxy://` 后交给内置代理拉取 ext 指向的 m3u 并按 `group-title` 分组。**这是所有 TVBox 系版本（官方原版 + 绝大多数魔改版）都兼容的写法**；此前试过的内嵌 `group/channels` 和 `{name,type,url}` 远程引用在很多版本上都会导致直播列表为空。
 - `lives` 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路选择 / 多路切换」里可切换。
-- 文件名 `tvbox.json` 是**新文件名**：jsDelivr 对旧文件（`tvbox_full.json`）的缓存无法用 `?v=` 参数绕过（实测无效），换名才能立刻拿到最新内容。`tvbox_full.json` 仍同步更新，等缓存自然刷新后与 `tvbox.json` 内容一致。
-- 源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox.json`
-- 备用镜像：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json`
+- 三个文件都是英文名，镜像地址无需 URL 编码；`tvbox.json` / `tvbox_full.json` 仍同步更新（后者为旧文件名，等缓存自然刷新后内容一致）。
+- 若 jsDelivr 缓存未及时刷新（约 1 小时），**换文件名是唯一可靠的绕过方式**（`?v=` 参数实测无效）；源站备案把 `cdn.jsdelivr.net/gh/...@main` 换成 `raw.githubusercontent.com/.../main` 即可。
+- pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --mode embed` 生成的版本。
+- 生成脚本：`m3u_to_tvbox.py`（proxy 经典格式 lives）、`build_tvbox_full.py`（同时产出纯点播 `tvbox_vod.json` 与合一 `tvbox.json`），均在直播工作流自动运行。
 
-**如果只想用直播（独立直播地址入口）：** 部分版本设置有单独的「直播源地址 / 直播配置地址」，可直接填 m3u：
+### 纯直播 m3u 入口（HTV 自定义直播源）
+
+部分 App 用独立的「直播源地址」入口，直接填 m3u 即可：
 
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
 ```
-
-> 若 jsDelivr 缓存未及时刷新（约 1 小时），**换文件名是唯一可靠的绕过方式**（`?v=` 参数实测无效）。
-> pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --mode embed` 生成的版本。
-> 生成脚本：`m3u_to_tvbox.py`（生成 proxy 经典格式 lives）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
 
 ### 只显示自定义源（屏蔽 HTV 自带频道）
 
@@ -109,8 +123,8 @@ python merge_iptv.py --no-probe
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `--workers` | 40 | 测活并发线程数，机器好可调到 60~80 |
-| `--timeout` | 8 | 单个频道测活超时（秒） |
+| `--workers` | 25 | 测活并发线程数（已下调以减少源站限流误杀，机器好可调高） |
+| `--timeout` | 12 | 单个频道测活超时（秒，已上调以适配境外测国内源的延迟）；失败自动重试 1 次 |
 | `--source-timeout` | 25 | 拉取单个源的超时（秒） |
 | `--max-urls` | 3 | 每个频道最多保留几个源 URL（低配电视建议 2~3） |
 | `--no-probe` | 关 | 跳过测活，纯合并（最快，但可能含失效源） |
@@ -122,8 +136,9 @@ python merge_iptv.py --no-probe
 1. **拉取**：并发读取 `sources.json` 中所有启用的源（支持 m3u/m3u8 文本）
 2. **解析**：提取 `#EXTINF` 的 tvg-name/id/logo/group-title 和下一行 URL
 3. **去重**：按频道名归一化（去空格、去 4K/HD 后缀）分组；同名频道合并多个 URL 作为备份源
-4. **测活**：并发对每个 URL 发 GET 请求读前 512 字节，能读到数据即视为存活（兼容 m3u8 和 ts/flv 二进制流）
-5. **输出**：只保留有存活 URL 的频道，按主流直播 App 常见顺序 **央视 → 卫视 → 地方 → 港澳台 → 国际 → 体育 → 少儿 → 影视 → 新闻 → 纪录片 → 音乐 → 4K → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
+4. **测活**：并发对每个 URL 发 GET 请求读前 512 字节，能读到数据即视为存活（兼容 m3u8 和 ts/flv 二进制流）；失败重试 1 次、不支持 Range 的流自动退回普通 GET，降低境外测国内源的误杀
+5. **EPG**：自动从各直播源头部的 `x-tvg-url` 提取节目单地址（https 优先、按提供的源数投票），写入 m3u 头部；也可在 `sources.json` 里手动设 `epg_url` 覆盖
+6. **输出**：只保留有存活 URL 的频道，按主流直播 App 常见顺序 **央视 → 卫视 → 地方 → 港澳台 → 国际 → 体育 → 少儿 → 影视 → 新闻 → 纪录片 → 音乐 → 4K → 其他** 写入总 m3u（组内按频道号自然排序，CCTV-2 在 CCTV-10 前）；同时生成 `report.md` 统计报告
 
 分组顺序和排除规则都在 `sources.json` 的 `category_order` / `exclude_groups` 里，改完同步即可生效，不用动脚本。
 
@@ -131,5 +146,5 @@ python merge_iptv.py --no-probe
 
 - **GitHub Actions 在境外运行**，测活结果与国内电视实际网络可能不同：有些源在境外能通、国内不通，反之亦然。若发现个别频道在电视上播不了但报告显示存活，属正常现象，可手动在 App 里换源或换库。
 - GitHub 定时任务是**尽力而为**，高峰期可能延迟几分钟；要更稳可以加第三方 cron 服务去触发 workflow_dispatch。
-- 测活会真实访问各直播流，频道多时耗时较久（几千 URL × 8s 超时 ÷ 40 并发 ≈ 几分钟），工作流的 30 分钟超时通常足够。
+- 测活会真实访问各直播流，频道多时耗时较久（几千 URL × 12s 超时 ÷ 25 并发，含失败重试），工作流的 30 分钟超时通常足够。
 - 所有直播源均由第三方提供，本项目不保证其可用性、稳定性和合法性；请自行评估合规风险。
