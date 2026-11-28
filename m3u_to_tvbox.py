@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-把 iptv.m3u 转换成 TVBox / TVBoxOSC 可直接订阅的 lives 格式 JSON。
+生成 TVBoxOSC / TVBox 可用的直播配置。
 
-TVBox 直播配置（lives）结构：
-{
-  "lives": [
-    {
-      "group": "央视",
-      "channels": [
-        {"name": "CCTV-1", "tvg_name": "CCTV-1", "urls": ["线路1", "线路2"]}
-      ]
-    }
-  ]
-}
+关键（依据 TVBoxOSC 官方源码 q215613905/TVBoxOS 的 ApiConfig.java）：
+  parseLiveJson() 只取 lives 数组的一个元素作为「线路」，交给 loadLiveApi()；
+  loadLiveApi() 读该元素的 url / api，让本地代理去拉取该地址的 txt/m3u 内容，
+  再由 TxtSubscribe.parseToJsonArray() 按 #EXTINF + group-title 解析成分组频道。
+所以 lives 元素必须是 {"name", "type":0, "url":"<m3u地址>"} 这种远程引用，
+而不是 {"group","channels"} 内嵌结构——后者会让 App 拿到空 url，直播列表为空。
 
-设计要点：
-- 分组优先取 m3u 里的 "# ---------- 分组 ----------" 标记（与 HTV 版顺序完全一致）；
-  若源 m3u 没有该标记，则回退到 group-title。
-- 同名频道的多条线路合并进 urls 数组，供 TVBox 自动换线路容灾。
-- 剔除时间戳冒充的显示名，用 tvg-name 作为频道名。
-- 纯标准库，Python 3.8+。
+默认输出远程引用格式（主线路 + 备用镜像，App 内可切线路）。
+--embed 可输出旧版内嵌 group/channels 结构，供 pharaoh2012「看电视」等精简版使用。
+纯标准库，Python 3.8+。
 """
 import argparse
 import json
@@ -34,20 +26,28 @@ ATTR = re.compile(r'(\w[\w-]*)=["\']([^"\']*)["\']')
 URL_RE = re.compile(r"^(https?|rtsp|rtmp)://", re.I)
 TS_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
+REPO = "guaishouaotuman/maoTV"
+M3U_PATH = "output/iptv.m3u"
+
+# 多条线路：App 的「线路选择」里可切换，主线路为国内最快的 jsDelivr
+LIVE_LINES = [
+    ("主线路-jsDelivr", "https://cdn.jsdelivr.net/gh/%s@main/%s" % (REPO, M3U_PATH)),
+    ("备用-Fastly", "https://fastly.jsdelivr.net/gh/%s@main/%s" % (REPO, M3U_PATH)),
+    ("源站-Raw", "https://raw.githubusercontent.com/%s/main/%s" % (REPO, M3U_PATH)),
+]
+
 
 def log(msg):
     print("[%s] %s" % (datetime.now(CST).strftime("%H:%M:%S"), msg), flush=True)
 
 
 def clean_display(display, tvg_name):
-    """过滤时间戳等无效显示名，返回干净的频道名。"""
     if not display or TS_RE.search(display):
         return tvg_name or display or "未命名"
     return display
 
 
 def pick_group(raw_group_title):
-    """从 group-title 中挑一个可用的分组名，过滤掉「更新时间」类标签。"""
     parts = [p.strip() for p in (raw_group_title or "").split(",") if p.strip()]
     for p in parts:
         if not any(k in p for k in ("更新时间", "时间", "update", "Update")):
@@ -56,18 +56,15 @@ def pick_group(raw_group_title):
 
 
 def parse_m3u(path):
-    """返回 (分组顺序列表, {分组: {频道键: 频道对象}})"""
     order = []
     groups = {}
     current_group = None
     pending = None
-
     with open(path, encoding="utf-8") as f:
         for raw in f:
             line = raw.strip()
             if not line:
                 continue
-
             m = MARKER.match(line)
             if m:
                 current_group = m.group(1).strip()
@@ -75,7 +72,6 @@ def parse_m3u(path):
                     groups[current_group] = {}
                     order.append(current_group)
                 continue
-
             if line.startswith("#EXTINF"):
                 info = line.split(":", 1)[1] if ":" in line else line[8:]
                 attrs = dict(ATTR.findall(info))
@@ -89,7 +85,6 @@ def parse_m3u(path):
                     "group_title": attrs.get("group-title", ""),
                 }
                 continue
-
             if pending and URL_RE.match(line):
                 gname = current_group or pick_group(pending["group_title"])
                 if gname not in groups:
@@ -107,55 +102,61 @@ def parse_m3u(path):
                 if line not in ch["urls"]:
                     ch["urls"].append(line)
                 pending = None
-
     return order, groups
 
 
-def convert(m3u_path, out_path, max_urls=3):
-    order, groups = parse_m3u(m3u_path)
-    lives = []
-    total_ch = 0
-    total_urls = 0
+def build_reference_lives():
+    """TVBoxOSC 官方可识别的 lives：每条是一个远程 m3u/txt 源引用。"""
+    return [
+        {"name": name, "type": 0, "url": url}
+        for name, url in LIVE_LINES
+    ]
 
-    for gname in order:
-        channels = []
-        for ch in groups[gname].values():
-            urls = ch["urls"][:max_urls]
-            if not urls:
-                continue
-            item = {"name": ch["name"], "tvg_name": ch["tvg_name"]}
-            if ch["logo"]:
-                item["logo"] = ch["logo"]
-            item["urls"] = urls
-            channels.append(item)
-        if channels:
-            lives.append({"group": gname, "channels": channels})
-            total_ch += len(channels)
-            total_urls += sum(len(c["urls"]) for c in channels)
-            log("  %-12s %4d 频道" % (gname, len(channels)))
+
+def convert(m3u_path, out_path, max_urls=3, embed=False):
+    if embed:
+        order, groups = parse_m3u(m3u_path)
+        lives = []
+        total_ch = 0
+        for gname in order:
+            channels = []
+            for ch in groups[gname].values():
+                urls = ch["urls"][:max_urls]
+                if not urls:
+                    continue
+                item = {"name": ch["name"], "tvg_name": ch["tvg_name"]}
+                if ch["logo"]:
+                    item["logo"] = ch["logo"]
+                item["urls"] = urls
+                channels.append(item)
+            if channels:
+                lives.append({"group": gname, "channels": channels})
+                total_ch += len(channels)
+        log("内嵌格式: %d 组 / %d 频道" % (len(lives), total_ch))
+    else:
+        lives = build_reference_lives()
+        log("远程引用格式: %d 条线路" % len(lives))
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"lives": lives}, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-
-    log("完成: %d 个分组 / %d 个频道 / %d 条线路 -> %s (%d 字节)" % (
-        len(lives), total_ch, total_urls, out_path,
-        os.path.getsize(out_path)))
-    return len(lives), total_ch, total_urls
+    log("输出 %s (%d 字节)" % (out_path, os.path.getsize(out_path)))
+    return lives
 
 
 def main():
-    ap = argparse.ArgumentParser(description="m3u -> TVBoxOSC lives JSON")
-    ap.add_argument("--m3u", default="output/iptv.m3u", help="输入 m3u 路径")
+    ap = argparse.ArgumentParser(description="生成 TVBoxOSC 直播配置")
+    ap.add_argument("--m3u", default="output/iptv.m3u", help="输入 m3u 路径（内嵌模式用）")
     ap.add_argument("--out", default="output/tvbox_live.json", help="输出 JSON 路径")
-    ap.add_argument("--max-urls", type=int, default=3, help="每个频道最多保留几条备用线路")
+    ap.add_argument("--max-urls", type=int, default=3, help="内嵌模式下每频道备用线路数")
+    ap.add_argument("--embed", action="store_true", help="输出内嵌 group/channels 格式（精简版用）")
     args = ap.parse_args()
 
-    if not os.path.exists(args.m3u):
+    if args.embed and not os.path.exists(args.m3u):
         log("错误: 找不到 %s" % args.m3u)
         return 1
-    convert(args.m3u, args.out, args.max_urls)
+    convert(args.m3u, args.out, args.max_urls, args.embed)
     return 0
 
 
