@@ -28,8 +28,11 @@ from urllib.parse import urlparse
 
 CST = timezone(timedelta(hours=8))
 
-# 输出分组顺序（低配电视上先看到最常用频道）
-CATEGORY_ORDER = ["中央台", "4K源", "卫视", "地方台", "影视", "港澳台", "国际", "其他"]
+# 输出分组顺序：参考电视家/TiviMate 等主流直播 App
+# 先按频道来源/地区（央视→卫视→地方→港澳台→国际），
+# 再按内容类型（体育→少儿→影视→新闻→纪录片→音乐），4K 作为画质补充组。
+CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "国际", "体育", "少儿",
+                  "影视", "新闻", "纪录片", "音乐", "4K", "其他"]
 
 # 默认排除的低价值/点播类分组关键词（可用 sources.json 或命令行覆盖）
 DEFAULT_EXCLUDE = ["春晚", "历年春晚", "点播电影", "电视剧频道", "虎牙影视",
@@ -170,43 +173,59 @@ def clean_display(name, display):
 
 
 def classify_channel(name, display, groups):
-    """把频道归入固定分组，返回 CATEGORY_ORDER 中的一个。"""
+    """
+    按主流直播 App 习惯归类：
+    先按来源/地区（央视→卫视→地方→港澳台→国际），
+    再按内容类型（体育/少儿/影视/新闻/纪录片/音乐），4K 作为画质补充组。
+    返回 CATEGORY_ORDER 中的一个。
+    """
     text = " ".join([x for x in [name, display] + list(groups) if x])
+    base = (name or "") + " " + (display or "")
     low = text.lower()
 
-    # 4K/8K 单独靠前。只看频道名：同一频道的不同清晰度 URL 合并后，
-    # 不应因为某个源写了「xx卫视4K」就把整条卫视挪进 4K 分组。
+    # 画质组：只看频道名，避免同名频道因某个 4K 线路整组跑进 4K
     if re.search(r"(4k|8k|2160p|超高清|uhd)", (name or "").lower()):
-        return "4K源"
+        return "4K"
 
-    # 港澳台频道优先于「卫视」。只看频道名/显示名，避免源分组「港澳代理」
-    # 把普通内地频道误判进去。
-    base = (name or "") + " " + (display or "")
+    # 港澳台优先于卫视（凤凰卫视等不该进卫视组）
     if any(k in base for k in ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB",
                                "翡翠", "明珠", "东森", "民视", "纬来", "靖天",
                                "龙华", "美亚"]):
         return "港澳台"
 
-    # 央视判断也只看频道名/显示名：有些源的「央视频道」分组里混着卫视，
-    # 用分组判断会把湖南卫视、浙江卫视错分到中央台。
+    # 央视只看频道名/显示名，避免源分组「央视频道」把卫视误判进来
     if "卫视" not in (name or "") and re.search(
             r"(cctv|央视|中央电视台|中央)", base, re.I):
-        return "中央台"
+        return "央视"
 
     if "卫视" in text or "卫星" in text:
         return "卫视"
 
-    # 地方台优先于影视：如「浙江教科影视」「北京影视」应留在地方台
-    if any(p in text for p in PROVINCES) or "地方" in text or "城市" in text:
-        return "地方台"
+    # 国际/海外频道
+    if (any(k in text for k in ["国际", "海外", "国家地理"])
+            or any(k in low for k in ["bbc", "cnn", "nhk", "fox", "discovery"])):
+        return "国际"
 
-    if any(k in text for k in ["电影", "影视", "剧场", "电视剧", "综艺", "动画",
-                               "动漫", "纪录", "影院", "影剧", "卡通", "少儿"]):
+    # 内容类型分组（与电视家、TiviMate 常见分类对齐）
+    if any(k in text for k in ["体育", "足球", "篮球", "赛事", "乒羽", "网球",
+                               "斯诺克", "nba", "cba"]) or any(
+            k in low for k in ["sports", "football", "basketball"]):
+        return "体育"
+    if any(k in text for k in ["少儿", "卡通", "动画", "动漫", "儿童"]):
+        return "少儿"
+    if any(k in text for k in ["新闻", "资讯"]) or "news" in low:
+        return "新闻"
+    if any(k in text for k in ["纪录", "纪实"]):
+        return "纪录片"
+    if "音乐" in text or "music" in low:
+        return "音乐"
+    if any(k in text for k in ["电影", "影视", "剧场", "电视剧", "综艺",
+                               "影院", "影剧"]):
         return "影视"
 
-    if (any(k in text for k in ["国际", "海外", "国家地理"])
-            or any(k in low for k in ["bbc", "cnn", "nhk", "news", "fox", "discovery"])):
-        return "国际"
+    # 其余按地区归入地方台
+    if any(p in text for p in PROVINCES) or "地方" in text or "城市" in text:
+        return "地方"
 
     return "其他"
 
@@ -214,6 +233,46 @@ def classify_channel(name, display, groups):
 def natural_key(s):
     """CCTV-2 排在 CCTV-10 前面，而不是按字典序。"""
     return tuple(int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s or ""))
+
+
+# ---------------------------------------------------------------------------
+# 源健康自愈
+# ---------------------------------------------------------------------------
+
+def cooldown_over(src, now):
+    """冷却期已过则可以重新启用。"""
+    until = src.get("disabled_until")
+    if not until:
+        return True
+    try:
+        return datetime.strptime(until, "%Y-%m-%d").date() <= now.date()
+    except Exception:
+        return True
+
+
+def update_source_health(src, err, channel_count, now):
+    """成功清零失败次数；连续失败 3 次自动停用 3 天后重试。"""
+    if not err and channel_count >= 3:
+        src["fail_count"] = 0
+        src["last_ok"] = now.strftime("%Y-%m-%d")
+        src["last_check"] = src["last_ok"]
+        src["enabled"] = True
+        src.pop("disabled_until", None)
+        return True
+    src["fail_count"] = int(src.get("fail_count", 0)) + 1
+    src["last_check"] = now.strftime("%Y-%m-%d")
+    if src["fail_count"] >= 3:
+        src["enabled"] = False
+        src["disabled_until"] = (now + timedelta(days=3)).strftime("%Y-%m-%d")
+        src["fail_count"] = 0
+        return False
+    return True
+
+
+def save_config(path, cfg):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
@@ -393,6 +452,8 @@ def main():
     ap.add_argument("--max-urls", type=int, default=3,
                     help="每个频道最多保留几个源 URL")
     ap.add_argument("--no-probe", action="store_true", help="跳过测活，仅合并")
+    ap.add_argument("--write-health", action="store_true",
+                    help="把源健康度写回 sources.json（自动停用失效源/到期重试）")
     ap.add_argument("--exclude-groups", default=None,
                     help="要排除的分组关键词，逗号分隔；留空则用 sources.json 配置；"
                          "传空字符串表示不排除")
@@ -407,6 +468,15 @@ def main():
         if isinstance(value, list):
             return [str(x).strip() for x in value if str(x).strip()]
         return [k.strip() for k in str(value).split(",") if k.strip()]
+
+    now = datetime.now(CST)
+    # 冷却期结束的源自动恢复，无需人工干预
+    for s in cfg.get("sources", []):
+        if not s.get("enabled", True) and cooldown_over(s, now):
+            s["enabled"] = True
+            s.pop("disabled_until", None)
+            s["fail_count"] = 0
+            log("冷却结束，重新启用源: %s" % s.get("name", s.get("url", "?")))
 
     sources = [s for s in cfg.get("sources", []) if s.get("enabled", True)]
     disabled = [s.get("name", s.get("url", "?")) for s in cfg.get("sources", [])
@@ -431,6 +501,9 @@ def main():
             name = src.get("name", src["url"])
             src_stats.append((name, len(chans), err))
             log("  %s -> %d 频道 %s" % (name, len(chans), ("失败:" + err) if err else ""))
+            alive = update_source_health(src, err, len(chans), now)
+            if not alive:
+                log("  已自动停用该源（连续失败 3 次，3 天后重试）")
             all_channels.extend(chans)
 
     if not all_channels:
@@ -453,6 +526,9 @@ def main():
     alive_ch = sum(1 for g in groups.values() if g.get("alive_urls"))
     log("完成: 有效频道 %d / %d，输出 %s (%d 条 URL)" % (
         alive_ch, len(groups), args.out, kept))
+    if args.write_health:
+        save_config(args.config, cfg)
+        log("已写回源健康状态到 %s" % args.config)
     return 0
 
 
