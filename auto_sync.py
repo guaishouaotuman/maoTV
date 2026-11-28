@@ -207,7 +207,10 @@ def short_name(url, prefix):
     if tail.lower() in ("live", "iptv", "index", "list", "tv", "result", "new", ""):
         host = (p.hostname or "src").split(".")[0]
         tail = re.sub(r"[^0-9A-Za-z\u4e00-\u9fa5_-]", "", host)[:16]
-    return (prefix + tail) or (prefix + "src")
+    # 追加 URL 短哈希，避免不同源同名（如两个 playlist.m3u 都叫"自动-playlist"）
+    # 同名会导致报告无法区分、按名 remove 时一对多误删
+    suffix = hashlib.md5(url.encode("utf-8")).hexdigest()[:4]
+    return (prefix + tail + "-" + suffix) or (prefix + "src")
 
 
 def discover_live(path, token, max_new, max_candidates):
