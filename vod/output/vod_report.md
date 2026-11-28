@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-28 21:25:56 CST
-- 源配置数: 15
-- 成功源: 15
-- 展开后单仓数: 18
-- 原始站点数: 1510，去重合并后: 1193
+- 生成时间: 2026-11-29 06:32:55 CST
+- 源配置数: 20
+- 成功源: 20
+- 展开后单仓数: 23
+- 原始站点数: 1974，去重合并后: 1102
 
 ## 各源拉取情况
 
@@ -23,8 +23,13 @@
 | 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
 | 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |
-| 自动-DC-0e04 | 12 | http://xhztv.top/DC.txt | OK |
+| liu673-高清仓 | 234 | https://cdn.jsdelivr.net/gh/liu673cn/box@main | OK |
+| 鱼仓 | 111 | https://6800.kstore.vip/fish.json | OK |
+| wex单仓 | 95 | https://9280.kstore.space/wex.json | OK |
+| 蛋仔派对 | 34 | https://700sjro44343.vicp.fun/eggp/0211/tv.js | OK |
+| 玫瑰园 | 24 | http://47.96.82.41:5188/rose/18/xgg.json | OK |
 | 自动-dm-e7e8 | 27 | https://www.yingm.cc/dm/dm.json | OK |
+| 自动-FongMi-3e6c | 43 | https://www.252035.xyz/z/FongMi.json | OK |
 
 ## 订阅地址
 

@@ -65,12 +65,32 @@
       "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_2e273f12.json"
     },
     {
-      "name": "自动-DC-0e04",
-      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_0e043c5a.json"
+      "name": "liu673-高清仓",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/liu673.json"
+    },
+    {
+      "name": "鱼仓",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/fish.json"
+    },
+    {
+      "name": "wex单仓",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/wex.json"
+    },
+    {
+      "name": "蛋仔派对",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/eggp.json"
+    },
+    {
+      "name": "玫瑰园",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/rose.json"
     },
     {
       "name": "自动-dm-e7e8",
       "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_e7e86b1e.json"
+    },
+    {
+      "name": "自动-FongMi-3e6c",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_3e6ce89c.json"
     }
   ]
 }
