@@ -43,12 +43,6 @@
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "enabled": false,
       "note": "国际库中国频道，境外源多、国内电视未必能播，默认停用"
-    },
-    {
-      "name": "验证临时源",
-      "url": "https://example.com/verify.m3u",
-      "enabled": true,
-      "note": "端到端验证"
     }
   ]
 }
