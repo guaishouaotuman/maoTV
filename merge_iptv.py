@@ -205,6 +205,11 @@ def parse_m3u(text, source_name=""):
             # 逗号后面部分是显示名（可能含逗号，取最后一个逗号后的内容作为兜底）
             display = info.split(",", 1)[1].strip() if "," in info else ""
             name = attrs.get("tvg-name") or attrs.get("name") or display
+            # 过滤推广/非频道条目（如"支持作者""扫码关注"），避免混入频道列表
+            JUNK = ("支持作者", "扫码", "关注公众", "加群", "广告", "赞助", "投稿", "联系方式")
+            if any(k in (name + display) for k in JUNK):
+                pending = None
+                continue
             pending = {
                 "name": name or "未命名",
                 "display": display or name or "未命名",
@@ -569,8 +574,8 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
             attrs = ['tvg-name="%s"' % g["name"].replace('"', '')]
             if g["id"]:
                 attrs.append('tvg-id="%s"' % g["id"].replace('"', ''))
-            if g["logo"]:
-                attrs.append('tvg-logo="%s"' % g["logo"].replace('"', ''))
+            # 不输出 tvg-logo：台标 URL 来源杂且大量失效，导致频道列表长短不一。
+            # 统一取消台标，列表绝对整齐，不依赖第三方图床。
             attrs.append('group-title="%s"' % category.replace('"', ''))
             for url in g["alive_urls"]:
                 lines.append("#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"]))

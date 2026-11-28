@@ -9,7 +9,8 @@
     "max_auto_sources": 8,
     "index_urls": [
       "https://raw.githubusercontent.com/jifeng250/tvbox-sources/main/README.md",
-      "https://raw.githubusercontent.com/jiji262/awesome-tvbox/main/README.md"
+      "https://raw.githubusercontent.com/jiji262/awesome-tvbox/main/README.md",
+      "https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/README.md"
     ]
   },
   "sources": [
@@ -201,30 +202,62 @@
       "last_check": "2026-11-28"
     },
     {
-      "id": "auto_0e043c5a",
-      "name": "自动-DC-0e04",
+      "id": "liu673",
+      "name": "liu673-高清仓",
       "enabled": true,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
       "urls": [
-        "http://xhztv.top/DC.txt"
+        "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json"
       ],
-      "note": "自动发现并验证通过",
+      "note": "234站点,jsDelivr稳定",
+      "fail_count": 0,
       "last_ok": "2026-11-28",
       "last_check": "2026-11-28"
     },
     {
-      "id": "auto_e7e86b1e",
-      "name": "自动-dm-e7e8",
+      "id": "fish",
+      "name": "鱼仓",
       "enabled": true,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
       "urls": [
-        "https://www.yingm.cc/dm/dm.json"
+        "https://6800.kstore.vip/fish.json"
       ],
-      "note": "自动发现并验证通过",
+      "note": "111站点",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "wex",
+      "name": "wex单仓",
+      "enabled": true,
+      "urls": [
+        "https://9280.kstore.space/wex.json"
+      ],
+      "note": "95站点",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "eggp",
+      "name": "蛋仔派对",
+      "enabled": true,
+      "urls": [
+        "https://700sjro44343.vicp.fun/eggp/0211/tv.json"
+      ],
+      "note": "34站点",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "rose",
+      "name": "玫瑰园",
+      "enabled": true,
+      "urls": [
+        "http://47.96.82.41:5188/rose/18/xgg.json"
+      ],
+      "note": "24站点",
+      "fail_count": 0,
       "last_ok": "2026-11-28",
       "last_check": "2026-11-28"
     }

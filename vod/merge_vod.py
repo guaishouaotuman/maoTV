@@ -188,17 +188,49 @@ def expand_multi(cfg, seen=None):
     return [cfg]
 
 
+# 网盘/磁力/工具类站点特征：这类站点需要用户配置 token/cookie，设置麻烦，
+# 且多为搜索聚合而非直接高清播放源。按 api 的 csp_ 类名 + 名称特征精确剔除，
+# 避免误杀真正的影视采集站（标准 http CMS 接口默认保留）。
+PAN_API_RE = re.compile(
+    r"(?i)(pan|alist|duopan|quark|xunlei|thunder|p115|ucshare|alishare|pikpak|"
+    r"samba|seedhub|wobg|wogg|mydrive|mypan|myali|mybaidu|myuc|myxunlei|"
+    r"pansou|pansearch|misou|mipan|libvio|kuaikes|renren|fourkzn|dovx|zhaozy|"
+    r"xiaozhitiao|yiso|upyun|funletu|gitcafe|kks|uus|tgypan|panhj|shequ123|"
+    r"psfish|psdju|aweom|macCMS|115share|quarkpanso|panta|xpanpan|yunpan|"
+    r"eighteight|pikasou|hunhepan|miaosou|danpan|qianfan|yunso|panyq|kungsou|"
+    r"configguard|sixv|xyqhiker|xbps|panda)")
+PAN_NAME_RE = re.compile(
+    r"(网盘|云盘|盘搜|盘Se|盘她|盘他|盘友|磁力|种子|"
+    r"阿里|夸克|迅雷|115|UC|天翼|123盘|我的盘|设置|Token|登录|"
+    r"Alist|AList|alist|Duopan|秒搜|混合盘|LIBVIO|皮卡搜|盘迷|"
+    r"分享\[jar\]|分享\[js\]|我配置)")
+
+
+def is_pan_site(site):
+    """判断是否网盘/磁力/工具类站点（需 token，设置麻烦）。"""
+    api = str(site.get("api", "") or "")
+    name = str(site.get("name", "") or "")
+    # 标准 http CMS 采集接口默认保留，除非名称明确是网盘/工具
+    if api.startswith("http") and not PAN_NAME_RE.search(name):
+        return False
+    return bool(PAN_API_RE.search(api) or PAN_NAME_RE.search(name))
+
+
 def dedup_sites(all_sites, prefix_map):
     """按 key 归一化去重：同 key 只保留一条，优先保留字段更完整的站点。
 
-    旧逻辑对冲突 key 加源前缀全部保留，导致大量近似站点堆积、配置臃肿
-    （实测 1409 站点仅去掉 3 个）。改为直接去重，显著减小体积。
+    同时过滤网盘/磁力/工具类站点（需 token/cookie，设置麻烦），
+    只保留可直接播放的高清影视采集站。标准 http CMS 接口默认保留。
     """
     seen = {}
     result = []
+    skipped_pan = 0
     for src_id, sites in all_sites:
         for site in sites:
             if not isinstance(site, dict):
+                continue
+            if is_pan_site(site):
+                skipped_pan += 1
                 continue
             key = str(site.get("key", "") or site.get("name", "")).strip()
             if not key:
@@ -210,6 +242,8 @@ def dedup_sites(all_sites, prefix_map):
             elif len(site) > len(result[seen[norm]]):
                 # 同 key 保留字段更全的一条，避免丢掉更完整的 api/spider 信息
                 result[seen[norm]] = dict(site)
+    if skipped_pan:
+        log("已剔除网盘/磁力/工具类站点 %d 个（需 token，设置麻烦）" % skipped_pan)
     return result
 
 

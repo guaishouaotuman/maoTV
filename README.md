@@ -1,23 +1,30 @@
 # IPTV 源聚合器
 
-自动从多个直播源库拉取 m3u → 按频道名去重合并 → 并发测活剔除失效源 → 输出一个总 m3u。
-配合 GitHub Actions 定时运行，电视/盒子上只需订阅一个链接。
+自动从多个直播/点播源库拉取 → 按频道名去重合并 → 并发测活剔除失效源 → 生成 TVBox 与 FongMi 各一套直播+点播配置（**严格分离，不做合集**）。
+配合 GitHub Actions 定时抓取、自我更新。
+
+## 电视端只用这 4 个地址（直播/点播分开，勿混填）
+
+| App | 直播（填「直播/直播源地址」） | 点播（填「点播/配置地址」） |
+|---|---|---|
+| **TVBox** | `output/tvbox_live.json` | `output/tvbox_vod.json` |
+| **FongMi** | `output/fongmi_live.json` | `output/fongmi_vod.json` |
+
+> 直播配置只有 `lives`、点播配置只有 `sites`，互不夹杂。tvbox 与 fongmi 的直播格式不同（前者 proxy 经典格式、后者 http m3u 直链），**不可互换**。
 
 ## 文件说明
 
 | 文件 | 作用 |
 |---|---|
-| `merge_iptv.py` | 主脚本（纯标准库，Python 3.8+） |
-| `auto_sync.py` | GitHub 上自动发现新源、验证后写回清单 |
-| `m3u_to_tvbox.py` | 把 `iptv.m3u` 转成直播 `lives` JSON（默认 FongMi 格式，`--mode proxy` 出 TVBoxOSC 格式） |
-| `build_tvbox_full.py` | 把直播 lives 注入点播配置，生成合一完整配置 |
-| `sources.json` | 源清单（自动维护；手动改动是可选的） |
-| `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
-| `output/iptv.m3u` | **唯一主推直播源**：FongMi 影视 / HTV 直播「直播源地址」直接填这个（8 个分组） |
-| `output/tvbox_vod.json` | 点播配置（只有 sites），需要点播时再填 |
-| `output/report.md` | 每次生成的统计报告 |
-
-> 其余 JSON（`fongmi_live.json` / `tvbox*.json` 等）为自动生成的兼容/备用文件，**电视端不用管**，只订阅上面的 `iptv.m3u` 即可。
+| `merge_iptv.py` | 直播主脚本（拉取/去重/测活/质量+热度排序/无台标） |
+| `vod/merge_vod.py` | 点播主脚本（拉取/去重/剔除网盘站） |
+| `auto_sync.py` | 自动发现新源、验证后写回清单 |
+| `build_final.py` | 一次生成 TVBox/FongMi 的 4 个分离配置 |
+| `sources.json` / `vod/vod_sources.json` | 直播 / 点播源清单（自动维护） |
+| `.github/workflows/update.yml` | 直播工作流（每小时，北京时间每小时第 5 分钟） |
+| `.github/workflows/update_vod.yml` | 点播工作流（每 4 小时） |
+| `output/iptv.m3u` | 无台标直播 m3u（8 组，供上面直播配置引用） |
+| `output/report.md` | 统计报告 |
 
 ## 一、部署信息（已部署）
 
@@ -28,29 +35,33 @@
 
 ## 二、电视上订阅（只看这一段就够）
 
-电视端推荐 **FongMi 影视**（FengMI / 蜂蜜影视，开源仓库 `FongMi/TV`），它会自动跳过失效线路，最省心。
+电视端推荐 **FongMi 影视**（会自动跳过失效线路，最省心）；TVBoxOSC 老盒子用 TVBox 那套。
+**直播、点播是两个独立入口，分开填，别互相串填。**
 
-**直播只需填一个地址**。FongMi「设置 → 直播 → 直播源地址」填：
+### FongMi 影视（推荐）
 
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
-```
+- 直播：设置 → 直播 → 直播源地址，填
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live.json`
+- 点播：设置 → 点播 → 配置地址，填
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_vod.json`
 
-这个 m3u 只有 8 个分组：**央视 / 卫视 / 地方 / 港澳台 / 国际 / 新闻 / 少儿 / 影视**，头部自带 EPG 节目单地址。
+### TVBox / TVBoxOSC
 
-- **点播**（可选）：FongMi「设置 → 点播 → 配置地址」填 `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json`
-- **屏蔽内置频道**：FongMi 自定义源是追加的，需到设置里把「默认源服务 / 内置源」清空或选「无」，重启生效。
-- **失效源**：FongMi 自动跳过播放失败的线路，配合每小时测活，体验比 TVBox 原版省心。
-- **缓存**：若刚改完分组电视端没刷新，jsDelivr 缓存约 1 小时后自动更新（`?v=` 参数实测无效）。
+- 直播：设置 → 直播 → 配置地址，填
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json`
+- 点播：设置 → 点播 → 配置地址，填
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json`
 
-> 老 TVBoxOSC 设备才需要 `tvbox_live_tvbox.json` / `tvbox.json`（proxy 经典格式），FongMi 用户不用管这些文件。
+> 直播 m3u 为 8 组：**央视 / 卫视 / 地方 / 港澳台 / 国际 / 新闻 / 少儿 / 影视**，已取消台标（列表整齐），头部自带 EPG。
+> 点播已剔除网盘/磁力/工具站（需 token、设置麻烦），只留可直接播放的高清采集站。
+> 屏蔽 App 内置频道：把「默认源服务 / 内置源」清空或选「无」，重启生效。
 
 ### 地址通用说明
 
 - 所有文件均为英文名，镜像地址无需 URL 编码；源站备案把 `cdn.jsdelivr.net/gh/...@main` 换成 `raw.githubusercontent.com/.../main` 即可。
 - raw 在国内常被污染/超时，优先用 jsDelivr（缓存约 1 小时刷新，与产物生成周期同步）。jsDelivr 偶尔抽风时试代理前缀 `https://gh-proxy.com/https://raw.githubusercontent.com/...`。
 - 若 jsDelivr 缓存未刷新（约 1 小时），**换文件名是唯一可靠绕过方式**（`?v=` 参数实测无效）。
-- 生成脚本：`m3u_to_tvbox.py`（默认 FongMi 格式、`--mode proxy` 出 TVBoxOSC 格式）、`build_tvbox_full.py`（产出纯点播 `tvbox_vod.json` 与合一 `tvbox.json`），均在直播工作流自动运行。
+- 生成脚本：`build_final.py`（一次产出 TVBox/FongMi 的 4 个分离配置），在直播工作流自动运行。
 
 ### 只显示自定义源（屏蔽 App 自带频道）
 
