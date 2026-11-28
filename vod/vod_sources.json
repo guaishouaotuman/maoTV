@@ -18,9 +18,7 @@
       "name": "肥猫",
       "enabled": true,
       "urls": [
-        "https://6296.kstore.vip/facat.json",
-        "http://肥猫.net/tv",
-        "http://肥猫.com/"
+        "https://6296.kstore.vip/facat.json"
       ],
       "fail_count": 0,
       "last_ok": "2026-11-28",
@@ -64,8 +62,7 @@
       "name": "挺好分享多仓",
       "enabled": true,
       "urls": [
-        "https://ztha.top/TVBox/GYCK.json",
-        "http://ztha.top/TVBox/GYCK.json"
+        "https://ztha.top/TVBox/GYCK.json"
       ],
       "fail_count": 0,
       "last_ok": "2026-11-28",
@@ -76,10 +73,8 @@
       "name": "王二小",
       "enabled": true,
       "urls": [
-        "https://d.kstore.dev/download/9280/wex.json",
         "https://9280.kstore.vip/newwex.json",
-        "https://xn--4kq62z5rby2qupq9ub.top",
-        "http://new.王二小放牛娃.top"
+        "https://xn--4kq62z5rby2qupq9ub.top"
       ],
       "fail_count": 0,
       "last_ok": "2026-11-28",
