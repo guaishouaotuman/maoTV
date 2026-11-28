@@ -48,16 +48,21 @@ jobs:
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
 
+      - name: 生成 TVBoxOSC 直播配置
+        run: python m3u_to_tvbox.py --m3u output/iptv.m3u --out output/tvbox_live.json --max-urls 3
+
       - name: 校验产物
         run: |
           test -s output/iptv.m3u || { echo "m3u 为空，终止提交"; exit 1; }
+          test -s output/tvbox_live.json || { echo "tvbox_live.json 为空，终止提交"; exit 1; }
+          python -c "import json;d=json.load(open('output/tvbox_live.json',encoding='utf-8'));assert d.get('lives'),'lives 为空'"
           echo "生成行数: $(wc -l < output/iptv.m3u)"
 
       - name: 提交更新
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv.m3u output/report.md
+          git add sources.json output/iptv.m3u output/report.md output/tvbox_live.json
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else
