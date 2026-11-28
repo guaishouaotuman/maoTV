@@ -1,5 +1,17 @@
 {
   "_说明": "点播(TVBox/影视仓)配置源清单。以后加源在 sources 数组追加一条 {id,name,urls} 即可，urls 按顺序尝试主/备地址。enabled=false 可临时停用。脚本会自动拉取、清洗注释、展开多仓、站点去重合并。",
+  "auto": {
+    "enabled": true,
+    "search_query": "tvbox 配置源",
+    "search_limit": 10,
+    "max_new_per_run": 3,
+    "max_candidates": 40,
+    "max_auto_sources": 8,
+    "index_urls": [
+      "https://raw.githubusercontent.com/jifeng250/tvbox-sources/main/README.md",
+      "https://raw.githubusercontent.com/jiji262/awesome-tvbox/main/README.md"
+    ]
+  },
   "sources": [
     {
       "id": "feimao",
@@ -9,7 +21,10 @@
         "https://6296.kstore.vip/facat.json",
         "http://肥猫.net/tv",
         "http://肥猫.com/"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "laoliubei",
@@ -17,7 +32,10 @@
       "enabled": true,
       "urls": [
         "https://raw.liucn.cc/box/m.json"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "xiaohezi_4k",
@@ -25,7 +43,10 @@
       "enabled": true,
       "urls": [
         "http://xhztv.top/4k.json"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "xiaohezi",
@@ -33,7 +54,10 @@
       "enabled": true,
       "urls": [
         "http://xhztv.top/xhz"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "tinghao",
@@ -41,7 +65,10 @@
       "enabled": true,
       "urls": [
         "http://ztha.top/TVBox/GYCK.json"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "wangerxiao",
@@ -51,7 +78,10 @@
         "https://d.kstore.dev/download/9280/wex.json",
         "https://9280.kstore.vip/newwex.json",
         "http://new.王二小放牛娃.top"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "xiaoma",
@@ -59,7 +89,10 @@
       "enabled": true,
       "urls": [
         "https://szyyds.cn/tv/x.json"
-      ]
+      ],
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "id": "fantaiying",
@@ -69,7 +102,9 @@
         "http://www.饭太硬.net/tv",
         "http://www.饭太硬.cc/tv",
         "http://www.饭太硬.xyz/tv"
-      ]
+      ],
+      "fail_count": 1,
+      "last_check": "2026-11-28"
     },
     {
       "id": "ouge",
@@ -78,7 +113,9 @@
       "urls": [
         "http://tv.nxog.top/m/",
         "https://欧歌.v.nxog.top/m/"
-      ]
+      ],
+      "fail_count": 1,
+      "last_check": "2026-11-28"
     }
   ]
 }
