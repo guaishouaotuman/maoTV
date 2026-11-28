@@ -51,6 +51,18 @@
     {
       "name": "自动-000",
       "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_ce5189b8.json"
+    },
+    {
+      "name": "自动-api",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_5dfe5914.json"
+    },
+    {
+      "name": "自动-config",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_70dc658b.json"
+    },
+    {
+      "name": "自动-aowu",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_2e273f12.json"
     }
   ]
 }

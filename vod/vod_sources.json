@@ -97,25 +97,27 @@
     {
       "id": "fantaiying",
       "name": "饭太硬",
-      "enabled": true,
+      "enabled": false,
       "urls": [
         "http://www.饭太硬.net/tv",
         "http://www.饭太硬.cc/tv",
         "http://www.饭太硬.xyz/tv"
       ],
-      "fail_count": 2,
-      "last_check": "2026-11-28"
+      "fail_count": 0,
+      "last_check": "2026-11-28",
+      "disabled_until": "2026-12-01"
     },
     {
       "id": "ouge",
       "name": "讴歌",
-      "enabled": true,
+      "enabled": false,
       "urls": [
         "http://tv.nxog.top/m/",
         "https://欧歌.v.nxog.top/m/"
       ],
-      "fail_count": 2,
-      "last_check": "2026-11-28"
+      "fail_count": 0,
+      "last_check": "2026-11-28",
+      "disabled_until": "2026-12-01"
     },
     {
       "id": "auto_f0fc7d20",
@@ -154,6 +156,48 @@
       "fail_count": 0,
       "urls": [
         "https://raw.githubusercontent.com/maoystv/6/main/000.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_5dfe5914",
+      "name": "自动-api",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_70dc658b",
+      "name": "自动-config",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://xkykmovie.com/api/tvbox/config"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_2e273f12",
+      "name": "自动-aowu",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://9763.kstore.vip/aowu.json"
       ],
       "note": "自动发现并验证通过",
       "last_ok": "2026-11-28",
