@@ -28,6 +28,21 @@ from urllib.parse import urlparse
 
 CST = timezone(timedelta(hours=8))
 
+# 输出分组顺序（低配电视上先看到最常用频道）
+CATEGORY_ORDER = ["中央台", "4K源", "卫视", "地方台", "影视", "港澳台", "国际", "其他"]
+
+# 默认排除的低价值/点播类分组关键词（可用 sources.json 或命令行覆盖）
+DEFAULT_EXCLUDE = ["春晚", "历年春晚", "点播电影", "电视剧频道", "虎牙影视",
+                   "斗鱼影视", "电影频道", "更新时间", "测试"]
+
+# 地方台识别关键词
+PROVINCES = [
+    "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "广西", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海",
+    "宁夏", "新疆", "西藏", "内蒙古", "香港", "澳门", "台湾",
+]
+
 # ---------------------------------------------------------------------------
 # 工具函数
 # ---------------------------------------------------------------------------
@@ -140,7 +155,65 @@ def normalize_name(s):
     """频道名归一化：去空白、统一大小写、去常见画质后缀，用于去重键。"""
     s = re.sub(r"\s+", "", s or "")
     s = re.sub(r"[（(](4K|8K|高清|标清|HD|SD)[）)]", "", s, flags=re.I)
+    # 统一 CCTV1 / CCTV-1、CCTV5+ / CCTV-5+ 这类写法
+    s = re.sub(r"[-—_·]", "", s)
     return s.upper()
+
+
+def clean_display(name, display):
+    """源里有的 display 是更新时间戳，修正为正常频道名。"""
+    d = (display or "").strip()
+    if (not d or "更新时间" in d or re.search(r"\d{4}-\d{1,2}-\d{1,2}", d)
+            or re.fullmatch(r"[\d\s:/.\-]+", d)):
+        return name or d
+    return d
+
+
+def classify_channel(name, display, groups):
+    """把频道归入固定分组，返回 CATEGORY_ORDER 中的一个。"""
+    text = " ".join([x for x in [name, display] + list(groups) if x])
+    low = text.lower()
+
+    # 4K/8K 单独靠前。只看频道名：同一频道的不同清晰度 URL 合并后，
+    # 不应因为某个源写了「xx卫视4K」就把整条卫视挪进 4K 分组。
+    if re.search(r"(4k|8k|2160p|超高清|uhd)", (name or "").lower()):
+        return "4K源"
+
+    # 港澳台频道优先于「卫视」。只看频道名/显示名，避免源分组「港澳代理」
+    # 把普通内地频道误判进去。
+    base = (name or "") + " " + (display or "")
+    if any(k in base for k in ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB",
+                               "翡翠", "明珠", "东森", "民视", "纬来", "靖天",
+                               "龙华", "美亚"]):
+        return "港澳台"
+
+    # 央视判断也只看频道名/显示名：有些源的「央视频道」分组里混着卫视，
+    # 用分组判断会把湖南卫视、浙江卫视错分到中央台。
+    if "卫视" not in (name or "") and re.search(
+            r"(cctv|央视|中央电视台|中央)", base, re.I):
+        return "中央台"
+
+    if "卫视" in text or "卫星" in text:
+        return "卫视"
+
+    # 地方台优先于影视：如「浙江教科影视」「北京影视」应留在地方台
+    if any(p in text for p in PROVINCES) or "地方" in text or "城市" in text:
+        return "地方台"
+
+    if any(k in text for k in ["电影", "影视", "剧场", "电视剧", "综艺", "动画",
+                               "动漫", "纪录", "影院", "影剧", "卡通", "少儿"]):
+        return "影视"
+
+    if (any(k in text for k in ["国际", "海外", "国家地理"])
+            or any(k in low for k in ["bbc", "cnn", "nhk", "news", "fox", "discovery"])):
+        return "国际"
+
+    return "其他"
+
+
+def natural_key(s):
+    """CCTV-2 排在 CCTV-10 前面，而不是按字典序。"""
+    return tuple(int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s or ""))
 
 
 def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
@@ -156,7 +229,7 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
             continue
         g = groups.setdefault(key, {
             "name": ch["name"],
-            "display": ch["display"],
+            "display": clean_display(ch["name"], ch.get("display")),
             "id": ch["id"],
             "logo": ch["logo"],
             "groups": [],
@@ -174,6 +247,7 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
     # 限制单频道 URL 数量，避免 m3u 过大拖慢低配电视
     for g in groups.values():
         g["urls"] = g["urls"][:max_urls_per_channel]
+        g["category"] = classify_channel(g["name"], g["display"], g["groups"])
     return groups
 
 
@@ -220,30 +294,40 @@ def probe_all(groups, workers, timeout, enabled=True):
 # 输出
 # ---------------------------------------------------------------------------
 
-def write_m3u(groups, out_path, epg_url=""):
-    """输出合并 m3u（仅保留存活 URL 的频道）。"""
+def write_m3u(groups, out_path, epg_url="", category_order=None):
+    """输出合并 m3u：按固定分组顺序排列，组内按频道号自然排序。"""
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    category_order = list(category_order or CATEGORY_ORDER)
     header = "#EXTM3U"
     if epg_url:
         header += ' x-tvg-url="%s"' % epg_url
     lines = [header, "# 自动生成 by iptv-aggregator，请勿手工编辑",
+             "# 分组顺序: %s" % " | ".join(category_order),
              "# 生成时间: %s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST")]
     kept = 0
-    for g in sorted(groups.values(), key=lambda x: x["name"]):
-        urls = g.get("alive_urls", [])
-        if not urls:
+    # 未在配置中列出的分组补在最后，避免频道丢失
+    known = set(category_order)
+    for g in groups.values():
+        if g.get("category") not in known:
+            category_order.append(g["category"])
+    for category in category_order:
+        items = sorted((g for g in groups.values()
+                        if g.get("category") == category and g.get("alive_urls")),
+                       key=lambda g: (natural_key(g["display"]), natural_key(g["name"])))
+        if not items:
             continue
-        attrs = ['tvg-name="%s"' % g["name"].replace('"', '')]
-        if g["id"]:
-            attrs.append('tvg-id="%s"' % g["id"].replace('"', ''))
-        if g["logo"]:
-            attrs.append('tvg-logo="%s"' % g["logo"].replace('"', ''))
-        group_title = ",".join(g["groups"][:2]) or "IPTV"
-        attrs.append('group-title="%s"' % group_title.replace('"', ''))
-        for url in urls:
-            lines.append("#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"]))
-            lines.append(url)
-            kept += 1
+        lines.append("# ---------- %s ----------" % category)
+        for g in items:
+            attrs = ['tvg-name="%s"' % g["name"].replace('"', '')]
+            if g["id"]:
+                attrs.append('tvg-id="%s"' % g["id"].replace('"', ''))
+            if g["logo"]:
+                attrs.append('tvg-logo="%s"' % g["logo"].replace('"', ''))
+            attrs.append('group-title="%s"' % category.replace('"', ''))
+            for url in g["alive_urls"]:
+                lines.append("#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"]))
+                lines.append(url)
+                kept += 1
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return kept
@@ -281,10 +365,14 @@ def write_report(groups, sources, src_stats, out_path):
     group_count = {}
     for g in groups.values():
         if g.get("alive_urls"):
-            gt = g["groups"][0] if g["groups"] else "未分组"
+            gt = g.get("category", "其他")
             group_count[gt] = group_count.get(gt, 0) + 1
-    for gt, cnt in sorted(group_count.items(), key=lambda x: -x[1])[:30]:
-        lines.append("| %s | %d |" % (gt, cnt))
+    for gt in CATEGORY_ORDER:
+        if gt in group_count:
+            lines.append("| %s | %d |" % (gt, group_count[gt]))
+    for gt, cnt in sorted(group_count.items(), key=lambda x: -x[1]):
+        if gt not in CATEGORY_ORDER:
+            lines.append("| %s | %d |" % (gt, cnt))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -305,18 +393,28 @@ def main():
     ap.add_argument("--max-urls", type=int, default=3,
                     help="每个频道最多保留几个源 URL")
     ap.add_argument("--no-probe", action="store_true", help="跳过测活，仅合并")
-    ap.add_argument("--exclude-groups", default="春晚,电影,电视剧,综艺,动漫,纪录片点播",
-                    help="要排除的点播类分组关键词，逗号分隔；设为空字符串则不排除")
+    ap.add_argument("--exclude-groups", default=None,
+                    help="要排除的分组关键词，逗号分隔；留空则用 sources.json 配置；"
+                         "传空字符串表示不排除")
     args = ap.parse_args()
 
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
 
+    def parse_list(value, default):
+        if value is None:
+            return list(default)
+        if isinstance(value, list):
+            return [str(x).strip() for x in value if str(x).strip()]
+        return [k.strip() for k in str(value).split(",") if k.strip()]
+
     sources = [s for s in cfg.get("sources", []) if s.get("enabled", True)]
     disabled = [s.get("name", s.get("url", "?")) for s in cfg.get("sources", [])
                 if not s.get("enabled", True)]
     epg_url = cfg.get("epg_url", "")
-    exclude_groups = [k.strip() for k in args.exclude_groups.split(",") if k.strip()]
+    exclude_groups = parse_list(args.exclude_groups,
+                                cfg.get("exclude_groups", DEFAULT_EXCLUDE))
+    category_order = parse_list(cfg.get("category_order"), CATEGORY_ORDER)
     if disabled:
         log("已停用源: %s" % ", ".join(disabled))
     if not sources:
@@ -348,7 +446,7 @@ def main():
 
     probe_all(groups, args.workers, args.timeout, enabled=not args.no_probe)
 
-    kept = write_m3u(groups, args.out, epg_url)
+    kept = write_m3u(groups, args.out, epg_url, category_order)
     write_report(groups, sources, src_stats, args.report)
 
     alive_urls = sum(len(g.get("alive_urls", [])) for g in groups.values())
