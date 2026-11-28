@@ -10,33 +10,33 @@
 | `merge_iptv.py` | 主脚本（纯标准库，Python 3.8+） |
 | `auto_sync.py` | GitHub 上自动发现新源、验证后写回清单 |
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
-| `.github/workflows/update.yml` | 定时工作流（每天 4 次，北京时间 06/12/18/23 点） |
+| `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
 | `output/iptv.m3u` | 生成的合并源（电视订阅这个） |
 | `output/report.md` | 每次生成的统计报告 |
 
 ## 一、部署信息（已部署）
 
 - 仓库：`https://github.com/guaishouaotuman/maoTV`（Public）
-- 工作流：`.github/workflows/update.yml`，每天北京时间 06/12/18/23 点自动运行
+- 工作流：`.github/workflows/update.yml`，每小时自动运行（北京时间每小时第 5 分钟）
 - 已声明 `permissions: contents: write`，提交产物无需额外改仓库设置
 - 如需手动验证：进入仓库 **Actions** 标签 → "更新 IPTV 合并源" → **Run workflow**
 
 ## 二、电视上订阅
 
-在 HTV 的「设置 → 自定义直播源」填入：
+在 HTV 的「设置 → 自定义直播源」填入（**镜像优先，实测国内直连约 1 秒**）：
+
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
+```
+
+源站地址（境外或代理环境可用，国内常超时，仅作备案）：
 
 ```
 https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
 ```
 
-如果想加速访问，可套 GitHub 代理前缀（视网络情况选用）：
-
-```
-https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
-```
-
-> 提示：raw.githubusercontent.com 在国内偶尔被污染或变慢。若电视上打不开，可改用 jsDelivr：
-> `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u`
+> 提示：raw.githubusercontent.com 在国内经常被污染/超时。jsDelivr 缓存约 1 小时刷新一次，而产物本身每小时才生成一次，延迟基本无感。若 jsDelivr 也偶尔抽风，可再试 GitHub 代理前缀：
+> `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u`
 
 ### 只显示自定义源（屏蔽 HTV 自带频道）
 
