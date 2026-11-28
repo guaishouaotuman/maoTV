@@ -39,6 +39,44 @@ def log(msg):
     print("[%s] %s" % (datetime.now(CST).strftime("%H:%M:%S"), msg), flush=True)
 
 
+def cooldown_over(src, now):
+    until = src.get("disabled_until")
+    if not until:
+        return True
+    try:
+        return datetime.strptime(until, "%Y-%m-%d").date() <= now.date()
+    except Exception:
+        return True
+
+
+def update_source_health(src, err, parsed, now):
+    """成功清零失败次数；连续失败 3 次自动停用 3 天后重试。"""
+    sites = len(parsed.get("sites", [])) if parsed and "sites" in parsed else (
+        len(parsed.get("urls", [])) if parsed else 0)
+    # 用缓存兜底视为不健康，避免长期依赖过期配置
+    if parsed and not (err or "").startswith("CACHE") and sites > 0:
+        src["fail_count"] = 0
+        src["last_ok"] = now.strftime("%Y-%m-%d")
+        src["last_check"] = src["last_ok"]
+        src["enabled"] = True
+        src.pop("disabled_until", None)
+        return True
+    src["fail_count"] = int(src.get("fail_count", 0)) + 1
+    src["last_check"] = now.strftime("%Y-%m-%d")
+    if src["fail_count"] >= 3:
+        src["enabled"] = False
+        src["disabled_until"] = (now + timedelta(days=3)).strftime("%Y-%m-%d")
+        src["fail_count"] = 0
+        return False
+    return True
+
+
+def save_config(path, cfg):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
 # ---------------------------------------------------------------------------
 # 拉取与清洗
 # ---------------------------------------------------------------------------
@@ -320,6 +358,8 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=25)
     ap.add_argument("--no-probe", action="store_true", help="保留参数兼容；当前始终做源级可达检查")
+    ap.add_argument("--write-health", action="store_true",
+                    help="把源健康度写回 vod_sources.json（自动停用失效源/到期重试）")
     args = ap.parse_args()
 
     repo = args.repo
@@ -327,6 +367,14 @@ def main():
 
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
+    now = datetime.now(CST)
+    for s in cfg.get("sources", []):
+        if not s.get("enabled", True) and cooldown_over(s, now):
+            s["enabled"] = True
+            s.pop("disabled_until", None)
+            s["fail_count"] = 0
+            log("冷却结束，重新启用源: %s" % s.get("name", s.get("id", "?")))
+
     sources = [s for s in cfg.get("sources", []) if s.get("enabled", True)]
     if not sources:
         log("错误: 没有启用的源")
@@ -352,6 +400,8 @@ def main():
                 len(parsed.get("urls", [])) if parsed else 0)
             log("  %s -> %s (%s)%s" % (name, cnt, used_url or "失败",
                 (" [" + err[:40] + "]") if err else ""))
+            if not update_source_health(s, err, parsed, now):
+                log("  已自动停用该源（连续失败 3 次，3 天后重试）")
 
     # 组装成功配置
     src_stats = []
@@ -384,6 +434,9 @@ def main():
         src_ok, len(sources), stats_out["single_count"],
         stats_out["raw_sites"], stats_out["merged_sites"]))
     log("产物: %s/单仓聚合.json, %s/多仓订阅.json" % (args.out_dir, args.out_dir))
+    if args.write_health:
+        save_config(args.config, cfg)
+        log("已写回源健康状态到 %s" % args.config)
     return 0
 
 
