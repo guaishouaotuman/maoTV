@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-28 10:56:55 CST
+- 生成时间: 2026-11-28 10:59:14 CST
 - 源配置数: 9
 - 成功源: 7
-- 展开后单仓数: 9
-- 原始站点数: 670，去重合并后: 668
+- 展开后单仓数: 10
+- 原始站点数: 968，去重合并后: 966
 
 ## 各源拉取情况
 
@@ -15,10 +15,10 @@
 | 4K小盒子 | 53 | http://xhztv.top/4k.json | OK |
 | 小盒子单仓 | 54 | http://xhztv.top/xhz | OK |
 | 挺好分享多仓 | 32 | http://ztha.top/TVBox/GYCK.json | OK |
-| 王二小 | 95 | https://9280.kstore.vip/newwex.json | OK |
+| 王二小 | 95 | https://d.kstore.dev/download/9280/wex.json | OK |
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
 | 饭太硬 | 0 | - | http://www.饭太硬.net/tv -> JSONDecodeError |
-| 讴歌 | 0 | - | http://tv.nxog.top/m/ -> [WinError 10054 |
+| 讴歌 | 0 | - | http://tv.nxog.top/m/ -> HTTP 403; https |
 
 ## 订阅地址
 
