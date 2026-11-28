@@ -1,50 +1,121 @@
 {
   "_说明": "以后要加新源，在 sources 数组里追加一条 {\"name\":\"名字\",\"url\":\"m3u地址\"} 即可，脚本会自动拉取、去重、测活并合并。enabled 设为 false 可临时停用某源。",
   "epg_url": "",
-  "category_order": ["中央台", "4K源", "卫视", "地方台", "影视", "港澳台", "国际", "其他"],
-  "exclude_groups": ["春晚", "历年春晚", "点播电影", "电视剧频道", "虎牙影视", "斗鱼影视", "电影频道", "更新时间", "测试"],
+  "category_order": [
+    "央视",
+    "卫视",
+    "地方",
+    "港澳台",
+    "国际",
+    "体育",
+    "少儿",
+    "影视",
+    "新闻",
+    "纪录片",
+    "音乐",
+    "4K",
+    "其他"
+  ],
+  "exclude_groups": [
+    "春晚",
+    "历年春晚",
+    "点播电影",
+    "电视剧频道",
+    "虎牙影视",
+    "斗鱼影视",
+    "电影频道",
+    "更新时间",
+    "测试"
+  ],
+  "auto": {
+    "enabled": true,
+    "search_query": "iptv m3u",
+    "search_limit": 10,
+    "max_new_per_run": 3,
+    "max_candidates": 40,
+    "max_auto_sources": 12,
+    "min_channels": 3,
+    "index_urls": [
+      "https://raw.githubusercontent.com/suxuang/myIPTV/main/README.md",
+      "https://raw.githubusercontent.com/Guovin/iptv-api/gd/README.md",
+      "https://raw.githubusercontent.com/Kimentanm/aptv/master/README.md",
+      "https://raw.githubusercontent.com/YueChan/Live/main/README.md",
+      "https://raw.githubusercontent.com/iptv-org/iptv/master/README.md"
+    ]
+  },
   "sources": [
     {
       "name": "vbskycn-iptv4",
       "url": "https://live.zbds.top/tv/iptv4.m3u",
       "enabled": true,
-      "note": "带台标+EPG，每6小时更新，首选"
+      "note": "带台标+EPG，每6小时更新，首选",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "name": "suxuang-myIPTV",
       "url": "https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv4.m3u",
       "enabled": true,
-      "note": "268KB，内容最全，含4K分组"
+      "note": "268KB，内容最全，含4K分组",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "name": "Guovin-iptv-api",
       "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
       "enabled": true,
-      "note": "自动化生成，带台标+EPG"
+      "note": "自动化生成，带台标+EPG",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "name": "Kimentanm-aptv",
       "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
       "enabled": true,
-      "note": "带EPG，频道数适中"
+      "note": "带EPG，频道数适中",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "name": "ChinaIPTV",
       "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
       "enabled": true,
-      "note": "每15分钟更新，稳定但频道少"
+      "note": "每15分钟更新，稳定但频道少",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     },
     {
       "name": "YueChan-Live",
       "url": "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
       "enabled": true,
-      "note": "带台标，无EPG"
+      "note": "带台标，无EPG",
+      "fail_count": 1,
+      "last_check": "2026-11-28"
     },
     {
       "name": "iptv-org-cn",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "enabled": false,
-      "note": "国际库中国频道，境外源多、国内电视未必能播，默认停用"
+      "enabled": true,
+      "note": "国际库中国频道，境外源多、国内电视未必能播，默认停用",
+      "fail_count": 0,
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "name": "自动-liang272",
+      "url": "https://liang272.github.io/iptv-guardian/live.m3u",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     }
   ]
 }
