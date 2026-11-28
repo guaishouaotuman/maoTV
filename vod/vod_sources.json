@@ -64,6 +64,7 @@
       "name": "挺好分享多仓",
       "enabled": true,
       "urls": [
+        "https://ztha.top/TVBox/GYCK.json",
         "http://ztha.top/TVBox/GYCK.json"
       ],
       "fail_count": 0,
@@ -77,6 +78,7 @@
       "urls": [
         "https://d.kstore.dev/download/9280/wex.json",
         "https://9280.kstore.vip/newwex.json",
+        "https://xn--4kq62z5rby2qupq9ub.top",
         "http://new.王二小放牛娃.top"
       ],
       "fail_count": 0,
