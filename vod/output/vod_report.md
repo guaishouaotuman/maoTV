@@ -14,7 +14,7 @@
 | 老刘备 | 234 | https://raw.liucn.cc/box/m.json | OK |
 | 4K小盒子 | 53 | http://xhztv.top/4k.json | OK |
 | 小盒子单仓 | 54 | http://xhztv.top/xhz | OK |
-| 挺好分享多仓 | 32 | http://ztha.top/TVBox/GYCK.json | OK |
+| 挺好分享多仓 | 32 | https://ztha.top/TVBox/GYCK.json | OK |
 | 王二小 | 95 | https://d.kstore.dev/download/9280/wex.json | OK |
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
 | 饭太硬 | 0 | - | http://www.饭太硬.net/tv -> JSONDecodeError |
@@ -28,10 +28,12 @@
 
 ## 订阅地址
 
+- 点播专用配置（推荐，只有 sites）：
+  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_vod.json`
 - 多仓订阅（推荐，App 内可切换各源）：
-  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/多仓订阅.json`
+  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/多仓订阅.json`
 - 单仓聚合（所有站点合并，开箱即用）：
-  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/单仓聚合.json`
+  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/单仓聚合.json`
 
 ## 说明
 
