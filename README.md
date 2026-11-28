@@ -37,9 +37,33 @@ https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/mai
 > 提示：raw.githubusercontent.com 在国内偶尔被污染或变慢。若电视上打不开，可改用 jsDelivr：
 > `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u`
 
-## 三、加新源 / 停用源
+## 三、加新源 / 停用源（推荐用同步工具）
 
-编辑 `sources.json`，在 `sources` 数组里追加一条：
+仓库里附带了 `sync_sources.py`，**加源一条命令搞定**：改本地清单 → 自动同步到仓库 → 立即触发定时任务 → 等待运行完成。
+
+先配置令牌（一次即可，二选一）：
+- 设环境变量 `GITHUB_PAT` 为你的 PAT；或
+- 在脚本同目录放一个 `.pat` 文件，里面只写一行令牌（**不要提交到仓库**）
+
+然后：
+```bash
+# 加一个新源（自动同步 + 立即触发运行）
+python sync_sources.py add "新源名字" "https://example.com/playlist.m3u" --note "备注"
+
+# 停用某源（按 name 匹配）：先 remove 再用 --disabled 加回
+python sync_sources.py remove "源名字"
+python sync_sources.py add "源名字" "原URL" --disabled
+
+# 其它命令
+python sync_sources.py list          # 列出所有源及开关状态
+python sync_sources.py status        # 对比本地与仓库是否一致
+python sync_sources.py sync          # 手动同步（内容一致时自动跳过）
+python sync_sources.py sync --no-trigger  # 只同步文件，不触发运行
+```
+
+`add` / `remove` 默认会同步 + 触发；加 `--no-sync` 可只改本地、稍后统一 `sync`。
+
+也可以直接编辑 `sources.json`，在 `sources` 数组里追加一条：
 
 ```json
 {
@@ -53,7 +77,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/mai
 - `name`：随便起，用于报告里识别
 - `url`：m3u / m3u8 订阅地址（txt 格式需先转 m3u）
 - `enabled`：设为 `false` 可临时停用，不想删就改这个
-- 保存后提交，下次定时任务会自动纳入；也可以去 Actions 页面手动触发立刻生效
+- 改完用 `python sync_sources.py sync` 推上去，下次定时任务自动纳入
 
 ## 四、本地手动运行（可选）
 
