@@ -1,0 +1,57 @@
+name: 更新点播聚合源
+
+on:
+  schedule:
+    # UTC；北京时间 = UTC+8。错开直播任务，每天 08:30 / 20:30 运行
+    - cron: '30 0 * * *'   # 北京时间 08:30
+    - cron: '30 12 * * *'  # 北京时间 20:30
+  workflow_dispatch:      # 允许手动点击运行
+
+permissions:
+  contents: write         # 需要写权限把生成的配置提交回仓库
+
+concurrency:
+  group: vod-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行点播聚合脚本
+        run: |
+          python vod/merge_vod.py \
+            --config vod/vod_sources.json \
+            --out-dir vod/output \
+            --workers 10 \
+            --timeout 25
+
+      - name: 校验产物
+        run: |
+          test -s vod/output/单仓聚合.json || { echo "单仓聚合为空，终止"; exit 1; }
+          test -s vod/output/多仓订阅.json || { echo "多仓订阅为空，终止"; exit 1; }
+          python3 -c "import json; d=json.load(open('vod/output/单仓聚合.json')); assert len(d.get('sites',[]))>50, '站点数过少'; print('站点数:', len(d['sites']))"
+
+      - name: 提交更新
+        run: |
+          git config user.name "iptv-bot"
+          git config user.email "iptv-bot@users.noreply.github.com"
+          git add vod/output/单仓聚合.json vod/output/多仓订阅.json \
+                  vod/output/vod_report.md vod/output/vod/*.json
+          git add -f vod/output/vod/cache 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "内容无变化，跳过提交"
+          else
+            git commit -m "chore: 自动更新点播聚合源 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
