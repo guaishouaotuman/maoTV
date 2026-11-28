@@ -32,7 +32,8 @@ CST = timezone(timedelta(hours=8))
 # 央视→卫视→地方→港澳台→国际→新闻→少儿→影视
 # 合并规则：纪录片/音乐/专题/体育/4K 并入「影视」，教育并入「少儿」，
 #          未识别的零散台按内容兜底到「国际/地方/影视」，不再单设「其他」。
-CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "国际", "新闻", "少儿", "影视"]
+# 分组顺序：国际组放到最后（用户偏好），其余按观看习惯排列
+CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "新闻", "少儿", "影视", "国际"]
 
 # 港澳台识别：地区名 + 港台常见台标 + 经典港剧名（这些剧只在港台组出现）
 HKMO_KW = ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB", "翡翠", "明珠", "东森",
@@ -84,6 +85,8 @@ CITY_KW = [
     "厦门", "泉州", "南昌", "赣州", "长沙", "株洲", "湘潭", "武汉", "襄阳", "郑州",
     "洛阳", "济南", "烟台", "潍坊", "淄博", "太原", "大同", "西安", "宝鸡", "成都",
     "绵阳", "重庆", "昆明", "曲靖", "贵阳", "遵义", "南宁", "桂林", "海口", "三亚",
+    # 湖北地市（十堰优先，其余按热度）
+    "十堰", "黄石", "荆州", "荆门", "孝感", "黄冈", "咸宁", "随州", "恩施", "鄂州", "神农架",
 ]
 
 # ---------------------------------------------------------------------------
@@ -318,14 +321,30 @@ def classify_channel(name, display, groups):
     if "卫视" in base or "卫星" in base:
         return "卫视"
 
+    # 湖北地市台优先归地方（即使带"新闻"字样，如"十堰新闻""武汉一台新闻综合"）
+    # 这样十堰/湖北本地台归地方组并排在前面，而不是被"新闻"关键词抢走
+    HUBEI_LOCAL = ["十堰", "茅箭", "张湾", "郧阳", "郧县", "丹江口", "武汉", "襄阳",
+                   "宜昌", "荆州", "黄冈", "孝感", "荆门", "黄石", "咸宁", "随州",
+                   "恩施", "鄂州", "神农架"]
+    if any(k in base for k in HUBEI_LOCAL) and "卫视" not in base:
+        return "地方"
+
     # 新闻（放在地方/影视之前，避免「北京新闻」被当地方台）
     if any(k in base for k in ["新闻", "资讯"]) or "news" in low:
         return "新闻"
 
     # 少儿（含教育/育儿启蒙：CETV/科教/宝宝/动漫）
+    # 经典动画 + 常年动画轮播频道也归入少儿，丰富儿童节目源
     if any(k in base for k in ["少儿", "卡通", "动画", "动漫", "儿童", "青少",
                                "七龙珠", "柯南", "哆啦A梦", "喜羊羊", "猫和老鼠",
-                               "宝可梦", "灌篮高手", "中华小当家", "小当家"]) or any(
+                               "宝可梦", "灌篮高手", "中华小当家", "小当家",
+                               "海绵宝宝", "派大星", "小猪佩奇", "佩奇", "汪汪队",
+                               "熊出没", "光头强", "大头儿子", "葫芦娃", "黑猫警长",
+                               "天线宝宝", "花园宝宝", "巧虎", "宝宝巴士", "贝贝",
+                               "蜡笔小新", "樱桃小丸子", "名侦探", "龙猫", "宫崎骏",
+                               "迪士尼", "Disney", "Nick", "Cartoon", "BabyFirst",
+                               "Genius", "儿童剧场", "动画剧场", "动漫剧场", "童画",
+                               "儿歌", "宝宝", "亲子", "育儿", "启蒙"]) or any(
             k in base for k in EDU_KW):
         return "少儿"
 
@@ -380,6 +399,14 @@ WEISHI_HOT = [
     "宁夏卫视", "青海卫视", "甘肃卫视", "厦门卫视", "海峡卫视", "农林卫视",
 ]
 
+# 湖北地市排序（十堰已在地方分支最优先处理，这里列其余地市）
+HUBEI_CITIES = ["武汉", "襄阳", "宜昌", "荆州", "黄冈", "孝感", "荆门", "黄石",
+                "咸宁", "随州", "恩施", "鄂州", "神农架"]
+# 地方台热门城市（湖北之外按人气/影响力排序）
+LOCAL_HOT = ["北京", "上海", "广州", "深圳", "杭州", "南京", "成都", "重庆", "苏州",
+             "天津", "武汉", "西安", "长沙", "郑州", "青岛", "宁波", "厦门", "济南",
+             "大连", "沈阳", "哈尔滨", "福州", "合肥", "昆明", "无锡", "温州"]
+
 # 其他分组里的热门频道关键词（用于组内热度优先）
 HOT_KW = ["新闻", "综合", "体育", "电影", "电视剧", "综艺", "财经"]
 
@@ -408,6 +435,19 @@ def channel_sort_key(display, name, category):
             if w in d or w in n:
                 return (0, i, natural_key(d))
         return (1, 999, natural_key(d))
+
+    if category == "地方":
+        # 十堰地区最优先，其次湖北其他地市，再按热门城市，最后自然序
+        base = d + " " + n
+        if "十堰" in base or "茅箭" in base or "张湾" in base or "郧" in base or "丹江口" in base:
+            return (0, 0, natural_key(d))
+        for i, k in enumerate(HUBEI_CITIES):
+            if k in base:
+                return (1, i, natural_key(d))
+        for i, k in enumerate(LOCAL_HOT):
+            if k in base:
+                return (2, i, natural_key(d))
+        return (3, 999, natural_key(d))
 
     # 其余分组：热门关键词优先，其次自然序（数字频道自动按数字）
     hot = next((i for i, k in enumerate(HOT_KW) if k in d), 99)
@@ -728,6 +768,22 @@ def main():
         channels_before, ",".join(exclude_groups) or "无"))
 
     probe_all(groups, args.workers, args.timeout, enabled=not args.no_probe)
+
+    # 保底频道：境内源在境外测活常连不上，电视端(国内网络)却可正常播放。
+    # 指定频道即使测活判死也强制保留原始 URL（最多 3 条），让电视端自行尝试，
+    # 避免湖北/十堰等本地台与少儿台被误杀。关键词从 sources.json 配置。
+    keep_kw = cfg.get("keep_alive_keywords", [
+        "十堰", "湖北", "武汉", "襄阳", "宜昌", "荆州", "黄冈", "少儿", "卡通", "动画", "儿童", "宝宝"])
+    rescued = 0
+    for g in groups.values():
+        if g.get("alive_urls"):
+            continue
+        base = g.get("display", "") + " " + g.get("name", "")
+        if any(k in base for k in keep_kw):
+            g["alive_urls"] = list(g.get("urls", []))[:3]
+            rescued += 1
+    if rescued:
+        log("保底保留 %d 个频道（测活判死但强制保留，供电视端尝试）" % rescued)
 
     kept = write_m3u(groups, args.out, epg_url, category_order)
     write_report(groups, sources, src_stats, args.report)

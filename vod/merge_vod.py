@@ -207,9 +207,21 @@ PAN_NAME_RE = re.compile(
 
 
 def is_pan_site(site):
-    """判断是否网盘/磁力/工具类站点（需 token，设置麻烦）。"""
+    """判断是否网盘/磁力/工具类站点（需 token，设置麻烦）或配置中心模块。"""
     api = str(site.get("api", "") or "")
     name = str(site.get("name", "") or "")
+    # 白名单：用户要求保留夸克、UC 两类网盘源（社区常用、免复杂配置）。
+    # 只放行这两个类别的代表站点，其余网盘/磁力/工具站仍剔除。
+    KEEP_PAN = ("夸克", "quark", "优囍", "优熙", "myquark", "myuc",
+                "uc分享", "ucshare", "｜uc", "┃uc", "uc┃", "type=uc")
+    if any(k in (name + " " + api).lower() for k in KEEP_PAN):
+        # 仍需排除配置中心模块
+        if not re.search(r"(?i)(配置中心|配置\|中心)", name):
+            return False
+    # 配置中心模块：加载外部配置(多为已删的网盘源)，点进去一堆失效入口，清理掉
+    if re.search(r"(?i)(配置中心|配置\|中心|配置接口|分享配置)", name) or \
+            re.search(r"(?i)csp_(Config|ConfigCenter|AAConfigAmns)", api):
+        return True
     # 标准 http CMS 采集接口默认保留，除非名称明确是网盘/工具
     if api.startswith("http") and not PAN_NAME_RE.search(name):
         return False

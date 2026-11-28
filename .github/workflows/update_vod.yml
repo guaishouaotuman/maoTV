@@ -45,6 +45,11 @@ jobs:
             --timeout 25 \
             --write-health
 
+      - name: 点播站点按清晰度+响应+热度排序
+        # merge_vod 已剔除网盘/磁力/工具站与配置中心模块，保留夸克/UC。
+        # 本步把高清、响应快、热门的站点排前面，优质点播源优先呈现。
+        run: python vod/vod_rank.py --config vod/output/单仓聚合.json --out vod/output/单仓聚合.json
+
       - name: 校验产物
         run: |
           test -s vod/output/单仓聚合.json || { echo "单仓聚合为空，终止"; exit 1; }
@@ -55,7 +60,7 @@ jobs:
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add vod/vod_sources.json \
+          git add vod/vod_sources.json vod/vod_rank.py vod/merge_vod.py \
                   vod/output/单仓聚合.json vod/output/多仓订阅.json \
                   vod/output/vod_report.md vod/output/vod/*.json
           git add -f vod/output/vod/cache 2>/dev/null || true
