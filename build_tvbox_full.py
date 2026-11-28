@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成 TVBoxOSC 完整配置：以点播单仓配置为主体，注入直播 lives。
+生成 TVBox 系列配置，直播与点播分离 + 合一三种形态：
 
-原因：TVBoxOSC 官方原版的「配置地址」入口要解析完整 JSON（含 sites），
-只有 lives 的配置会被判为无效 → 电视端拉取不到源。合一的完整配置
-（sites + lives）一个地址通吃直播与点播，所有 TVBox 系版本都能用。
+  - output/tvbox_live.json  纯直播（由 m3u_to_tvbox.py 单独生成，本脚本不覆盖）
+  - output/tvbox_vod.json   纯点播（只有 sites，直播专用软件不会被 sites 干扰）
+  - output/tvbox.json       合一版（sites + lives，供 TVBoxOSC 等需要完整配置的版本）
 
-输出英文文件名 output/tvbox_full.json，镜像地址无需 URL 编码。
-纯直播版 output/tvbox_live.json 仍保留，供只需直播的版本使用。
-纯标准库，Python 3.8+。
+背景：直播专用软件（HTV 等）若读到带 sites 的合一配置，部分版本会识别异常
+（把点播站点当频道、直播列表为空）。因此把纯点播、纯直播拆成独立入口；
+合一版仅作为 TVBoxOSC 完整配置的可选入口保留。
+
+输出英文名，镜像地址无需 URL 编码。纯标准库，Python 3.8+。
 """
 import argparse
 import json
@@ -28,7 +30,9 @@ def main():
     ap.add_argument("--vod", default="vod/output/单仓聚合.json", help="点播单仓配置")
     ap.add_argument("--live", default="output/tvbox_live.json", help="直播 lives 配置")
     ap.add_argument("--out", default="output/tvbox.json",
-                    help="输出完整配置（tvbox.json 为新文件名，避开 jsDelivr 对旧文件的缓存）")
+                    help="输出合一配置（tvbox.json 为新文件名，避开 jsDelivr 对旧文件的缓存）")
+    ap.add_argument("--vod-out", default="output/tvbox_vod.json",
+                    help="输出纯点播配置（只有 sites，无 lives）")
     args = ap.parse_args()
 
     # 读直播 lives
@@ -57,13 +61,24 @@ def main():
     else:
         log("未找到点播主体 %s，降级为直播专用完整配置" % args.vod)
 
-    # 注入直播 lives（覆盖点播源自带的零散 lives）
-    cfg["lives"] = lives
     # 补齐 TVBox 解析所需的最小字段
     for key, default in [("name", "maoTV"), ("sites", []), ("parses", []), ("flags", [])]:
         cfg.setdefault(key, default)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+
+    # 纯点播配置：剥离 lives，只保留 sites，供点播专用软件订阅；
+    # 直播专用软件读它时不会因 sites 干扰而识别异常。
+    vod_cfg = dict(cfg)
+    vod_cfg.pop("lives", None)
+    with open(args.vod_out, "w", encoding="utf-8") as f:
+        json.dump(vod_cfg, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+    log("纯点播配置: %s (%d sites, %d 字节)" % (
+        args.vod_out, len(vod_cfg.get("sites", [])), os.path.getsize(args.vod_out)))
+
+    # 合一配置：注入直播 lives（覆盖点播源自带的零散 lives）
+    cfg["lives"] = lives
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
