@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 同步远端最新提交
+        run: git pull --rebase origin main
+
       - name: 自动发现新点播源
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,7 +54,6 @@ jobs:
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git pull --rebase origin main
           git add vod/vod_sources.json \
                   vod/output/单仓聚合.json vod/output/多仓订阅.json \
                   vod/output/vod_report.md vod/output/vod/*.json
