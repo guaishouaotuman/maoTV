@@ -66,13 +66,13 @@ jobs:
           test -s output/iptv2.m3u || { echo "m3u 为空，终止提交"; exit 1; }
           test -s output/htv.m3u || { echo "htv.m3u 为空，终止提交"; exit 1; }
           grep -q '^#EXTINF' output/htv.m3u || { echo "htv.m3u 无频道，终止提交"; exit 1; }
-          for f in fongmi_live.json tvbox_live.json fongmi_vod.json tvbox_vod.json; do
+          for f in fongmi_live.json tvbox_live.json vod_fongmi.json vod_tvbox.json; do
             test -s output/$f || { echo "$f 为空，终止提交"; exit 1; }
           done
           # 4 个分离配置: 直播只有 lives、点播只有 sites，绝不夹杂
           python -c "import json;d=json.load(open('output/fongmi_live.json'));ls=d.get('lives');assert ls and 'sites' not in d;assert all(str(g.get('url','')).startswith('http') for g in ls);assert 'proxy://' not in json.dumps(d)"
           python -c "import json;d=json.load(open('output/tvbox_live.json'));assert d.get('lives') and 'sites' not in d;assert 'proxy://' in json.dumps(d['lives'])"
-          python -c "import json;[ (lambda d,n:(d.get('sites') and 'lives' not in d) or (_ for _ in ()).throw(AssertionError(n+' 非纯点播')))(json.load(open('output/'+n+'_vod.json')),n) for n in ('fongmi','tvbox')]"
+          python -c "import json;[ (lambda d,n:(d.get('sites') and 'lives' not in d) or (_ for _ in ()).throw(AssertionError(n+' 非纯点播')))(json.load(open('output/vod_'+n+'.json')),n) for n in ('fongmi','tvbox')]"
           # 台标必须全部取消，列表才整齐
           ! grep -q 'tvg-logo' output/iptv2.m3u || { echo "m3u 仍有台标，终止"; exit 1; }
           echo "生成行数: $(wc -l < output/iptv2.m3u)"
@@ -81,7 +81,7 @@ jobs:
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv2.m3u output/iptv.m3u output/htv.m3u output/report.md output/fongmi_live.json output/tvbox_live.json output/fongmi_vod.json output/tvbox_vod.json build_final.py
+          git add sources.json output/iptv2.m3u output/iptv.m3u output/htv.m3u output/report.md output/fongmi_live.json output/tvbox_live.json output/vod_fongmi.json output/vod_tvbox.json output/fongmi_vod.json output/tvbox_vod.json build_final.py
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else

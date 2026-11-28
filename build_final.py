@@ -5,10 +5,10 @@
 
   TVBox:
     output/tvbox_live.json  纯直播（TVBoxOSC proxy 经典格式，lives 引用远程 m3u）
-    output/tvbox_vod.json   纯点播（只有 sites）
+    output/vod_tvbox.json   纯点播（只有 sites；新文件名绕 jsDelivr 对旧名的顽固缓存）
   FongMi:
     output/fongmi_live.json 纯直播（lives[i].url = http m3u 直链，FongMi 专用）
-    output/fongmi_vod.json  纯点播（只有 sites）
+    output/vod_fongmi.json  纯点播（只有 sites；新文件名绕缓存）
 
 设计要点：
   - 直播配置只有 lives，点播配置只有 sites，互不夹杂，避免直播软件识别异常。
@@ -87,6 +87,10 @@ def main():
          {"lives": fongmi_lives()})
     dump(os.path.join(args.outdir, "tvbox_live.json"),
          {"lives": tvbox_lives()})
+    # 新文件名 vod_*.json：jsDelivr 对旧 fongmi_vod/tvbox_vod 缓存顽固(purge 无效)，
+    # 换新名让用户立刻拿到排序后的新内容；旧名保留镜像兼容。
+    dump(os.path.join(args.outdir, "vod_fongmi.json"), vod_cfg)
+    dump(os.path.join(args.outdir, "vod_tvbox.json"), vod_cfg)
     dump(os.path.join(args.outdir, "fongmi_vod.json"), vod_cfg)
     dump(os.path.join(args.outdir, "tvbox_vod.json"), vod_cfg)
 

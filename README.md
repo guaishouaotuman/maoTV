@@ -7,10 +7,11 @@
 
 | App | 直播（填「直播/直播源地址」） | 点播（填「点播/配置地址」） |
 |---|---|---|
-| **TVBox** | `output/tvbox_live.json` | `output/tvbox_vod.json` |
-| **FongMi** | `output/fongmi_live.json` | `output/fongmi_vod.json` |
+| **TVBox** | `output/tvbox_live.json` | `output/vod_tvbox.json` |
+| **FongMi** | `output/fongmi_live.json` | `output/vod_fongmi.json` |
 
 > 直播配置只有 `lives`、点播配置只有 `sites`，互不夹杂。tvbox 与 fongmi 的直播格式不同（前者 proxy 经典格式、后者 http m3u 直链），**不可互换**。
+> 点播用 `vod_*.json` 新文件名：jsDelivr 对旧 `*_vod.json` 缓存顽固（purge 无效），换名才能立刻拿到排序后的新内容。
 
 ## 文件说明
 
@@ -43,14 +44,14 @@
 - 直播：设置 → 直播 → 直播源地址，填
   `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live.json`
 - 点播：设置 → 点播 → 配置地址，填
-  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_vod.json`
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi.json`
 
 ### TVBox / TVBoxOSC
 
 - 直播：设置 → 直播 → 配置地址，填
   `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json`
 - 点播：设置 → 点播 → 配置地址，填
-  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json`
+  `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox.json`
 
 > 直播 m3u 为 8 组：**央视 / 卫视 / 地方 / 港澳台 / 国际 / 新闻 / 少儿 / 影视**，已取消台标（列表整齐），头部自带 EPG。
 > 点播已剔除网盘/磁力/工具站（需 token、设置麻烦），只留可直接播放的高清采集站。
