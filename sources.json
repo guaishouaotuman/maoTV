@@ -139,6 +139,28 @@
       "note": "自动发现并验证通过",
       "last_ok": "2026-11-28",
       "last_check": "2026-11-28"
+    },
+    {
+      "name": "自动-IPTV-Playlist",
+      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "name": "自动-International-Playli",
+      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
     }
   ]
 }
