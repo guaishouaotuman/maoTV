@@ -1,0 +1,34 @@
+# 点播源聚合报告
+
+- 生成时间: 2026-11-28 10:56:55 CST
+- 源配置数: 9
+- 成功源: 7
+- 展开后单仓数: 9
+- 原始站点数: 670，去重合并后: 668
+
+## 各源拉取情况
+
+| 源 | 站点数 | 使用地址 | 状态 |
+|---|---:|---|---|
+| 肥猫 | 40 | https://6296.kstore.vip/facat.json | OK |
+| 老刘备 | 234 | https://raw.liucn.cc/box/m.json | OK |
+| 4K小盒子 | 53 | http://xhztv.top/4k.json | OK |
+| 小盒子单仓 | 54 | http://xhztv.top/xhz | OK |
+| 挺好分享多仓 | 32 | http://ztha.top/TVBox/GYCK.json | OK |
+| 王二小 | 95 | https://9280.kstore.vip/newwex.json | OK |
+| 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
+| 饭太硬 | 0 | - | http://www.饭太硬.net/tv -> JSONDecodeError |
+| 讴歌 | 0 | - | http://tv.nxog.top/m/ -> [WinError 10054 |
+
+## 订阅地址
+
+- 多仓订阅（推荐，App 内可切换各源）：
+  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/多仓订阅.json`
+- 单仓聚合（所有站点合并，开箱即用）：
+  `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/单仓聚合.json`
+
+## 说明
+
+- 测活以「配置源可达 + 可解析 + 站点数>0」为准；点播站点 API 形态各异且依赖 spider jar，无法统一逐个探测。
+- 失效源会自动回退到上次成功的缓存配置，保证产物始终可用。
+- 所有配置来自互联网公开分享，版权归原作者，仅供学习交流。
