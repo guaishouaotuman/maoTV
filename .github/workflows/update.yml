@@ -39,8 +39,8 @@ jobs:
             --report output/report.md \
             --workers 40 \
             --timeout 8 \
-            --max-urls 3 \
-            --exclude-groups "春晚,电影,电视剧,综艺,动漫"
+            --max-urls 3
+          # 分组顺序与排除规则从 sources.json 读取，改配置即可生效
 
       - name: 校验产物
         run: |
