@@ -11,8 +11,9 @@ permissions:
   contents: write         # 需要写权限才能把生成的 m3u / 源清单提交回仓库
 
 concurrency:
-  group: iptv-update
-  cancel-in-progress: true
+  # 与点播工作流共用并发组：排队执行，避免两者同时 push main 产生冲突
+  group: maotv-update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -42,8 +43,8 @@ jobs:
             --config sources.json \
             --out output/iptv.m3u \
             --report output/report.md \
-            --workers 40 \
-            --timeout 8 \
+            --workers 25 \
+            --timeout 12 \
             --max-urls 3 \
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
@@ -54,9 +55,9 @@ jobs:
       - name: 生成 TVBoxOSC 直播配置(proxy经典格式)
         run: python m3u_to_tvbox.py --mode proxy --out output/tvbox_live.json
 
-      - name: 生成 TVBox 完整配置(直播+点播合一, 双文件名)
+      - name: 生成 TVBox 配置(纯点播 + 合一版)
         run: |
-          python build_tvbox_full.py --live output/tvbox_live.json --vod vod/output/单仓聚合.json --out output/tvbox.json
+          python build_tvbox_full.py --live output/tvbox_live.json --vod vod/output/单仓聚合.json --out output/tvbox.json --vod-out output/tvbox_vod.json
           cp output/tvbox.json output/tvbox_full.json
 
       - name: 校验产物
@@ -65,15 +66,17 @@ jobs:
           test -s output/htv.m3u || { echo "htv.m3u 为空，终止提交"; exit 1; }
           grep -q '^#EXTINF' output/htv.m3u || { echo "htv.m3u 无频道，终止提交"; exit 1; }
           test -s output/tvbox_live.json || { echo "tvbox_live.json 为空，终止提交"; exit 1; }
+          test -s output/tvbox_vod.json || { echo "tvbox_vod.json 为空，终止提交"; exit 1; }
           test -s output/tvbox.json || { echo "tvbox.json 为空，终止提交"; exit 1; }
           python -c "import json;d=json.load(open('output/tvbox.json',encoding='utf-8'));assert d.get('lives'),'lives 为空';assert 'sites' in d,'缺 sites';assert 'proxy://' in json.dumps(d['lives']),'lives 需为 proxy 经典格式'"
+          python -c "import json;d=json.load(open('output/tvbox_vod.json',encoding='utf-8'));assert d.get('sites'),'纯点播 sites 为空';assert not d.get('lives'),'纯点播不应含 lives'"
           echo "生成行数: $(wc -l < output/iptv.m3u)"
 
       - name: 提交更新
         run: |
           git config user.name "iptv-bot"
           git config user.email "iptv-bot@users.noreply.github.com"
-          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/tvbox_live.json output/tvbox.json output/tvbox_full.json
+          git add sources.json output/iptv.m3u output/htv.m3u output/report.md output/tvbox_live.json output/tvbox_vod.json output/tvbox.json output/tvbox_full.json
           if git diff --cached --quiet; then
             echo "内容无变化，跳过提交"
           else
