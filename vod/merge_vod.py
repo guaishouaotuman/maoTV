@@ -189,7 +189,11 @@ def expand_multi(cfg, seen=None):
 
 
 def dedup_sites(all_sites, prefix_map):
-    """按 key 去重；不同源的相同 key 加前缀避免覆盖。返回去重后的 sites。"""
+    """按 key 归一化去重：同 key 只保留一条，优先保留字段更完整的站点。
+
+    旧逻辑对冲突 key 加源前缀全部保留，导致大量近似站点堆积、配置臃肿
+    （实测 1409 站点仅去掉 3 个）。改为直接去重，显著减小体积。
+    """
     seen = {}
     result = []
     for src_id, sites in all_sites:
@@ -200,18 +204,12 @@ def dedup_sites(all_sites, prefix_map):
             if not key:
                 continue
             norm = re.sub(r"\s+", "", key).lower()
-            if norm in seen:
-                # 冲突：给后来者加源前缀
-                new_key = "%s_%s" % (src_id, key)
-                if new_key in seen:
-                    continue
-                item = dict(site)
-                item["key"] = new_key
-                seen[new_key] = True
-                result.append(item)
-            else:
-                seen[norm] = True
+            if norm not in seen:
+                seen[norm] = len(result)
                 result.append(dict(site))
+            elif len(site) > len(result[seen[norm]]):
+                # 同 key 保留字段更全的一条，避免丢掉更完整的 api/spider 信息
+                result[seen[norm]] = dict(site)
     return result
 
 
@@ -331,9 +329,9 @@ def write_report(stats, src_stats, out_dir, repo):
         "## 订阅地址",
         "",
         "- 多仓订阅（推荐，App 内可切换各源）：",
-        "  `%s/output/多仓订阅.json`" % stats["base_url"],
+        "  `%s/vod/output/多仓订阅.json`" % stats["base_url"],
         "- 单仓聚合（所有站点合并，开箱即用）：",
-        "  `%s/output/单仓聚合.json`" % stats["base_url"],
+        "  `%s/vod/output/单仓聚合.json`" % stats["base_url"],
         "",
         "## 说明",
         "",
