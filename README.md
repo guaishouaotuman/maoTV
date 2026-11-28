@@ -15,7 +15,7 @@
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
 | `output/iptv.m3u` | 生成的合并源（HTV 订阅这个） |
 | `output/tvbox_live.json` | 纯直播配置（TVBoxOSC 精简版用） |
-| `output/tvbox_full.json` | 直播+点播合一完整配置（TVBoxOSC 官方原版订阅这个） |
+| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 订阅这个，新文件名避开镜像缓存） |
 | `output/report.md` | 每次生成的统计报告 |
 
 ## 一、部署信息（已部署）
@@ -47,14 +47,15 @@ https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
 **只填一个地址即可，直播和点播都有：**
 
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json
 ```
 
-- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（远程 m3u 引用）**，TVBoxOSC 官方原版能正常解析出直播频道。
-- **重要格式说明**：依据 TVBoxOSC 官方源码（`ApiConfig.loadLiveApi`），`lives` 里每项必须是 `{name, type:0, url}` 的远程源引用，App 会自己去拉 `url` 指向的 m3u 并按 `group-title` 分组。**之前用内嵌 `group/channels` 结构会让 App 拿到空 url，直播列表为空**——已修正。
-- `lives` 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路选择」里可切换；直播分组顺序与 HTV 版一致。
-- 源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_full.json`
-- 备用镜像：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json`
+- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（proxy 经典格式直播）**。
+- **直播格式说明**：`lives` 用 TVBox 经典的 `proxy://do=live&type=txt&ext=<m3u地址>` 写法——依据官方源码 `ApiConfig.loadLiveApi`，App 在 lives 元素里搜到 `proxy://` 后交给内置代理拉取 ext 指向的 m3u 并按 `group-title` 分组。**这是所有 TVBox 系版本（官方原版 + 绝大多数魔改版）都兼容的写法**；此前试过的内嵌 `group/channels` 和 `{name,type,url}` 远程引用在很多版本上都会导致直播列表为空。
+- `lives` 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路选择 / 多路切换」里可切换。
+- 文件名 `tvbox.json` 是**新文件名**：jsDelivr 对旧文件（`tvbox_full.json`）的缓存无法用 `?v=` 参数绕过（实测无效），换名才能立刻拿到最新内容。`tvbox_full.json` 仍同步更新，等缓存自然刷新后与 `tvbox.json` 内容一致。
+- 源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox.json`
+- 备用镜像：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json`
 
 **如果只想用直播（独立直播地址入口）：** 部分版本设置有单独的「直播源地址 / 直播配置地址」，可直接填 m3u：
 
@@ -62,9 +63,9 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
 ```
 
-> 若 jsDelivr 缓存未及时刷新（约 1 小时），在地址末尾加 `?v=1`（或任意数字）强制取最新。
-> pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --embed` 生成的版本，官方原版请勿用。
-> 生成脚本：`m3u_to_tvbox.py`（生成 lives 远程引用）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
+> 若 jsDelivr 缓存未及时刷新（约 1 小时），**换文件名是唯一可靠的绕过方式**（`?v=` 参数实测无效）。
+> pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --mode embed` 生成的版本。
+> 生成脚本：`m3u_to_tvbox.py`（生成 proxy 经典格式 lives）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
 
 ### 只显示自定义源（屏蔽 HTV 自带频道）
 
