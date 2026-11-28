@@ -472,7 +472,9 @@ def main():
     now = datetime.now(CST)
     # 冷却期结束的源自动恢复，无需人工干预
     for s in cfg.get("sources", []):
-        if not s.get("enabled", True) and cooldown_over(s, now):
+        # 只恢复「自动停用且冷却到期」的源；手动 enabled=false 保持停用
+        if (not s.get("enabled", True) and s.get("disabled_until")
+                and cooldown_over(s, now)):
             s["enabled"] = True
             s.pop("disabled_until", None)
             s["fail_count"] = 0
