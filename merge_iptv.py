@@ -68,31 +68,46 @@ def http_get(url, timeout=15, max_bytes=2 * 1024 * 1024, headers=None):
         return resp.status, data
 
 
-def probe_stream(url, timeout=8, sample=512):
+def probe_stream(url, timeout=12, sample=512, retries=1):
     """
-    测活：尝试建立连接并读取少量数据。
-    返回 (alive: bool, note: str)。
-    兼容 m3u8 文本流和二进制 ts/flv 流：
-      - 能读到任意数据即视为存活（HTTP 200/206/3xx 后的最终响应）。
-      - 读到的数据若像 m3u8 (#EXTM3U/#EXT-X) 则记为 m3u8。
+    测活：尝试建立连接并读取少量数据，返回 (alive: bool, note: str)。
+    兼容 m3u8 文本流和二进制 ts/flv 流；能读到任意数据即视为存活。
+
+    抗误杀改进（境外测活国内源超时偏高）：
+      - 失败后重试 retries 次（默认 1 次，共 2 次尝试），捞回瞬时抖动误杀。
+      - 带 Range 请求失败后退回普通 GET，兼容不支持 Range 的流。
+      - HTTP 429/503 视为限流，短暂重试而非判死。
     """
-    try:
-        status, data = http_get(url, timeout=timeout, max_bytes=sample,
-                                headers={"Range": "bytes=0-%d" % (sample - 1)})
-        if status >= 400:
-            return False, "HTTP %d" % status
-        if not data:
-            return False, "空响应"
-        head = data[:128].decode("utf-8", errors="ignore").lstrip("\ufeff \r\n")
-        if head.startswith("#EXTM3U") or "#EXT-X-" in head:
-            return True, "m3u8"
-        return True, "stream"
-    except urllib.error.HTTPError as e:
-        return False, "HTTP %d" % e.code
-    except urllib.error.URLError as e:
-        return False, str(getattr(e, "reason", e))[:40]
-    except Exception as e:
-        return False, type(e).__name__ + ": " + str(e)[:30]
+    last_note = "未知失败"
+    attempts = retries + 1
+    for attempt in range(attempts):
+        for use_range in (True, False):
+            try:
+                headers = {"Range": "bytes=0-%d" % (sample - 1)} if use_range else None
+                status, data = http_get(url, timeout=timeout, max_bytes=sample,
+                                        headers=headers)
+                if status >= 400:
+                    last_note = "HTTP %d" % status
+                    if status in (429, 500, 502, 503, 504):
+                        continue
+                    break
+                if not data:
+                    last_note = "空响应"
+                    continue
+                head = data[:128].decode("utf-8", errors="ignore").lstrip("\ufeff \r\n")
+                if head.startswith("#EXTM3U") or "#EXT-X-" in head:
+                    return True, "m3u8"
+                return True, "stream"
+            except urllib.error.HTTPError as e:
+                last_note = "HTTP %d" % e.code
+                if e.code in (429, 500, 502, 503, 504):
+                    continue
+                break
+            except urllib.error.URLError as e:
+                last_note = str(getattr(e, "reason", e))[:40]
+            except Exception as e:
+                last_note = type(e).__name__ + ": " + str(e)[:30]
+    return False, last_note
 
 
 # ---------------------------------------------------------------------------
@@ -135,8 +150,17 @@ def parse_m3u(text, source_name=""):
     return channels
 
 
+def extract_epg_urls(text):
+    """从 m3u 头部提取 x-tvg-url，支持多个逗号分隔的地址。"""
+    head = text[:2048]
+    m = re.search(r'x-tvg-url="([^"]+)"', head, re.I)
+    if not m:
+        return []
+    return [u.strip() for u in m.group(1).split(",") if u.strip()]
+
+
 def fetch_source(src, timeout=25):
-    """拉取单个源，返回 (src配置, channels, err)。"""
+    """拉取单个源，返回 (src配置, channels, err, epg_urls)。"""
     name = src.get("name", src["url"])
     url = src["url"]
     try:
@@ -145,9 +169,10 @@ def fetch_source(src, timeout=25):
         # 兼容 UTF-8 BOM
         text = text.lstrip("\ufeff")
         chans = parse_m3u(text, source_name=name)
-        return src, chans, None
+        epgs = extract_epg_urls(text)
+        return src, chans, None, epgs
     except Exception as e:
-        return src, [], "%s: %s" % (type(e).__name__, str(e)[:80])
+        return src, [], "%s: %s" % (type(e).__name__, str(e)[:80]), []
 
 
 # ---------------------------------------------------------------------------
@@ -446,8 +471,8 @@ def main():
     ap.add_argument("--config", default="sources.json")
     ap.add_argument("--out", default="output/iptv.m3u")
     ap.add_argument("--report", default="output/report.md")
-    ap.add_argument("--workers", type=int, default=40)
-    ap.add_argument("--timeout", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=25)
+    ap.add_argument("--timeout", type=int, default=12)
     ap.add_argument("--source-timeout", type=int, default=25)
     ap.add_argument("--max-urls", type=int, default=3,
                     help="每个频道最多保留几个源 URL")
@@ -496,10 +521,11 @@ def main():
     log("源配置 %d 个，开始拉取..." % len(sources))
     all_channels = []
     src_stats = []
+    epg_votes = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(sources))) as ex:
         futures = [ex.submit(fetch_source, s, args.source_timeout) for s in sources]
         for fut in concurrent.futures.as_completed(futures):
-            src, chans, err = fut.result()
+            src, chans, err, epgs = fut.result()
             name = src.get("name", src["url"])
             src_stats.append((name, len(chans), err))
             log("  %s -> %d 频道 %s" % (name, len(chans), ("失败:" + err) if err else ""))
@@ -507,6 +533,19 @@ def main():
             if not alive:
                 log("  已自动停用该源（连续失败 3 次，3 天后重试）")
             all_channels.extend(chans)
+            # 收集源自带的 EPG，按出现次数投票
+            for u in epgs:
+                # 优先 https，规避 http 被电视端拦截
+                if u.startswith("http://"):
+                    https_variant = "https://" + u[len("http://"):]
+                    u = https_variant
+                epg_votes[u] = epg_votes.get(u, 0) + 1
+
+    # EPG：配置优先；为空则自动采用源头部投票最高的地址（https 优先）
+    if not epg_url and epg_votes:
+        epg_url = sorted(epg_votes.items(), key=lambda x: (-x[1], x[0]))[0][0]
+        log("自动采用源提供的 EPG: %s（%d 个源提供）" % (
+            epg_url, epg_votes[epg_url]))
 
     if not all_channels:
         log("错误: 未解析到任何频道")
