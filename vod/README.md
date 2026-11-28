@@ -19,21 +19,20 @@
 
 App 安装后：设置 → 配置地址（或"点播地址"）→ 粘贴下面其中一个 → 确定。
 
-**单仓聚合（推荐，开箱即用，966 个站点已合并）：**
+**单仓聚合（推荐，开箱即用，站点已合并去重）：**
 ```
-https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/单仓聚合.json
-```
-
-**多仓订阅（可在 App 内切换各源）：**
-```
-https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/多仓订阅.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vod/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json
 ```
 
-国内 raw 慢或不通时用加速（二选一）：
+**多仓订阅（备用，可在 App 内切换各源）：**
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vod/output/单仓聚合.json
-https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/单仓聚合.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vod/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json
 ```
+
+> **重要**：文件名是中文，直接把中文贴进地址在国内 CDN 会返回 400，必须用上面 `%E5%...` 这种编码形式。jsDelivr 镜像在国内可直接访问，实测约 1 秒返回、站点数 1406，建议**电视端优先用镜像地址**。
+> raw 源地址（境外/代理环境可用，国内常超时，仅作源站备案）：
+> `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/单仓聚合.json`
+> jsDelivr 缓存约 1 小时更新一次；直播/点播产物每小时/每 4 小时才生成一次，所以这个延迟基本无感。
 
 ## 三、自动更新机制（已开启，无需手动维护）
 
