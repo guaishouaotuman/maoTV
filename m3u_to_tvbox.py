@@ -105,16 +105,41 @@ def parse_m3u(path):
     return order, groups
 
 
+def build_proxy_lives():
+    """TVBox 经典通用直播格式。
+
+    依据 q215613905/TVBoxOS ApiConfig.loadLiveApi()：在整个 lives 元素里搜
+    "proxy://"，命中后取 ext 参数（支持 http 直链）交给内置代理
+    http://127.0.0.1:9978/proxy?do=live&type=txt&ext=<b64> 拉取并解析。
+    这是所有 TVBox 系版本（官方原版与绝大多数魔改版）都保留的经典写法，
+    兼容面远大于 {"name","type","url"} 远程引用格式。
+    注意：proxy:// URL 必须是元素 JSON 里最后一个引号前的内容，
+    所以 urls 数组要放在元素的末尾（源码用 lastIndexOf("\"") 截取）。
+    """
+    lives = []
+    for name, url in LIVE_LINES:
+        assert '"' not in url, "线路地址不能包含引号: %s" % url
+        lives.append({
+            "name": name,
+            "group": "redirect",
+            "channels": [{
+                "name": "redirect",
+                "urls": ["proxy://do=live&type=txt&ext=" + url],
+            }],
+        })
+    return lives
+
+
 def build_reference_lives():
-    """TVBoxOSC 官方可识别的 lives：每条是一个远程 m3u/txt 源引用。"""
+    """TVBoxOSC 新版可识别的 lives：每条是一个远程 m3u/txt 源引用。"""
     return [
         {"name": name, "type": 0, "url": url}
         for name, url in LIVE_LINES
     ]
 
 
-def convert(m3u_path, out_path, max_urls=3, embed=False):
-    if embed:
+def convert(m3u_path, out_path, max_urls=3, mode="proxy"):
+    if mode == "embed":
         order, groups = parse_m3u(m3u_path)
         lives = []
         total_ch = 0
@@ -133,9 +158,19 @@ def convert(m3u_path, out_path, max_urls=3, embed=False):
                 lives.append({"group": gname, "channels": channels})
                 total_ch += len(channels)
         log("内嵌格式: %d 组 / %d 频道" % (len(lives), total_ch))
-    else:
+    elif mode == "url":
         lives = build_reference_lives()
         log("远程引用格式: %d 条线路" % len(lives))
+    else:
+        # proxy 格式仍要校验 m3u 存在且非空，避免生成空直播配置
+        order, groups = parse_m3u(m3u_path)
+        total = sum(len(g) for g in groups.values())
+        if total == 0:
+            log("错误: %s 中没有解析到任何频道，终止" % m3u_path)
+            raise SystemExit(1)
+        lives = build_proxy_lives()
+        log("proxy 经典格式: %d 条线路 (m3u 校验通过 %d 组 / %d 频道)" % (
+            len(lives), len(order), total))
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -147,16 +182,17 @@ def convert(m3u_path, out_path, max_urls=3, embed=False):
 
 def main():
     ap = argparse.ArgumentParser(description="生成 TVBoxOSC 直播配置")
-    ap.add_argument("--m3u", default="output/iptv.m3u", help="输入 m3u 路径（内嵌模式用）")
+    ap.add_argument("--m3u", default="output/iptv.m3u", help="输入 m3u 路径")
     ap.add_argument("--out", default="output/tvbox_live.json", help="输出 JSON 路径")
     ap.add_argument("--max-urls", type=int, default=3, help="内嵌模式下每频道备用线路数")
-    ap.add_argument("--embed", action="store_true", help="输出内嵌 group/channels 格式（精简版用）")
+    ap.add_argument("--mode", default="proxy", choices=["proxy", "url", "embed"],
+                    help="proxy=经典通用格式(默认) url=远程引用 embed=内嵌(精简版用)")
     args = ap.parse_args()
 
-    if args.embed and not os.path.exists(args.m3u):
+    if not os.path.exists(args.m3u):
         log("错误: 找不到 %s" % args.m3u)
         return 1
-    convert(args.m3u, args.out, args.max_urls, args.embed)
+    convert(args.m3u, args.out, args.max_urls, args.mode)
     return 0
 
 
