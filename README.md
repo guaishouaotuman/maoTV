@@ -50,15 +50,21 @@ https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json
 ```
 
-- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（13 组 / 556 直播频道）**，TVBoxOSC 官方原版的「配置地址」入口能正常解析。
-- 之前单独给的 `tvbox_live.json` 只有 `lives`，部分 TVBoxOSC 版本会判为无效配置、拉取不到源——**电视端请改用上面的 `tvbox_full.json`**。
-- 直播分组顺序与 HTV 版一致，频道带多条备用线路；点播站点每次点播工作流更新。
+- 这个 JSON **同时含 `sites`（1406 点播站点）和 `lives`（远程 m3u 引用）**，TVBoxOSC 官方原版能正常解析出直播频道。
+- **重要格式说明**：依据 TVBoxOSC 官方源码（`ApiConfig.loadLiveApi`），`lives` 里每项必须是 `{name, type:0, url}` 的远程源引用，App 会自己去拉 `url` 指向的 m3u 并按 `group-title` 分组。**之前用内嵌 `group/channels` 结构会让 App 拿到空 url，直播列表为空**——已修正。
+- `lives` 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路选择」里可切换；直播分组顺序与 HTV 版一致。
 - 源站备案：`https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_full.json`
 - 备用镜像：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_full.json`
 
+**如果只想用直播（独立直播地址入口）：** 部分版本设置有单独的「直播源地址 / 直播配置地址」，可直接填 m3u：
+
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
+```
+
 > 若 jsDelivr 缓存未及时刷新（约 1 小时），在地址末尾加 `?v=1`（或任意数字）强制取最新。
-> 只需直播、且用的是 pharaoh2012「看电视」等精简版时，可继续用纯直播配置 `output/tvbox_live.json`。
-> 生成脚本：`m3u_to_tvbox.py`（m3u→lives）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
+> pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --embed` 生成的版本，官方原版请勿用。
+> 生成脚本：`m3u_to_tvbox.py`（生成 lives 远程引用）、`build_tvbox_full.py`（注入 sites 合成完整配置），均在直播工作流自动运行。
 
 ### 只显示自定义源（屏蔽 HTV 自带频道）
 
