@@ -106,12 +106,23 @@ def extract_urls(text, kind):
     return result
 
 
-def validate_live(url, min_channels):
+def validate_live(url, min_channels, max_channels=800, min_cn_ratio=0.25):
+    """验证直播源：需含中文频道且规模适中，拒绝外语大源拖慢低配电视。"""
     try:
-        text = fetch_text(url, timeout=15, max_bytes=512 * 1024).lstrip("\ufeff")
+        text = fetch_text(url, timeout=15, max_bytes=2 * 1024 * 1024).lstrip("\ufeff")
         if "#EXTM3U" not in text[:256]:
             return False
-        return text.count("#EXTINF") >= min_channels
+        lines = [l for l in text.splitlines() if l.startswith("#EXTINF")]
+        if len(lines) < min_channels:
+            return False
+        # 频道过多（如 3000+ 外语台）会让 2GB 电视卡顿，直接拒绝
+        if len(lines) > max_channels:
+            return False
+        # 中文频道占比过低（纯外语/国际源）价值低，拒绝
+        cn = sum(1 for l in lines if re.search(r"[\u4e00-\u9fa5]", l))
+        if cn / max(1, len(lines)) < min_cn_ratio:
+            return False
+        return True
     except Exception:
         return False
 
