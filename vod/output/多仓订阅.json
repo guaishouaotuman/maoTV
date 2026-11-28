@@ -39,6 +39,18 @@
     {
       "name": "小马",
       "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/xiaoma.json"
+    },
+    {
+      "name": "自动-XYQTVBox",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_f0fc7d20.json"
+    },
+    {
+      "name": "自动-0",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_368a7811.json"
+    },
+    {
+      "name": "自动-000",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/auto_ce5189b8.json"
     }
   ]
 }

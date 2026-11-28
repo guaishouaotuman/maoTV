@@ -103,7 +103,7 @@
         "http://www.饭太硬.cc/tv",
         "http://www.饭太硬.xyz/tv"
       ],
-      "fail_count": 1,
+      "fail_count": 2,
       "last_check": "2026-11-28"
     },
     {
@@ -114,7 +114,49 @@
         "http://tv.nxog.top/m/",
         "https://欧歌.v.nxog.top/m/"
       ],
-      "fail_count": 1,
+      "fail_count": 2,
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_f0fc7d20",
+      "name": "自动-XYQTVBox",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_368a7811",
+      "name": "自动-0",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://dxawi.github.io/0/0.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "id": "auto_ce5189b8",
+      "name": "自动-000",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "urls": [
+        "https://raw.githubusercontent.com/maoystv/6/main/000.json"
+      ],
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
       "last_check": "2026-11-28"
     }
   ]

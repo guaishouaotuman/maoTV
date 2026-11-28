@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-28 10:59:14 CST
-- 源配置数: 9
-- 成功源: 7
-- 展开后单仓数: 10
-- 原始站点数: 968，去重合并后: 966
+- 生成时间: 2026-11-28 11:21:19 CST
+- 源配置数: 12
+- 成功源: 10
+- 展开后单仓数: 13
+- 原始站点数: 1229，去重合并后: 1226
 
 ## 各源拉取情况
 
@@ -19,6 +19,9 @@
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
 | 饭太硬 | 0 | - | http://www.饭太硬.net/tv -> JSONDecodeError |
 | 讴歌 | 0 | - | http://tv.nxog.top/m/ -> HTTP 403; https |
+| 自动-XYQTVBox | 48 | https://raw.githubusercontent.com/xyq254245/x | OK |
+| 自动-0 | 48 | https://dxawi.github.io/0/0.json | OK |
+| 自动-000 | 165 | https://raw.githubusercontent.com/maoystv/6/m | OK |
 
 ## 订阅地址
 
