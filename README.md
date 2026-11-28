@@ -14,7 +14,8 @@
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
 | `output/iptv.m3u` | 生成的合并源（FongMi / HTV 直播源入口订阅这个） |
-| `output/tvbox_live.json` | **FongMi 影视直播配置（主推）**：lives 为 http 直链引用 |
+| `output/fongmi_live.json` | **FongMi 影视直播配置（主推，订阅这个）**：lives 为 http 直链引用；新文件名避开 jsDelivr 对旧文件的缓存 |
+| `output/tvbox_live.json` | FongMi 直播配置（内容同上，旧文件名，镜像可能缓存旧格式，仅兼容旧引用） |
 | `output/tvbox_live_tvbox.json` | TVBoxOSC 老版本直播配置（proxy 经典格式，备用） |
 | `output/tvbox_vod.json` | 纯点播配置（只有 sites，FongMi / TVBox / 影视仓通用） |
 | `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 全功能入口用，proxy lives） |
@@ -40,8 +41,11 @@ FongMi 的**直播和点播是两个独立入口**，分开填（这也是本仓
 FongMi「设置 → 直播 → 配置地址」填：
 
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live.json
 ```
+
+> **务必用 `fongmi_live.json` 这个新文件名**：旧的 `tvbox_live.json` 曾被 jsDelivr 缓存成 proxy 老格式
+> （FongMi 读不到、直播列表空白），`?v=` 参数实测无效，换新文件名才能立刻拿到正确内容。
 
 这个 JSON 的 `lives` 是 FongMi 认识的 **http 直链远程引用**格式（`{"name","url":"<m3u地址>"}`），
 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路切换」里可切换。
