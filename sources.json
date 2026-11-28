@@ -94,7 +94,7 @@
       "url": "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
       "enabled": true,
       "note": "带台标，无EPG",
-      "fail_count": 1,
+      "fail_count": 2,
       "last_check": "2026-11-28"
     },
     {
@@ -109,6 +109,28 @@
     {
       "name": "自动-liang272",
       "url": "https://liang272.github.io/iptv-guardian/live.m3u",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "name": "自动-playlist",
+      "url": "https://tvpi.travny.workers.dev/playlist.m3u",
+      "enabled": true,
+      "auto": true,
+      "added_at": "2026-11-28",
+      "fail_count": 0,
+      "note": "自动发现并验证通过",
+      "last_ok": "2026-11-28",
+      "last_check": "2026-11-28"
+    },
+    {
+      "name": "自动-playlist",
+      "url": "https://raw.githubusercontent.com/trvny/tvpi/main/streams/playlist.m3u",
       "enabled": true,
       "auto": true,
       "added_at": "2026-11-28",
