@@ -43,9 +43,10 @@ jobs:
             --config sources.json \
             --out output/iptv.m3u \
             --report output/report.md \
-            --workers 25 \
-            --timeout 12 \
-            --max-urls 3 \
+            --workers 40 \
+            --timeout 10 \
+            --source-timeout 45 \
+            --max-urls 8 \
             --write-health
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
 

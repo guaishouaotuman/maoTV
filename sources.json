@@ -43,99 +43,61 @@
       "name": "vbskycn-iptv4",
       "url": "https://live.zbds.top/tv/iptv4.m3u",
       "enabled": true,
-      "note": "带台标+EPG，每6小时更新，首选",
-      "fail_count": 0,
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
+      "note": "带台标+EPG，每6小时更新，首选"
     },
     {
-      "name": "suxuang-myIPTV",
-      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv4.m3u",
+      "name": "suxuang-ipv4",
+      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
       "enabled": true,
-      "note": "268KB，内容最全，含4K分组",
-      "fail_count": 0,
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
+      "note": "1274频道/136个4K标记，内容最全"
     },
     {
-      "name": "Guovin-iptv-api",
+      "name": "Guovin-all",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "enabled": true,
+      "note": "1619频道，自动化生成，覆盖最广"
+    },
+    {
+      "name": "Guovin-ipv4",
       "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
       "enabled": true,
-      "note": "自动化生成，带台标+EPG",
-      "fail_count": 0,
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
+      "note": "473频道，带台标+EPG，稳定性好"
+    },
+    {
+      "name": "Kimentanm-aptv",
+      "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+      "enabled": true,
+      "note": "120频道/60个4K标记，4K资源丰富"
+    },
+    {
+      "name": "YueChan-Live",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "enabled": true,
+      "note": "96频道，带台标"
     },
     {
       "name": "ChinaIPTV",
       "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
       "enabled": true,
-      "note": "每15分钟更新，稳定但频道少",
-      "fail_count": 0,
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
-    },
-    {
-      "name": "YueChan-Live",
-      "url": "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
-      "enabled": false,
-      "note": "带台标，无EPG",
-      "fail_count": 0,
-      "last_check": "2026-11-28",
-      "disabled_until": "2026-12-01"
+      "note": "15分钟更新，国内频道稳定"
     },
     {
       "name": "iptv-org-cn",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "enabled": false,
-      "note": "国际库中国频道，境外源多、国内电视未必能播，默认停用",
-      "fail_count": 0,
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
-    },
-    {
-      "name": "自动-liang272",
-      "url": "https://liang272.github.io/iptv-guardian/live.m3u",
       "enabled": true,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
-      "note": "自动发现并验证通过",
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
+      "note": "国际库中国频道"
     },
     {
-      "name": "自动-trvny-playlist",
+      "name": "hls-zho",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "enabled": true,
+      "note": "230频道中文库，境外源补充"
+    },
+    {
+      "name": "trvny-playlist",
       "url": "https://raw.githubusercontent.com/trvny/tvpi/main/streams/playlist.m3u",
       "enabled": true,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
-      "note": "自动发现并验证通过",
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
-    },
-    {
-      "name": "自动-IPTV-Playlist",
-      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u",
-      "enabled": false,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
-      "note": "自动发现引入的外语/国际源，频道过多拖慢低配电视，手动停用",
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
-    },
-    {
-      "name": "自动-International-Playli",
-      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
-      "enabled": false,
-      "auto": true,
-      "added_at": "2026-11-28",
-      "fail_count": 0,
-      "note": "自动发现引入的外语/国际源，频道过多拖慢低配电视，手动停用",
-      "last_ok": "2026-11-28",
-      "last_check": "2026-11-28"
+      "note": "自动发现的小源"
     }
   ]
 }

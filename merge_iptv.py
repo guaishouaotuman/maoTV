@@ -80,6 +80,10 @@ CITY_KW = [
     "东丰", "昌图", "开原", "铁岭", "朝阳", "凌源", "北票", "兴城", "葫芦岛", "营口",
     "大石桥", "盖州", "瓦房店", "庄河", "海城", "台山", "开平", "鹤山", "恩平",
     "潮州", "青岛", "宜昌", "兰州", "南国都市", "梅河口", "辽源", "松原", "白城",
+    "苏州", "无锡", "常州", "南京", "杭州", "宁波", "温州", "合肥", "芜湖", "福州",
+    "厦门", "泉州", "南昌", "赣州", "长沙", "株洲", "湘潭", "武汉", "襄阳", "郑州",
+    "洛阳", "济南", "烟台", "潍坊", "淄博", "太原", "大同", "西安", "宝鸡", "成都",
+    "绵阳", "重庆", "昆明", "曲靖", "贵阳", "遵义", "南宁", "桂林", "海口", "三亚",
 ]
 
 # ---------------------------------------------------------------------------
@@ -106,7 +110,8 @@ def http_get(url, timeout=15, max_bytes=2 * 1024 * 1024, headers=None):
 
 def probe_stream(url, timeout=12, sample=512, retries=1):
     """
-    测活：尝试建立连接并读取少量数据，返回 (alive: bool, note: str)。
+    测活：尝试建立连接并读取少量数据，返回 (alive: bool, note: str, latency: float秒)。
+    latency 是从发起请求到读到首包数据的耗时，用于同频道多源排序（低时延优先）。
     兼容 m3u8 文本流和二进制 ts/flv 流；能读到任意数据即视为存活。
 
     抗误杀改进（境外测活国内源超时偏高）：
@@ -118,10 +123,12 @@ def probe_stream(url, timeout=12, sample=512, retries=1):
     attempts = retries + 1
     for attempt in range(attempts):
         for use_range in (True, False):
+            t0 = time.time()
             try:
                 headers = {"Range": "bytes=0-%d" % (sample - 1)} if use_range else None
                 status, data = http_get(url, timeout=timeout, max_bytes=sample,
                                         headers=headers)
+                latency = time.time() - t0
                 if status >= 400:
                     last_note = "HTTP %d" % status
                     if status in (429, 500, 502, 503, 504):
@@ -132,8 +139,8 @@ def probe_stream(url, timeout=12, sample=512, retries=1):
                     continue
                 head = data[:128].decode("utf-8", errors="ignore").lstrip("\ufeff \r\n")
                 if head.startswith("#EXTM3U") or "#EXT-X-" in head:
-                    return True, "m3u8"
-                return True, "stream"
+                    return True, "m3u8", latency
+                return True, "stream", latency
             except urllib.error.HTTPError as e:
                 last_note = "HTTP %d" % e.code
                 if e.code in (429, 500, 502, 503, 504):
@@ -143,7 +150,38 @@ def probe_stream(url, timeout=12, sample=512, retries=1):
                 last_note = str(getattr(e, "reason", e))[:40]
             except Exception as e:
                 last_note = type(e).__name__ + ": " + str(e)[:30]
-    return False, last_note
+    return False, last_note, 999.0
+
+
+# 画质评分：从 URL / 备注里识别分辨率与线路特征，分数越高画质越好。
+# 用于同频道多源排序，让 4K/超高清线路排在最前。
+def quality_score(url, note=""):
+    s = ((url or "") + " " + (note or "")).lower()
+    score = 0
+    # 分辨率关键词（权重由高到低）
+    if re.search(r"(4k|8k|uhd|2160p?|超高清)", s):
+        score += 100
+    elif re.search(r"(1080p?|fullhd|fhd|蓝光|高清|hd)", s):
+        score += 60
+    elif re.search(r"(720p?|hd)", s):
+        score += 40
+    elif re.search(r"(480p?|sd|标清)", s):
+        score += 10
+    # 线路特征加分
+    if re.search(r"(4k|8k|uhd|2160)", s):
+        score += 30
+    if re.search(r"(主线路|主源|primary|main)", s):
+        score += 8
+    if re.search(r"(备用|backup|bak|备用线)", s):
+        score -= 3
+    return score
+
+
+# 综合源评分：画质为主（权重高），时延为辅（越越快越靠前）。
+def source_rank(quality, latency):
+    # 时延换算：0s->+30 分，3s->0 分， penalties 逐渐加大
+    lat_bonus = max(0.0, 30.0 - latency * 10.0)
+    return quality * 10 + lat_bonus
 
 
 # ---------------------------------------------------------------------------
@@ -215,22 +253,40 @@ def fetch_source(src, timeout=25):
 # 去重与测活
 # ---------------------------------------------------------------------------
 
+def _strip_quality(s):
+    """去掉画质/状态后缀，让同名频道的不同清晰度线路合并到同一频道。
+    注意保留 CCTV-8K / xxx卫视4K 这类作为频道名一部分的画质标识（紧跟连字符/中文后无空格）。"""
+    # 1) 去掉整个括号内容（含画质词或 Not 24/7）
+    s = re.sub(r"[\[【(（][^\])）]*?(4K|8K|UHD|2160P|1080P|720P|576I|480P|HD|SD|FHD|高清|标清|NOT\s*24/7)[^\])）]*?[\]】)）]",
+               "", s, flags=re.I)
+    # 2) 去掉被空格包围的独立画质词（如 "CCTV1 HD" -> "CCTV1"，"CCTV-1 HD" 的 HD）
+    s = re.sub(r"\s+(4K|8K|UHD|2160P|1080P|720P|576I|480P|HD|SD|FHD|高清|标清)\b", "", s, flags=re.I)
+    # 3) 去掉结尾的 HD/SD（无空格，如 CCTV1HD），但不动 4K/8K（可能是频道名一部分）
+    s = re.sub(r"(HD|SD|FHD|高清|标清)$", "", s, flags=re.I)
+    s = re.sub(r"\[Not\s*24/7\]", "", s, flags=re.I)
+    return s.strip()
+
+
 def normalize_name(s):
-    """频道名归一化：去空白、统一大小写、去常见画质后缀，用于去重键。"""
+    """频道名归一化：去空白、去画质后缀、统一写法，用于去重键。
+    这样 CCTV-1 / CCTV-1 (720p) / CCTV1 HD 会合并为同一频道的多个源。"""
     s = re.sub(r"\s+", "", s or "")
-    s = re.sub(r"[（(](4K|8K|高清|标清|HD|SD)[）)]", "", s, flags=re.I)
+    s = _strip_quality(s)
+    s = re.sub(r"\s+", "", s)
     # 统一 CCTV1 / CCTV-1、CCTV5+ / CCTV-5+ 这类写法
     s = re.sub(r"[-—_·]", "", s)
     return s.upper()
 
 
 def clean_display(name, display):
-    """源里有的 display 是更新时间戳，修正为正常频道名。"""
+    """源里有的 display 是更新时间戳/画质后缀，修正为干净频道名。"""
     d = (display or "").strip()
     if (not d or "更新时间" in d or re.search(r"\d{4}-\d{1,2}-\d{1,2}", d)
             or re.fullmatch(r"[\d\s:/.\-]+", d)):
-        return name or d
-    return d
+        d = name or d
+    # 去掉画质后缀，保留干净频道名（如 "CCTV-1 (720p)" -> "CCTV-1"）
+    cleaned = _strip_quality(d).strip()
+    return cleaned or d
 
 
 def classify_channel(name, display, groups):
@@ -301,6 +357,58 @@ def natural_key(s):
     return tuple(int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s or ""))
 
 
+# 央视频道：CCTV-1 综合必须排第一，其余按频道数字升序；数字频道之后是无数字的专业频道。
+CCTV_NUM_RE = re.compile(r"CCTV\s*[-—]?\s*(\d+)", re.I)
+CCTV_PROI = re.compile(r"中央一台|中央1台|CCTV-1|CCTV1\b", re.I)
+# 无数字的央视频道里，按大众观看热度排序（综合/新闻/体育/电影等热门在前）
+CCTV_NONUM_KW = ["综合", "新闻", "体育", "电影", "电视剧", "综艺", "财经", "纪录",
+                  "科教", "少儿", "军事", "戏曲", "社会与法", "音乐", "国际", "健康",
+                  "世界地理", "兵器科技", "怀旧剧场", "第一剧场", "风云"]
+
+# 卫视人气热度顺序（按国内收视/口碑的大众认知排序），越靠前越热门
+WEISHI_HOT = [
+    "湖南卫视", "浙江卫视", "江苏卫视", "山东卫视", "广东卫视", "东方卫视",
+    "北京卫视", "安徽卫视", "湖北卫视", "河南卫视", "四川卫视", "辽宁卫视",
+    "天津卫视", "重庆卫视", "江西卫视", "河北卫视", "陕西卫视", "云南卫视",
+    "贵州卫视", "广西卫视", "福建卫视", "东南卫视", "黑龙江卫视", "吉林卫视",
+    "深圳卫视", "山西卫视", "内蒙古卫视", "新疆卫视", "西藏卫视", "海南卫视",
+    "宁夏卫视", "青海卫视", "甘肃卫视", "厦门卫视", "海峡卫视", "农林卫视",
+]
+
+# 其他分组里的热门频道关键词（用于组内热度优先）
+HOT_KW = ["新闻", "综合", "体育", "电影", "电视剧", "综艺", "财经"]
+
+
+def channel_sort_key(display, name, category):
+    """按观看习惯返回组内排序键：央视按频道号(CCTV-1第一)、卫视按人气、其余按热度+数字。"""
+    d = display or name or ""
+    n = name or ""
+
+    if category == "央视":
+        m = CCTV_NUM_RE.search(d) or CCTV_NUM_RE.search(n)
+        num = int(m.group(1)) if m else None
+        # 显式"中央一台/中央1台"或数字频道里的 1，强制第一
+        if (num == 1) or re.search(r"中央一台|中央1台", d):
+            return (0, 0, natural_key(d))
+        if m:
+            # 数字频道：按频道号升序（2..N）；后缀(如 4 亚洲/欧洲)用自然序
+            return (1, num, natural_key(d))
+        # 无数字的专业频道：先按热门关键词热度，再自然序
+        hot = next((i for i, k in enumerate(CCTV_NONUM_KW) if k in d), 99)
+        return (2, hot, natural_key(d))
+
+    if category == "卫视":
+        # 精确/包含匹配人气榜
+        for i, w in enumerate(WEISHI_HOT):
+            if w in d or w in n:
+                return (0, i, natural_key(d))
+        return (1, 999, natural_key(d))
+
+    # 其余分组：热门关键词优先，其次自然序（数字频道自动按数字）
+    hot = next((i for i, k in enumerate(HOT_KW) if k in d), 99)
+    return (hot, natural_key(d))
+
+
 # ---------------------------------------------------------------------------
 # 源健康自愈
 # ---------------------------------------------------------------------------
@@ -359,6 +467,7 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
             "logo": ch["logo"],
             "groups": [],
             "urls": [],
+            "url_hints": {},   # url -> 原始画质线索(含4K/HD标记的频道名/组名)
         })
         # 补充元数据（用信息更全的那条）
         if ch.get("logo") and not g["logo"]:
@@ -367,8 +476,13 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
             g["id"] = ch["id"]
         if ch.get("group") and ch["group"] not in g["groups"]:
             g["groups"].append(ch["group"])
+        # 画质线索：原始 name + group 里若含 4K/HD/分辨率，作为该 URL 的质量提示
+        hint = "%s %s %s" % (ch.get("name", ""), ch.get("display", ""), ch.get("group", ""))
         if ch["url"] not in g["urls"]:
             g["urls"].append(ch["url"])
+            g["url_hints"][ch["url"]] = hint
+        elif ch["url"] in g["url_hints"] and "4k" in hint.lower():
+            g["url_hints"][ch["url"]] += " 4K"
     # 限制单频道 URL 数量，避免 m3u 过大拖慢低配电视
     for g in groups.values():
         g["urls"] = g["urls"][:max_urls_per_channel]
@@ -397,22 +511,31 @@ def probe_all(groups, workers, timeout, enabled=True):
 
     def worker(item):
         key, url = item
-        alive, note = probe_stream(url, timeout=timeout)
-        return key, url, alive, note
+        alive, note, latency = probe_stream(url, timeout=timeout)
+        return key, url, alive, note, latency
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         futures = [ex.submit(worker, t) for t in tasks]
         for fut in concurrent.futures.as_completed(futures):
-            key, url, alive, note = fut.result()
+            key, url, alive, note, latency = fut.result()
             done[0] += 1
             if done[0] % 200 == 0:
                 log("测活进度 %d/%d" % (done[0], len(tasks)))
             if alive:
-                results[key].append((url, note))
+                results[key].append((url, note, latency))
 
     for key, g in groups.items():
-        g["alive_urls"] = [u for u, _ in results.get(key, [])]
-        g["notes"] = {u: n for u, n in results.get(key, [])}
+        # 同频道多源按「画质 + 时延」综合评分排序：优质/低时延线路排最前
+        # 画质同时看 URL 和该 URL 的原始频道名线索（含 4K/HD 标记）
+        def rank(item):
+            url, note, lat = item
+            hint = g.get("url_hints", {}).get(url, "")
+            q = max(quality_score(url, note), quality_score(url, hint))
+            return -source_rank(q, lat)
+        ranked = sorted(results.get(key, []), key=rank)
+        g["alive_urls"] = [u for u, _, _ in ranked]
+        g["notes"] = {u: n for u, n, _ in ranked}
+        g["latency"] = {u: round(lat, 3) for u, _, lat in ranked}
 
 
 # ---------------------------------------------------------------------------
@@ -438,7 +561,7 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
     for category in category_order:
         items = sorted((g for g in groups.values()
                         if g.get("category") == category and g.get("alive_urls")),
-                       key=lambda g: (natural_key(g["display"]), natural_key(g["name"])))
+                       key=lambda g: channel_sort_key(g["display"], g["name"], category))
         if not items:
             continue
         lines.append("# ---------- %s ----------" % category)
@@ -515,8 +638,8 @@ def main():
     ap.add_argument("--workers", type=int, default=25)
     ap.add_argument("--timeout", type=int, default=12)
     ap.add_argument("--source-timeout", type=int, default=25)
-    ap.add_argument("--max-urls", type=int, default=3,
-                    help="每个频道最多保留几个源 URL")
+    ap.add_argument("--max-urls", type=int, default=8,
+                    help="每个频道最多保留几个源 URL（多源融合，优质源排前）")
     ap.add_argument("--no-probe", action="store_true", help="跳过测活，仅合并")
     ap.add_argument("--write-health", action="store_true",
                     help="把源健康度写回 sources.json（自动停用失效源/到期重试）")
@@ -563,7 +686,7 @@ def main():
     all_channels = []
     src_stats = []
     epg_votes = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(sources))) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(sources))) as ex:
         futures = [ex.submit(fetch_source, s, args.source_timeout) for s in sources]
         for fut in concurrent.futures.as_completed(futures):
             src, chans, err, epgs = fut.result()
