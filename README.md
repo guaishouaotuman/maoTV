@@ -9,14 +9,15 @@
 |---|---|
 | `merge_iptv.py` | 主脚本（纯标准库，Python 3.8+） |
 | `auto_sync.py` | GitHub 上自动发现新源、验证后写回清单 |
-| `m3u_to_tvbox.py` | 把 `iptv.m3u` 转成 TVBoxOSC 的 `lives` JSON |
-| `build_tvbox_full.py` | 把直播 lives 注入点播配置，生成完整配置 |
+| `m3u_to_tvbox.py` | 把 `iptv.m3u` 转成直播 `lives` JSON（默认 FongMi 格式，`--mode proxy` 出 TVBoxOSC 格式） |
+| `build_tvbox_full.py` | 把直播 lives 注入点播配置，生成合一完整配置 |
 | `sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `.github/workflows/update.yml` | 定时工作流（每小时一次，北京时间每小时第 5 分钟） |
-| `output/iptv.m3u` | 生成的合并源（HTV 订阅这个） |
-| `output/tvbox_live.json` | 纯直播配置（只有 lives，直播专用软件订阅这个） |
-| `output/tvbox_vod.json` | 纯点播配置（只有 sites，点播专用软件订阅这个） |
-| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 全功能入口用，新文件名避开镜像缓存） |
+| `output/iptv.m3u` | 生成的合并源（FongMi / HTV 直播源入口订阅这个） |
+| `output/tvbox_live.json` | **FongMi 影视直播配置（主推）**：lives 为 http 直链引用 |
+| `output/tvbox_live_tvbox.json` | TVBoxOSC 老版本直播配置（proxy 经典格式，备用） |
+| `output/tvbox_vod.json` | 纯点播配置（只有 sites，FongMi / TVBox / 影视仓通用） |
+| `output/tvbox.json` | 直播+点播合一完整配置（TVBoxOSC 全功能入口用，proxy lives） |
 | `output/report.md` | 每次生成的统计报告 |
 
 ## 一、部署信息（已部署）
@@ -26,71 +27,73 @@
 - 已声明 `permissions: contents: write`，提交产物无需额外改仓库设置
 - 如需手动验证：进入仓库 **Actions** 标签 → "更新 IPTV 合并源" → **Run workflow**
 
-## 二、电视上订阅
+## 二、电视上订阅（电视端主推 FongMi 影视）
 
-在 HTV 的「设置 → 自定义直播源」填入（**镜像优先，实测国内直连约 1 秒**）：
+> **选型结论**：电视端推荐用 **FongMi 影视**（FengMI / 蜂蜜影视，开源仓库 `FongMi/TV`）。
+> 它会自动跳过失效线路——正好弥补本仓库直播源存活率约 40% 的短板；且生态持续活跃、
+> 直播点播功能最全、向下兼容 TVBox 点播接口。以下地址以 FongMi 为主配置，TVBoxOSC 老设备见文末备用。
 
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
-```
+FongMi 的**直播和点播是两个独立入口**，分开填（这也是本仓库做配置分离的原因）：
 
-源站地址（境外或代理环境可用，国内常超时，仅作备案）：
+### ① FongMi 直播入口（主推）
 
-```
-https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u
-```
-
-> 提示：raw.githubusercontent.com 在国内经常被污染/超时。jsDelivr 缓存约 1 小时刷新一次，而产物本身每小时才生成一次，延迟基本无感。若 jsDelivr 也偶尔抽风，可再试 GitHub 代理前缀：
-> `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv.m3u`
-
-### TVBox 配置地址（直播 / 点播已分离，推荐）
-
-为避免**直播专用软件**（HTV、看电视等）误读 `sites` 导致直播列表识别异常，
-直播与点播已拆成**两个独立配置**，各填各的入口：
-
-**① 直播专用**（只有 `lives`，无任何点播站点，直播软件不会识别异常）：
+FongMi「设置 → 直播 → 配置地址」填：
 
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live.json
 ```
 
-**② 点播专用**（只有 `sites`，供 TVBox / 影视仓 / OK 影视等点播入口）：
+这个 JSON 的 `lives` 是 FongMi 认识的 **http 直链远程引用**格式（`{"name","url":"<m3u地址>"}`），
+内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路切换」里可切换。
 
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json
-```
+> **为什么不用 proxy 格式**：FongMi 源码 `LiveConfig.initLive()` 把 `lives` 元素解析成 `Live`
+> 对象，只读 `name/url/api/ext`，且 `LiveParser.getText()` 要求 `url` 以 http 开头。
+> 老配置里的 `proxy://do=live&ext=...` 藏在它不读的层级里，所以直播列表为空。
 
-**③ 合一版**（同时含 `sites` + `lives`，仅给需要"一个地址通吃"的 TVBoxOSC 完整配置用）：
-
-```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json
-```
-
-- **直播格式说明**：`lives` 用 TVBox 经典的 `proxy://do=live&type=txt&ext=<m3u地址>` 写法——依据官方源码 `ApiConfig.loadLiveApi`，App 在 lives 元素里搜到 `proxy://` 后交给内置代理拉取 ext 指向的 m3u 并按 `group-title` 分组。**这是所有 TVBox 系版本（官方原版 + 绝大多数魔改版）都兼容的写法**；此前试过的内嵌 `group/channels` 和 `{name,type,url}` 远程引用在很多版本上都会导致直播列表为空。
-- `lives` 内置 3 条线路（jsDelivr 主 / Fastly 备 / raw 源站），在 App 的「线路选择 / 多路切换」里可切换。
-- 三个文件都是英文名，镜像地址无需 URL 编码；`tvbox.json` / `tvbox_full.json` 仍同步更新（后者为旧文件名，等缓存自然刷新后内容一致）。
-- 若 jsDelivr 缓存未及时刷新（约 1 小时），**换文件名是唯一可靠的绕过方式**（`?v=` 参数实测无效）；源站备案把 `cdn.jsdelivr.net/gh/...@main` 换成 `raw.githubusercontent.com/.../main` 即可。
-- pharaoh2012「看电视」等精简版用的是旧的内嵌格式，需用 `m3u_to_tvbox.py --mode embed` 生成的版本。
-- 生成脚本：`m3u_to_tvbox.py`（proxy 经典格式 lives）、`build_tvbox_full.py`（同时产出纯点播 `tvbox_vod.json` 与合一 `tvbox.json`），均在直播工作流自动运行。
-
-### 纯直播 m3u 入口（HTV 自定义直播源）
-
-部分 App 用独立的「直播源地址」入口，直接填 m3u 即可：
+**更简做法**：FongMi 也支持直接在「设置 → 直播 → 直播源地址」填 m3u 直链（无需走配置 JSON）：
 
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv.m3u
 ```
 
-### 只显示自定义源（屏蔽 HTV 自带频道）
+### ② FongMi 点播入口
 
-HTV 的自定义源是**追加**到内置源后面的，只填自定义地址不会屏蔽内置频道。正确做法：
+FongMi「设置 → 点播 → 配置地址」填（只有 `sites`，TVBox / 影视仓 / OK 影视同样通用）：
 
-1. 打开 HTV → **设置 → 直播源 → 默认源服务**
-2. 把默认源服务**清空 / 选择无**（不要选内置源）
-3. 在 **设置 → 自定义直播源** 填入上面的订阅地址
-4. 退出并重新打开 HTV 生效
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_vod.json
+```
 
-如果之前开通过内置增值源，也要在这里关掉；否则列表里仍会混有内置频道。
+### ③ FongMi 的 EPG 与体验建议
+
+- **EPG 节目单**：本仓库的 `iptv.m3u` 头部已写入 `x-tvg-url`（脚本从各直播源自动提取），FongMi 解析 m3u 时会自动带上节目单；也可在 FongMi「设置 → 直播 → EPG 地址」手动指定。
+- **失效源**：FongMi 会自动跳过播放失败的线路，配合本仓库每小时测活，体验比 TVBox 原版更省心。
+- **解码**：FongMi 用 EXO 播放器支持软/硬解，若个别频道音画不同步，到「播放设置」切换解码方式即可。
+
+### 备用：TVBoxOSC / 老版本电视盒子
+
+如果家里还有 TVBoxOSC 等只认 `proxy://` 经典格式的设备：
+
+- **TVBoxOSC 直播配置**（proxy 经典格式）：
+  ```
+  https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_tvbox.json
+  ```
+- **TVBoxOSC 合一版**（`sites` + `lives`，一个地址通吃）：
+  ```
+  https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox.json
+  ```
+- pharaoh2012「看电视」等精简版用旧的内嵌格式，需 `m3u_to_tvbox.py --mode embed` 单独生成。
+
+### 地址通用说明
+
+- 所有文件均为英文名，镜像地址无需 URL 编码；源站备案把 `cdn.jsdelivr.net/gh/...@main` 换成 `raw.githubusercontent.com/.../main` 即可。
+- raw 在国内常被污染/超时，优先用 jsDelivr（缓存约 1 小时刷新，与产物生成周期同步）。jsDelivr 偶尔抽风时试代理前缀 `https://gh-proxy.com/https://raw.githubusercontent.com/...`。
+- 若 jsDelivr 缓存未刷新（约 1 小时），**换文件名是唯一可靠绕过方式**（`?v=` 参数实测无效）。
+- 生成脚本：`m3u_to_tvbox.py`（默认 FongMi 格式、`--mode proxy` 出 TVBoxOSC 格式）、`build_tvbox_full.py`（产出纯点播 `tvbox_vod.json` 与合一 `tvbox.json`），均在直播工作流自动运行。
+
+### 只显示自定义源（屏蔽 App 自带频道）
+
+FongMi / HTV 的自定义源是**追加**到内置源后面的，只填自定义地址不会屏蔽内置频道。需在设置里把「默认源服务 / 内置源」清空或选「无」，再填上面的订阅地址，重启生效。
 
 ## 三、自动同步机制（已开启，无需手动维护）
 
