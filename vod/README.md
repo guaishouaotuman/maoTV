@@ -35,43 +35,35 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vod/output/单仓聚合.j
 https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vod/output/单仓聚合.json
 ```
 
-## 三、自动更新机制
+## 三、自动更新机制（已开启，无需手动维护）
 
-- 工作流：`.github/workflows/update_vod.yml`，每天北京时间 **08:30 / 20:30** 自动跑
-- 每次：拉取所有源（主/备地址回退）→ 剔除 `//` 注释 → `strict=False` 解析非法字符 → 中文域名自动 punycode → 展开多仓 → 站点按 key 去重 → 提交产物
-- **测活以"源可达 + 可解析 + 站点数>0"为准**：点播站点 API 形态各异且依赖 spider jar，无法统一逐个探测；失效源自动回退到上次成功的缓存
+- 工作流：`.github/workflows/update_vod.yml`，**每 4 小时**自动跑一次
+- `auto_sync.py --vod` 会搜索近期活跃的 TVBox 配置仓库和固定索引页，提取 JSON/txt 订阅地址，实际拉取验证（能解析出 `sites` 或 `urls` 且非空）后**自动写回 `vod_sources.json`**
+- `merge_vod.py --write-health` 记录源健康度：**连续 3 次失败自动停用并冷却 3 天**，到期自动重试，不用手动停用/启用
+- 每次聚合：主/备地址回退 → 剔除 `//` 注释 → `strict=False` 解析非法字符 → 中文域名 punycode → 展开多仓 → 站点按 key 去重 → 提交产物
+- **测活以"源可达 + 可解析 + 站点数>0"为准**：站点 API 形态各异且依赖 spider jar，无法统一逐个探测；失效源自动回退到缓存
 - 手动触发：仓库 Actions → "更新点播聚合源" → Run workflow
 
-## 四、加新源 / 停用源
+## 四、手动覆盖（可选，平时不用）
 
-用同步工具（需令牌，同直播工具）：
+`sync_vod.py` / 编辑 `vod_sources.json` 只作为可选覆盖手段：比如想强制加入某个特定源，或立刻停用某源。平时不用管，自动发现会接管。
+
 ```bash
 python sync_vod.py add "新源" "https://example.com/config.json" --note "备注"
-python sync_vod.py add-multi "多仓源" "https://example.com/multi.json"   # 多仓订阅
+python sync_vod.py add-multi "多仓源" "https://example.com/multi.json"
 python sync_vod.py remove "源名字"
 python sync_vod.py list
-python sync_vod.py status
 python sync_vod.py sync
 ```
 `add` 默认会同步到仓库并立即触发一次更新。
-
-也可以直接编辑 `vod_sources.json`，在 `sources` 数组追加：
-```json
-{
-  "id": "唯一英文id",
-  "name": "显示名称",
-  "enabled": true,
-  "urls": ["主地址", "备用地址"]
-}
-```
-`urls` 按顺序尝试，第一个能解析的生效。`enabled: false` 可临时停用。
 
 ## 五、文件说明
 
 | 文件 | 作用 |
 |---|---|
 | `merge_vod.py` | 聚合主脚本（纯标准库） |
-| `vod_sources.json` | **源清单 —— 加源只改这个** |
+| `../auto_sync.py` | 自动发现新点播源并写回清单 |
+| `vod_sources.json` | 源清单（自动维护；手动改动是可选的） |
 | `sync_vod.py` | 加源同步工具 |
 | `../.github/workflows/update_vod.yml` | 定时工作流 |
 | `output/单仓聚合.json` | 合并后的单仓配置（电视订阅这个） |
