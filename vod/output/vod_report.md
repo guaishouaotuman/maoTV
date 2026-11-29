@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-29 15:48:47 CST
+- 生成时间: 2026-11-30 01:05:25 CST
 - 源配置数: 20
 - 成功源: 20
 - 展开后单仓数: 23
-- 原始站点数: 1978，去重合并后: 1111
+- 原始站点数: 1971，去重合并后: 1104
 
 ## 各源拉取情况
 
@@ -22,9 +22,9 @@
 | 自动-000 | 164 | https://raw.githubusercontent.com/maoystv/6/m | OK |
 | 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
-| 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |
+| 自动-aowu | 84 | 缓存 | 缓存 |
 | liu673-高清仓 | 234 | https://cdn.jsdelivr.net/gh/liu673cn/box@main | OK |
-| 鱼仓 | 111 | https://6800.kstore.vip/fish.json | OK |
+| 鱼仓 | 104 | https://6800.kstore.vip/fish.json | OK |
 | wex单仓 | 95 | https://9280.kstore.space/wex.json | OK |
 | 蛋仔派对 | 34 | https://700sjro44343.vicp.fun/eggp/0211/tv.js | OK |
 | 玫瑰园 | 24 | http://47.96.82.41:5188/rose/18/xgg.json | OK |
