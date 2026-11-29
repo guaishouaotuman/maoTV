@@ -587,8 +587,88 @@ def probe_all(groups, workers, timeout, enabled=True):
 # 输出
 # ---------------------------------------------------------------------------
 
+
+# ==== 央视重名合并: 每个台一个频道, 多条线路挂在同一 EXTINF 下 ====
+_CCTV_DISPLAY = {
+    'CCTV-1':'CCTV-1 综合','CCTV-2':'CCTV-2 财经','CCTV-3':'CCTV-3 综艺',
+    'CCTV-4':'CCTV-4 中文国际','CCTV-4-Asia':'CCTV-4 亚洲','CCTV-4-Europe':'CCTV-4 欧洲',
+    'CCTV-4-America':'CCTV-4 美洲','CCTV-4K':'CCTV-4K 超高清',
+    'CCTV-5':'CCTV-5 体育','CCTV-5+':'CCTV-5+ 体育赛事','CCTV-6':'CCTV-6 电影',
+    'CCTV-7':'CCTV-7 国防军事','CCTV-8':'CCTV-8 电视剧','CCTV-8K':'CCTV-8K 超高清',
+    'CCTV-9':'CCTV-9 纪录','CCTV-10':'CCTV-10 科教','CCTV-11':'CCTV-11 戏曲',
+    'CCTV-12':'CCTV-12 社会与法','CCTV-13':'CCTV-13 新闻','CCTV-14':'CCTV-14 少儿',
+    'CCTV-15':'CCTV-15 音乐','CCTV-16':'CCTV-16 奥林匹克','CCTV-17':'CCTV-17 农业农村'
+}
+_CCTV_TVG = {
+    'CCTV-4-Asia':('CCTV-4 Asia','CCTV4Asia.cn@SD'),
+    'CCTV-4-Europe':('CCTV-4 Europe','CCTV4Europe.cn@SD'),
+    'CCTV-4-America':('CCTV-4 America','CCTV4America.cn@SD'),
+    'CCTV-4K':('CCTV-4K','CCTV4K.cn@HD'),
+    'CCTV-5+':('CCTV-5+','CCTV5Plus.cn@SD'),
+    'CCTV-8K':('CCTV-8K','CCTV8K.cn@HD')
+}
+
+def _cctv_key(name, display, tid):
+    s = re.sub(r'\s+', '', (str(display) + str(name)).upper())
+    tid = (tid or '').upper().strip()
+    if tid == '央视台球':
+        tid = 'CCTVBILLIARDS.CN@HD'
+    if 'CCTV-5+' in s or 'CCTV5+' in s or 'CCTV5PLUS' in tid:
+        return 'CCTV-5+'
+    if 'CCTV4K' in s or 'CCTV4K' in tid:
+        return 'CCTV-4K'
+    if 'CCTV8K' in s or 'CCTV8K' in tid:
+        return 'CCTV-8K'
+    if 'AMERICA' in s or 'CCTV4AMERICA' in tid:
+        return 'CCTV-4-America'
+    if 'ASIA' in s or '亚洲' in s or 'CCTV4ASIA' in tid:
+        return 'CCTV-4-Asia'
+    if 'EUROPE' in s or '欧洲' in s or 'CCTV4EUROPE' in tid:
+        return 'CCTV-4-Europe'
+    m = re.search(r'CCTV-?(\d+)', s)
+    if m:
+        return 'CCTV-' + m.group(1)
+    if tid:
+        return 'ID:' + tid
+    return 'NAME:' + str(display)
+
+def merge_cctv_duplicates(groups):
+    """把央视组里同台的多个频道(数字台+中文别名)合并为一台, 线路去重保序。"""
+    cctv = [g for g in groups.values() if g.get('category') == '央视']
+    if not cctv:
+        return groups, 0
+    merged, order = {}, []
+    for g in cctv:
+        k = _cctv_key(g.get('name', ''), g.get('display', ''), g.get('id', ''))
+        if k not in merged:
+            tn, ti = _CCTV_TVG.get(k, (k, k))
+            merged[k] = {'name': tn, 'display': None, 'id': ti, 'logo': g.get('logo', ''),
+                         'groups': list(g.get('groups') or []), 'urls': [],
+                         'alive_urls': [], 'category': '央视', 'names': []}
+            order.append(k)
+        mg = merged[k]
+        for u in (g.get('alive_urls') or []):
+            if u not in mg['alive_urls']:
+                mg['alive_urls'].append(u)
+        for u in (g.get('urls') or []):
+            if u not in mg['urls']:
+                mg['urls'].append(u)
+        if g.get('logo') and not mg['logo']:
+            mg['logo'] = g['logo']
+        mg['names'].append((g.get('display', ''), g.get('name', ''), g.get('id', '')))
+    for k in order:
+        mg = merged[k]
+        mg['display'] = _CCTV_DISPLAY.get(k) or next(
+            (d for d, n, ti in mg['names'] if re.search(r'[\u4e00-\u9fff]', d)),
+            mg['names'][0][0] if mg['names'] else k)
+    out = {k: v for k, v in groups.items() if v.get('category') != '央视'}
+    for k in order:
+        out['CCTV_MERGE_' + k] = merged[k]
+    return out, len(order)
+
 def write_m3u(groups, out_path, epg_url="", category_order=None):
-    """输出合并 m3u：按固定分组顺序排列，组内按频道号自然排序。"""
+    """输出合并 m3u：央视同台合并为单频道多线路，其余分组按频道号自然排序。"""
+    groups, _n_cctv = merge_cctv_duplicates(groups)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     category_order = list(category_order or CATEGORY_ORDER)
     header = "#EXTM3U"
@@ -617,10 +697,18 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
             # 不输出 tvg-logo：台标 URL 来源杂且大量失效，导致频道列表长短不一。
             # 统一取消台标，列表绝对整齐，不依赖第三方图床。
             attrs.append('group-title="%s"' % category.replace('"', ''))
-            for url in g["alive_urls"]:
-                lines.append("#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"]))
-                lines.append(url)
-                kept += 1
+            extinf = "#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"])
+            if category == "央视" and len(g["alive_urls"]) > 1:
+                # 央视: 一个频道(EXTINF)挂多条备用线路, App 端显示为一台多源
+                lines.append(extinf)
+                for url in g["alive_urls"]:
+                    lines.append(url)
+                    kept += 1
+            else:
+                for url in g["alive_urls"]:
+                    lines.append(extinf)
+                    lines.append(url)
+                    kept += 1
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return kept
