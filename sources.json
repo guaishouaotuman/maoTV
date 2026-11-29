@@ -45,8 +45,8 @@
       "enabled": true,
       "note": "带台标+EPG，每6小时更新，首选",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "suxuang-ipv4",
@@ -54,8 +54,8 @@
       "enabled": true,
       "note": "1274频道/136个4K标记，内容最全",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "Guovin-all",
@@ -63,8 +63,8 @@
       "enabled": true,
       "note": "1619频道，自动化生成，覆盖最广",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "Guovin-ipv4",
@@ -72,8 +72,8 @@
       "enabled": true,
       "note": "473频道，带台标+EPG，稳定性好",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "Kimentanm-aptv",
@@ -81,8 +81,8 @@
       "enabled": true,
       "note": "120频道/60个4K标记，4K资源丰富",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "YueChan-Live",
@@ -99,8 +99,8 @@
       "enabled": true,
       "note": "15分钟更新，国内频道稳定",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "iptv-org-cn",
@@ -108,8 +108,8 @@
       "enabled": true,
       "note": "国际库中国频道",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "hls-zho",
@@ -117,8 +117,8 @@
       "enabled": true,
       "note": "230频道中文库，境外源补充",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "trvny-playlist",
@@ -126,8 +126,8 @@
       "enabled": true,
       "note": "自动发现的小源",
       "fail_count": 0,
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "name": "自动-liang272-f2b2",
@@ -137,8 +137,8 @@
       "added_at": "2026-11-29",
       "fail_count": 0,
       "note": "自动发现并验证通过",
-      "last_ok": "2026-11-29",
-      "last_check": "2026-11-29"
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     }
   ],
   "keep_alive_keywords": [
