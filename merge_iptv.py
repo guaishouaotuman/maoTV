@@ -177,14 +177,27 @@ def quality_score(url, note=""):
         score += 8
     if re.search(r"(备用|backup|bak|备用线)", s):
         score -= 3
+    # 大厂/稳定 CDN 域名: 首屏感知最好, 加权前置(芒果/百视通/央视/腾讯/爱奇艺/优酷/华数等)
+    BIG = ("kwimgs", "mgtv.com", "mgtv", "bestv", "qpic", "iqiyipic", "ykimg",
+           "cctvplus", "cctv.com", "youku", "sohu", "ifeng", "qq.com", "gtimg",
+           "byteimg", "ixigua", "hdslb", "sinaimg", "163.com", "douyin",
+           "ali-m-l.cztv", "cztvcloud")
+    if any(b in s for b in BIG):
+        score += 70
+    # 慢源/不稳定源降权
+    if re.search(r"(slowlive|freetv\.fun|vzan\.com)", s):
+        score -= 25
+    if "auth=testpub" in s:
+        score -= 12
     return score
 
 
 # 综合源评分：画质为主（权重高），时延为辅（越越快越靠前）。
 def source_rank(quality, latency):
-    # 时延换算：0s->+30 分，3s->0 分， penalties 逐渐加大
+    # 综合感知: 画质为主(权重4) + 首包时延(0s->30, 3s->0, 权重5)为辅。
+    # 低时延大厂 CDN 源能与高清源同台竞争前置, 提升首屏秒显感知。
     lat_bonus = max(0.0, 30.0 - latency * 10.0)
-    return quality * 10 + lat_bonus
+    return quality * 4 + lat_bonus * 5
 
 
 # ---------------------------------------------------------------------------
@@ -667,7 +680,7 @@ def merge_cctv_duplicates(groups):
     return out, len(order)
 
 def write_m3u(groups, out_path, epg_url="", category_order=None):
-    """输出合并 m3u：央视同台合并为单频道多线路，其余分组按频道号自然排序。"""
+    """输出合并 m3u：全部分组一台一频道多线路，线路按画质+时延排序，频道按观看习惯排序。"""
     groups, _n_cctv = merge_cctv_duplicates(groups)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     category_order = list(category_order or CATEGORY_ORDER)
@@ -698,17 +711,12 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
             # 统一取消台标，列表绝对整齐，不依赖第三方图床。
             attrs.append('group-title="%s"' % category.replace('"', ''))
             extinf = "#EXTINF:-1 %s,%s" % (" ".join(attrs), g["display"])
-            if category == "央视" and len(g["alive_urls"]) > 1:
-                # 央视: 一个频道(EXTINF)挂多条备用线路, App 端显示为一台多源
-                lines.append(extinf)
-                for url in g["alive_urls"]:
-                    lines.append(url)
-                    kept += 1
-            else:
-                for url in g["alive_urls"]:
-                    lines.append(extinf)
-                    lines.append(url)
-                    kept += 1
+            # 全部分组: 一个频道(EXTINF)挂多条线路, App 端显示为一台多源。
+            # 线路顺序由 probe_all 按「画质 + 首包时延」综合评分排好, 优质低时延在前。
+            lines.append(extinf)
+            for url in g["alive_urls"]:
+                lines.append(url)
+                kept += 1
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return kept
