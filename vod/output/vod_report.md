@@ -1,10 +1,10 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-29 06:32:55 CST
+- 生成时间: 2026-11-29 15:48:47 CST
 - 源配置数: 20
 - 成功源: 20
 - 展开后单仓数: 23
-- 原始站点数: 1974，去重合并后: 1102
+- 原始站点数: 1978，去重合并后: 1111
 
 ## 各源拉取情况
 
@@ -19,7 +19,7 @@
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
 | 自动-XYQTVBox | 48 | https://raw.githubusercontent.com/xyq254245/x | OK |
 | 自动-0 | 48 | https://dxawi.github.io/0/0.json | OK |
-| 自动-000 | 162 | https://raw.githubusercontent.com/maoystv/6/m | OK |
+| 自动-000 | 164 | https://raw.githubusercontent.com/maoystv/6/m | OK |
 | 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
 | 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |

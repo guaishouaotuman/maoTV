@@ -143,6 +143,15 @@
       "changeable": 1
     },
     {
+      "key": "小鹿",
+      "name": "💝分享巨鹿",
+      "type": 3,
+      "api": "./PY/分享者小鹿.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
       "key": "影探",
       "name": "💝分享探戈",
       "type": 3,
@@ -186,15 +195,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
-    },
-    {
-      "key": "cy_xsx",
-      "name": "💝分享视讯",
-      "type": 3,
-      "api": "./PY/分享者新视讯.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
     },
     {
       "key": "qkyy",
@@ -484,6 +484,21 @@
         "key": "ygcnbcvybqqckwqy",
         "iv": "1583560747143708"
       }
+    },
+    {
+      "key": "xg_py",
+      "name": "💝分享西瓜",
+      "type": 3,
+      "api": "./PY/南瓜影视.py"
+    },
+    {
+      "key": "cy_xsx",
+      "name": "💝分享视讯",
+      "type": 3,
+      "api": "./PY/分享者新视讯.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "美剧侠.py",
