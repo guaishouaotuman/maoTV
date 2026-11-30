@@ -2,8 +2,6 @@
 # 游戏轮播频道源（本机实测可播，2026-11-30）
 #EXTINF:-1,Estrella Games
 https://estrella-games-oando.amagi.tv/playlist.m3u8
-#EXTINF:-1,Pluto TV Game Shows
-https://jmp2.uk/plu-6036e7c385749f00075dbd3b.m3u8
 #EXTINF:-1,eSports Max TV
 https://cdnlive.klicgo.net/esportsmax/live/playlist_dvr.m3u8
 #EXTINF:-1,Gametoon
@@ -18,3 +16,19 @@ https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
 http://8.138.7.223/tv/gzjs.m3u8
 #EXTINF:-1,天元围棋
 http://204.12.221.218:8181/3m1080p/gztywq.m3u8
+#EXTINF:-1,Pluto TV Game Shows
+https://jmp2.uk/plu-6036e7c385749f00075dbd3b.m3u8
+#EXTINF:-1,Game Show Central
+https://jmp2.uk/plu-5e54187aae660e00093561d6.m3u8
+#EXTINF:-1,FIFA+
+https://jmp2.uk/plu-63d91d2560bc8f0008a225e4.m3u8
+#EXTINF:-1,Alaska y Mario
+https://jmp2.uk/plu-69c51060ed1b1f1acb5092dc.m3u8
+#EXTINF:-1,LOL Just For Laughs
+https://jmp2.uk/plu-65d7211d0d45610008ffcf92.m3u8
+#EXTINF:-1,LOL Network
+https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?ads.xumo_channelId=99951492&ads._fw_ifa_type=&ads._fw_did=69dccc23-8124-4929-b479-c554f988a9ac&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=FuseLOLNetwork&ads.csid=xumo_web_FuseLOLNetwork_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=4337&ads.xumo_contentName=FuseLOLNetwork&ads.xumo_providerId=4337&ads.xumo_providerName=FuseLOLNetwork&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99951492&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=
+#EXTINF:-1,Xumo Free Game Show TV
+https://live-content.xumo.com/3751/content/XM0C7WRYN7FXN6/26942010/master.m3u8
+#EXTINF:-1,The Celebrity Name Game Channel
+https://dbrb49pjoymg4.cloudfront.net/10001/99951224/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951224&ads.xumo_streamId=99951224&ads.channelId=99951224&ads.channelName=LionsgateCelebrityNameGame&ads.caid=LionsgateCelebrityNameGame&ads.csid=xumo_web_LionsgateCelebrityNameGame_ssai&ads.genre=GameShow,Game,Quiz,QG,QP,Entertainment&ads._fw_content_genre=GameShow,Game,Quiz,QG,QP,Entertainment&ads._fw_coppa=0&ads.xumo_contentId=3901&ads.xumo_contentName=LionsgateCelebrityNameGame&ads.xumo_providerId=3901&ads.xumo_providerName=LionsgateCelebrityNameGame&ads.asnw=&ads.xumo_channelName=LionsgateCelebrityNameGame&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=01b0c74a-191c-4e52-9bfb-c2536722a765&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
