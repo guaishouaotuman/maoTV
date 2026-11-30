@@ -1,0 +1,30 @@
+{
+  "sites": [
+    {
+      "key": "drpy_js_jinpai_test",
+      "name": "影视 | 金牌[js]测试",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/jinpai.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 30
+    },
+    {
+      "key": "drpy_js_wangfeimao_test",
+      "name": "影视 | 网飞猫[js]测试",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/wangfeimao.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 30
+    }
+  ],
+  "lives": [],
+  "parses": []
+}
