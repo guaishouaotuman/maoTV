@@ -470,3 +470,55 @@ maoTV 新增「任务完成输出文件清单」OUTPUT_CHECKLIST.md，供云端/
 - Source: user_feedback
 - Related Files: /workspace/ADDRESS_OUTPUT.md, /workspace/PROJECT_HANDOFF.md
 - Tags: maoTV, 新版地址输出, 交付动作, 订阅地址, ADDRESS_OUTPUT
+
+## [LRN-20251130-010] insight
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+运营商 IPTV 源要按「协议能否被解析器接收」和「地址在哪能开」两层筛选；RTSP 源对 m3u 聚合器是零贡献，湖北的正确解法是找公网直连的 HLS 平台。
+
+### Details
+用户指令："把湖北联通 RTSP 源换成能直接播的"。
+根因：`merge_iptv.py` 的 `parse_m3u()` 只接受 `http://` / `https://`，`rtsp://` 与 `rtp://` 线路被静默丢弃。所谓「湖北联通源」117 频道里 108 条是 RTSP，9 条 HTTP 又全部失效，对产物实际零贡献——之前它还占着一个源位却从未生效。
+最终解法（湖北广电 IPTV 公网直连 HLS）：
+- 地址形态 `http://120.40.39.246:352/newlive/live/hls/<频道号>/live.m3u8`，本机实测 37/37 全部可播，首包 100–450ms。
+- 频道号→名称映射用两处独立来源交叉验证：`best-fan/iptv-sources` 的 `cn_all.m3u8`（CCTV6=7、CCTV10=11、CCTV11=12、CCTV14=15、广东卫视=34、黑龙江卫视=38）与公开的「湖北IPTV(长江云TV)武汉移动版频道一览」编号体系完全吻合；不同频道号的 TS 分片哈希互不相同，可排除「同一路不同号」。
+- 同类省台可复用该思路：先找省广电 IPTV 平台的 hls 路径模式，再用各地台自建 CDN（`liveplay.ycrmt.cn`、`stream.jmtv.com.cn`、`p8.vzan.com`、`ls.qingting.fm`）补齐地市台。
+- 失效路径记录：`auth_key` 首段是过期时间戳（如 1640966399 = 2021-12-31），过期即 403，且 md5 含服务端密钥无法本地重算；`*.live.cjyun.org` 泛解析子域名已整体失效；`39.135.x.x` 是移动省网内网 IP，公网超时。
+
+### Suggested Action
+以后接运营商源先问两件事：①协议是不是 http/https（否则解析器直接丢）②地址是不是公网可直连（内网 IP 只能本省宽带用）。优先找「省台 IPTV 平台的 hls 路径 + 地市台自建 CDN」，而不是找运营商的组播/单播播放列表。对公网可播性有疑问时，一律用本机 `Invoke-WebRequest` 或 urllib 逐条探测首包，不要只看「能不能拉下 m3u 文件」。
+
+### Metadata
+- Source: user_feedback + 本机实测
+- Related Files: repo sources/hubei_guangdian.m3u, repo sources.json, repo merge_iptv.py
+- Tags: maoTV, 湖北联通, IPTV, RTSP零贡献, HLS直连, 频道号映射, 本地网络实测
+
+## [LRN-20251130-011] best_practice
+
+**Logged**: 2026-11-30
+**Priority**: medium
+**Status**: resolved
+**Area**: config
+
+### Summary
+直播源文件应放仓库 `sources/` 目录由 jsDelivr 镜像分发，并给 `fetch_source()` 配多地址回退，避免 CDN 抖动导致整源消失。
+
+### Details
+问题：新建的源文件若只放在本地，订阅端拉不到；只配一个 CDN 地址时，一次 SSL 握手超时就会让该源整轮消失（实测 `game-roundup` 在一次生成中拉取失败，游戏组从 9 个掉到 2 个）。
+落地：
+1. 新增 `sources/` 目录存放自建源清单（`hubei_guangdian.m3u`、`game_roundup.m3u`），由 `raw.githubusercontent.com` 与 `cdn.jsdelivr.net` 双地址分发。
+2. `fetch_source()` 改为支持 `urls` 数组：主地址 `url` 失败或返回空内容时依次尝试备用地址，全部失败才判定该源失败；`sources.json` 里两个新源各配 2 个地址。
+3. 注意：`raw.githubusercontent.com` 在部分网络下会 502（沙箱代理问题），jsDelivr 更稳，故以 jsDelivr 为主地址、raw 为备用。
+
+### Suggested Action
+任何自建源清单都提交进 `sources/` 目录并在 `sources.json` 配至少两个地址；生成后核对「该源拉取到的频道数」是否与预期一致，若为 0 先查地址可达性再查分类规则。
+
+### Metadata
+- Source: handoff_verification
+- Related Files: repo sources/, repo sources.json, repo merge_iptv.py
+- Tags: maoTV, 源托管, jsDelivr, 多地址回退, CDN抖动

@@ -242,16 +242,6 @@
       "last_check": "2026-11-30"
     },
     {
-      "name": "hubei-unicom-xianyu",
-      "url": "https://api.github.com/repos/xiaoganjiulin90/IPTV-/contents/%E6%B9%96%E5%8C%97%E8%81%94%E9%80%9A%E9%97%B2%E9%B1%BC.m3u",
-      "enabled": true,
-      "added_at": "2026-11-30",
-      "fail_count": 0,
-      "note": "湖北联通单播RTSP源(117频道，含孝感/武汉等湖北地市台+央视卫视)，鉴权令牌带时间戳202512有效；沙箱公网RTSP受限，实测主要在湖北联通宽带内可用，走保底机制保留",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
-    },
-    {
       "name": "zhaozhaozha-vbsky-huya",
       "url": "https://cdn.jsdelivr.net/gh/zhaozhaozha/iptv-sources@main/vbsky-huya.m3u",
       "enabled": true,
@@ -280,6 +270,34 @@
       "note": "zbds.top 同源镜像，「电影频道」分组67台全部可播(67/67=100%)，作为现有 vbskycn-iptv4 的备份",
       "last_ok": "2026-11-30",
       "last_check": "2026-11-30"
+    },
+    {
+      "name": "hubei-guangdian",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/hubei_guangdian.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "湖北广电IPTV公网直连源41台(湖北卫视/经视/垄上/影视/教育+武汉4台+宜昌2台+荆门+十堰2台+江夏)，HTTP/HLS电视端直连，本机实测37/37湖北广电台全部可播，首包100-450ms；替代原RTSP源(raw路径在部分网络不可达，改用jsDelivr镜像)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30",
+      "urls": [
+        "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/hubei_guangdian.m3u",
+        "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/hubei_guangdian.m3u"
+      ]
+    },
+    {
+      "name": "game-roundup",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/game_roundup.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "游戏轮播源9台(Estrella Games/Pluto TV Game Shows/eSports Max TV/Gametoon/ESPNEWS/Esport3/World of Freesports/广州竞赛/天元围棋)，本机实测9/9全部可播",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30",
+      "urls": [
+        "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/game_roundup.m3u",
+        "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/game_roundup.m3u"
+      ]
     }
   ],
   "keep_alive_keywords": [

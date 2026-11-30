@@ -259,7 +259,17 @@ def log(msg):
 
 
 def http_get(url, timeout=15, max_bytes=2 * 1024 * 1024, headers=None):
-    """GET 取回内容（最多 max_bytes 字节），返回 (状态码, bytes)。"""
+    """GET 取回内容（最多 max_bytes 字节），返回 (状态码, bytes)。
+
+    支持本地文件：url 以 file:// 开头或为绝对路径时直接读盘，
+    便于本地端用已下载的源文件快速重生成，不必每次走网络。
+    """
+    if url.startswith("file://"):
+        url = url[7:]
+    # 绝对路径（POSIX 或 Windows 盘符）且文件存在时直接读盘
+    if (url.startswith("/") or re.match(r"^[A-Za-z]:[\\/]", url)) and os.path.exists(url):
+        with open(url, "rb") as f:
+            return 200, f.read(max_bytes)
     req_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IPTV-Aggregator/1.0",
         "Accept": "*/*",
@@ -442,19 +452,35 @@ def extract_epg_urls(text):
 
 
 def fetch_source(src, timeout=25):
-    """拉取单个源，返回 (src配置, channels, err, epg_urls)。"""
+    """拉取单个源，返回 (src配置, channels, err, epg_urls)。
+
+    支持多地址回退：src["url"] 为主地址，src["urls"] 为备用地址列表。
+    任一地址拉取成功即返回，避免 CDN/网络抖动导致整源丢失。
+    """
     name = src.get("name", src["url"])
-    url = src["url"]
-    try:
-        status, data = http_get(url, timeout=timeout, max_bytes=8 * 1024 * 1024)
-        text = data.decode("utf-8", errors="replace")
-        # 兼容 UTF-8 BOM
-        text = text.lstrip("\ufeff")
-        chans = parse_m3u(text, source_name=name)
-        epgs = extract_epg_urls(text)
-        return src, chans, None, epgs
-    except Exception as e:
-        return src, [], "%s: %s" % (type(e).__name__, str(e)[:80]), []
+    urls = []
+    if src.get("url"):
+        urls.append(src["url"])
+    for extra in src.get("urls") or []:
+        if extra not in urls:
+            urls.append(extra)
+    last_err = None
+    for url in urls:
+        try:
+            status, data = http_get(url, timeout=timeout, max_bytes=8 * 1024 * 1024)
+            text = data.decode("utf-8", errors="replace")
+            # 兼容 UTF-8 BOM
+            text = text.lstrip("\ufeff")
+            chans = parse_m3u(text, source_name=name)
+            epgs = extract_epg_urls(text)
+            if not chans and urls.index(url) < len(urls) - 1:
+                last_err = "空内容"
+                continue
+            return src, chans, None, epgs
+        except Exception as e:
+            last_err = "%s: %s" % (type(e).__name__, str(e)[:80])
+            continue
+    return src, [], last_err or "未知错误", []
 
 
 # ---------------------------------------------------------------------------
@@ -588,7 +614,15 @@ def classify_channel(name, display, groups):
     # 这样十堰/湖北本地台归地方组并排在前面，而不是被"新闻"关键词抢走
     HUBEI_LOCAL = ["十堰", "茅箭", "张湾", "郧阳", "郧县", "丹江口", "武汉", "襄阳",
                    "宜昌", "荆州", "黄冈", "孝感", "荆门", "黄石", "咸宁", "随州",
-                   "恩施", "鄂州", "神农架"]
+                   "恩施", "鄂州", "神农架", "江夏", "江岸", "汉口", "武昌", "汉阳",
+                   "仙桃", "潜江", "天门", "应城", "孝昌", "大悟", "云梦", "沙洋",
+                   "钟祥", "京山", "监利", "洪湖", "石首", "公安", "江陵", "松滋",
+                   "枝江", "宜都", "当阳", "夷陵", "长阳", "五峰", "兴山", "秭归",
+                   "建始", "恩施土家族", "利川", "郧西", "竹山", "竹溪", "房县",
+                   "丹江口", "老河口", "宜城", "南漳", "谷城", "保康", "枣阳",
+                   "广水", "曾都", "团风", "红安", "麻城", "罗田", "英山", "浠水",
+                   "蕲春", "武穴", "黄梅", "通城", "崇阳", "通山", "赤壁", "嘉鱼",
+                   "大悟", "云梦", "应城", "汉川"]
     if any(k in base for k in HUBEI_LOCAL) and "卫视" not in base:
         return "地方"
 
