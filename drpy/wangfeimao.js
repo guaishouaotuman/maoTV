@@ -25,14 +25,34 @@ var WFM_USERID = "33066021";
 var WFM_CFG = null;
 
 // ============ 注入全局方法（供 js: 代码块调用） ============
-globalThis.wfmDecrypt = function (str, key, iv, isHex) {
+// AES-CBC 解密。mode: "base64" | "hex" | "auto"
+// auto 会先按 base64 解，失败再按 hex 解，兼容不同引擎的响应编码。
+globalThis.wfmDecrypt = function (str, key, iv, mode) {
     var k = CryptoJS.enc.Utf8.parse(key);
     var v = CryptoJS.enc.Utf8.parse(iv);
     var opt = { mode: CryptoJS.mode.CBC, iv: v, padding: CryptoJS.pad.Pkcs7 };
-    var d = isHex
-        ? CryptoJS.AES.decrypt({ ciphertext: CryptoJS.enc.Hex.parse(str) }, k, opt)
-        : CryptoJS.AES.decrypt(str, k, opt);
-    return d.toString(CryptoJS.enc.Utf8);
+    var clean = String(str || "").trim();
+    function tryDecrypt(fn) {
+        try {
+            var d = fn();
+            var t = d.toString(CryptoJS.enc.Utf8);
+            // 只接受可读文本：无替换字符且不含控制字符
+            if (t && t.indexOf("\ufffd") < 0 && !/[\x00-\x08\x0e-\x1f]/.test(t)) return t;
+        } catch (e) { }
+        return null;
+    }
+    var t;
+    if (mode === "base64" || mode === "auto") {
+        t = tryDecrypt(function () { return CryptoJS.AES.decrypt(clean, k, opt); });
+        if (t) return t;
+    }
+    if (mode === "hex" || mode === "auto") {
+        t = tryDecrypt(function () {
+            return CryptoJS.AES.decrypt({ ciphertext: CryptoJS.enc.Hex.parse(clean) }, k, opt);
+        });
+        if (t) return t;
+    }
+    throw new Error("网飞猫：响应解密失败");
 };
 
 globalThis.wfmSign = function (s) {
@@ -72,6 +92,8 @@ globalThis.wfmApi = function (url1, cfg) {
     var headers = {
         "x-token": WFM_TOKEN,
         "user-agent": WFM_UA,
+        "User-Agent": WFM_UA,
+        "Referer": "",
         "appid": WFM_APPID,
         "os": "android",
         "appversion": "3.3.7",
@@ -83,9 +105,10 @@ globalThis.wfmApi = function (url1, cfg) {
         "ts": ts,
         "sign": sign
     };
-    var hex = request(url, { headers: headers, timeout: 8000 });
-    if (!hex) throw new Error("网飞猫：接口返回为空");
-    var txt = wfmDecrypt(String(hex).trim(), WFM_BODY_KEY, WFM_BODY_IV, true);
+    // 用引擎原生 toBase64 拿响应，避免二进制被当文本解码导致密文损坏
+    var body = request(url, { headers: headers, timeout: 8000, toBase64: true });
+    if (!body) throw new Error("网飞猫：接口返回为空");
+    var txt = wfmDecrypt(body, WFM_BODY_KEY, WFM_BODY_IV, "auto");
     return JSON.parse(txt);
 };
 
@@ -97,7 +120,7 @@ globalThis.wfmInit = function () {
     (obj.Answer || []).forEach(function (it) {
         if (!it.data) return;
         try {
-            rows.push(wfmDecrypt(it.data.replace(/"/g, ""), WFM_TXT_KEY, WFM_TXT_IV, false));
+            rows.push(wfmDecrypt(it.data.replace(/"/g, ""), WFM_TXT_KEY, WFM_TXT_IV, "base64"));
         } catch (e) { }
     });
     rows.sort(function (a, b) { return parseInt(a.split(",")[0]) - parseInt(b.split(",")[0]); });
