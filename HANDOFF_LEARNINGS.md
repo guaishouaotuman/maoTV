@@ -404,3 +404,25 @@ maoTV 双端共同执行机制：以 GitHub 仓库 `TASK_BOARD.md` 任务看板�
 - Source: user_feedback
 - Related Files: /workspace/PROJECT_HANDOFF.md, repo TASK_BOARD.md
 - Tags: maoTV, 共同执行机制, 任务看板, 租约认领, runner指派
+
+## [LRN-20251130-005] convention
+
+**Logged**: 2026-11-30T09:14:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+maoTV 不启用定时触发；用户按需调用——平时本地端调测，需要或本地关机时喊云端接手；调用提示词固化到仓库 PROMPTS.md。
+
+### Details
+用户："不需要定时，只用在我需要或者本地电脑关机的情况下，我会使用云端继续任务，本地任务可以方便进行调测，后续我如果要调用你们处理这个任务，应该怎么跟你们说？给我整理一下提示词"。
+落地：①PROJECT_HANDOFF.md 第 11.5 节改为"云端不设定时、按需接手"，新增 11.6 节指向提示词；②新建仓库根目录 PROMPTS.md，含万能开头/首次接手/派活指定runner/本地调测/云端接手/查状态/常见任务/硬性提醒共 8 类模板；③README 顶部加入口。
+
+### Suggested Action
+任何端收到"接手 maoTV…"指令：先读 PROJECT_HANDOFF.md + TASK_BOARD.md + 最新 commit；按第 11.2 认领协议抢锁；按 PROMPTS.md 对应模板执行；完成回写并推仓库。严禁自作主张设定时任务。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/PROMPTS.md, /workspace/PROJECT_HANDOFF.md
+- Tags: maoTV, 按需调用, 提示词, 不设定时, PROMPTS.md
