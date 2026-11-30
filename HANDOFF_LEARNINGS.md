@@ -646,3 +646,13 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端实测优化
 - Related Files: repo rebuild_live_v5.py, output/iptv2_v5.m3u, output/vod_fongmi_v10.json
 - Tags: maoTV, 抓帧实证, 东森假源, KPL, ffprobe, 实测排序, 豆瓣第一, 静态快照
+
+## [LRN-20251201-001] best_practice
+
+### Suggested Action
+直播"宁缺毋滥"精品化标准姿势：①按分组关键词精确分类（BRAND品牌/MUSIC歌舞/LOCAL地方/MULTI多线路/SINGLE单线路长尾/MARKETING营销号）；②删除地方综合台+单线路长尾主题搬运号+营销号，保留多线路品牌台；③组内前置规则要匹配用户点名的频道（如"金鹰/卡酷等电视台卡通前置"→在少儿组 sortkey 里 CARTOON_TV 列表置顶）；④增补源必须抓帧验真——风云音乐抓帧1080P真音乐节目可用，而1905抓帧是"服务器超负载"占位图则弃用；⑤国外台清除要在港澳台组内按名称关键词（Colors/MBC/Zee/阿里郎等）过滤，不能只靠组名。点播全量实测后，只动"标注ms与云端实测一致偏慢"的头部源降权，境外不可达的399源不删（既定原则），豆瓣第一/金牌第二定律绝不因排序调整破坏。
+
+### Metadata
+- Source: 云端实测精品化（用户4点要求）
+- Related Files: repo rebuild_live_v6.py, output/iptv2_v6.m3u, output/vod_fongmi_v11.json
+- Tags: maoTV, 宁缺毋滥, 港澳台清国外台, 卡通前置, 抓帧验真, 1905占位图, 慢源降权, 豆瓣第一定律

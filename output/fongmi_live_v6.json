@@ -1,0 +1,1 @@
+{"lives": [{"name": "主线路-jsDelivr", "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v6.m3u"}, {"name": "备用-Fastly", "url": "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v6.m3u"}, {"name": "源站-Raw", "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv2_v6.m3u"}]}

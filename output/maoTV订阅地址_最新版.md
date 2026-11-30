@@ -1,8 +1,8 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v10（点播）· v5（直播）· 2026-11-30 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v11（点播）· v6（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
-> 当前 commit：`c5d7d80d75c7a27c3255fb093ed2c1a5d267a242`（2026-11-30 23:35 云端快照对齐线上实际）
+> 当前 commit：`0884eeb6b78cc49fb282a9d85909758737c262f4`（v10/v5 基线；本轮 v11/v6 推送后更新）
 
 **本次：直播全量重构 + 实测校验**：
 - **规则层全量重构**：新增 `repo_channel_rules.py` 规则库（400+ 条英文/拼音→中文映射、90 条影视品牌归并规则、通用归并键），接入 `merge_iptv.py` 主流程；全部分组统一处理——台名全部汉字化、同台只留一条目、影视类归位、地方台只留省内与热门地区、新闻只留热门权威。
@@ -13,27 +13,27 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v5.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v10.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v6.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json` |
 
-> 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v10.json` 是版本号，整条完整复制。
+> 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v11.json` 是版本号，整条完整复制。
 
 ## TVBox / TVBoxOSC（老盒子）
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v5.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v10.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v6.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
 
 ## 纯文本地址（方便直接复制）
 
 ```
-FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v5.json
-FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v10.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v5.json
-TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v10.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v6.json
+FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v6.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json
 ```
 
 ## 本次：直播全量重构与实测校验
@@ -101,30 +101,45 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 央视 | 36 | 276 |
 | 卫视 | 42 | 378 |
 | 地方 | 54 | 243 |
-| 港澳台 | 38 | ~190 |
+| 港澳台 | 28 | ~150 |
 | 新闻 | 25 | 111 |
 | 少儿 | 77 | ~360 |
 | 游戏 | 24 | ~49 |
-| 影视综艺 | 281 | ~950 |
+| 影视综艺 | 148 | ~690 |
 | 国际 | 22 | 51 |
-| **合计** | **599** | **2374** |
+| **合计** | **456** | **2145** |
 
-## 点播（v10 豆瓣第一版）
+## 点播（v11 豆瓣第一版 + 慢源降权）
 
 | 项 | 值 |
 |---|---|
-| 版本 | v10（778 源 / 72 解析，豆瓣 jar 恢复 sites 首位，金牌 drpy 第二） |
+| 版本 | v11（778 源 / 72 解析，豆瓣 jar sites 首位，金牌 drpy 第二；🌀梯队慢源按实测降权） |
 | 首页 | 豆瓣搜索（T0 永久第一，本轮恢复） |
 | 名称统一 | 🌀 采集站 / ⚡ 脚本源 / ♻️ 兜底 / 📦 csp 通用 / 🔧 csp 专用 |
-| 排序 | T0 → T1 → T2 → T3 → T4 → T5（本次未动） |
+| 排序 | T0 → T1 → T2 → T3 → T4 → T5；本轮全量实测 778 源，🌀梯队 >3000ms 慢源（茅台/索尼/爱奇艺）按 ms 升序沉底 |
 
 ## 直播版本迭代（缓存修复机制）
 
 直播地址采用 **vN 递增换名**规避缓存：跳转文件与 m3u 每次迭代同步换名（`fongmi_live_vN.json` → `iptv2_vN.m3u`），新路径 = 新缓存键，CDN 与电视盒子均无旧缓存滞留。jsDelivr 响应头 `s-maxage=43200`（CDN 12 小时）、`max-age=604800`（盒子 7 天），不能靠固定文件名等缓存过期。
 
-当前为 **v5**：`fongmi_live_v5.json` / `tvbox_live_v5.json` → `iptv2_v5.m3u`（599 频道 / 2374 线路，本轮实测优化版）。代价：电视端直播地址需重新填一次。历史 v3/v4 均已作废。
+当前为 **v6**：`fongmi_live_v6.json` / `tvbox_live_v6.json` → `iptv2_v6.m3u`（456 频道 / 2145 线路，本轮实测精品化版）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5 均已作废。
 
-## 本次：v10 点播 + v5 直播实测优化（2026-11-30 深夜云端）
+## 本次：v11 点播 + v6 直播实测优化（2026-12-01 凌晨云端）
+
+按你本轮 4 点要求逐条落实，全部经云端实测（ffprobe + 抓帧 + 点播 API 连通性）：
+
+| # | 你的要求 | 落实情况 |
+|---|---|---|
+| 1 | 大幅清理国外低质频道，港澳台仍夹杂国外台 | 港澳台清除 10 个国外台（Colors×4/MBC/Zee/阿里郎/亚洲电视网/旅行风光台/iTVB大后宫）；影视综艺组国外台早已清零 |
+| 2 | 儿童动画频道优先（金鹰卡通/卡酷动画等电视台节目） | 少儿组重排：金鹰卡通/卡酷少儿/优漫卡通/炫动卡通/嘉佳卡通/卡通频道/动漫秀场/新动漫 排最前，国外低质卡通沉底 |
+| 3 | 影视综艺继续清低画质慢源+清地方综合台；增高清音乐舞蹈轮播；宁缺毋滥 | 删除地方综合台 37 + 单线路长尾 93 + 营销号 6（共 136）；增实测高清源：风云音乐·高清(抓帧 1080P 真音乐节目)、音乐现场、NewTV 炫舞未来；影视综艺 281→148 频道 |
+| 4 | 参考 v4 排查办法，对新增直播源和全量点播源作云端本地化实测 | 直播：26 源全量拉取(12186 频道)→ffprobe→抓帧核对；新增源逐个抓帧验真。点播：778 源全量 API 实测（379 有效/399 云端不可达属境外正常，不删源）→🌀梯队 >3000ms 慢源(茅台/索尼/爱奇艺)按 ms 升序沉底 |
+
+**v6 规模**：456 频道 / 2145 线路（v5 为 599/2374，减少 143 频道/229 线路均为主动清理国外台、地方综合台、低质单线路长尾、营销号，非丢失）。少儿卡通频道全部前置，影视综艺宁缺毋滥。
+
+**点播实测说明**：云端在境外，399 个源连接超时（境内源境外不可达属历史性正常现象，按既定原则不删源）；379 个 HTTP 200 源中，前排🌀采集站时延与历史标注基本吻合，仅将标注 >3000ms 的 3 个慢源按 ms 升序沉底，豆瓣第一/金牌第二定律保持。
+
+## 历史：v10 点播 + v5 直播实测优化（2026-11-30 深夜云端）
 
 按你本轮 8 点要求逐条落实，全部经云端实际拉流/抓帧验证：
 
@@ -160,8 +175,10 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 点播 v9（作废） | `_v9.json`（778 源，金牌挤占豆瓣第一） | 违背豆瓣第一定律，已被 v10 取代 | 保留记录 |
 | 直播 v3（作废） | `_v3.json` → `iptv2.m3u` | 固定名有缓存滞留风险，已被 v4 取代 | 保留记录 |
 | 直播 v4（作废） | `_v4.json` → `iptv2_v4.m3u` | 已被 v5 取代 | 保留记录 |
-| **当前点播 v10** | **`_v10.json`（778 源，豆瓣第一）** | 恢复豆瓣第一定律 | **唯一有效** |
-| **当前直播 v5** | **`_v5.json` → `iptv2_v5.m3u`（599 频道 / 2374 线路）** | 实测优化：去假源凤凰提前KPL前置 | **唯一有效** |
+| 直播 v5（作废） | `_v5.json` → `iptv2_v5.m3u` | 已被 v6 取代 | 保留记录 |
+| 点播 v10（作废） | `_v10.json`（778 源，豆瓣第一） | 已被 v11 取代（慢源降权） | 保留记录 |
+| **当前点播 v11** | **`_v11.json`（778 源，豆瓣第一+慢源降权）** | 全量实测后微调 | **唯一有效** |
+| **当前直播 v6** | **`_v6.json` → `iptv2_v6.m3u`（456 频道 / 2145 线路）** | 实测精品化：清国外台/卡通前置/影视宁缺毋滥 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
 
