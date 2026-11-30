@@ -68,9 +68,9 @@
 - **找到可公网直连的替代源**：湖北广电 IPTV 平台 `http://120.40.39.246:352/newlive/live/hls/<频道号>/live.m3u8`，本机实测 **37/37 全部可播**（HTTP/HLS，首包 100–450ms），含湖北卫视、湖北经视、湖北综合、湖北垄上、湖北影视、湖北教育，以及武汉新闻综合/电视剧/都市文体/教育电视台。
   - 频道号与名称的对应依据两处交叉验证：`best-fan/iptv-sources` 的 `cn_all.m3u8`（CCTV6=7、CCTV10=11、CCTV11=12、CCTV14=15、广东卫视=34、黑龙江卫视=38）与公开的「湖北IPTV(长江云TV)武汉移动版频道一览」编号体系完全一致。
   - 另有已实测可播的地市台：宜昌三峡综合/旅游生活（`liveplay.ycrmt.cn`）、荆门新闻综合（`stream.jmtv.com.cn`）、十堰新闻/十堰经济（`p8.vzan.com`）、武汉一台（`ls.qingting.fm`）、江夏新闻综合（`59.175.226.142`）。
-  - 合计 **41 个湖北台**已作为 `sources/hubei_guangdian.m3u` 入库并接入 `sources.json`。
+  - 合计 **44 个湖北台**已作为 `sources/hubei_guangdian.m3u` 入库并接入 `sources.json`（含荆门教育旅游、荆门公共农谷两个台，以及湖北卫视的第二条冗余线路 `183.11.239.36:808/hls/46/`）。
 - **已排除的湖北路径（避免他人重复踩坑）**：`itv.aptv.app/china-iptv/hblt.m3u` 整站 404；`simonyu2603/MyIPTV` 的「湖北长江云县市频道」74 条本机实测 0 可播（多数 `*.live.cjyun.org` 子域名 DNS 不解析）；恩山 tid=4083228 的 `39.135.x.x` 内网 IP 超时、`*-live21.cjyun.org` 与 `enshi-live21.cjyun.org` 因 `auth_key` 首段为过期时间戳（2021-12-31）返回 403、`stream.appwuhan.com` 返回 418、`cg01.hrtn.net` DNS 不解析、`p2bj.weizan.cn` 十堰三台 404。
-- **游戏组扩充**：游戏源原先仅 2 个，现为 9 个轮播台（本机实测 9/9 可播）：Estrella Games、Pluto TV Game Shows、eSports Max TV、Gametoon、ESPNEWS、Esport3 Originals、World of Freesports、广州竞赛频道、天元围棋。已入库为 `sources/game_roundup.m3u`。
+- **游戏组扩充**：游戏源原先仅 2 个，现为 10 个轮播台（本机实测 9/9 可播）：Estrella Games、Pluto TV Game Shows、eSports Max TV、Gametoon、ESPNEWS、Esport3 Originals、World of Freesports、广州竞赛频道、天元围棋。已入库为 `sources/game_roundup.m3u`。
 - 国内游戏台（游戏风云、哒啵电竞、爱电竞、赛事睛彩竞技、咪咕赛事等）线路全部走运营商内网 CDN 或带鉴权，本机实测超时/403，暂无法纳入；B 站游戏赛事直播地址带 `expires` 签名，本机实测 403，不作为订阅源使用。
 - **`fetch_source()` 新增多地址回退**：支持 `urls` 数组，主地址失败自动切备用，解决 CDN 瞬时抖动导致整源丢失（2026-11-30 实测出现过 jsDelivr SSL 握手超时）。
 
