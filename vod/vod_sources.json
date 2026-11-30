@@ -193,12 +193,12 @@
       "enabled": true,
       "auto": true,
       "added_at": "2026-11-28",
-      "fail_count": 1,
+      "fail_count": 0,
       "urls": [
         "https://9763.kstore.vip/aowu.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-11-29",
+      "last_ok": "2026-11-30",
       "last_check": "2026-11-30"
     },
     {
