@@ -1,8 +1,8 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v8（点播）· v4（直播）· 2026-11-30 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v9（点播）· v4（直播）· 2026-11-30 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
-> 当前 commit：`f738c177ab4a89d55361b6d1bb04964d97a10977`
+> 当前 commit：`c5d7d80d75c7a27c3255fb093ed2c1a5d267a242`（2026-11-30 23:35 云端快照对齐线上实际）
 
 **本次：直播全量重构 + 实测校验**：
 - **规则层全量重构**：新增 `repo_channel_rules.py` 规则库（400+ 条英文/拼音→中文映射、90 条影视品牌归并规则、通用归并键），接入 `merge_iptv.py` 主流程；全部分组统一处理——台名全部汉字化、同台只留一条目、影视类归位、地方台只留省内与热门地区、新闻只留热门权威。
@@ -14,16 +14,16 @@
 | 用途 | 地址 |
 |---|---|
 | 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v9.json` |
 
-> 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v8.json` 是版本号，整条完整复制。
+> 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v9.json` 是版本号，整条完整复制。
 
 ## TVBox / TVBoxOSC（老盒子）
 
 | 用途 | 地址 |
 |---|---|
 | 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v9.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
 
@@ -31,9 +31,9 @@
 
 ```
 FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json
-FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json
+FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v9.json
 TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json
-TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v9.json
 ```
 
 ## 本次：直播全量重构与实测校验
@@ -109,11 +109,11 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 国际 | 22 | 51 |
 | **合计** | **713** | **2749** |
 
-## 点播（本次未改动）
+## 点播（v9 金牌 drpy 版）
 
 | 项 | 值 |
 |---|---|
-| 版本 | v8（777 源 / 72 解析） |
+| 版本 | v9（778 源 / 72 解析，金牌 drpy 源位于 sites 首位；真机已验证） |
 | 首页 | 豆瓣搜索（T0 永久第一） |
 | 名称统一 | 🌀 采集站 / ⚡ 脚本源 / ♻️ 兜底 / 📦 csp 通用 / 🔧 csp 专用 |
 | 排序 | T0 → T1 → T2 → T3 → T4 → T5（本次未动） |
@@ -139,9 +139,10 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | **基准（永久锁定）** | `@9a576f9256…`（1096 源） | 基准版本·远程资源版，用于回滚 | 永久保留 |
 | 迭代 -2 | `_v6.json`（770 源，解析扩充 72） | 解析源全量收录 | 保留 |
 | 迭代 -1 | `_v7.json`（783 源，补全） | 已含 6 个成人站，**作废勿用** | 保留记录 |
-| **当前点播 v8** | **`_v8.json`（777 源，成人源清除）** | 移除 6 成人站+分类屏蔽 | **唯一有效** |
+| 点播 v8（作废） | `_v8.json`（777 源，成人源清除） | 已被 v9 取代 | 保留记录 |
+| **当前点播 v9** | **`_v9.json`（778 源，含金牌 drpy）** | 金牌真机验证通过 | **唯一有效** |
 | 直播 v3（作废） | `_v3.json` → `iptv2.m3u` | 固定名有缓存滞留风险，已被 v4 取代 | 保留记录 |
-| **当前直播 v4** | **`_v4.json` → `iptv2_v4.m3u`（713 频道 / 2749 线路）** | 换路径绕缓存，内容与 v3 终版一致 | **唯一有效** |
+| **当前直播 v4** | **`_v4.json` → `iptv2_v4.m3u`（713 频道 / 2749 线路）** | 换路径绕缓存 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
 

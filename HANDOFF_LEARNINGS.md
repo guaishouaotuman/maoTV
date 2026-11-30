@@ -603,3 +603,26 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 真机反馈 + 引擎源码核查 + 本机实测
 - Related Files: repo drpy/wangfeimao.js, repo drpy/test_wfm2.json
 - Tags: maoTV, 网飞猫, toBase64, 反爬, Referer, drpy
+
+## [LRN-20251130-015] convention
+
+**Logged**: 2026-11-30 23:35
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+云端接手时必须以 GitHub API contents 端点的线上真实状态为准校正文档快照——交接文档快照会滞后于本地端实际推送（本次滞后到 commit e46059d2/v8，实际已 c5d7d80d/v9 点播+v4 直播）。
+
+### Details
+用户指令"接手 maotv 优化工作，先阅读仓库进度再开始工作"。按接手清单第一步核对发现多处文档与线上不一致：PROJECT_HANDOFF 快照写 `e46059d2`、点播 v8、直播 v3/691 台；地址报告写点播 v8；LIVE_ADDRESSES 写 v8/commit f738c177。而 API 实时核对真实状态：HEAD `c5d7d80d75c7`、点播 v9（778 源/72 解析）、直播 v4（713 频道/2749 线路，`fongmi_live_v4.json`→`iptv2_v4.m3u`）。
+校正方法：①API `/git/ref/heads/main` 取真实 HEAD；②`/contents/output` 列文件名确认 v9/v4 存在；③下载 v9 JSON 数 sites/parses、v4 m3u 数 EXTINF/URL；④据此逐项改文档，线上配置一律不动。
+另发现机制文档漂移：TASK_BOARD 第 4 行按用户 09:31 指令已取消固定排班/runner/租约协议，但 PROJECT_HANDOFF 第 1/11 节仍写旧机制——本次聚焦快照对齐未改，列为待办。
+
+### Suggested Action
+任何端接手 maoTV 第一步：先用 GitHub API contents 端点核对线上真实 HEAD/版本号/源数/频道数，不要相信交接文档里的快照数字（会滞后）；不一致时以线上为准校正文档再动手。下载 JSON/m3u 实际计数，不要凭记忆。校正文档不动线上配置。
+
+### Metadata
+- Source: 云端接手核对
+- Related Files: repo PROJECT_HANDOFF.md, LIVE_ADDRESSES.md, output/maoTV订阅地址_最新版.md/.html
+- Tags: maoTV, 快照对齐, 接手核对, API实时状态, 文档漂移
