@@ -656,3 +656,11 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端实测精品化（用户4点要求）
 - Related Files: repo rebuild_live_v6.py, output/iptv2_v6.m3u, output/vod_fongmi_v11.json
 - Tags: maoTV, 宁缺毋滥, 港澳台清国外台, 卡通前置, 抓帧验真, 1905占位图, 慢源降权, 豆瓣第一定律
+
+## [LRN-20251201-002] best_practice
+影视综艺组"彻底重构"标准姿势：①用户说"某组不满意/此类直接清理"时，整组推倒重建比逐条删更干净（v7 影视综艺 148→64 全清，NewTV/军旅剧场/综艺旅游/地方台综艺/低质长尾归零）；②高质量轮播源不在常规央视/卫视仓库，而在"网络直播聚合"仓库——kimwang1978/tvbox 的 `抖音、斗鱼、B站、YY.txt`、zhaozhaozha/iptv-sources 是宝库，含李子柒/郭德纲相声/风味人间/荒野求生/电影解说等精品轮播；③这类源同一上游常有两个域名（dns.yiandrive.com 云端连不上、live.metshop.top 云端 HTTP200），**云端只做地址可达性验证、不做内容判定**（境外节点内容实测无意义，交本地网络），并把两个域名都写进 m3u 互为备份；④品类用 emoji 前缀分层排序（👒作者生活→🎵音乐→😂相声小品→🎬电影解说→🎞️电影轮播→高清大台），用户点名的标杆频道（李子柒）置顶；⑤用户点名但公开直播源稀缺的品类（红果AI短剧/南翔不爱吃饭/音综/军事点评——多为点播 json 接口而非直播轮播）要如实说明，不可编造，留待本地补源。
+
+### Metadata
+- Source: 云端直播v7影视综艺组重构（用户不满v6+6类抓取要求）
+- Related Files: repo rebuild_live_v7.py, output/iptv2_v7.m3u, verified_cands.json
+- Tags: maoTV, 影视综艺重构, 网络直播聚合源, metshop域名, 地址可达验证, emoji分层, 标杆置顶, 点播接口非直播轮播

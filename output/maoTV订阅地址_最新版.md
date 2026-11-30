@@ -1,8 +1,8 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v11（点播）· v6（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v11（点播）· v7（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
-> 当前 commit：`0884eeb6b78cc49fb282a9d85909758737c262f4`（v10/v5 基线；本轮 v11/v6 推送后更新）
+> 当前 commit：`4a82ef329b4be882e8994545bf15b5b0b4d24430`（v11/v6 基线；本轮 v7 推送后更新）
 
 **本次：直播全量重构 + 实测校验**：
 - **规则层全量重构**：新增 `repo_channel_rules.py` 规则库（400+ 条英文/拼音→中文映射、90 条影视品牌归并规则、通用归并键），接入 `merge_iptv.py` 主流程；全部分组统一处理——台名全部汉字化、同台只留一条目、影视类归位、地方台只留省内与热门地区、新闻只留热门权威。
@@ -13,7 +13,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v6.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json` |
 
 > 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v11.json` 是版本号，整条完整复制。
@@ -22,7 +22,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v6.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
@@ -30,9 +30,9 @@
 ## 纯文本地址（方便直接复制）
 
 ```
-FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v6.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json
 FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v6.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json
 TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json
 ```
 
@@ -107,7 +107,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 游戏 | 24 | ~49 |
 | 影视综艺 | 148 | ~690 |
 | 国际 | 22 | 51 |
-| **合计** | **456** | **2145** |
+| **合计** | **372** | **1890** |
 
 ## 点播（v11 豆瓣第一版 + 慢源降权）
 
@@ -122,7 +122,21 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 直播地址采用 **vN 递增换名**规避缓存：跳转文件与 m3u 每次迭代同步换名（`fongmi_live_vN.json` → `iptv2_vN.m3u`），新路径 = 新缓存键，CDN 与电视盒子均无旧缓存滞留。jsDelivr 响应头 `s-maxage=43200`（CDN 12 小时）、`max-age=604800`（盒子 7 天），不能靠固定文件名等缓存过期。
 
-当前为 **v6**：`fongmi_live_v6.json` / `tvbox_live_v6.json` → `iptv2_v6.m3u`（456 频道 / 2145 线路，本轮实测精品化版）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5 均已作废。
+当前为 **v7**：`fongmi_live_v7.json` / `tvbox_live_v7.json` → `iptv2_v7.m3u`（372 频道 / 1890 线路，影视综艺组精品轮播重构版）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5/v6 均已作废。
+
+## 本次：直播 v7 影视综艺组精品重构（2026-12-01 凌晨云端）
+
+用户指出 v6 影视综艺组仍不满意：综艺新增频道打不开/画质差、地方台综艺、综艺旅游类、NewTV/军旅剧场等基本没用 → 直接清理，并要求从其他仓库抓取高质量热门综艺轮播、音乐/音综、军事点评、李子柒/南翔类高质量作者轮播、红果AI短剧、电影轮播。
+
+**处理**：
+- 影视综艺组 **148 → 64 频道**：全部推倒重建，NewTV/军旅剧场/综艺旅游/地方台综艺/低质长尾**清零**。
+- 从 `kimwang1978/tvbox`（抖音/斗鱼/B站/YY 网络轮播）、`zhaozhaozha/iptv-sources` 等活跃仓库抓取候选，**云端逐条可达性实测**：`live.metshop.top` 域名 53/57 HTTP 200 验证通过。
+- 采用 **51 个验证可达的高质量轮播** + **13 个 ≥5 线路真高清大台**（HBO/CHC/Cinemax/乐天/经典电影频道等）重建，按品类排序：👒作者生活（李子柒置顶）→🎵音乐→😂综艺相声小品→🎬电影解说→🎞️电影轮播→高清大台。每源双线路（metshop 主 + yiandrive 备）。
+- **用户点名但公开直播源稀缺的品类**（红果AI短剧/南翔不爱吃饭/音综/军事点评）：多为点播接口而非直播轮播，已如实记录，供本地端补充。
+- 内容质量以**用户本地网络实测为准**（云端境外节点不做内容判定，仅验证地址可达）。
+- 点播保持 v11 未动；其他 8 个直播组完全不动。
+
+**v7 规模**：372 频道 / 1890 线路（v6 为 456/2145，减少均为影视综艺组主动清理低质，非丢失）。
 
 ## 本次：v11 点播 + v6 直播实测优化（2026-12-01 凌晨云端）
 
@@ -176,9 +190,10 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 直播 v3（作废） | `_v3.json` → `iptv2.m3u` | 固定名有缓存滞留风险，已被 v4 取代 | 保留记录 |
 | 直播 v4（作废） | `_v4.json` → `iptv2_v4.m3u` | 已被 v5 取代 | 保留记录 |
 | 直播 v5（作废） | `_v5.json` → `iptv2_v5.m3u` | 已被 v6 取代 | 保留记录 |
+| 直播 v6（作废） | `_v6.json` → `iptv2_v6.m3u` | 已被 v7 取代 | 保留记录 |
 | 点播 v10（作废） | `_v10.json`（778 源，豆瓣第一） | 已被 v11 取代（慢源降权） | 保留记录 |
 | **当前点播 v11** | **`_v11.json`（778 源，豆瓣第一+慢源降权）** | 全量实测后微调 | **唯一有效** |
-| **当前直播 v6** | **`_v6.json` → `iptv2_v6.m3u`（456 频道 / 2145 线路）** | 实测精品化：清国外台/卡通前置/影视宁缺毋滥 | **唯一有效** |
+| **当前直播 v7** | **`_v7.json` → `iptv2_v7.m3u`（372 频道 / 1890 线路）** | 影视综艺组推倒重建：清低质、51 个云端验证可达的高质量轮播 + 13 高清大台 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
 
