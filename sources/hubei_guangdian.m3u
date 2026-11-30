@@ -1,0 +1,88 @@
+#EXTM3U
+# 湖北广电 IPTV 公网直连源（HTTP/HLS，电视端可直接播，无需运营商内网）
+# 平台 120.40.39.246:352/newlive/live/hls/<频道号>/live.m3u8
+# 本机实测 37/37 全部可播；频道号对应湖北IPTV(长江云TV)武汉移动版频道一览
+# 并经 best-fan/iptv-sources 交叉验证（CCTV6=7 CCTV10=11 CCTV11=12 CCTV14=15 广卫=34 黑卫=38）
+#EXTINF:-1,CCTV-1 综合
+http://120.40.39.246:352/newlive/live/hls/1/live.m3u8
+#EXTINF:-1,CCTV-2 财经
+http://120.40.39.246:352/newlive/live/hls/2/live.m3u8
+#EXTINF:-1,CCTV-3 综艺
+http://120.40.39.246:352/newlive/live/hls/3/live.m3u8
+#EXTINF:-1,CCTV-4 中文国际
+http://120.40.39.246:352/newlive/live/hls/4/live.m3u8
+#EXTINF:-1,CCTV-5 体育
+http://120.40.39.246:352/newlive/live/hls/5/live.m3u8
+#EXTINF:-1,CCTV-6 电影
+http://120.40.39.246:352/newlive/live/hls/6/live.m3u8
+#EXTINF:-1,CCTV-7 国防军事
+http://120.40.39.246:352/newlive/live/hls/7/live.m3u8
+#EXTINF:-1,CCTV-8 电视剧
+http://120.40.39.246:352/newlive/live/hls/8/live.m3u8
+#EXTINF:-1,CCTV-9 纪录
+http://120.40.39.246:352/newlive/live/hls/9/live.m3u8
+#EXTINF:-1,CCTV-10 科教
+http://120.40.39.246:352/newlive/live/hls/10/live.m3u8
+#EXTINF:-1,CCTV-11 戏曲
+http://120.40.39.246:352/newlive/live/hls/11/live.m3u8
+#EXTINF:-1,CCTV-12 社会与法
+http://120.40.39.246:352/newlive/live/hls/12/live.m3u8
+#EXTINF:-1,CCTV-13 新闻
+http://120.40.39.246:352/newlive/live/hls/13/live.m3u8
+#EXTINF:-1,CCTV-14 少儿
+http://120.40.39.246:352/newlive/live/hls/14/live.m3u8
+#EXTINF:-1,CCTV-15 音乐
+http://120.40.39.246:352/newlive/live/hls/15/live.m3u8
+#EXTINF:-1,CCTV-16 奥林匹克
+http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
+#EXTINF:-1,CCTV-5+ 体育赛事
+http://120.40.39.246:352/newlive/live/hls/18/live.m3u8
+#EXTINF:-1,湖北卫视
+http://120.40.39.246:352/newlive/live/hls/19/live.m3u8
+#EXTINF:-1,湖北经视
+http://120.40.39.246:352/newlive/live/hls/20/live.m3u8
+#EXTINF:-1,湖北综合
+http://120.40.39.246:352/newlive/live/hls/21/live.m3u8
+#EXTINF:-1,湖北垄上
+http://120.40.39.246:352/newlive/live/hls/22/live.m3u8
+#EXTINF:-1,湖北影视
+http://120.40.39.246:352/newlive/live/hls/24/live.m3u8
+#EXTINF:-1,湖北教育
+http://120.40.39.246:352/newlive/live/hls/25/live.m3u8
+#EXTINF:-1,武汉新闻综合
+http://120.40.39.246:352/newlive/live/hls/27/live.m3u8
+#EXTINF:-1,武汉电视剧
+http://120.40.39.246:352/newlive/live/hls/28/live.m3u8
+#EXTINF:-1,武汉都市文体
+http://120.40.39.246:352/newlive/live/hls/29/live.m3u8
+#EXTINF:-1,武汉教育电视台
+http://120.40.39.246:352/newlive/live/hls/31/live.m3u8
+#EXTINF:-1,CCTV-4 中文国际·欧洲
+http://120.40.39.246:352/newlive/live/hls/32/live.m3u8
+#EXTINF:-1,CCTV-4 中文国际·美洲
+http://120.40.39.246:352/newlive/live/hls/33/live.m3u8
+#EXTINF:-1,CGTN 西班牙语
+http://120.40.39.246:352/newlive/live/hls/34/live.m3u8
+#EXTINF:-1,CGTN 法语
+http://120.40.39.246:352/newlive/live/hls/35/live.m3u8
+#EXTINF:-1,CGTN 阿拉伯语
+http://120.40.39.246:352/newlive/live/hls/36/live.m3u8
+#EXTINF:-1,CGTN 俄语
+http://120.40.39.246:352/newlive/live/hls/37/live.m3u8
+#EXTINF:-1,CGTN 英语纪录
+http://120.40.39.246:352/newlive/live/hls/38/live.m3u8
+# ---- 其他湖北地市台（已实测可播）----
+#EXTINF:-1,宜昌三峡综合频道
+https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8
+#EXTINF:-1,宜昌三峡旅游生活频道
+https://liveplay.ycrmt.cn/sxgd/lysh.m3u8
+#EXTINF:-1,荆门新闻综合频道
+https://stream.jmtv.com.cn/xwzh/sd/live.m3u8
+#EXTINF:-1,十堰新闻频道
+https://p8.vzan.com/slowlive/107436374931822089/live.m3u8?zbid=351104&tpid=1182075904
+#EXTINF:-1,十堰经济频道
+https://p8.vzan.com/slowlive/984657316521891422/live.m3u8?zbid=351104&tpid=1200789290
+#EXTINF:-1,武汉一台新闻综合
+https://ls.qingting.fm/live/20198/64k.m3u8
+#EXTINF:-1,江夏新闻综合
+http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd

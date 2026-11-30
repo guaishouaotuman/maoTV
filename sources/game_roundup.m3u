@@ -1,0 +1,20 @@
+#EXTM3U
+# 游戏轮播频道源（本机实测可播，2026-11-30）
+#EXTINF:-1,Estrella Games
+https://estrella-games-oando.amagi.tv/playlist.m3u8
+#EXTINF:-1,Pluto TV Game Shows
+https://jmp2.uk/plu-6036e7c385749f00075dbd3b.m3u8
+#EXTINF:-1,eSports Max TV
+https://cdnlive.klicgo.net/esportsmax/live/playlist_dvr.m3u8
+#EXTINF:-1,Gametoon
+https://webtvstream.bhtelecom.ba/gametoon.m3u8
+#EXTINF:-1,ESPNEWS
+https://cdnlivetv.tv/secure/api/v1/6add40af2d4a99e07363cefd/playlists/ESPNEWS/playlist.m3u8
+#EXTINF:-1,Esport3 Originals
+https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
+#EXTINF:-1,World of Freesports
+https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1,广州竞赛频道
+http://8.138.7.223/tv/gzjs.m3u8
+#EXTINF:-1,天元围棋
+http://204.12.221.218:8181/3m1080p/gztywq.m3u8
