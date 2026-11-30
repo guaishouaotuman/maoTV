@@ -576,3 +576,30 @@ jsDelivr 对新推送文件有索引延迟、对已缓存文件 purge 可能返�
 - Source: 真机排错 + 本机实测
 - Related Files: repo drpy/, repo output/vod_tvbox_v9.json
 - Tags: maoTV, jsDelivr, CDN缓存, 配置解析失败, 排错方法
+
+## [LRN-20251130-014] insight
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: in_progress
+**Area**: config
+
+### Summary
+drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: true`，不能假设 `request` 返回 hex 文本；同时要显式清空 `Referer`，否则引擎自动注入的 Referer 可能触发服务端反爬。
+
+### Details
+网飞猫小程序改造成 drpy 后，本机沙箱能取到数据，但用户 TVBoxOSC 真机反馈服务端反爬、无法获取。排查发现两处根因：
+1. 原海阔规则用 `fetch(..., {toHex:true})` 拿到 hex 字符串再 AES 解密；drpy 的 `request` 返回 `res.content`，二进制响应在真机里不是 hex 文本，按 hex 解析必然失败。drpy 引擎原生支持 `obj.toBase64`（实现为 `obj.buffer=2`），传入后返回 base64 字符串，用 CryptoJS 直接解密即可。
+2. drpy 的 `request` 会自动注入 `Referer: getHome(url)`，而原规则请求头里完全没有 Referer。显式传 `"Referer": ""` 可阻止注入，让请求头更贴近原 APP。
+3. 另需保留小写 `user-agent`：引擎检测 `keys.includes("user-agent")`，只要存在就不会注入浏览器 UA。同时补大写 `User-Agent` 双写以防底层覆盖。
+4. 解密兼容函数 `wfmDecrypt` 改为 mode 参数（base64/hex/auto），auto 先试 base64 再试 hex；校验解密结果必须是可读文本（无 `\ufffd`、无控制字符），不能强制要求含 `{`，否则 DoH 的 TXT 解密（CSV 文本）会被误判失败。
+
+本机验证：`toBase64` 方案下推荐 21 条、详情取到 m3u8。新增独立测试配置 `drpy/test_wfm2.json`，不影响已正常的金牌 v9。
+
+### Suggested Action
+移植任何返回二进制密文的海阔接口时，一律用 `toBase64: true` 而非假设 hex；解密用兼容函数自动识别编码。请求头尽量逐字段复刻原规则，并显式清空引擎自动注入的 Referer。真机被反爬而本机正常时，优先比对两边实际发出的请求头差异。
+
+### Metadata
+- Source: 真机反馈 + 引擎源码核查 + 本机实测
+- Related Files: repo drpy/wangfeimao.js, repo drpy/test_wfm2.json
+- Tags: maoTV, 网飞猫, toBase64, 反爬, Referer, drpy
