@@ -15,6 +15,15 @@
   },
   "sources": [
     {
+      "id": "drpy_test",
+      "name": "drpy测试(金牌/网飞猫)",
+      "enabled": true,
+      "urls": [
+        "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/drpy/test.json"
+      ],
+      "fail_count": 0
+    },
+    {
       "id": "feimao",
       "name": "肥猫",
       "enabled": true,

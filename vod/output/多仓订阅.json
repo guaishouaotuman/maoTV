@@ -1,6 +1,10 @@
 {
   "urls": [
     {
+      "name": "drpy测试源",
+      "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/drpy_test.json"
+    },
+    {
       "name": "肥猫",
       "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod/feimao.json"
     },
