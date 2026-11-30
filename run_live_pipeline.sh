@@ -45,10 +45,17 @@ echo "=== [2/5] 生成镜像与纯净版 ==="
 cp "$OUT_M3U" "gen_${STAMP}_iptv.m3u"
 python live_make_htv_m3u.py --input "$OUT_M3U" --out "$OUT_HTV"
 
-echo "=== [3/5] 线路多维排序（画质档位 + 首包速度 + 稳定性） ==="
-python sort_lines.py "$OUT_M3U" "gen_${STAMP}_sorted.m3u" line_cache.json
+echo "=== [3/5] 线路深度校验与排序（两级判定：HTTP + 真实解码首帧） ==="
+# 一级 HTTP 拉流筛选 → 二级子进程真实解码首帧
+# 能解出画面的线路排最前；死链排最后；画质/速度/稳定性综合打分
+python sort_lines_v4.py "$OUT_M3U" "gen_${STAMP}_sorted.m3u" line_cache.json 4
 cp "gen_${STAMP}_sorted.m3u" "$OUT_M3U"
 cp "gen_${STAMP}_sorted.m3u" "gen_${STAMP}_iptv.m3u"
+
+echo "=== [3b/5] 剔除死频道（线路全失效且无备用线路） ==="
+python drop_dead.py "$OUT_M3U" "gen_${STAMP}_alive.m3u" line_cache.json 1 2
+mv "gen_${STAMP}_alive.m3u" "$OUT_M3U"
+cp "$OUT_M3U" "gen_${STAMP}_iptv.m3u"
 python live_make_htv_m3u.py --input "$OUT_M3U" --out "$OUT_HTV"
 
 echo "=== [4/5] 生成报告与源地址文档 ==="

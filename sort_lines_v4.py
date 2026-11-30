@@ -124,7 +124,8 @@ def main():
 
     targets = []
     for i, r in enumerate(recs):
-        for u in r["u"][:topn]:
+        use = r["u"] if topn <= 0 else r["u"][:topn]
+        for u in use:
             targets.append((i, u))
     print("待校验 %d 条（前 %d 线路/频道，共 %d 频道）" % (len(targets), topn, len(recs)),
           flush=True)
