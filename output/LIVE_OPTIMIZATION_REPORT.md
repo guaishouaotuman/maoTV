@@ -2,7 +2,7 @@
 
 | 项 | 值 |
 |---|---|
-| commit | `PENDING` |
+| commit | `42954eca8636652be278751b868abe280666e022` |
 | 产物 | `output/iptv2.m3u`（镜像 `output/iptv.m3u`，纯净版 `output/htv.m3u`） |
 | 频道总数 | **713** |
 | 唯一线路 | **2749** |

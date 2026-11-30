@@ -62,6 +62,9 @@ jobs:
         run: |
           python sort_lines_v4.py output/iptv2.m3u output/iptv2.sorted.m3u line_cache.json 4
           mv output/iptv2.sorted.m3u output/iptv2.m3u
+          # 剔除「所有线路都失效且无备用线路」的死频道（仅限线路数<=2）
+          python drop_dead.py output/iptv2.m3u output/iptv2.alive.m3u line_cache.json 1 2
+          mv output/iptv2.alive.m3u output/iptv2.m3u
           python make_htv_m3u.py --input output/iptv2.m3u --out output/htv.m3u
           cp output/iptv2.m3u output/iptv.m3u
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
