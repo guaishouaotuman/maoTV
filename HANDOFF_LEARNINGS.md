@@ -426,3 +426,55 @@ maoTV 不启用定时触发；用户按需调用——平时本地端调测，�
 - Source: user_feedback
 - Related Files: /workspace/PROMPTS.md, /workspace/PROJECT_HANDOFF.md
 - Tags: maoTV, 按需调用, 提示词, 不设定时, PROMPTS.md
+
+## [LRN-20251130-006] convention
+
+**Logged**: 2026-11-30T09:31:00+08:00
+**Priority**: critical
+**Status**: resolved
+**Area**: config
+
+### Summary
+maoTV 协同机制最终简化：用户在对话中直接指定本地端或云端执行，固定排班、runner 字段与租约认领协议全部取消。
+
+### Details
+用户指令："协同机制不需要这么固定，我根据实际情况决定在本地或者云端执行，只需要在对话框中给你们下达指令即可"。
+此前 09:05 的排班约定（上班本地 / 下班云端）与 09:05 的看板机制（runner/claimed_by/lease_until 抢锁）被本条覆盖。落地变更：
+1. PROJECT_HANDOFF.md 第 1 定律改为"收到指令的一端立即执行"；第 11 节重写为"执行端由对话指令决定"，删除认领协议与排班接力。
+2. TASK_BOARD.md 由"任务看板"改为"任务记录表"，删除 runner、claimed_by、lease_until 字段，只保留 id / 任务 / 执行端 / 状态 / updated / note。
+3. PROMPTS.md 删除"改 runner 字段"和"抢锁"表述，改为"派活：本地 / 云端执行下面任务"。
+4. 未指定执行端时，收到任务的一端必须先问用户，不默认抢做。
+
+### Suggested Action
+后续任何端接手：先读仓库文档与最新 commit；确认用户在对话中下达了指令且明确执行端；完成任务后回写文档、经验库与任务记录表并推仓库。不要把看板字段当作派活手段。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/PROJECT_HANDOFF.md, repo TASK_BOARD.md, repo PROMPTS.md
+- Tags: maoTV, 协同机制简化, 对话指令, 取消排班, 取消租约认领
+
+## [LRN-20251130-007] correction
+
+**Logged**: 2026-11-30T09:35:00+08:00
+**Priority**: high
+**Status**: pending
+**Area**: config
+
+### Summary
+接手核对发现直播快照漂移：手工配置之后自动提交改写了 iptv2.m3u，频道数从 691 降到 689，并出现畸形 EXTINF 名称。
+
+### Details
+可验证事实：
+1. 手工配置 e46059d2 的 iptv2.m3u 为 1812 行（wc -l 口径）、691 个 EXTINF、998 条唯一线路；当前 main 与 cdn.jsdelivr.net 的 @main 版本均为 1808 行、689 个 EXTINF、995 条唯一线路。
+2. 差异出现在 iptv-bot 于 2026-11-29T19:24Z 产生的自动提交 ffcbaf63 之后；iptv.m3u 镜像同步为 689 频道，htv.m3u 为 1379 行、689 频道。
+3. 点播未发生漂移：vod_fongmi_v8.json 与 vod_tvbox_v8.json 在 raw 与 CDN 上均为 777 个 sites、72 个 parses。
+4. 当前直播文件中有两条上游 EXTINF 把浏览器属性片段写进 tvg-name，显示名变成类似 "like Gecko) Chrome/... group-title=General,Lotus TV (720p)" 的残串。merge_iptv.py 的 parse_m3u() 用第一个逗号切割显示名、clean_display() 又未剔除残留属性，因此这类脏数据会进入输出。
+5. 本次只改文档，没有改动线上配置、脚本、版本台账或地址报告。
+
+### Suggested Action
+建议（尚未执行，需用户下达指令）：若要把直播恢复到 e46059d2 的 691 频道质量，应按 SOP-B 同时做两件事——在 parse_m3u() 中按最后一个逗号取显示名或剔除属性残串，并让 clean_display() 过滤包含 "group-title="、"Chrome/" 等非频道片段的名称；随后重新生成 iptv2.m3u / iptv.m3u / htv.m3u，做 --no-probe 端到端验证，再按正确格式 purge CDN。任何一次接手都应先分别读 raw 与 CDN，不能只依文档快照判断线上状态。
+
+### Metadata
+- Source: handoff_verification
+- Related Files: repo PROJECT_HANDOFF.md 第 2.1 节, repo merge_iptv.py, repo output/iptv2.m3u
+- Tags: maoTV, 直播漂移, 自动更新, EXTINF 畸形, 接手核对
