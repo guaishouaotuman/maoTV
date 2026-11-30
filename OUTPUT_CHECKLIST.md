@@ -14,7 +14,7 @@
 | 2 | 线上直播 m3u | `iptv2.m3u`（主）、`iptv.m3u`（镜像）、`htv.m3u`（纯净版） | 仓库 `output/` | 直播有改动时 | 全 8 组一台一频道多线路；998 线路零丢失；组内顺序不变、国际后置 | raw + CDN 行数一致（当前 1813 行 / 691 台） |
 | 3 | 直播生成脚本 | `merge_iptv.py` | 仓库根目录 | **直播每次改动必改** | 静态产物与脚本同步；含 `quality_score`/`source_rank`/全分组多线路输出 | `python3 merge_iptv.py --no-probe` 验证下次重生成一致 |
 | 4 | 版本台账 | `versions.json`（经 `versions.py`） | 本地 `/workspace/maoTV版本管理/` | 点播/直播出新版本时 | `add` 新 SHA → 滚动保留 3 版 → 清超出版本地快照 | `versions.py list` 显示新版本 |
-| 5 | 地址报告 | `maoTV订阅地址_最新版.html`、`maoTV订阅地址_最新版.md` | 本地 `/workspace/` | 每次出新版地址时 | 两份同步一致（同一 SHA）；工作区**只留这两份**，旧报告删除；HTML 带 no-cache | 打开看到的地址 = 当前有效 SHA |
+| 5 | 标准版地址报告 | `maoTV订阅地址_最新版.html`、`maoTV订阅地址_最新版.md` | 本地工作区 + 仓库 `output/` | **每次优化后必产出** | 两份同步一致（同一 commit）；工作区**只留这两份**，旧报告删除；HTML 带 no-cache 与一键复制按钮；必含 10 个章节（见 `ADDRESS_OUTPUT.md` 四之二节）；用 `python make_address_docs.py --m3u <产物> --commit <SHA> --cache <缓存> --out-dir .` 生成，**不要手写** | 打开看到的地址 = 当前有效 SHA；两文件逐字节入库校验 |
 | 6 | 交接文档 | `PROJECT_HANDOFF.md` | 仓库根目录 + 本地 | **每次任务必回写** | 第 2 节状态快照更新（当前 commit/版本/源数）；规则变更同步；commit 号更新 | 仓库与本地逐字节一致 |
 | 7 | 经验库 | `HANDOFF_LEARNINGS.md` | 仓库根目录 + 本地 `.learnings/LEARNINGS.md` | 有新方法/教训时 | 新增 LRN 条目（编号递增），Summary/Details/Suggested Action/Metadata 齐全 | 两份内容一致 |
 | 8 | 任务看板 | `TASK_BOARD.md` | 仓库根目录 | 每次任务认领/完成时 | `status` 改 `已完成`；`note` 写结论 + commit + 线上验证结果 | 看板状态与线上一致 |
@@ -31,7 +31,7 @@
 - 版本号：只递增文件名末尾 N（v8→v9），**不加 `@SHA`、不加 `@tag`**。
 
 ### B. 直播改动（合并 / 排序 / 加频道）
-**必产出**：#2 m3u（三份）、#3 `merge_iptv.py`、#6 交接、#8 看板、#7 经验库
+**必产出**：#2 m3u（三份）、#3 `merge_iptv.py`、**#5 标准版地址报告（HTML+MD，用 `make_address_docs.py` 生成）**、#6 交接、#8 看板、#7 经验库
 - **静态产物 + 生成脚本必须同时改**，否则每小时 Actions 重生成会打回原形。
 - 端到端验证：`python3 merge_iptv.py --no-probe` 确认下次重生成仍是"全分组一频道多线路、零丢失、顺序不变"。
 - CDN 刷新：`purge.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/<file>`（不带 `cdn.jsdelivr.net` 前缀）。
@@ -64,7 +64,7 @@
 - [ ] 线上配置已推送并 CDN 验证 HTTP 200（点播源数/解析数、直播行数/频道数符合预期）
 - [ ] 直播改动：静态产物 + `merge_iptv.py` 同时改，端到端验证下次重生成一致
 - [ ] `versions.py` 台账已 add 新版本并滚动清理
-- [ ] 工作区 HTML + MD 两份地址报告同步一致，旧报告已删除
+- [ ] 标准版 HTML + MD 两份地址报告已用 `make_address_docs.py` 生成，同步一致，旧报告已删除，仓库 `output/` 也已同步
 - [ ] `PROJECT_HANDOFF.md` 第 2 节状态快照已回写（commit/版本/源数）
 - [ ] `HANDOFF_LEARNINGS.md` 与 `.learnings/LEARNINGS.md` 两份一致（有新方法时已加 LRN）
 - [ ] `TASK_BOARD.md` 任务状态改 `已完成`，`note` 含结论 + commit + 验证结果
