@@ -522,3 +522,57 @@ maoTV 新增「任务完成输出文件清单」OUTPUT_CHECKLIST.md，供云端/
 - Source: handoff_verification
 - Related Files: repo sources/, repo sources.json, repo merge_iptv.py
 - Tags: maoTV, 源托管, jsDelivr, 多地址回退, CDN抖动
+
+## [LRN-20251130-012] insight
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+海阔视界 v2 口令可以批量解码并逐项评估可移植性，但只有纯 REST API 型规则适合改成 TVBox drpy 源；依赖 `hiker://`、`x5_webview`、`evalPrivateJS` 的规则不能移植。
+
+### Details
+用户给出微信目录 9 个 TXT，要求按此前网飞猫的方法改造为 TVBox 点播源。9 个文件全部是 `￥home_rule_v2￥base64://@名称@<base64>` 格式，base64 解码后均为合法 JSON（3,311 至 1,038,585 字符）。逐项扫描技术标记后分类：
+- 金牌：纯 REST API + CryptoJS 签名，无海阔专有运行时依赖，可完整移植。
+- 瓜子影视：唯一模块是 `evalPrivateJS("密文")`，需应用内置私钥，本机无法解。
+- 影猫仓库、影视合集：依赖 `x5_webview_single` 和 `hiker://page/` 页面栈，TVBox drpy 无对应能力。
+- 青豆剧场：37 页、100 万字符，含网盘登录、弹幕、AI 接口，不可移植。
+- 123TV：首页 URL 实测 404，且依赖 `lazyRule`。
+- 聚阅 / 聚阅v1：依赖多个 GitHub 镜像动态加载外部 JS。
+- 枫叶4K影院：自包含网页抓取，理论可移植，但需把 `pdfa/pdfh/pd` 映射为 drpy `jsp.*` 并处理反爬盾。
+金牌按 qist/tvbox 主流写法重写为 `js:` 字符串模板 + `setResult(d)` + 全局 `VOD`，签名 `SHA1(MD5(query+key+t))` 原样保留。本机实测分类 30 条、详情取剧集、lazy 取真实 m3u8；用户 TVBoxOSC 真机确认正常。
+
+### Suggested Action
+批量处理小程序口令时，先解码并扫描技术标记做可移植性分类，再动手改写。不要对 `evalPrivateJS` 或 `x5_webview` 类规则浪费时间。移植 drpy 时坚持 `js:` 字符串模板写法，`async function` + `return` 在 TVBox js1 引擎不被识别。
+
+### Metadata
+- Source: 用户任务 + 本机实测 + 真机反馈
+- Related Files: repo drpy/jinpai.js, repo drpy/JINPAI_README.md, local work/rules/改造报告.md
+- Tags: maoTV, 海阔视界, v2口令, drpy, 金牌, 可移植性分类
+
+## [LRN-20251130-013] best_practice
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: resolved
+**Area**: delivery
+
+### Summary
+jsDelivr 对新推送文件有索引延迟、对已缓存文件 purge 可能返回旧版本；诊断"配置无法解析"时必须先用 raw 源站交叉验证，不要反复改配置内容。
+
+### Details
+用户 TVBoxOSC 反复报"配置无法解析"和"站点空白"。排查链条：
+1. 三个订阅地址（jsdelivr / raw / fastly）本机均 HTTP 200 且返回合法 JSON，排除语法问题。
+2. 关键误判：曾根据错误回答认为"主配置也不能用"，把方向带偏到 drpy 配置；用户后来澄清主配置正常，问题才锁定回订阅地址层。
+3. 实测发现：新推送的 `test_simple.json` 在 raw 源站 HTTP 200、合法 JSON，但 jsdelivr 返回 404 持续超过 15 秒，purge 无效（文件尚未被索引）；已缓存的主配置地址 purge 后仍返回旧的 1104 站点版本，而 raw 源站已是 1106 站点。
+4. 用户真机用 `gh-proxy.org` 代理的 raw 地址后，金牌站点正常，证明问题在 CDN 层而非脚本层。
+
+### Suggested Action
+推送新配置后，先用 raw 源站确认文件内容，再查 jsdelivr。新文件索引延迟期间不要反复改配置；必要时给用户 gh-proxy 代理 raw 地址作为即时验证入口。诊断 TVBox 问题前，务必先确认"原有主配置是否正常"这一基准，避免把 App/网络/CDN 问题误判为配置问题。
+
+### Metadata
+- Source: 真机排错 + 本机实测
+- Related Files: repo drpy/, repo output/vod_tvbox_v9.json
+- Tags: maoTV, jsDelivr, CDN缓存, 配置解析失败, 排错方法

@@ -35,10 +35,10 @@
 |---|---|
 | 仓库 | `guaishouaotuman/maoTV`（**Public**，default branch `main`） |
 | 线上最新 commit | `e46059d2b71eed788147fb26e2dfe3559c010f50` |
-| 点播版本 | **v8**（777 点播源 / 72 解析源 / T1 梯队 31 个） |
+| 点播版本 | **v9**（778 点播源 / 72 解析源 / T1 梯队 31 个；v9 新增金牌 drpy 源，见第 2.3 节） |
 | 直播版本 | m3u 全量合并版（**零同名重复**，全部分组一台一频道多线路；分组扩为 9 组：央视/卫视/地方/港澳台/新闻/少儿/游戏/影视/国际；影视组只收网上轮播影视）；直播配置 JSON 仍为 v3 |
 | 版本基准 | `9a576f92569ffa4ba109d0f3a63a310e971133c0`（1096 源，永久锁定，用于回滚） |
-| 当前保留版本 | v8 / v7 / v6（`f48258f0` / `4f485f3e` / `7639a33d`） |
+| 当前保留版本 | v9 / v8 / v7（v9 为金牌 drpy 版；v8 `f48258f0` / v7 `4f485f3e`） |
 | 订阅头像 | WorkBuddy 绿色机器人 logo，SHA 锁定 `47eed314b7a7d40267d6d5813e81748beb25f92f` |
 | 自动更新 | 直播 `update.yml` 每小时（北京时间每小时第 5 分钟）；点播 `update_vod.yml` 每 4 小时 |
 | 协同状态 | **本地端已正式接手（2026-11-30）**；排班：上班本地 / 下班云端；共执行机制见第 11 节，`TASK_BOARD.md` 为任务看板 |
@@ -76,6 +76,24 @@
 
 ---
 
+### 2.3 海阔小程序改造为 drpy 源 + 金牌并入点播 v9（2026-11-30 下午，本地端）
+
+用户指令：把微信目录 9 个海阔视界小程序 TXT 按此前网飞猫的方法改造为 TVBox 点播源，并把验证通过的部分并入点播源。
+
+可验证事实：
+
+- 9 个 TXT 全部是 v2 口令（`￥home_rule_v2￥base64://@名称@<base64>`），全部解码成功；解码 JSON 存本地工作区 `work/rules/`，分类报告见 `work/rules/改造报告.md`。
+- 只有金牌是纯 REST API，其余 8 个深度依赖海阔专有运行时：瓜子影视是 `evalPrivateJS` 密文、影猫仓库/影视合集依赖 `x5_webview`、青豆剧场 37 页 100 万字符且含网盘登录、123TV 首页 404、聚阅与聚阅 v1 动态加载外部 JS、枫叶 4K 需把 `pdfa/pdfh/pd` 映射为 drpy `jsp.*`。
+- 金牌签名算法为 `SHA1(MD5(query + key + t))`，密钥来自源文件。本机全链路实测：分类 30 条、详情取到剧集 nid、lazy 实时签名取到真实 m3u8。用户 TVBoxOSC 真机确认正常。
+- 网飞猫在本机沙箱可跑通，但用户真机反馈服务端反爬无法获取数据，未纳入 v9。
+- 新增 `drpy/jinpai.js` 与说明文件 `drpy/JINPAI_README.md`；点播版本按规范由 v8 递增为 v9，站点数 777→778，金牌位于 sites 首位；v8 保持原样作为历史版本。
+
+排错记录（重要）：
+
+- jsdelivr 对新建文件存在索引延迟：新推送的 `test_simple.json` 在 raw 源站 HTTP 200 但 jsdelivr 返回 404 超过 15 秒；已缓存文件 purge 后仍可能返回旧版本。这曾导致用户端反复出现"配置无法解析"。
+- 根因排除顺序：先确认主配置在 TVBoxOSC 正常（用户确认），再确认订阅地址 HTTP 200 且 JSON 合法，最后定位到 CDN 缓存/索引层。改用 `gh-proxy.org` 代理 raw 地址验证即时生效。
+- drpy 引擎主文件依赖 `assets://` 与同目录 JS 库，TVBox 内置解析器处理这些依赖；不能替换为不完整的引擎副本。配置中 api 使用仓库已验证的 maoystv 引擎 URL。
+
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
 > **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。
@@ -84,10 +102,12 @@
 【FongMi 影视（推荐）】
 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v8.json
+点播(v9·含金牌drpy): https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v9.json
 
 【TVBox / TVBoxOSC 老盒子】
 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v8.json
+点播(v9·含金牌drpy): https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v9.json
 ```
 
 - **直播/点播必须分开填，不可混填**。FongMi 与 TVBox 的直播格式不同（前者 http m3u 直链、后者 proxy 经典格式），不可互换。
