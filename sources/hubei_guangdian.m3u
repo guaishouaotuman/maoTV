@@ -39,6 +39,8 @@ http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
 http://120.40.39.246:352/newlive/live/hls/18/live.m3u8
 #EXTINF:-1,湖北卫视
 http://120.40.39.246:352/newlive/live/hls/19/live.m3u8
+#EXTINF:-1,湖北卫视
+http://183.11.239.36:808/hls/46/index.m3u8
 #EXTINF:-1,湖北经视
 http://120.40.39.246:352/newlive/live/hls/20/live.m3u8
 #EXTINF:-1,湖北综合
@@ -86,3 +88,7 @@ https://p8.vzan.com/slowlive/984657316521891422/live.m3u8?zbid=351104&tpid=12007
 https://ls.qingting.fm/live/20198/64k.m3u8
 #EXTINF:-1,江夏新闻综合
 http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd
+#EXTINF:-1,荆门教育旅游频道
+https://stream.jmtv.com.cn/ggsh/sd/live.m3u8
+#EXTINF:-1,荆门公共农谷频道
+http://stream.jmtv.com.cn/ngpd/sd/live.m3u8
