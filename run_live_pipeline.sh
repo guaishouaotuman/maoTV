@@ -63,6 +63,11 @@ python make_docs.py --m3u "$OUT_M3U" --commit "PENDING" \
   --report LIVE_OPTIMIZATION_REPORT.md --addresses LIVE_ADDRESSES.md \
   --title "直播频道重构（去重·归一·分组·排序）"
 
+echo "=== [4b/5] 生成标准版订阅地址文件（HTML + MD，工作区唯一） ==="
+# 按 2026-11-29 版标准产出：maoTV订阅地址_最新版.html + .md
+python make_address_docs.py --m3u "$OUT_M3U" --commit "PENDING" \
+  --cache line_cache.json --out-dir .
+
 echo "=== [5/5] 校验 ==="
 python - <<'PY'
 from pathlib import Path
@@ -99,7 +104,8 @@ PY
 
 echo "=== 产物 ==="
 ls -la "$OUT_M3U" "gen_${STAMP}_iptv.m3u" "$OUT_HTV" "$OUT_RPT" \
-       LIVE_OPTIMIZATION_REPORT.md LIVE_ADDRESSES.md
+       LIVE_OPTIMIZATION_REPORT.md LIVE_ADDRESSES.md \
+       "maoTV订阅地址_最新版.html" "maoTV订阅地址_最新版.md"
 
 if [ "$PUSH" -eq 1 ]; then
   echo "=== 推送仓库 ==="
