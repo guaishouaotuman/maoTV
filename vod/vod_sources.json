@@ -21,7 +21,9 @@
       "urls": [
         "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/drpy/test.json"
       ],
-      "fail_count": 0
+      "fail_count": 0,
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     },
     {
       "id": "feimao",

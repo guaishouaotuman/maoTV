@@ -1,6 +1,6 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-11-30 17:19:56 CST
+- 生成时间: 2026-11-30 23:57:33 CST
 - 源配置数: 21
 - 成功源: 21
 - 展开后单仓数: 24
@@ -18,10 +18,10 @@
 | 挺好分享多仓 | 32 | https://ztha.top/TVBox/GYCK.json | OK |
 | 王二小 | 95 | https://9280.kstore.vip/newwex.json | OK |
 | 小马 | 62 | https://szyyds.cn/tv/x.json | OK |
-| 自动-XYQTVBox | 48 | 缓存 | 缓存 |
+| 自动-XYQTVBox | 48 | https://raw.githubusercontent.com/xyq254245/x | OK |
 | 自动-0 | 48 | https://dxawi.github.io/0/0.json | OK |
-| 自动-000 | 164 | 缓存 | 缓存 |
-| 自动-api | 93 | 缓存 | 缓存 |
+| 自动-000 | 164 | https://raw.githubusercontent.com/maoystv/6/m | OK |
+| 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
 | 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |
 | liu673-高清仓 | 234 | https://cdn.jsdelivr.net/gh/liu673cn/box@main | OK |

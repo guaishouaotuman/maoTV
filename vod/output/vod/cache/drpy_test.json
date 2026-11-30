@@ -1,0 +1,32 @@
+{
+  "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
+  "name": "drpy测试源",
+  "sites": [
+    {
+      "key": "drpy_js_jinpai_test",
+      "name": "影视|金牌js测试",
+      "type": 3,
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/jinpai.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 30
+    },
+    {
+      "key": "drpy_js_wangfeimao_test",
+      "name": "影视|网飞猫js测试",
+      "type": 3,
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/wangfeimao.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 30
+    }
+  ],
+  "lives": [],
+  "parses": []
+}
