@@ -672,3 +672,29 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端增量源调研（用户追加问题）
 - Related Files: /workspace/EXTRA_SOURCE_RESEARCH.md
 - Tags: maoTV, 增量源调研, 版权综艺抓不到, ottiptv, 360zy, 苹果CMS短剧源, 红果SDK不可并入
+
+## [LRN-20251201-004] insight
+
+**Logged**: 2026-12-01
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+两个"红果短剧"海阔视界规则的参考价值分辨 + 自改造 drpy 源：纯 REST 的 MACCMS 站（hongguoguo.tv）可移植且端到端实测通过；字节官方 fqnovel API（spade/argus 设备签名 + gitee 外链 eval + registerkey 解密）不可移植，且作者真机都"因权限无法播放"时复刻无意义。
+
+### Details
+用户提供两个 v2 口令规则要求"优先自己改造，行不通多抓接口，两个小程序自行分辨参考价值"。方法：base64→JSON→提取 pages/rule→扫技术标记分类。
+- 规则A「红果果短剧AI」：解出 JS 引擎，数据源 hongguoguo.tv（MACCMS），首页/分类/搜索/详情全标准 HTML + `var player_aaaa` JSON，纯 REST 无 hiker 专有依赖 → 可移植。按 qist/tvbox 主流写法重写为 drpy2 脚本 `drpy_hongguo_duanju.js`（var rule + 中文勾子 推荐/一级/二级/搜索/lazy + setResult + 全局 VOD + globalThis 工具函数）。Node 模拟 drpy 环境真实 curl 端到端实测：分类24条/搜索17条/详情取到 m3u8，全通过。
+- 规则B「红果短剧 v277」：418KB 巨型规则，6 页面全从 gitee 外链 eval 加载；播放靠 FQ.audioPlay() + ensureDevice 设备注册（spade/argus 指纹签名）+ registerkey 解密；设备凭证 fqfalldev 占位，无签名调官方 API 返回 PARAM_INVALID(code100103)。三个不可移植理由：hiker://page/ 无对应能力、设备签名无法硬编码、作者真机都因版权/区域权限无法播放（复刻拿不到直链）。故不采用。
+- "能抓到地址但无法播放"根因判定：先看 DNS。两个视频 CDN（vodcnd*.tix8opu.cn / uvjtih.cn）在 8.8.8.8/223.5.5.5/114.114.114.114 全部无 A 记录，是源站 CDN 失效而非云端境外问题；按"本地网络可能可解析"原则保留脚本，交用户本地实测。
+- 技术坑：MACCMS `var player_aaaa={...}` 用正则 `[^<]*` 会被 JSON 内特殊字符截断，必须用括号平衡法（处理转义/字符串内括号）提取完整 JSON。
+- 多抓接口：360zy(7.6万/爽文短剧id46 28291部)、jszyapi(11.8万/AI漫剧id54)、hongniuzy2、maotaizy、zuidapi 五个苹果CMS源云端验证有效；后4个已在线上 v11，真正新增候选仅 360zy 爽文短剧。
+
+### Suggested Action
+处理"某内容能否做成点播源"类需求：先按技术标记把规则分三档（纯REST可移植 / 网页抓取可映射jsp / hiker外链签名不可移植），只对前两档动手；对依赖设备签名或官方 SDK 的源，先确认"规则作者真机能否播放"，若其自己都因权限放不出，直接判定复刻无意义。drpy 脚本改完必须端到端实测（Node 模拟 request/setResult/VOD），不能只做纸面语法检查。新增源未本地实测前不并入线上，遵守"新增源需本地拍板"规范。
+
+### Metadata
+- Source: 云端红果短剧自改造（用户提供两个海阔小程序规则）
+- Related Files: /workspace/maoTV红果短剧改造/drpy_hongguo_duanju.js, /workspace/maoTV红果短剧改造/红果短剧点播改造报告.md
+- Tags: maoTV, 红果短剧, 海阔视界, drpy改造, MACCMS, player_aaaa括号平衡, 字节fqnovel签名, 设备注册, CDN-DNS失效, 360zy爽文短剧, 可移植性分辨
