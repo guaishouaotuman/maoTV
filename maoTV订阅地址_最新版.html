@@ -57,21 +57,21 @@
 <div class="lead">这是<b>唯一生效</b>的报告文件。以后每次调整，我都<b>只更新这一份</b>、删掉旧报告，你不会再打开到过期地址。本次直播做了全量重构 + 真实解码校验，直播地址不变（v3），内容已刷新。</div>
 <div class="card">
 <h2>FongMi 影视 <span class="tag rec">推荐</span></h2>
-<div class="row"><span class="label">直播</span><code id="a1">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json</code><button onclick="cp('a1',this)">复制</button></div>
+<div class="row"><span class="label">直播</span><code id="a1">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json</code><button onclick="cp('a1',this)">复制</button></div>
 <div class="row"><span class="label">点播</span><code id="a2">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json</code><button onclick="cp('a2',this)">复制</button></div>
 <div class="note">直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 <b>_v8.json</b> 是版本号，<b>必须整条完整复制</b>。</div>
 </div>
 <div class="card">
 <h2>TVBox / TVBoxOSC <span class="tag alt">老盒子</span></h2>
-<div class="row"><span class="label">直播</span><code id="a3">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json</code><button onclick="cp('a3',this)">复制</button></div>
+<div class="row"><span class="label">直播</span><code id="a3">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json</code><button onclick="cp('a3',this)">复制</button></div>
 <div class="row"><span class="label">点播</span><code id="a4">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json</code><button onclick="cp('a4',this)">复制</button></div>
 <div class="note">TVBox 直播为 proxy 经典格式，与 FongMi 直播<b>不可互换</b>。点播同样需整条完整复制。</div>
 </div>
 <div class="card">
 <h2>纯文本地址（方便直接复制）</h2>
-<pre>FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json
+<pre>FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json
 FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json
 TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json</pre>
 </div>
 <div class="card">
@@ -126,16 +126,22 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 <div class="note">核对结果：<b>央视+卫视组</b> 96 个频道抓取首帧 52 个，逐格读台标 —— 除「CCTV-4 亚洲」与「CCTV-4 中文国际」共用同一路外，<b>全部与台名相符</b>；<b>地方+新闻组</b> 129 个抓取成功 34 个，<b>全部与台名相符</b>。映射表已随仓库落盘 <span class="mono">hrtn_verified_map.py</span>（37 条，由实际抓流读台标逐条核对，非推算）。</div>
 </div>
 <div class="card">
+<h2>本次：直播 v4 迭代（缓存修复）</h2>
+<div class="sec">你指出「直播源优化后不迭代，旧地址会有缓存」——<b>属实</b>。此前跳转文件 <span class="mono">fongmi_live_v3.json</span> 与其指向的 <span class="mono">iptv2.m3u</span> 都是固定文件名，缓存键永远不变；jsDelivr 响应头为 <span class="mono">s-maxage=43200</span>（CDN 12 小时）、<span class="mono">max-age=604800</span>（浏览器/盒子 7 天），内容更新后 CDN 与电视盒子最多可能滞留一周旧内容。</div>
+<div class="note">本轮已做<b>真迭代</b>：跳转文件升级为 <span class="mono">fongmi_live_v4.json</span> / <span class="mono">tvbox_live_v4.json</span>，指向的 m3u 同步换名为 <span class="mono">iptv2_v4.m3u</span>（713 频道 / 2749 线路，内容与此前终版一致）。新路径 = 新缓存键，CDN 与盒子均无旧缓存，彻底绕开。代价：电视端直播地址需重新填一次。三端已核验：cdn / fastly / raw 均为 233420 字节 / 713 频道（LF 规范化后逐字节一致）。</div>
+</div>
+<div class="card">
 <h2>版本管理</h2>
-<div class="sec">基准版本永久锁定 + 滚动保留最近 3 个迭代；订阅地址末尾 <span class="mono">_vN.json</span> 是版本号，每次迭代只递增末尾数字。</div>
+<div class="sec">基准版本永久锁定 + 滚动保留最近 3 个迭代；订阅地址末尾 <span class="mono">_vN.json</span> 是版本号，每次迭代只递增末尾数字。<b>直播自本轮起同样遵循 vN 递增</b>（此前 v3 固定不变是缓存缺陷，已修正）。</div>
 <table><tr><th>类别</th><th>版本</th><th>状态</th></tr>
 <tr><td>基准</td><td><span class="mono">@9a576f9256…</span>（1096 源）</td><td>永久保留</td></tr>
 <tr><td>迭代 -2</td><td><span class="mono">_v6.json</span>（770 源）</td><td>保留</td></tr>
 <tr><td>迭代 -1</td><td><span class="mono">_v7.json</span>（783 源）</td><td>作废勿用</td></tr>
 <tr><td><b>当前点播</b></td><td><span class="mono">_v8.json</span>（777 源）</td><td><b>唯一有效</b></td></tr>
-<tr><td><b>当前直播</b></td><td><span class="mono">_v3.json</span>（713 频道 / 2749 线路）</td><td><b>唯一有效</b></td></tr>
+<tr><td>直播 v3（作废）</td><td><span class="mono">_v3.json</span> → <span class="mono">iptv2.m3u</span></td><td>固定名有缓存滞留风险，已被 v4 取代</td></tr>
+<tr><td><b>当前直播</b></td><td><span class="mono">_v4.json</span> → <span class="mono">iptv2_v4.m3u</span>（713 频道 / 2749 线路）</td><td><b>唯一有效</b></td></tr>
 </table>
-<div class="note">若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（本文件已加 <span class="mono">no-cache</span>）。可直接看 md 版（纯文本不缓存），或以「纯文本地址」区为准。</div>
+<div class="note">若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（本文件已加 <span class="mono">no-cache</span>）。可直接看 md 版（纯文本不缓存），或以「纯文本地址」区为准。电视盒子端已通过本次 v4 换路径解决，不再依赖缓存过期。</div>
 </div>
 <div class="foot">工作区唯一报告 · 后续调整只更新本文件 · 2026-11-30</div>
 </div>

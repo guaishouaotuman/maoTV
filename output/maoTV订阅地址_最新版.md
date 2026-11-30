@@ -1,8 +1,8 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v8（点播）· v3（直播）· 2026-11-30 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v8（点播）· v4（直播）· 2026-11-30 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
-> 当前 commit：`2051e90e13105533ac547b82212d5e98afcd92ef`
+> 当前 commit：`f738c177ab4a89d55361b6d1bb04964d97a10977`
 
 **本次：直播全量重构 + 实测校验**：
 - **规则层全量重构**：新增 `repo_channel_rules.py` 规则库（400+ 条英文/拼音→中文映射、90 条影视品牌归并规则、通用归并键），接入 `merge_iptv.py` 主流程；全部分组统一处理——台名全部汉字化、同台只留一条目、影视类归位、地方台只留省内与热门地区、新闻只留热门权威。
@@ -13,7 +13,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json` |
 
 > 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v8.json` 是版本号，整条完整复制。
@@ -22,7 +22,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
@@ -30,9 +30,9 @@
 ## 纯文本地址（方便直接复制）
 
 ```
-FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json
 FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v8.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json
 TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v8.json
 ```
 
@@ -118,13 +118,21 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 名称统一 | 🌀 采集站 / ⚡ 脚本源 / ♻️ 兜底 / 📦 csp 通用 / 🔧 csp 专用 |
 | 排序 | T0 → T1 → T2 → T3 → T4 → T5（本次未动） |
 
+## 本次：直播 v4 迭代（缓存修复）
+
+你指出「直播源优化后不迭代，旧地址会有缓存」——**属实**。此前直播跳转文件 `fongmi_live_v3.json` 与其指向的 `iptv2.m3u` 都是固定文件名，缓存键永远不变；而 jsDelivr 响应头为 `s-maxage=43200`（CDN 12 小时）、`max-age=604800`（浏览器/盒子 7 天），意味着内容更新后，CDN 与电视盒子最多可能滞留一周旧内容。
+
+本轮已做**真迭代**：跳转文件升级为 `fongmi_live_v4.json` / `tvbox_live_v4.json`，其指向的 m3u 同步换名为 `iptv2_v4.m3u`（713 频道 / 2749 线路，内容与此前终版完全一致）。**新路径 = 新缓存键**，CDN 与盒子均无旧缓存，彻底绕开。代价：电视端直播地址需重新填一次（下方 4 个地址中的直播两行）。
+
+三端已核验：`cdn.jsdelivr.net` / `fastly.jsdelivr.net` / `raw.githubusercontent.com` 的 `iptv2_v4.m3u` 均为 233420 字节 / 713 频道（LF 规范化后逐字节一致）。
+
 ## 关于浏览器缓存
 
-若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（HTML 已加 `no-cache` 标签）。可直接看这份 **md 版**（纯文本不缓存），或以「纯文本地址」区为准。
+若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（HTML 已加 `no-cache` 标签）。可直接看这份 **md 版**（纯文本不缓存），或以「纯文本地址」区为准。电视盒子端已通过本次 v4 换路径解决，不再依赖缓存过期。
 
 ## 版本管理（基准永久保留 + 滚动保留最近 3 个迭代）
 
-台账在 `maoTV版本管理/versions.json`，脚本在 `versions.py`。订阅地址末尾文件名 `_vN.json` 是版本号，每次迭代只递增末尾数字，不加 @ 段、不放长 SHA。
+台账在 `maoTV版本管理/versions.json`，脚本在 `versions.py`。订阅地址末尾文件名 `_vN.json` 是版本号，每次迭代只递增末尾数字，不加 @ 段、不放长 SHA。**直播自本轮起同样遵循 vN 递增**（此前 v3 固定不变是缓存缺陷，已修正）。
 
 | 类别 | 版本 | 说明 | 状态 |
 |---|---|---|---|
@@ -132,7 +140,8 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 迭代 -2 | `_v6.json`（770 源，解析扩充 72） | 解析源全量收录 | 保留 |
 | 迭代 -1 | `_v7.json`（783 源，补全） | 已含 6 个成人站，**作废勿用** | 保留记录 |
 | **当前点播 v8** | **`_v8.json`（777 源，成人源清除）** | 移除 6 成人站+分类屏蔽 | **唯一有效** |
-| **当前直播 v3** | **`_v3.json`（713 频道 / 2749 线路）** | 全量重构+实测校验 | **唯一有效** |
+| 直播 v3（作废） | `_v3.json` → `iptv2.m3u` | 固定名有缓存滞留风险，已被 v4 取代 | 保留记录 |
+| **当前直播 v4** | **`_v4.json` → `iptv2_v4.m3u`（713 频道 / 2749 线路）** | 换路径绕缓存，内容与 v3 终版一致 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
 

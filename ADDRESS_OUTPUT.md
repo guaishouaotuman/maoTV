@@ -12,7 +12,7 @@
 |---|---|---|
 | **点播改动**（加源/排序/过滤/解析） | 变：文件名 `vN → v(N+1)` | ✅ **必须输出新点播地址** |
 | **回滚** | 变：临时换成基准 SHA 地址 | ✅ **必须输出回滚地址**，并注明是临时 |
-| **直播改动** | 不变：固定 `@main .../fongmi_live_v3.json` | ⚠️ 地址不变，但**汇报时仍要列出 4 个地址**供你确认，并说明直播地址未变 |
+| **直播改动** | 变：文件名 `live_vN → live_v(N+1)`，指向的 `iptv2_vN.m3u` 同步换名 | ✅ **必须输出新直播地址**并说明电视端需重填（换路径是绕缓存的唯一可靠手段） |
 | 纯文档 / 机制变更 | 不变 | ⚠️ 简要说明"本次未改配置/地址"，不必重列全部地址 |
 
 > 核心：**只要点播出了新版本，就必须报新地址**；这是用户明确要求的交付动作。
@@ -23,11 +23,11 @@
 
 ```
 【FongMi 影视（推荐）】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_vN.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_vN.json   ← N 为本次新版本
 
 【TVBox / TVBoxOSC 老盒子】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_vN.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_vN.json    ← N 为本次新版本
 ```
 
@@ -44,10 +44,10 @@
 本次任务：【做了什么】
 当前唯一有效订阅地址：
 【FongMi 影视（推荐）】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_vN.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v【新N】.json
 【TVBox / TVBoxOSC】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v3.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_vN.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v【新N】.json
 
 版本：v【新N】（commit 【短SHA】）
@@ -79,7 +79,7 @@
 
 ```bash
 python make_address_docs.py \
-  --m3u output/iptv2.m3u \
+  --m3u output/iptv2_vN.m3u \
   --commit <本次 commit> \
   --cache line_cache.json \
   --dead <本次剔除的死频道数> \
@@ -113,7 +113,7 @@ python make_address_docs.py \
 |---|---|
 | 只报点播、漏报直播 | 直播/点播 **4 个地址都要列** |
 | 地址里带 `@SHA` 或 `@tag` | 点播只保留文件名末尾 `vN` |
-| 直播地址也改成 `vN.json` 格式 | 直播固定 `@main .../fongmi_live_v3.json` |
+| 直播地址沿用旧 vN 不迭代 | 直播同样递增 vN，且跳转文件指向的 m3u 必须同步换名，否则内容层仍是旧缓存键 |
 | 报地址不说哪个有效、哪些作废 | **明确当前唯一有效 + 作废地址清单** |
 | 没验证就报"新地址好了" | 必须 CDN HTTP 200 + 内容数量核对后再报 |
 | HTML/MD 只更新一份、留旧报告 | 两份同步一致，工作区只留最新版 |
@@ -125,7 +125,7 @@ python make_address_docs.py \
 
 - 每次你（本地端）完成优化，最后一步**按第三节模板把新版地址发给用户**，不要等用户来问。
 - 若本次未改配置，回复一句"本次未改配置/地址，当前有效地址仍为 VN"即可，不必重列全部 4 个地址。
-- 直播地址长期不变，用户电视端已填好则无需改动；仅在用户要求核对时列出。
+- 直播每次优化必须迭代 vN（跳转文件 + m3u 同步换名），并明确告知用户电视端需重新填一次直播地址；固定名会导致 CDN/盒子缓存滞留旧内容。
 - 报地址时用**仓库 API contents 端点**核对一致性，不要用可能被缓存的 CDN 页面判断。
 
 ---
