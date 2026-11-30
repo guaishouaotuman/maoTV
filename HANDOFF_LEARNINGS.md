@@ -329,3 +329,29 @@ v8 落地(f48258f04c)：783→777源；28个采集站加 categories 白名单屏
 
 ### Suggested Action
 直播改动要点：①重名根因在 write_m3u 输出层(不是归组层)，全分组统一"一EXTINF多URL"即可；②感知排序必须实测首包时延+识别大厂CDN域名(仅看URL里hd/4k字样会让0.1s的大厂源沉底)；③画质权重与时延权重需同量级(source_rank用*4与*5)，否则时延被画质完全压制；④死链沉底但保留(零丢失);⑤静态产物+生成脚本必须同时推,端到端验证下次自动更新一致。脚本:/tmp/build_full_merge.py(探测构建)/reorder_full.py(感知重排)/patch_merge_all.py+patch_quality.py(持久patch)/push_full_merge.py(推送)。
+
+## [LRN-20251130-002] convention
+
+**Logged**: 2026-11-30T09:00:00+08:00
+**Priority**: critical
+**Status**: resolved
+**Area**: config
+
+### Summary
+maoTV 新增「双端协同定律」：项目由云电脑与本地电脑的 WorkBuddy 共同维护，仓库内 PROJECT_HANDOFF.md 为唯一事实源；任一端优化后必须回写文档+经验库+报告，另一端接手前必须先读。
+
+### Details
+用户要求："将该项目情况进行整体记录并保存至github仓库内，用于我在电脑端继续该任务，并给这个任务加一个定律，云电脑和本地电脑的workbuddy共同维护和更新优化该任务，所有优化的关键信息和方式方法都需要在记录内更新，该记录需要任何智能体拿到你的记录都是继续完成我后续的更新需求"。
+评估结论：可完成。仓库为 Public，故凭证一律脱敏(环境变量 GITHUB_TOKEN)，绝不入库。
+落地(commit db9a23e1)：
+1. /workspace/PROJECT_HANDOFF.md(323行)：12节+2附录——第1节双端协同定律+5守则；第2节现状快照(commit e46059d2/v8/777源/691频道/基准9a576f9256)；第3节订阅地址；第4节仓库结构与自动更新机制；第5节规则体系(分离/图标梯队/点播排序/直播排序/版本管理)；第6节方法论(首屏/补全/成人防护/解析)；第7节SOP-A/B/C；第8节工具与Git Data API推送模板(脱敏)+CDN purge；第9节凭证安全；第10节11条陷阱；第11节双端协同约定；第12节接手清单；附录A经验库索引、附录B版本沿革。
+2. /workspace/HANDOFF_LEARNINGS.md = LEARNINGS.md 仓库副本；README顶部加接手指引。
+3. 双端约定：版本号全局递增共用序列；以仓库文档为准，本地改动必须推回；任务交接以第2节快照+仓库最新commit重新核对线上。
+
+### Suggested Action
+任何端接手 maoTV：①先完整读仓库 PROJECT_HANDOFF.md(尤其定律/地址/规则/陷阱)；②配置本地 GITHUB_TOKEN；③按任务类型走对应SOP；④优化后回写第2节快照+经验库+报告并推仓库。严禁明文PAT入库(仓库Public)。仓库:HANDOFF文档与经验库均在main根目录。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/PROJECT_HANDOFF.md, /workspace/HANDOFF_LEARNINGS.md, repo README.md
+- Tags: maoTV, 双端协同定律, 交接文档, 唯一事实源, 凭证脱敏, 接手清单
