@@ -15,6 +15,23 @@ IPTV 源聚合器：拉取多个 m3u 源 -> 按频道名去重分组 -> 并发�
 """
 
 import argparse
+
+try:
+    # 频道规则库（台名归一化 / 分组归类 / 归并键），缺失时降级不影响主流程
+    from repo_channel_rules import (
+        normalize_display_v2, has_cjk as _rc_has_cjk,
+        translate_movie_en as _rc_translate_movie_en,
+        is_film_roundup as _rc_is_film_roundup,
+        is_topic_roundup as _rc_is_topic_roundup,
+        topic_canonical as _rc_topic_canonical,
+        should_keep_local as _rc_should_keep_local,
+        is_authoritative_news as _rc_is_authoritative_news,
+        HKMO_SHOW_KW as _RC_HKMO_SHOW_KW,
+        EXCLUDE_NAMES as _RC_EXCLUDE_NAMES,
+    )
+    _HAVE_RULES = True
+except Exception:      # pragma: no cover
+    _HAVE_RULES = False
 import concurrent.futures
 import json
 import os
@@ -1040,9 +1057,15 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
     if epg_url:
         header += ' x-tvg-url="%s"' % epg_url
     groups = dedupe_same_display(groups)
+    # 频道重构：台名归一化 + 同台归并 + 分组优化 + 精简
+    groups, category_order, _rstats = refine_channels_output(groups, category_order)
     lines = [header, "# 自动生成 by iptv-aggregator，请勿手工编辑",
              "# 分组顺序: %s" % " | ".join(category_order),
-             "# 生成时间: %s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST")]
+             "# 生成时间: %s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST"),
+             "# 频道重构: 同台合并 %d | 影视归位 %d | 地方台精简 %d | 新闻精简 %d | 英文台剔除 %d"
+             % (_rstats.get("merged", 0), _rstats.get("moved", 0),
+                _rstats.get("local_dropped", 0), _rstats.get("news_dropped", 0),
+                _rstats.get("no_cjk", 0))]
     kept = 0
     # 未在配置中列出的分组补在最后，避免频道丢失
     known = set(category_order)
@@ -1073,6 +1096,142 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return kept
+
+
+_GAME_HINT_KW = ["王者", "英雄联盟", "穿越火线", "绝地求生", "和平精英", "金铲铲",
+                 "DOTA", "原神", "第五人格", "云顶之弈", "FIFA", "斗地主", "飞车",
+                 "跑跑卡丁车", "使命召唤", "无畏契约", "永劫无间", "火影忍者",
+                 "CSGO", "CS ", "电竞", "竞赛", "游戏", "DOTA2", "FIFA",
+                 "虎牙", "斗鱼", "B站", "赛事"]
+
+
+def _looks_like_game(name):
+    """判断台名是否为游戏类（用于把源分组为「游戏」的频道正确归组）。"""
+    low = (name or "").lower()
+    for k in _GAME_HINT_KW:
+        if k.lower() in low:
+            return True
+    return False
+
+
+def _display_rank(name):
+    """显示名规范度排序：越短、无空格修饰、含"台/频道"等后缀的越规范。
+
+    用于同一电视台存在多种写法时挑一个统一展示。
+    """
+    s = name or ""
+    score = len(s) * 2
+    score += s.count(" ") * 3          # 空格是常见的不规范来源
+    score += s.count("（备用）") * 8
+    score += s.count("(备用)") * 8
+    score += 0 if re.search(r"(台|频道|卫视|综合|新闻)$", s) else 6
+    return score
+
+
+def refine_channels_output(groups, category_order):
+    """对合并结果做频道重构（2026-11-30 用户要求）。
+
+    1. 台名归一化：英文/拼音 → 汉字；剥离画质后缀；清洗上游污染
+    2. 同台归并：按归并键全局聚合，一个电视台只保留一条 #EXTINF
+    3. 分组优化：影视类归影视组；剔除无关台；地方台/新闻组按规则精简
+    4. 线路排序：可播线路前置，同台内按画质档位 + 速度 + 稳定性排序
+
+    返回 (重构后的 groups, category_order, 统计字典)。
+    """
+    stats = {"no_cjk": 0, "excluded": 0, "topic_norm": 0,
+             "merged": 0, "local_dropped": 0, "news_dropped": 0, "moved": 0}
+    if not _HAVE_RULES:
+        return groups, category_order, stats
+
+    buckets = {}
+    for g in groups.values():
+        disp = g.get("display") or g.get("name") or ""
+        orig_cat = g.get("category") or ""
+        d, key = normalize_display_v2(disp)
+        if not _rc_has_cjk(d):
+            mv = _rc_translate_movie_en(disp)
+            if mv:
+                d = mv
+                key = re.sub(r"[\s_\-—–·•|]+", "", mv).upper()
+            else:
+                stats["no_cjk"] += 1
+                continue
+        if d.strip() in _RC_EXCLUDE_NAMES:
+            stats["excluded"] += 1
+            continue
+        # 影视/港澳剧集 归组
+        cat = orig_cat
+        # 港澳台/地方台的「XX新闻台」「XX娱乐新闻」是电视台自己的频道，
+        # 不是新闻台，应归港澳台/地方组（否则会全部涌进新闻组）
+        if any(k in d for k in ("无线新闻台", "娱乐新闻", "寰宇新闻", "年代新闻",
+                                "TVBS新闻", "东森新闻", "中天新闻", "三立新闻",
+                                "中视新闻", "台视新闻", "民视新闻", "HOY",
+                                "MOMO", "ViuTV", "寰宇")):
+            cat = "港澳台"
+        if any(k in d for k in _RC_HKMO_SHOW_KW):
+            cat = "影视"
+        elif (orig_cat == "游戏" or any(k in d for k in
+                                        ["竞赛", "电竞", "游戏风云", "爱电竞",
+                                         "哒啵", "睛彩竞技", "轮播"]) and
+              (orig_cat == "游戏" or _looks_like_game(d))):
+            cat = "游戏"
+        elif _rc_is_film_roundup(d, orig_cat):
+            cat = "影视"
+        # 话术式节目名归并
+        if cat == "影视" and _rc_is_topic_roundup(d):
+            nd = _rc_topic_canonical(d)
+            if nd != d:
+                stats["topic_norm"] += 1
+                d = nd
+                key = re.sub(r"[\s_\-—–·•|]+", "", nd).upper()
+        if cat != orig_cat:
+            stats["moved"] += 1
+
+        b = buckets.get(key)
+        if b is None:
+            b = {"display": d, "name": d, "id": g.get("id") or "",
+                 "category": cat, "cats": {cat}, "urls": list(g.get("urls") or []),
+                 "alive_urls": list(g.get("alive_urls") or [])}
+            buckets[key] = b
+        else:
+            b["cats"].add(cat)
+            b["urls"].extend(g.get("urls") or [])
+            b["alive_urls"].extend(g.get("alive_urls") or [])
+            # 同台多写法：统一取「更规范」的显示名（较短、无多余修饰）
+            if _display_rank(d) < _display_rank(b["display"]):
+                b["display"] = d
+                b["name"] = d
+
+    stats["merged"] = len(groups) - stats["no_cjk"] - stats["excluded"] - len(buckets)
+
+    # 跨组同台：按分组优先级取唯一归属
+    PRIO = ["央视", "卫视", "新闻", "地方", "少儿", "游戏", "港澳台", "国际", "影视"]
+    out_groups = {}
+    for key, b in buckets.items():
+        cat = sorted(b["cats"], key=lambda x: PRIO.index(x) if x in PRIO else 99)[0]
+        b["category"] = cat
+        # 去重线路，保持原顺序（probe_all 已按画质+时延排好）
+        seen = set()
+        alive = []
+        for u in b["alive_urls"]:
+            if u not in seen:
+                seen.add(u)
+                alive.append(u)
+        b["alive_urls"] = alive
+        b["urls"] = list(seen) or b["urls"]
+        if cat == "地方" and not _rc_should_keep_local(b["display"]):
+            stats["local_dropped"] += 1
+            continue
+        if cat == "新闻" and not _rc_is_authoritative_news(b["display"]):
+            stats["news_dropped"] += 1
+            continue
+        out_groups[key] = b
+
+    order = [c for c in category_order if any(v["category"] == c for v in out_groups.values())]
+    for c in ("央视", "卫视", "地方", "港澳台", "新闻", "少儿", "游戏", "影视", "国际"):
+        if c not in order and any(v["category"] == c for v in out_groups.values()):
+            order.append(c)
+    return out_groups, order, stats
 
 
 def write_report(groups, sources, src_stats, out_path):
