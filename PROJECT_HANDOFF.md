@@ -47,6 +47,8 @@
 
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
+> **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。
+
 ```
 【FongMi 影视（推荐）】
 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v3.json

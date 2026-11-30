@@ -448,3 +448,25 @@ maoTV 新增「任务完成输出文件清单」OUTPUT_CHECKLIST.md，供云端/
 - Source: user_feedback
 - Related Files: /workspace/OUTPUT_CHECKLIST.md, /workspace/PROJECT_HANDOFF.md
 - Tags: maoTV, 输出文件清单, DoD, 交付核验, OUTPUT_CHECKLIST
+
+## [LRN-20251130-007] correction
+
+**Logged**: 2026-11-30T12:17:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+用户澄清："任务完成后输出文件"实际指"任务完成后必须把新版订阅地址报给用户"。新建 ADDRESS_OUTPUT.md 规范此交付动作。
+
+### Details
+用户纠正上一轮理解偏差："我的意思是任务完成后需要给我输出新版的地址这个事情"。
+关键认知：这是任务最后一步交付动作，不是文件清单。落地 ADDRESS_OUTPUT.md：①何时输出（点播出新vN/回滚必须报新地址；直播地址不变但汇报列4个供确认；纯文档变更说明未改即可）；②输出哪4个地址（FongMi/TVBox 各直播+点播，直播固定@main v3，点播仅递增末尾vN不加@SHA/@tag）；③回复格式模板；④报地址前4件事（CDN验证/purge/HTML+MD同步/回写快照）；⑤7条常见错误；⑥本地端执行要点（完成即主动报，不等用户问）。PROJECT_HANDOFF.md 第3节加入口。
+
+### Suggested Action
+任何端完成 maoTV 任务后最后一步：按 ADDRESS_OUTPUT.md 模板主动把新版地址发给用户——点播报新vN地址、直播列4个供确认、明确当前有效+作废地址、CDN验证后再报、HTML/MD两份同步。不要等用户来问，也不要只报点播漏直播。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/ADDRESS_OUTPUT.md, /workspace/PROJECT_HANDOFF.md
+- Tags: maoTV, 新版地址输出, 交付动作, 订阅地址, ADDRESS_OUTPUT

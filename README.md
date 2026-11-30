@@ -1,4 +1,4 @@
-> 📘 **智能体/云端-本地接手本项目请先读 [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md)（唯一事实源）**——含双端协同定律、订阅地址、全部规则与方法、SOP、陷阱与凭证说明。经验库见 [`HANDOFF_LEARNINGS.md`](HANDOFF_LEARNINGS.md)，双端共执行任务看板见 [`TASK_BOARD.md`](TASK_BOARD.md)（谁做什么/在哪端跑由用户改 runner 字段决定）。 调用提示词见 [`PROMPTS.md`](PROMPTS.md)（怎么跟 WorkBuddy 说、指定在哪端跑）。 任务完成交付清单见 [`OUTPUT_CHECKLIST.md`](OUTPUT_CHECKLIST.md)。
+> 📘 **智能体/云端-本地接手本项目请先读 [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md)（唯一事实源）**——含双端协同定律、订阅地址、全部规则与方法、SOP、陷阱与凭证说明。经验库见 [`HANDOFF_LEARNINGS.md`](HANDOFF_LEARNINGS.md)，双端共执行任务看板见 [`TASK_BOARD.md`](TASK_BOARD.md)（谁做什么/在哪端跑由用户改 runner 字段决定）。 调用提示词见 [`PROMPTS.md`](PROMPTS.md)（怎么跟 WorkBuddy 说、指定在哪端跑）。 任务完成交付清单见 [`OUTPUT_CHECKLIST.md`](OUTPUT_CHECKLIST.md)。 新版地址输出规范见 [`ADDRESS_OUTPUT.md`](ADDRESS_OUTPUT.md)。
 
 # IPTV 源聚合器
 
