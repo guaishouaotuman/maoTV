@@ -626,3 +626,23 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端接手核对
 - Related Files: repo PROJECT_HANDOFF.md, LIVE_ADDRESSES.md, output/maoTV订阅地址_最新版.md/.html
 - Tags: maoTV, 快照对齐, 接手核对, API实时状态, 文档漂移
+
+## [LRN-20251130-016] best_practice
+### Context
+用户 2026-11-30 深夜下达 8 点优化要求（点播豆瓣第一定律恢复 + 直播东森假源/凤凰提前/去国外源/影视综艺改名+KPL前置），并强调"参考上一版优化办法，全量拉到云电脑实际跑一下，看能否显示、显示效果、需要显示时间，再据此调整排序"。
+
+### Details
+1. **豆瓣第一定律**：点播 v9 把金牌 drpy 放 sites[0] 违规。v10 交换 sites[0]/[1] 恢复豆瓣 jar 第一、金牌第二，其余 776 源完全不动（用 JSON dump indent=2 保持格式，全文件 diff 仅 22 行=两条站点交换）。教训：金牌并入时不应挤占豆瓣首位，二者可并存但豆瓣必须第一。
+2. **直播假源必须抓帧实证**：用户反馈"东森新闻实际是歌曲视频"属实——ffprobe 显示 h264/1080P 可播，但 ffmpeg 抓首帧证实是"车载DJ舞曲/美女热舞"及 NO SIGNAL 占位图。**仅靠 ffprobe 能解码无法判断内容真伪，必须抓帧看图**。据此移除该频道。
+3. **云端在境外测境内源大量连不上是正常的**：全量拉 26 源得 12186 频道，但 ffprobe 探测仅 5/31 目标线路 OK（境内 IP 源境外不可达）。脚本已有 keep_alive_keywords 保底机制。判源真伪/优劣以抓帧实证 + 线路数 + 台名规范度为准，不能因云端连不上就删境内源。
+4. **KPL 真源定位**：`https://live.metshop.top/huya/660002` 抓帧证实是真实王者荣耀 KPL 赛事（重庆狼队 vs 老姜加油瓷），1080P/2.5s 首包，云端可播；而 `live.iill.top/*` 的 KPL 线路全部探测失败（JS 挑战页）。新增 KPL 用 metshop 源。
+5. **直播 v4/v5 是手工静态快照，不在自动工作流链路内**：`update.yml` 每小时生成的是 `iptv2.m3u`（固定名），用户填的是手工推送的 `iptv2_v5.m3u`。静态改动不会被 Actions 覆盖。但重组是手工脚本，需把 `rebuild_live_v5.py` 随仓库留存保证可复现。
+6. **影视综艺组改名 + 组名规范度**：影视组削减 87 个冷门国外台（印度/孟加拉/Pluto/MBC/Zee 长尾）、去 36 个 `_` 前缀、清 20 个话术式低质频道，增军事/歌舞综艺后组名改「影视综艺」更贴实际。
+
+### Suggested Action
+直播内容优化标准姿势：①全量拉源（sources.json 全部启用源）→②ffprobe 批量探测编码/分辨率/首包→③ffmpeg 抓首帧**逐张看图**核对内容真伪（不能只信 ffprobe）→④据此剔假源/优选/排序→⑤重组脚本随仓库留存→⑥vN 换名绕缓存。点播改排序时只动目标站点、保持 indent=2 格式、全文件 diff 核验。
+
+### Metadata
+- Source: 云端实测优化
+- Related Files: repo rebuild_live_v5.py, output/iptv2_v5.m3u, output/vod_fongmi_v10.json
+- Tags: maoTV, 抓帧实证, 东森假源, KPL, ffprobe, 实测排序, 豆瓣第一, 静态快照

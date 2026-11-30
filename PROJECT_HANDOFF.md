@@ -2,7 +2,7 @@
 
 > **本文件是 maoTV 项目的唯一事实源（Single Source of Truth）**，优先级高于任何一端 WorkBuddy 的本地记忆、历史会话或口头约定。
 > 任何智能体（云电脑 / 本地电脑 / 其他）在接手本项目任何优化前，**必须先完整读完本文件**；完成优化后，**必须把关键信息回写到本文件并推送到仓库**。
-> 最近更新：2026-11-30 23:35（云端接手·文档快照对齐线上真实状态：点播 v9 / 直播 v4 / commit `c5d7d80d`；此前快照滞后于本地端实际推送，现已校正，见第 2 节）· 线上配置最新 commit：`c5d7d80d75c7a27c3255fb093ed2c1a5d267a242`
+> 最近更新：2026-11-30 深夜（云端实测优化：点播 v10 恢复豆瓣第一 / 直播 v5 实测优化去假源+凤凰提前+KPL前置；见第 2 节）· 线上配置最新 commit：`3468ef5179ff1dfe5eeaaf3764a10a94567e1ddb`
 
 ---
 
@@ -34,11 +34,11 @@
 | 项目 | 当前值 |
 |---|---|
 | 仓库 | `guaishouaotuman/maoTV`（**Public**，default branch `main`） |
-| 线上最新 commit | `c5d7d80d75c7a27c3255fb093ed2c1a5d267a242`（2026-11-30 23:35 云端 API 实时核对；此前快照写 `e46059d2` 已滞后） |
-| 点播版本 | **v9**（778 点播源 / 72 解析源；v9 新增金牌 drpy 源，见第 2.3 节）。**当前唯一有效点播地址 = `vod_fongmi_v9.json` / `vod_tvbox_v9.json`**；v8 及更早作废 |
-| 直播版本 | **v4**（跳转文件 `fongmi_live_v4.json`/`tvbox_live_v4.json` → `iptv2_v4.m3u`，**713 频道 / 2749 线路**，零同名重复，9 组：央视/卫视/地方/港澳台/新闻/少儿/游戏/影视/国际；真解码出画面排序）。**当前唯一有效直播地址 = v4**；v3（固定名 `iptv2.m3u`）因缓存滞留风险作废 |
+| 线上最新 commit | `3468ef5179ff1dfe5eeaaf3764a10a94567e1ddb`（2026-11-30 深夜云端实测优化推送） |
+| 点播版本 | **v10**（778 点播源 / 72 解析源；豆瓣 jar 恢复 sites 首位，金牌 drpy 第二，见第 2.3 节）。**当前唯一有效点播地址 = `vod_fongmi_v10.json` / `vod_tvbox_v10.json`**；v9 及更早作废 |
+| 直播版本 | **v5**（跳转文件 `fongmi_live_v5.json`/`tvbox_live_v5.json` → `iptv2_v5.m3u`，**599 频道 / 2374 线路**，零同名重复，9 组：央视/卫视/地方/港澳台/新闻/少儿/游戏/影视综艺/国际；云端实测优化：去东森假源、凤凰提前、KPL前置、削减冷门国外台）。**当前唯一有效直播地址 = v5**；v4 及更早作废 |
 | 版本基准 | `9a576f92569ffa4ba109d0f3a63a310e971133c0`（1096 源，永久锁定，用于回滚） |
-| 当前保留版本 | v9 / v8 / v7（v9 为金牌 drpy 版·唯一有效；v8 `f48258f0` / v7 `4f485f3e` 保留记录勿用） |
+| 当前保留版本 | v10 / v9 / v8（v10 为豆瓣第一版·唯一有效；v9 金牌挤占豆瓣第一已作废；v8 `f48258f0` 保留记录勿用） |
 | 订阅头像 | WorkBuddy 绿色机器人 logo，SHA 锁定 `47eed314b7a7d40267d6d5813e81748beb25f92f` |
 | 自动更新 | 直播 `update.yml` 每小时（北京时间每小时第 5 分钟）；点播 `update_vod.yml` 每 4 小时 |
 | 协同状态 | **本地端已正式接手（2026-11-30）**；排班：上班本地 / 下班云端；共执行机制见第 11 节，`TASK_BOARD.md` 为任务看板 |
@@ -86,7 +86,7 @@
 - 只有金牌是纯 REST API，其余 8 个深度依赖海阔专有运行时：瓜子影视是 `evalPrivateJS` 密文、影猫仓库/影视合集依赖 `x5_webview`、青豆剧场 37 页 100 万字符且含网盘登录、123TV 首页 404、聚阅与聚阅 v1 动态加载外部 JS、枫叶 4K 需把 `pdfa/pdfh/pd` 映射为 drpy `jsp.*`。
 - 金牌签名算法为 `SHA1(MD5(query + key + t))`，密钥来自源文件。本机全链路实测：分类 30 条、详情取到剧集 nid、lazy 实时签名取到真实 m3u8。用户 TVBoxOSC 真机确认正常。
 - 网飞猫在本机沙箱可跑通，但用户真机反馈服务端反爬无法获取数据，未纳入 v9。
-- 新增 `drpy/jinpai.js` 与说明文件 `drpy/JINPAI_README.md`；点播版本按规范由 v8 递增为 v9，站点数 777→778，金牌位于 sites 首位；v8 保持原样作为历史版本。
+- 新增 `drpy/jinpai.js` 与说明文件 `drpy/JINPAI_README.md`；点播 v9 曾把金牌置于 sites 首位，违背「豆瓣永久第一」定律；v10 已将豆瓣 jar 恢复 sites[0]、金牌 drpy 移至 sites[1]，其余 776 源不动。
 
 排错记录（重要）：
 
@@ -112,18 +112,18 @@
 
 ```
 【FongMi 影视（推荐）】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v4.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v9.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v5.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v10.json
 
 【TVBox / TVBoxOSC 老盒子】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v4.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v9.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v5.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v10.json
 ```
 
 - **直播/点播必须分开填，不可混填**。FongMi 与 TVBox 的直播格式不同（前者 http m3u 直链、后者 proxy 经典格式），不可互换。
-- 直播 v4 底层文件：`output/iptv2_v4.m3u`（主，713 频道 / 2749 线路）+ fastly/raw 备用线路；跳转文件 `fongmi_live_v4.json`/`tvbox_live_v4.json` 指向它。旧 `iptv2.m3u`/`iptv.m3u`/`htv.m3u` 为 v3 时代固定名，有缓存滞留风险。
-- **地址格式铁律（用户明确要求）**：点播用文件名末尾版本号 `vod_fongmi_vN.json` / `vod_tvbox_vN.json`，**只递增末尾 N**，不加 `@SHA`、不加 `@tag`。直播自 v4 起**同样遵循 vN 递增**（`fongmi_live_v4.json` → `iptv2_v4.m3u`），用 `@main` 引用。换新文件名=新路径，可绕开 jsDelivr 顽固缓存。
-- 旧地址全部作废：点播 `_v8.json` 及更早、`@73be4835`、`@125bdf7`、`@8cf880a`、`@b82a225`、`*_vod.json` 等；直播 `fongmi_live_v3.json`/`tvbox_live_v3.json`/`iptv2.m3u`（固定名缓存滞留）。
+- 直播 v5 底层文件：`output/iptv2_v5.m3u`（主，599 频道 / 2374 线路）+ fastly/raw 备用线路；跳转文件 `fongmi_live_v5.json`/`tvbox_live_v5.json` 指向它。旧 v4/v3 均已作废。
+- **地址格式铁律（用户明确要求）**：点播用文件名末尾版本号 `vod_fongmi_vN.json` / `vod_tvbox_vN.json`，**只递增末尾 N**，不加 `@SHA`、不加 `@tag`。直播同样遵循 vN 递增（`fongmi_live_v5.json` → `iptv2_v5.m3u`），用 `@main` 引用。换新文件名=新路径，可绕开 jsDelivr 顽固缓存。
+- 旧地址全部作废：点播 `_v9.json` 及更早、`@73be4835`、`@125bdf7`、`@8cf880a`、`@b82a225`、`*_vod.json` 等；直播 `fongmi_live_v4.json`/`tvbox_live_v4.json`/`iptv2_v4.m3u` 及更早。
 - **永久回滚基准**（仅回滚时用，含长 SHA）：`.../maoTV@9a576f92569ffa4ba109d0f3a63a310e971133c0/...`
 
 ---
@@ -141,9 +141,9 @@ maoTV/  (root)
 │   ├── update.yml             直播：每小时第 5 分钟跑 merge_iptv.py 重生成 iptv2.m3u
 │   └── update_vod.yml         点播：每 4 小时聚合
 └── output/
-    ├── iptv2_v4.m3u   直播 m3u（v4，713频道/2749线路；旧 iptv2.m3u/iptv.m3u/htv.m3u 为 v3 固定名作废）
-    ├── fongmi_live_v4.json / tvbox_live_v4.json   直播配置（v4 当前有效）
-    ├── vod_fongmi_v9.json / vod_tvbox_v9.json     点播配置（v9 当前有效，778源/72解析）
+    ├── iptv2_v5.m3u   直播 m3u（v5，599频道/2374线路，实测优化版）
+    ├── fongmi_live_v5.json / tvbox_live_v5.json   直播配置（v5 当前有效）
+    ├── vod_fongmi_v10.json / vod_tvbox_v10.json   点播配置（v10 当前有效，778源/72解析，豆瓣第一）
     └── logo_workbuddy.png
 ```
 
