@@ -1,3 +1,5 @@
+> 📘 **智能体/云端-本地接手本项目请先读 [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md)（唯一事实源）**——含双端协同定律、订阅地址、全部规则与方法、SOP、陷阱与凭证说明。经验库见 [`HANDOFF_LEARNINGS.md`](HANDOFF_LEARNINGS.md)。
+
 # IPTV 源聚合器
 
 自动从多个直播/点播源库拉取 → 按频道名去重合并 → 并发测活剔除失效源 → 生成 TVBox 与 FongMi 各一套直播+点播配置（**严格分离，不做合集**）。
