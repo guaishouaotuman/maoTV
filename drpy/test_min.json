@@ -1,0 +1,19 @@
+{
+  "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
+  "name": "最小对照配置",
+  "sites": [
+    {
+      "key": "cat_荐片app",
+      "name": "对照站点",
+      "type": 3,
+      "api": "https://7337.kstore.vip/xw/js/cat_荐片app.js",
+      "ext": {
+        "host": "https://api.ztcgi.com",
+        "catesSet": "电影&电视剧&综艺&动漫&纪录片",
+        "tabsSet": "极速蓝光"
+      }
+    }
+  ],
+  "lives": [],
+  "parses": []
+}
