@@ -427,112 +427,24 @@ maoTV 不启用定时触发；用户按需调用——平时本地端调测，�
 - Related Files: /workspace/PROMPTS.md, /workspace/PROJECT_HANDOFF.md
 - Tags: maoTV, 按需调用, 提示词, 不设定时, PROMPTS.md
 
-## [LRN-20251130-006] convention
+## [LRN-20251130-006] best_practice
 
-**Logged**: 2026-11-30T09:31:00+08:00
-**Priority**: critical
+**Logged**: 2026-11-30T12:14:00+08:00
+**Priority**: high
 **Status**: resolved
 **Area**: config
 
 ### Summary
-maoTV 协同机制最终简化：用户在对话中直接指定本地端或云端执行，固定排班、runner 字段与租约认领协议全部取消。
+maoTV 新增「任务完成输出文件清单」OUTPUT_CHECKLIST.md，供云端/本地端对照执行，避免漏产出文件。
 
 ### Details
-用户指令："协同机制不需要这么固定，我根据实际情况决定在本地或者云端执行，只需要在对话框中给你们下达指令即可"。
-此前 09:05 的排班约定（上班本地 / 下班云端）与 09:05 的看板机制（runner/claimed_by/lease_until 抢锁）被本条覆盖。落地变更：
-1. PROJECT_HANDOFF.md 第 1 定律改为"收到指令的一端立即执行"；第 11 节重写为"执行端由对话指令决定"，删除认领协议与排班接力。
-2. TASK_BOARD.md 由"任务看板"改为"任务记录表"，删除 runner、claimed_by、lease_until 字段，只保留 id / 任务 / 执行端 / 状态 / updated / note。
-3. PROMPTS.md 删除"改 runner 字段"和"抢锁"表述，改为"派活：本地 / 云端执行下面任务"。
-4. 未指定执行端时，收到任务的一端必须先问用户，不默认抢做。
+用户："把任务完成后需要输出文件的说明给我一份，我让本地电脑对照执行"。
+落地：新建仓库根目录 OUTPUT_CHECKLIST.md：①必产出文件总表 9 项（线上点播/直播配置、merge_iptv.py、版本台账、HTML+MD 报告、交接文档、经验库、任务看板、README）；②按任务类型差异（点播/直播/回滚/纯文档）；③命名路径规范易错点表；④DoD 勾选清单（回复完成前逐项打勾）；⑤验证方法命令；⑥6 条常见漏项。PROJECT_HANDOFF.md 第 12 节加入口。
 
 ### Suggested Action
-后续任何端接手：先读仓库文档与最新 commit；确认用户在对话中下达了指令且明确执行端；完成任务后回写文档、经验库与任务记录表并推仓库。不要把看板字段当作派活手段。
+任何端完成 maoTV 任务后，先过 OUTPUT_CHECKLIST.md 的 DoD 勾选清单，确认 9 类必产出文件（按任务类型）齐全、仓库与本地一致，再回复"完成"。直播改动务必静态+脚本同时改。
 
 ### Metadata
 - Source: user_feedback
-- Related Files: /workspace/PROJECT_HANDOFF.md, repo TASK_BOARD.md, repo PROMPTS.md
-- Tags: maoTV, 协同机制简化, 对话指令, 取消排班, 取消租约认领
-
-## [LRN-20251130-007] correction
-
-**Logged**: 2026-11-30T09:35:00+08:00
-**Priority**: high
-**Status**: pending
-**Area**: config
-
-### Summary
-接手核对发现直播快照漂移：手工配置之后自动提交改写了 iptv2.m3u，频道数从 691 降到 689，并出现畸形 EXTINF 名称。
-
-### Details
-可验证事实：
-1. 手工配置 e46059d2 的 iptv2.m3u 为 1812 行（wc -l 口径）、691 个 EXTINF、998 条唯一线路；当前 main 与 cdn.jsdelivr.net 的 @main 版本均为 1808 行、689 个 EXTINF、995 条唯一线路。
-2. 差异出现在 iptv-bot 于 2026-11-29T19:24Z 产生的自动提交 ffcbaf63 之后；iptv.m3u 镜像同步为 689 频道，htv.m3u 为 1379 行、689 频道。
-3. 点播未发生漂移：vod_fongmi_v8.json 与 vod_tvbox_v8.json 在 raw 与 CDN 上均为 777 个 sites、72 个 parses。
-4. 当前直播文件中有两条上游 EXTINF 把浏览器属性片段写进 tvg-name，显示名变成类似 "like Gecko) Chrome/... group-title=General,Lotus TV (720p)" 的残串。merge_iptv.py 的 parse_m3u() 用第一个逗号切割显示名、clean_display() 又未剔除残留属性，因此这类脏数据会进入输出。
-5. 本次只改文档，没有改动线上配置、脚本、版本台账或地址报告。
-
-### Suggested Action
-建议（尚未执行，需用户下达指令）：若要把直播恢复到 e46059d2 的 691 频道质量，应按 SOP-B 同时做两件事——在 parse_m3u() 中按最后一个逗号取显示名或剔除属性残串，并让 clean_display() 过滤包含 "group-title="、"Chrome/" 等非频道片段的名称；随后重新生成 iptv2.m3u / iptv.m3u / htv.m3u，做 --no-probe 端到端验证，再按正确格式 purge CDN。任何一次接手都应先分别读 raw 与 CDN，不能只依文档快照判断线上状态。
-
-### Metadata
-- Source: handoff_verification
-- Related Files: repo PROJECT_HANDOFF.md 第 2.1 节, repo merge_iptv.py, repo output/iptv2.m3u
-- Tags: maoTV, 直播漂移, 自动更新, EXTINF 畸形, 接手核对
-
-## [LRN-20251130-008] best_practice
-
-**Logged**: 2026-11-30
-**Priority**: high
-**Status**: resolved
-**Area**: config
-
-### Summary
-直播同名频道的根因在归并键与脏名称两处；按显示名归并 + 输出前二次合并 + UA 残串清洗，可让全部分组零同名重复。
-
-### Details
-用户指令："所有的频道只允许一条，每条下面多个源，不要出现多个同名频道的问题"。
-事实：改动前线上文件有 6 组显示名重复（「东方卫视4K」「南国都市」「浙江教科」「浙江民生」「浙江经济」「浙江钱江」），成因是 `group_channels()` 只用 `normalize_name(ch["name"])` 做 key——同一个 tvg-id 的条目因 name 写法不同（如「东方卫视」与「东方卫视4K」）被拆开。
-另一类污染：上游把浏览器 UA 片段写进 `tvg-name`（形如 `like Gecko) Chrome/... group-title=General,Lotus TV (720p)`），`ATTR_RE` 会把残串误解析成多个属性，制造假频道。
-落地（已固化进 `merge_iptv.py`）：
-1. `sanitize_name()`：识别含 `group-title=` / `Chrome/` / `Safari/` 等残串的 tvg-name，按逗号切分取最末段干净台名。
-2. 归并键改为规范化显示名优先；输出前再调 `dedupe_same_display()` 兜底合并一次，双保险保证一个频道只有一条 EXTINF。
-3. 分组扩为 9 组：新增「游戏」，「少儿」与动画合并。
-4. 影视组只收网上轮播型频道：用 `is_on_demand_movie()` 判定——命中轮播关键词（电影/影视/剧场/影院/院线/CHC/轮播/重温/热播 等），同时排除「地名 + 影视/电影/剧场」的地方台，并排除英文地名 + Movie/Cinema 组合；只以「影院/电影频道/剧场」结尾且无强轮播标识的（如「上虞文化影院」）也排除。
-5. 高清起步只对影视/游戏两组生效（标清线路降权后置），基础频道一律不剔除线路，保证高清源效果不佳时仍可播。
-
-### Suggested Action
-以后任何直播改动都先跑一次「显示名重复检查」：`normalize_name` 后统计同名条目数必须为 0 才算通过。新增垂类时，高清/低时延等筛选策略要限定在新增组内，不要动央视卫视等基础频道的线路。
-
-### Metadata
-- Source: user_feedback
-- Related Files: repo merge_iptv.py, repo output/iptv2.m3u
-- Tags: maoTV, 同名频道, 归并键, sanitize_name, 影视轮播, 分组
-
-## [LRN-20251130-009] insight
-
-**Logged**: 2026-11-30
-**Priority**: high
-**Status**: resolved
-**Area**: config
-
-### Summary
-运营商 IPTV 源要按「地址在哪能开」分层：公网可播的当主力源，仅本地宽带可播的走保底机制保留；湖北联通单播 RTSP 源已找到并接入。
-
-### Details
-用户要求「针对湖北联通宽带查找对应的 IPTV 视频源」。
-检索结论（全部实测）：`itv.aptv.app/china-iptv/hblt.m3u` 及其同域名的湖北移动、湖北电信文件全部 404，整站下线；GitHub 无「湖北联通」独立仓库（`hubei unicom` 检索 0 结果）；`dfdfwff/iptv-playlists` 里的 `IPTV-Unicom-Multicast.m3u` 实为北京联通；`wyndam/hubei-telecom-iptv-multicast` 的线路是 `http://192.168.1.1:4022/rtp/...`，指向用户自家路由器，公网不可用。
-最终在 `xiaoganjiulin90/IPTV-` 合集仓库找到湖北联通单播 RTSP 播放列表（`湖北联通闲鱼.m3u`，117 频道，含孝感、武汉等湖北地市台与央视卫视），并已按保底机制接入。
-关键工程细节：
-1. RTSP 单播链路：入口 DESCRIBE → 302 → 媒体服 DESCRIBE → SETUP → PLAY。华为 HWServer 返回的 Location 行会被截断在约 120 字符，需用「原 URL 的完整路径 + 302 给出的媒体 IP」拼接才能拿到完整媒体地址。
-2. 鉴权令牌在 URL 的 `accountinfo` 参数里，有效性由令牌内容决定而非时间戳新旧：2025-12 之后的令牌全部 200，2022/2023 的老令牌全部 403/401。
-3. 服务端有速率限制：密集并发探测会把可用源打成 401/403，必须慢速串行（间隔 2–5 秒），冷却后失败的条目可恢复。
-4. 拉取方式：`cdn.jsdelivr.net` 对该仓库中文名文件持续 404，应用 GitHub API（`Accept: application/vnd.github.raw`）或 `ghproxy.net` 镜像。
-5. `fanmingming/live` 的 `itv.m3u` 线路走 `gslbserv.itv.cmvideo.cn`（中国移动 IPTV 专网），本机随机抽样 10 条全部 403，因此同样走保底保留，供用户在自己宽带环境尝试。
-
-### Suggested Action
-以后接运营商源先分层：公网实测可播的进主力源清单；仅本地可播的（组播/专网 CDN）加进 `sources.json` 但依赖保底关键词机制保留，并在 note 里写明「需对应运营商宽带」。湖北联通源要定期换令牌，过期后需重新找播放列表。
-
-### Metadata
-- Source: user_feedback + 本机实测
-- Related Files: repo sources.json, repo merge_iptv.py, maotv_tmp/scout_hubei_unicom_report.md
-- Tags: maoTV, 湖北联通, IPTV, RTSP, 组播, 保底保留, 本地网络实测
+- Related Files: /workspace/OUTPUT_CHECKLIST.md, /workspace/PROJECT_HANDOFF.md
+- Tags: maoTV, 输出文件清单, DoD, 交付核验, OUTPUT_CHECKLIST
