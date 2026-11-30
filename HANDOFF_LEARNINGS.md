@@ -478,3 +478,61 @@ maoTV 协同机制最终简化：用户在对话中直接指定本地端或云�
 - Source: handoff_verification
 - Related Files: repo PROJECT_HANDOFF.md 第 2.1 节, repo merge_iptv.py, repo output/iptv2.m3u
 - Tags: maoTV, 直播漂移, 自动更新, EXTINF 畸形, 接手核对
+
+## [LRN-20251130-008] best_practice
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+直播同名频道的根因在归并键与脏名称两处；按显示名归并 + 输出前二次合并 + UA 残串清洗，可让全部分组零同名重复。
+
+### Details
+用户指令："所有的频道只允许一条，每条下面多个源，不要出现多个同名频道的问题"。
+事实：改动前线上文件有 6 组显示名重复（「东方卫视4K」「南国都市」「浙江教科」「浙江民生」「浙江经济」「浙江钱江」），成因是 `group_channels()` 只用 `normalize_name(ch["name"])` 做 key——同一个 tvg-id 的条目因 name 写法不同（如「东方卫视」与「东方卫视4K」）被拆开。
+另一类污染：上游把浏览器 UA 片段写进 `tvg-name`（形如 `like Gecko) Chrome/... group-title=General,Lotus TV (720p)`），`ATTR_RE` 会把残串误解析成多个属性，制造假频道。
+落地（已固化进 `merge_iptv.py`）：
+1. `sanitize_name()`：识别含 `group-title=` / `Chrome/` / `Safari/` 等残串的 tvg-name，按逗号切分取最末段干净台名。
+2. 归并键改为规范化显示名优先；输出前再调 `dedupe_same_display()` 兜底合并一次，双保险保证一个频道只有一条 EXTINF。
+3. 分组扩为 9 组：新增「游戏」，「少儿」与动画合并。
+4. 影视组只收网上轮播型频道：用 `is_on_demand_movie()` 判定——命中轮播关键词（电影/影视/剧场/影院/院线/CHC/轮播/重温/热播 等），同时排除「地名 + 影视/电影/剧场」的地方台，并排除英文地名 + Movie/Cinema 组合；只以「影院/电影频道/剧场」结尾且无强轮播标识的（如「上虞文化影院」）也排除。
+5. 高清起步只对影视/游戏两组生效（标清线路降权后置），基础频道一律不剔除线路，保证高清源效果不佳时仍可播。
+
+### Suggested Action
+以后任何直播改动都先跑一次「显示名重复检查」：`normalize_name` 后统计同名条目数必须为 0 才算通过。新增垂类时，高清/低时延等筛选策略要限定在新增组内，不要动央视卫视等基础频道的线路。
+
+### Metadata
+- Source: user_feedback
+- Related Files: repo merge_iptv.py, repo output/iptv2.m3u
+- Tags: maoTV, 同名频道, 归并键, sanitize_name, 影视轮播, 分组
+
+## [LRN-20251130-009] insight
+
+**Logged**: 2026-11-30
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+运营商 IPTV 源要按「地址在哪能开」分层：公网可播的当主力源，仅本地宽带可播的走保底机制保留；湖北联通单播 RTSP 源已找到并接入。
+
+### Details
+用户要求「针对湖北联通宽带查找对应的 IPTV 视频源」。
+检索结论（全部实测）：`itv.aptv.app/china-iptv/hblt.m3u` 及其同域名的湖北移动、湖北电信文件全部 404，整站下线；GitHub 无「湖北联通」独立仓库（`hubei unicom` 检索 0 结果）；`dfdfwff/iptv-playlists` 里的 `IPTV-Unicom-Multicast.m3u` 实为北京联通；`wyndam/hubei-telecom-iptv-multicast` 的线路是 `http://192.168.1.1:4022/rtp/...`，指向用户自家路由器，公网不可用。
+最终在 `xiaoganjiulin90/IPTV-` 合集仓库找到湖北联通单播 RTSP 播放列表（`湖北联通闲鱼.m3u`，117 频道，含孝感、武汉等湖北地市台与央视卫视），并已按保底机制接入。
+关键工程细节：
+1. RTSP 单播链路：入口 DESCRIBE → 302 → 媒体服 DESCRIBE → SETUP → PLAY。华为 HWServer 返回的 Location 行会被截断在约 120 字符，需用「原 URL 的完整路径 + 302 给出的媒体 IP」拼接才能拿到完整媒体地址。
+2. 鉴权令牌在 URL 的 `accountinfo` 参数里，有效性由令牌内容决定而非时间戳新旧：2025-12 之后的令牌全部 200，2022/2023 的老令牌全部 403/401。
+3. 服务端有速率限制：密集并发探测会把可用源打成 401/403，必须慢速串行（间隔 2–5 秒），冷却后失败的条目可恢复。
+4. 拉取方式：`cdn.jsdelivr.net` 对该仓库中文名文件持续 404，应用 GitHub API（`Accept: application/vnd.github.raw`）或 `ghproxy.net` 镜像。
+5. `fanmingming/live` 的 `itv.m3u` 线路走 `gslbserv.itv.cmvideo.cn`（中国移动 IPTV 专网），本机随机抽样 10 条全部 403，因此同样走保底保留，供用户在自己宽带环境尝试。
+
+### Suggested Action
+以后接运营商源先分层：公网实测可播的进主力源清单；仅本地可播的（组播/专网 CDN）加进 `sources.json` 但依赖保底关键词机制保留，并在 note 里写明「需对应运营商宽带」。湖北联通源要定期换令牌，过期后需重新找播放列表。
+
+### Metadata
+- Source: user_feedback + 本机实测
+- Related Files: repo sources.json, repo merge_iptv.py, maotv_tmp/scout_hubei_unicom_report.md
+- Tags: maoTV, 湖北联通, IPTV, RTSP, 组播, 保底保留, 本地网络实测

@@ -33,7 +33,7 @@ CST = timezone(timedelta(hours=8))
 # 合并规则：纪录片/音乐/专题/体育/4K 并入「影视」，教育并入「少儿」，
 #          未识别的零散台按内容兜底到「国际/地方/影视」，不再单设「其他」。
 # 分组顺序：国际组放到最后（用户偏好），其余按观看习惯排列
-CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "新闻", "少儿", "影视", "国际"]
+CATEGORY_ORDER = ["央视", "卫视", "地方", "港澳台", "新闻", "少儿", "游戏", "影视", "国际"]
 
 # 港澳台识别：地区名 + 港台常见台标 + 经典港剧名（这些剧只在港台组出现）
 HKMO_KW = ["香港", "澳门", "台湾", "港澳", "凤凰", "TVB", "翡翠", "明珠", "东森",
@@ -64,6 +64,167 @@ TOPIC_KW = ["购物", "商城", "ET Mall", "电视购物", "旅游", "文旅", "
             "法政", "使徒行者"]
 
 # 默认排除的低价值/点播类分组关键词（可用 sources.json 或命令行覆盖）
+# 新增垂类关键词（用户 2026-11-30 要求：影视/游戏/儿童/动画片独立呈现）
+GAME_KW = ["游戏", "电竞", "Game", "game", "Gaming", "竞技", "电竞风云",
+           "游戏风云", "哒啵电竞", "爱电竞", "游戏竞技", "电子竞技"]
+ANIME_KW = ["动画", "动漫", "卡通", "动画片", "Anime", "anime", "Cartoon",
+            "卡酷动画", "动漫秀场", "新动漫", "爱动漫", "龙华卡通", "CN卡通",
+            "优漫卡通", "炫动卡通", "金鹰卡通", "IPTV少儿动画", "IPTV少儿"]
+
+# 网上轮播影视白名单（用户 2026-11-30 明确：影视组只收网上轮播的影视/院线频道，
+# 不要地方台影视频道）。命中即视为轮播型影视。
+ON_DEMAND_MOVIE_KW = [
+    "电影", "影视", "剧场", "影院", "院线", "影迷", "影剧", "Movies", "Movie",
+    "MOVIE", "Cinema", "CINEMA", "CHC", "轮播", "重温", "热播", "欢喜剧场",
+    "淘电影", "每日影院", "光影", "喜剧影院", "家庭影院", "动作影院", "精选",
+    "经典电影", "CHC动作电影", "CHC家庭影院", "CHC影迷电影", "CHC高清电影",
+    "4K电影", "CAT电影", "CBN幸福剧场", "新TV超级电影", "NEWTV超级电影",
+    "NEWTV古装剧场", "NEWTV欢乐剧场", "NEWTV家庭剧场", "NEWTV海外剧场",
+    "NEWTV明星大片", "NEWTV惊悚悬疑", "NEWTV精品大剧", "NEWTV军旅剧场",
+    "NEWTV动作电影", "黑莓电影", "影迷电影", "影迷纪实", "IPTV经典电影",
+    "IPTV热播剧场", "都市剧场", "欢笑剧场", "淘剧场", "淘娱乐", "欢乐剧场",
+    "幸福剧场", "古装剧场", "城市剧场", "武侠剧场", "军旅剧场", "动画",
+    "戏曲", "梨园", "秦腔", "综艺", "Movies",
+]
+
+# 地方台影视频道排除：名称同时含「地名 + 影视/电影/剧场/电视」的一律不进影视组。
+LOCAL_PREFIX = [
+    "北京", "上海", "天津", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "广西", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海",
+    "宁夏", "新疆", "西藏", "内蒙古", "沈阳", "大连", "青岛", "哈尔滨",
+    "长春", "石家庄", "太原", "济南", "郑州", "合肥", "福州", "南昌", "杭州",
+    "南京", "苏州", "无锡", "宁波", "温州", "广州", "深圳", "东莞", "佛山",
+    "珠海", "中山", "惠州", "汕头", "湛江", "南宁", "桂林", "海口", "三亚",
+    "成都", "绵阳", "贵阳", "昆明", "西安", "宝鸡", "兰州", "银川", "西宁",
+    "乌鲁木齐", "呼和浩特", "十堰", "襄阳", "宜昌", "荆州", "荆门", "孝感",
+    "黄冈", "咸宁", "随州", "恩施", "鄂州", "东阳", "金华", "绍兴", "台州",
+    "嘉兴", "湖州", "丽水", "衢州", "义乌", "铜陵", "安庆", "遵义", "宜宾",
+    "泸州", "南充", "乐山", "德阳", "曲靖", "玉溪", "咸阳", "天水", "酒泉",
+    "庆阳", "平凉", "临夏", "固原", "中卫", "石嘴山", "乌海", "呼伦贝尔",
+    "巴彦淖尔", "通辽", "赤峰", "兴安", "锡林郭勒", "阿拉善", "江阴",
+]
+LOCAL_MOVIE_KW = ["影视", "电影", "剧场", "电视"]
+
+# 英文/拼音地名 + 电影/影视的地方台（如 Harbin Movie Channel、Jiangsu Movie
+# Channel、东方影视、上虞文化影院），同样不进影视组。
+EN_LOCAL_MOVIE_RE = re.compile(
+    r"(harbin|jiangsu|jiangxi|shandong|henan|hebei|hubei|hunan|sichuan|guangdong|"
+    r"beijing|shanghai|chongqing|shenyang|dalian|xian[a]?|chengdu|wuhan|nanjing|"
+    r"hangzhou|guangzhou|shenzhen|taizhou|nantong|changzhou|wuxi|ningbo|dongguan|"
+    r"foshan|zhuhai|zhongshan|huizhou|shantou|zhanjiang|nanning|liuzhou|kunming|"
+    r"changsha|zhengzhou|jinan|xiamen|ningde|quzhou|dongying|weifang|yantai|"
+    r"jilin|heilongjiang|shanxi|anhui|fujian|gansu|yunnan|guizhou|guangxi|"
+    r"ningxia|xinjiang|tibet|neimenggu|qinghai|hongkong|macau|taiwan|"
+    r"jilin|changchun|shijiazhuang|taiyuan|hefei|fuzhou|nanchang|kunming|"
+    r"guiyang|nanning|lhasa|urumqi|yinchuan|xining|harbin2).*?"
+    r"(movie|cinema|film|影视|电影|综艺|经济|频道)", re.I)
+# 中文地名后缀（如「上虞文化影院」「句容影院」「东方影视」里的地名不易穷举，
+# 用「地名 + 影视类后缀且不含轮播关键词」兜底排除。
+LOCAL_SUFFIX_ONLY_RE = re.compile(
+    r"(影院|影视|电影频道|电影台|剧场)$")
+
+# 强轮播标识：命中即认定为全国性/省级轮播影视频道，不受「地名+后缀」排除影响。
+STRONG_ONDEMAND_KW = [
+    "Cinemax", "Pluto TV", "Rakuten TV", "MovieSphere", "ARTFLIX", "TVS Classic",
+    "TVS Nostalgia", "TVS Western", "MyTime Movie", "Classic Movies Channel",
+    "Star Movies", "Paramount Movie", "Hallmark Movies", "Great Movies",
+    "OSN Movies", "B4U Movies", "Az Cinema", "Asianet Movies", "My Cinema",
+    "Super Movies", "TVS Drive In", "Universal Cinema", "Sky Cinema",
+    "CHC", "NewTV", "NEWTV", "newtv", "欢乐剧场", "欢喜剧场", "都市剧场", "淘剧场",
+    "淘电影", "淘娱乐", "重温经典", "热播剧场", "影迷", "轮播", "院线", "CCTV-6",
+    "CCTV-5+", "经典电影", "每日影院", "光影", "喜剧影院", "家庭影院", "动作影院",
+    "超级电影", "超级综艺", "金牌综艺", "古装剧场", "军旅剧场", "家庭剧场",
+    "惊悚悬疑", "明星大片", "欢乐剧场", "梨园", "戏曲", "CINEMA", "Cinema",
+    "Movies", "iHOT爱院线", "4K电影", "幸福剧场", "动漫秀场",
+]
+
+# 国际台本机实测可播白名单（2026-11-30 Windows 本机逐条探测 40 条线路，26 条 OK）。
+# 命中名单保留；名单外的国际台（Discovery 东南亚系列 / 新加坡 / 马来西亚 /
+# LLBN / 天映电影等，实测超时或失败）剔除。
+INTL_LOCAL_OK = [
+    "CGTN", "CGTN Global Biz", "CGTN 中国国际电视台", "CGTN 全球财经",
+    "CGTN法语", "CGTN纪录", "CGTN西语", "CGTN阿语",
+    "ABN China", "ABN 中国频道", "CGNTV Chinese", "CGNTV 中文台",
+    "Discovering China", "Love Nature", "VoA TV China", "美国之音中文电视",
+    "meWATCH LIVE 1", "meWATCH 直播1台", "中国旅游频道",
+    "广西国际", "浙江国际", "浙江国际频道",
+    "新唐人电视", "金砖国家电视中文频道",
+]
+
+# 地方台热门城市白名单（用户 2026-11-30：只保留热门城市，冷门偏僻区域去掉）。
+# 以省级卫视/省会/经济强市为主；湖北本地单独保留（用户是湖北联通宽带）。
+HOT_LOCAL_CITIES = [
+    "北京", "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京", "苏州",
+    "成都", "武汉", "西安", "长沙", "郑州", "青岛", "济南", "大连", "沈阳",
+    "长春", "哈尔滨", "石家庄", "太原", "合肥", "福州", "厦门", "南昌",
+    "昆明", "贵阳", "南宁", "兰州", "银川", "乌鲁木齐", "呼和浩特", "海口",
+    "三亚", "东莞", "佛山", "珠海", "中山", "惠州", "宁波", "温州", "无锡",
+    "常州", "徐州", "南通", "扬州", "镇江", "泰州", "盐城", "淮安", "连云港",
+    "金华", "绍兴", "台州", "嘉兴", "湖州", "丽水", "衢州", "舟山",
+    "泉州", "漳州", "莆田", "龙岩", "三明", "南平", "临沂", "潍坊", "淄博",
+    "烟台", "威海", "日照", "济宁", "泰安", "洛阳", "开封", "南阳", "许昌",
+    "襄阳", "宜昌", "荆州", "荆门", "孝感", "黄冈", "咸宁", "随州", "恩施",
+    "鄂州", "十堰", "黄石", "荆州", "丹江口", "仙桃", "潜江", "天门", "神农架",
+    "绵阳", "宜宾", "泸州", "南充", "乐山", "德阳", "遵义", "曲靖", "玉溪",
+    "咸阳", "宝鸡", "天水", "桂林", "柳州", "北海", "三亚",
+]
+# 地方台热门台类型关键词：综合/新闻/影视/财经等主流台一律保留（不限城市），
+# 避免把「江苏卫视级」的地市主流台误删。
+HOT_LOCAL_TYPE_KW = [
+    "综合", "新闻", "影视", "电影", "剧院", "剧场", "财经", "经视", "都市",
+    "生活", "公共", "科教", "教育", "民生", "文艺", "文体", "娱乐", "经济",
+    "一套", "二套", "三套", "卫视", "台", "TV", "SCTV", "CHC",
+]
+
+# 本机实测可播的「地方/境外英文名」频道白名单（2026-11-30 Windows 本机探测
+# 94 条候选，29 条 OK）。仅这些保留，其余英文台（TVP 波兰台 / God Stands /
+# FTV 台湾 / Bloomberg Asia / QTV / Dunhuang 等）本机打不开，剔除。
+LOCAL_FOREIGN_OK = [
+    "Ando TV", "Anhui TV", "Beautiful Life TV", "Bread TV", "CreaTV Channel 15",
+    "DAAI TV", "Dali TV", "Guangzhou TV", "Hebei TV", "Hunan TV", "Kangba TV",
+    "LLBN TV Chinese", "LLBN 中文台", "Lotus TV", "NTD TV", "NTD TV West",
+    "Nei Monggol TV", "Peace TV Chinese", "Peace TV 中文台", "Pet Club TV",
+    "QTV-2", "QTV-5", "Siping TV", "TV BRICS Chinese", "TV2 (Malaysia)",
+    "Taiwan Indigenous TV", "WXTV", "Xinjiang TV 8", "Xizang TV Tibetan",
+]
+
+# 境外/港澳轮播频道前缀（BRTV 北京卫视系、NewTV 境外轮播等）。
+# 这些台既不是地方台，也不属于国内影视轮播，归入「港澳台」更合适。
+HKMO_ROUNDUPIN_KW = [
+    "BRTV", "NewTV", "NEWTV", "newtv", "星空卫视", "寰宇", "靖天", "纬来",
+    "东森", "龙华", "天映", "Channel V", "TVBS", "ViuTV", "Now TV", "HOY",
+    "RTL", "MOMO", "Astro", "Anmol", "Asianet", "B4U", "AZ Cinema", "CTB",
+    "Zee", "Colors", "Star TV", "Sun TV", "Tara", "WION", "KBS", "SBS",
+    "MBC", "Arirang", "iQIYI", "CGNTV",
+]
+
+# 轮播影视频道的强正样本标识：命中即认为是「网上轮播」频道，应进影视组。
+# 注意「影迷」这类词在点播话术里也常见（如「电影解说」「XX说电影」），
+# 所以正样本必须用更精确的组合，不能单看「影迷」二字。
+ROUNDUPIN_STRONG_KW = [
+    "CHC", "NewTV", "NEWTV", "newtv", "Cinemax", "Pluto TV", "Rakuten TV",
+    "MovieSphere", "MyTime Movie", "TVS Classic", "TVS Nostalgia", "TVS Western",
+    "TVS Drive In", "ARTFLIX", "Classic Movies Channel", "Star Movies",
+    "Sony Movies", "Star Cinema", "Star Maa", "Star Utsav", "Paramount Movie",
+    "HBO", "Cinema City", "Fox Movies", "Hallmark Movies", "Great Movies",
+    "Movie Max", "True Movies", "Premier Movies", "OSN Movies", "MBC Movies",
+    "Cinemax", "Eros", "Hoichoi", "Shemaroo", "B4U Movies", "Az Cinema",
+    "Zee Cinema", "Colors Cineplex", "Star Vijay", "Puthu TV", "Sun TV",
+    "iMovies", "Vijay TV", "Asianet Movies", "NXT", "Mango", "iDream",
+    "MY Movies", "Cinema 24", "Movie One", "Movies Now", "K Movies",
+    "Star Plus", "Moviebox", "My Cinema", "Super Movies", "S Movies",
+    "Dust TV", "MovieSphere", "FilmBox", "SABC", "DStv", "M-Net",
+    "Universal Cinema", "Sky Cinema", "Sky Movies", "Premier Sports",
+]
+
+# 点播解说类负样本：这类是「一条一个视频」的点播话术，不是轮播频道。
+# 「电影_XX」「XX说电影」「XX影厅」「XX讲电影」等一律排除。
+VOD_NARRATION_RE = re.compile(
+    r"(说电影|讲电影|聊电影|侃电影|评电影|影厅|"
+    r"电影_[^_\s]{1,10}$|^电影_|^\[[^\]]{0,30}\]|来一起看|一起来看|"
+    r"解说|一条|看完|值得看|不亏|YY|虎牙)", re.I)
+
 DEFAULT_EXCLUDE = ["春晚", "历年春晚", "点播电影", "电视剧频道", "虎牙影视",
                    "斗鱼影视", "电影频道", "更新时间", "测试"]
 
@@ -206,6 +367,31 @@ def source_rank(quality, latency):
 
 ATTR_RE = re.compile(r'(\w[\w-]*)="([^"]*)"')
 
+# 畸形 EXTINF 清洗：部分上游把 UA/属性残片塞进 tvg-name，形如
+# 'like Gecko) Chrome/... group-title=General,Lotus TV (720p)'。这类残串会被
+# ATTR_RE 误解析成多个 tvg-name，制造同名假频道，必须先剔除。
+_BROKEN_ATTR_RE = re.compile(r'(group-title=|tvg-id=|tvg-name=|like Gecko|Chrome/|Safari/)', re.I)
+
+
+def sanitize_name(name, display):
+    """返回 (name, display)；剔除属性注入残串，取最末段干净台名。"""
+    def clean(x):
+        x = (x or "").strip()
+        if not x:
+            return ""
+        if _BROKEN_ATTR_RE.search(x):
+            parts = [p.strip() for p in re.split(r"[,]", x) if p.strip()]
+            for p in reversed(parts):
+                p = re.sub(r"\s*\([^)]*\)\s*$", "", p).strip()  # 去尾部 (720p) 之类的画质括号
+                if p and not _BROKEN_ATTR_RE.search(p):
+                    return p
+            return ""
+        return re.sub(r"\s*\([^)]*\)\s*$", "", x).strip() or x
+    n = clean(name)
+    d = clean(display)
+    return n or d, d or n
+
+
 
 def parse_m3u(text, source_name=""):
     """解析 m3u 文本，返回频道列表 [{'name','id','logo','group','url','source'}]。"""
@@ -218,9 +404,10 @@ def parse_m3u(text, source_name=""):
         if line.startswith("#EXTINF:"):
             info = line[len("#EXTINF:"):]
             attrs = dict(ATTR_RE.findall(info))
-            # 逗号后面部分是显示名（可能含逗号，取最后一个逗号后的内容作为兜底）
+            # 逗号后面部分是显示名；畸形源把浏览器 UA 注入属性，需要从残串里取真实台名
             display = info.split(",", 1)[1].strip() if "," in info else ""
             name = attrs.get("tvg-name") or attrs.get("name") or display
+            name, display = sanitize_name(name, display)
             # 过滤推广/非频道条目（如"支持作者""扫码关注"），避免混入频道列表
             JUNK = ("支持作者", "扫码", "关注公众", "加群", "广告", "赞助", "投稿", "联系方式")
             if any(k in (name + display) for k in JUNK):
@@ -310,6 +497,65 @@ def clean_display(name, display):
     return cleaned or d
 
 
+def is_on_demand_movie(base):
+    """判断是否为「网上轮播型影视」频道。
+
+    规则（用户 2026-11-30）：
+    1. 命中轮播型关键词（电影/影视/剧场/影院/院线/CHC/轮播/重温/热播 等）；
+    2. 排除地方台影视频道（名称含地名 + 影视/电影/剧场/电视），例如
+       「东阳影视生活」「南宁影视娱乐」「湖北影视」这类地市台不进影视组。
+    """
+    b = base or ""
+    # 点播解说类（电影_XX / XX说电影 / 合集 / 解说 等）一律不进影视组
+    if VOD_NARRATION_RE.search(b):
+        return False
+    # 强正样本（品牌化轮播台）直接判定为轮播影视，不受后缀规则影响
+    if any(k in b for k in ROUNDUPIN_STRONG_KW):
+        return True
+    if not any(k in b for k in ON_DEMAND_MOVIE_KW):
+        return False
+    # 英文地名 + Movie/Cinema 的地方台
+    if EN_LOCAL_MOVIE_RE.search(b):
+        return False
+    for pref in LOCAL_PREFIX:
+        if pref in b and any(k in b for k in LOCAL_MOVIE_KW):
+            return False
+    # 只以「影院/电影频道/剧场」结尾、且不含强轮播标识的，多为地市自办台
+    # （如「上虞文化影院」「句容影院」），同样排除；CHC/NewTV/欢乐/都市等
+    # 全国性轮播频道带强标识，不受影响。
+    if LOCAL_SUFFIX_ONLY_RE.search(b) and not any(k in b for k in STRONG_ONDEMAND_KW):
+        return False
+    return True
+
+
+def is_intl_locally_ok(base):
+    """国际台是否在本机实测可播（2026-11-30 逐条探测结果）。"""
+    b = (base or "").strip()
+    return any(k == b or k in b for k in INTL_LOCAL_OK)
+
+
+def is_foreign_style(name):
+    """判断是否为境外/英文风格台名（含拉丁字母且不含中文），用于本机实测白名单筛选。"""
+    n = (name or "").strip()
+    if not n:
+        return False
+    has_cn = any("\u4e00" <= c <= "\u9fff" for c in n)
+    has_latin = re.search(r"[A-Za-z]", n) is not None
+    return has_latin and not has_cn
+
+
+def is_hot_local_channel(name):
+    """地方台是否属于热门城市或主流类型台（用户 2026-11-30：去掉冷门偏僻区域）。"""
+    n = (name or "").strip()
+    if not n:
+        return False
+    if any(c in n for c in HOT_LOCAL_CITIES):
+        return True
+    if any(k in n for k in HOT_LOCAL_TYPE_KW):
+        return True
+    return False
+
+
 def classify_channel(name, display, groups):
     """
     精简为 8 个大众化分组：央视→卫视→地方→港澳台→国际→新闻→少儿→影视。
@@ -324,6 +570,10 @@ def classify_channel(name, display, groups):
     # 港澳台优先：地区名/台标/经典港台剧（凤凰卫视等不该进卫视组）
     if (any(k in base for k in HKMO_KW) or any(k in base for k in HKMO_DRAMA)
             or "卫视" in gtext and any(k in base for k in ["凤凰", "香港", "台湾"])):
+        return "港澳台"
+
+    # 境外轮播台（BRTV/星空卫视/靖天/东森等）归港澳台，不落地方/影视
+    if any(k in base for k in HKMO_ROUNDUPIN_KW):
         return "港澳台"
 
     # 央视只看频道名/显示名，避免源分组「央视频道」把卫视误判进来
@@ -346,9 +596,12 @@ def classify_channel(name, display, groups):
     if any(k in base for k in ["新闻", "资讯"]) or "news" in low:
         return "新闻"
 
-    # 少儿（含教育/育儿启蒙：CETV/科教/宝宝/动漫）
-    # 经典动画 + 常年动画轮播频道也归入少儿，丰富儿童节目源
-    if any(k in base for k in ["少儿", "卡通", "动画", "动漫", "儿童", "青少",
+    # 游戏独立分组：游戏/电竞频道不再混入影视兜底
+    if any(k in base for k in GAME_KW):
+        return "游戏"
+
+    # 少儿（含动画/动漫/卡通，用户 2026-11-30 要求少儿与动画合并为一组）
+    if any(k in base for k in ANIME_KW) or any(k in base for k in ["少儿", "儿童", "青少",
                                "七龙珠", "柯南", "哆啦A梦", "喜羊羊", "猫和老鼠",
                                "宝可梦", "灌篮高手", "中华小当家", "小当家",
                                "海绵宝宝", "派大星", "小猪佩奇", "佩奇", "汪汪队",
@@ -365,19 +618,26 @@ def classify_channel(name, display, groups):
     if (any(k in base for k in INTL_KW)
             or any(k in base for k in ["国际", "海外", "国家地理"])
             or any(k in low for k in ["bbc", "cnn", "nhk", "fox", "discovery", "voa"])):
-        return "国际"
+        # 本机实测不可播的国际台直接剔除（Discovery 东南亚/新加坡/马来西亚/
+        # LLBN/天映电影等），只保留实测可打开的热门国际台。
+        if is_intl_locally_ok(base):
+            return "国际"
+        return "地方"
 
-    # 影视大类：体育/纪录片/音乐/剧场/影视剧/专题垂类全部并入
+    # 影视组：只收网上轮播型影视频道（院线/剧场/电影轮播/综艺轮播等）。
+    # 地方台影视频道（地名 + 影视/电影/剧场）一律不进影视组，避免上百个
+    # 地市台把真正的轮播影视频道淹没。
+    if is_on_demand_movie(base):
+        return "影视"
+
+    # 体育/纪录片/音乐等专题垂类：归入地方（保持可播，不丢频道）
     if (any(k in base for k in ["体育", "足球", "篮球", "赛事", "乒羽", "网球",
                                 "斯诺克", "nba", "cba", "围棋", "垂钓", "斗地主",
                                 "纪录", "纪实", "发现中国", "Love Nature",
-                                "电影", "影视", "剧场", "电视剧", "综艺",
-                                "影院", "影剧", "戏剧", "音乐", "KPop"])
+                                "音乐", "KPop"])
             or any(k in low for k in ["sports", "football", "basketball", "music"])
-            or any(k in base for k in ["西游记", "无心法师", "活佛济公", "武侠", "亲家",
-                                       "天龙八部", "水浒传", "闯关东", "重温经典", "大时代"])
             or any(k in base for k in TOPIC_KW)):
-        return "影视"
+        return "地方"
 
     # 地方台：省份/城市关键词，或源分组本身标注为"地方"（覆盖县级市频道）
     if (any(p in base for p in PROVINCES) or any(p in base for p in CITY_KW)
@@ -385,8 +645,8 @@ def classify_channel(name, display, groups):
             or "地方" in gtext):
         return "地方"
 
-    # 兜底：零散境外/未识别台并入「影视」，不再单设「其他」
-    return "影视"
+    # 兜底：未识别台归「地方」，保证不丢频道且不污染影视组
+    return "地方"
 
 
 def natural_key(s):
@@ -515,7 +775,10 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
         # 过滤点播类分组（如春晚、电影），避免把点播内容当直播塞进低配电视
         if exclude_groups and any(kw in (ch.get("group") or "") for kw in exclude_groups):
             continue
-        key = normalize_name(ch["name"])
+        # 归并键优先用规范化显示名，保证同名频道只出现一个条目；
+        # 无有效显示名时退回 name 归一化，杜绝同名台被拆成多条。
+        disp_key = normalize_name(ch.get("display") or ch["name"])
+        key = disp_key or normalize_name(ch["name"])
         if not key:
             continue
         g = groups.setdefault(key, {
@@ -545,6 +808,23 @@ def group_channels(all_channels, max_urls_per_channel, exclude_groups=None):
     for g in groups.values():
         g["urls"] = g["urls"][:max_urls_per_channel]
         g["category"] = classify_channel(g["name"], g["display"], g["groups"])
+    # 地方台精简：剔除冷门偏僻地市台，只留热门城市 + 主流类型台（用户 2026-11-30）
+    dropped_local = []
+    for key in list(groups.keys()):
+        g = groups[key]
+        if g.get("category") != "地方":
+            continue
+        disp = g.get("display") or g.get("name", "")
+        # 英文台名（含空格且非中文）只保留本机实测可播的白名单条目
+        if is_foreign_style(disp) and disp not in LOCAL_FOREIGN_OK:
+            dropped_local.append(disp)
+            del groups[key]
+            continue
+        if not is_hot_local_channel(disp):
+            dropped_local.append(disp)
+            del groups[key]
+    if dropped_local:
+        log("地方台精简：剔除 %d 个冷门地市台" % len(dropped_local))
     return groups
 
 
@@ -589,6 +869,11 @@ def probe_all(groups, workers, timeout, enabled=True):
             url, note, lat = item
             hint = g.get("url_hints", {}).get(url, "")
             q = max(quality_score(url, note), quality_score(url, hint))
+            # 新增垂类（影视/游戏/动画片）要求高清起步：标清线路降权后置，
+            # 基础频道（央视/卫视/地方/港澳台/新闻/少儿）完全不参与此降权。
+            if g.get("category") in ("影视", "游戏"):
+                if re.search(r"(480p?|sd|标清|576i)", (url + " " + note + " " + hint).lower()):
+                    q -= 200
             return -source_rank(q, lat)
         ranked = sorted(results.get(key, []), key=rank)
         g["alive_urls"] = [u for u, _, _ in ranked]
@@ -679,6 +964,39 @@ def merge_cctv_duplicates(groups):
         out['CCTV_MERGE_' + k] = merged[k]
     return out, len(order)
 
+def dedupe_same_display(groups):
+    """保险丝：输出前再按规范化显示名合并一次，确保一个频道只有一条 EXTINF。"""
+    merged, order = {}, []
+    for g in groups.values():
+        disp = g.get("display") or g.get("name") or ""
+        key = normalize_name(disp) or normalize_name(g.get("name", ""))
+        if not key:
+            key = "IDX_" + str(len(order))
+        if key not in merged:
+            merged[key] = {
+                "name": g.get("name", ""), "display": disp,
+                "id": g.get("id", ""), "logo": g.get("logo", ""),
+                "groups": list(g.get("groups") or []),
+                "urls": list(g.get("urls") or []),
+                "alive_urls": list(g.get("alive_urls") or []),
+                "url_hints": dict(g.get("url_hints") or {}),
+                "category": g.get("category", "影视"),
+            }
+            order.append(key)
+        else:
+            m = merged[key]
+            for u in g.get("urls", []):
+                if u not in m["urls"]:
+                    m["urls"].append(u)
+                    m["url_hints"][u] = g.get("url_hints", {}).get(u, "")
+            for u in g.get("alive_urls", []):
+                if u not in m["alive_urls"]:
+                    m["alive_urls"].append(u)
+            if not m.get("logo") and g.get("logo"):
+                m["logo"] = g["logo"]
+    return merged
+
+
 def write_m3u(groups, out_path, epg_url="", category_order=None):
     """输出合并 m3u：全部分组一台一频道多线路，线路按画质+时延排序，频道按观看习惯排序。"""
     groups, _n_cctv = merge_cctv_duplicates(groups)
@@ -687,6 +1005,7 @@ def write_m3u(groups, out_path, epg_url="", category_order=None):
     header = "#EXTM3U"
     if epg_url:
         header += ' x-tvg-url="%s"' % epg_url
+    groups = dedupe_same_display(groups)
     lines = [header, "# 自动生成 by iptv-aggregator，请勿手工编辑",
              "# 分组顺序: %s" % " | ".join(category_order),
              "# 生成时间: %s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST")]

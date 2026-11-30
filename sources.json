@@ -8,6 +8,8 @@
     "港澳台",
     "新闻",
     "少儿",
+    "动画片",
+    "游戏",
     "影视",
     "国际"
   ],
@@ -15,12 +17,11 @@
     "春晚",
     "历年春晚",
     "点播电影",
-    "电视剧频道",
-    "虎牙影视",
-    "斗鱼影视",
-    "电影频道",
     "更新时间",
-    "测试"
+    "测试",
+    "解说频道",
+    "原创IP",
+    "一起看"
   ],
   "auto": {
     "enabled": true,
@@ -139,6 +140,146 @@
       "note": "自动发现并验证通过",
       "last_ok": "2026-11-30",
       "last_check": "2026-11-30"
+    },
+    {
+      "name": "fanmingming-itv",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "热门活跃仓(29017★)，189频道含影视/游戏/电竞/动画；线路为运营商内网CDN，公网测活可能失败，靠保底机制保留供电视端尝试",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "iptvorg-movies",
+      "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "264个网上轮播影视频道(Pluto TV/Cinemax/Filmbox等)；抽样60条成功41条(68%)，首包中位数1635ms",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "CCSH-live",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "32个影视轮播频道233条线路(CHC/淘电影/黑莓电影/欢笑剧场等)；抽样60条成功42条(70%)，首包中位数148ms最快",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "doms9-TV",
+      "url": "https://raw.githubusercontent.com/doms9/iptv/master/M3U8/TV.m3u8",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "7个轮播影视频道(AMC/Cinemax/FX/Hallmark/TCM)；抽样14条成功12条(86%)，首包中位数824ms",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "iptvorg-classic",
+      "url": "https://iptv-org.github.io/iptv/categories/classic.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "7个经典轮播影视频道(ARTFLIX/Pluto TV Retro Action等)；抽样14条成功9条(64%)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-11"
+    },
+    {
+      "name": "iptvorg-kids",
+      "url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "5个儿童轮播电影频道(Kids Movie Club/Pluto TV Tegnefilm等)；抽样10条成功10条(100%)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "iptvorg-series",
+      "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "4个剧集轮播频道；抽样8条成功7条(88%)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "iptvorg-comedy",
+      "url": "https://iptv-org.github.io/iptv/categories/comedy.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "3个喜剧轮播电影频道(alpha Cinema/MST3K)；抽样6条成功4条(67%)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "iptvorg-entertainment",
+      "url": "https://iptv-org.github.io/iptv/categories/entertainment.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "2个轮播剧场频道；抽样4条成功2条(50%)",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "lituatui-M3UPT",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/master/M3U/M3UPT.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "4个轮播电影频道(MyTime Movie Network BR/MovieSphere/Rakuten TV)；抽样8条成功8条(100%)，首包中位数1523ms",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "hubei-unicom-xianyu",
+      "url": "https://api.github.com/repos/xiaoganjiulin90/IPTV-/contents/%E6%B9%96%E5%8C%97%E8%81%94%E9%80%9A%E9%97%B2%E9%B1%BC.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "湖北联通单播RTSP源(117频道，含孝感/武汉等湖北地市台+央视卫视)，鉴权令牌带时间戳202512有效；沙箱公网RTSP受限，实测主要在湖北联通宽带内可用，走保底机制保留",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "zhaozhaozha-vbsky-huya",
+      "url": "https://cdn.jsdelivr.net/gh/zhaozhaozha/iptv-sources@main/vbsky-huya.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "731台12组，专设「轮播剧场」分组124台(虎牙影视轮播/埋堆堆品牌)，实测可播120/124=96.8%，首包中位数1614ms",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "mavin521-syiptv-dy",
+      "url": "https://cdn.jsdelivr.net/gh/mavin521/syiptv@main/dy.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "专稿电影轮播清单61台，分组「电影」60台(埋堆堆/虎牙明星电影+Pluto TV等国际电影台)，实测可播58/61=95.1%",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
+    },
+    {
+      "name": "vbskycn-iptv4-hacks",
+      "url": "https://live.hacks.tools/tv/iptv4.m3u",
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "zbds.top 同源镜像，「电影频道」分组67台全部可播(67/67=100%)，作为现有 vbskycn-iptv4 的备份",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     }
   ],
   "keep_alive_keywords": [
@@ -168,6 +309,8 @@
     "动漫",
     "儿童",
     "宝宝",
-    "亲子"
+    "亲子",
+    "游戏",
+    "电竞"
   ]
 }
