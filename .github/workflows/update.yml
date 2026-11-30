@@ -48,6 +48,22 @@ jobs:
             --source-timeout 45 \
             --max-urls 8 \
             --write-health
+
+      - name: 安装 PyAV（深度解码校验用）
+        run: |
+          python -m pip install --quiet av
+          python -c "import av; print('PyAV', av.__version__)"
+
+      - name: 深度解码校验并重排线路
+        # 用户实测反馈：部分频道默认第一线路超过 10 秒仍无画面，
+        # 且存在「中央六台第一个源实际是中央五台」的张冠李戴。
+        # 本步骤用 PyAV 真实解码首帧，判定每条线路能否出画面，
+        # 把能出画面的线路一律排到最前；并按画质档位+速度+稳定性综合排序。
+        run: |
+          python sort_lines_v4.py output/iptv2.m3u output/iptv2.sorted.m3u line_cache.json 4
+          mv output/iptv2.sorted.m3u output/iptv2.m3u
+          python make_htv_m3u.py --input output/iptv2.m3u --out output/htv.m3u
+          cp output/iptv2.m3u output/iptv.m3u
           # 分组顺序、排除规则、自动发现参数都从 sources.json 读取
           # iptv2.m3u 是新文件名：jsDelivr 对旧 iptv.m3u 缓存顽固(purge 无效)，
           # 换新名才能让用户立刻拿到无台标版本；旧名保留作镜像兼容。
