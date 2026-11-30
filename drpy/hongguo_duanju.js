@@ -1,39 +1,35 @@
 /*
- * 红果短剧 —— drpy2 改造版
+ * 红果短剧 —— drpy 脚本（严格对齐「金牌」真机验证写法）
  * 源站：hongguoguo.tv（MACCMS 架构，纯 REST + HTML，可移植）
  * 改造自：海阔视界 v2 口令「红果果短剧AI」（作者 WorkBuddy&火恋神父）
  * 改造人：WorkBuddy · 2026-12-01
  *
- * ============ 改造判断（回应"这两个小程序有没有参考价值"）============
- * 【规则A：红果果短剧AI】→ 有参考价值，已采用
- *   - 它抓的是 hongguoguo.tv（第三方 MACCMS 短剧站），首页/分类/搜索/详情
- *     全是标准 HTML + var player_aaaa JSON，纯 REST，无 hiker 专有依赖 → 可移植。
- *   - 原规则里的多入口回退、DNS 失败提示、配置卡等功能设计是"健壮性经验"，
- *     本脚本保留了多入口回退；配置卡/DNS提示在 drpy 无对应 UI，舍弃。
- *   - 唯一遗留问题：视频直链 CDN（vodcnd*.tix8opu.cn / uvjtih.cn）在云端及
- *     公共 DNS 无法解析——这是源站 CDN 问题，本地网络若能解析即可播放。
+ * ============ 写法依据 ============
+ * 完全参照仓库 drpy/jinpai.js（本机实测 + TVBoxOSC 真机验证通过）：
+ *   1) var rule 配置 + 中文勾子 js: 模板 + setResult(d) + 全局 VOD；
+ *   2) rule 里写 homeUrl/url/searchUrl 模板，由引擎替换 fypage/fyclass/** 后驱动勾子；
+ *   3) 列表项 title/img/desc/url 四字段，url 为绝对播放页 URL；
+ *   4) lazy 阶段把播放页换成 m3u8 后，必须返回对象 {jx:0, url, parse:0} 告诉引擎停止解析 ——
+ *      这是真机能否播放的关键，只返回字符串在 TVBoxOSC 上会解析失败。
  *
- * 【规则B：红果短剧 v277】→ 无移植价值，未采用（经验已记入经验库）
- *   - 它抓的是字节官方 fqnovel API，播放靠 FQ.audioPlay() + 设备注册 +
- *     spade/argus 签名 + registerkey 解密，且 6 个页面全靠 gitee 外链 eval。
- *   - 依赖 hiker://page/、eval 外链、设备指纹签名，TVBox drpy 无对应能力。
- *   - 关键：该规则在作者自己的海阔真机上都"因权限无法播放"——说明即便签名
- *     正确，官方也因版权/区域限制不给直链。复刻它拿不到可播 m3u8，故放弃。
+ * ============ 改造判断（两个小程序有没有参考价值）============
+ * 【规则A：红果果短剧AI】→ 有参考价值，已采用。hongguoguo.tv 是标准 MACCMS，
+ *   首页/分类/搜索/详情全是 HTML + var player_aaaa JSON，纯 REST 无 hiker 依赖。
+ *   原规则的多入口回退保留在 hgBestHost；配置卡/DNS提示在 drpy 无对应 UI，舍弃。
+ * 【规则B：红果短剧 v277】→ 无移植价值，未采用。字节 fqnovel 官方 API，
+ *   FQ.audioPlay + 设备注册 + spade/argus 签名 + gitee 外链 eval，作者真机都
+ *   因权限无法播放，复刻拿不到可播直链，经验已记入经验库。
  *
- * drpy2 约定（qist/tvbox 主流写法）：var rule 配置 + 中文勾子 js: 模板 +
- * setResult(d) + 全局 VOD；全局函数挂 globalThis。
+ * ============ 已知限制 ============
+ *   视频直链 CDN（vodcnd*.tix8opu.cn / uvjtih.cn）在云端及公共 DNS 无解析，
+ *   是源站 CDN 问题；本地网络若能解析即可播放，需用户本地实测。
  */
 
-var HG_HOSTS = [
-    'https://www.hongguoguo.tv',
-    'https://hongguoguo.tv',
-    'https://m.hongguoguo.tv'
-];
+var HG_HOST = 'https://www.hongguoguo.tv';
 var HG_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var HG_CLS_NAME = '🔥精选短剧&穿越短剧&古装短剧&逆袭短剧&都市短剧&福利短剧';
-var HG_CLS_URL = 'jingxuanduanju&chuanyueduanju&guzhuangduanju&nixiduanju&dushiduanju&fuliduanju';
+var HG_HOSTS = [HG_HOST, 'https://hongguoguo.tv', 'https://m.hongguoguo.tv'];
 
-/* 选可用入口：缓存优先，逐个探测 */
+/* 选可用入口（缓存优先，逐个探测）；模板里写主域名，运行时自动替换成可用入口 */
 globalThis.hgBestHost = function () {
     var cached = '';
     try { cached = String(getItem('hg_host_ok', '') || ''); } catch (e) { cached = ''; }
@@ -41,19 +37,21 @@ globalThis.hgBestHost = function () {
     for (var i = 0; i < HG_HOSTS.length; i++) {
         try {
             var h = String(request(HG_HOSTS[i] + '/', { headers: { 'User-Agent': HG_UA }, timeout: 8000 }) || '');
-            if (h.indexOf('l-list-box') >= 0 || h.indexOf('<html') >= 0) {
+            if (h.indexOf('<html') >= 0 || h.indexOf('l-list-box') >= 0) {
                 try { setItem('hg_host_ok', HG_HOSTS[i]); } catch (e2) { }
                 return HG_HOSTS[i];
             }
         } catch (e3) { }
     }
-    return HG_HOSTS[0];
+    return HG_HOST;
 };
 
-/* 统一取网页 */
+/* 统一取网页：绝对 URL 也强制替换成当前可用入口，兼顾多入口回退 */
 globalThis.hgFetch = function (path) {
     var host = hgBestHost();
-    var url = /^https?:\/\//.test(path) ? path : host + (path.charAt(0) === '/' ? '' : '/') + path;
+    var url;
+    if (/^https?:\/\//.test(path)) url = String(path).replace(/^https?:\/\/[^/]+/, host);
+    else url = host + (path.charAt(0) === '/' ? '' : '/') + path;
     return String(request(url, {
         headers: { 'User-Agent': HG_UA, 'Referer': host + '/' },
         timeout: 12000
@@ -70,7 +68,7 @@ globalThis.hgDecode = function (txt) {
     return s.replace(/&#\w+;/g, '').trim();
 };
 
-/* 列表解析：<li class="l-list-box rel"> ... </li> → drpy list 数组 */
+/* 列表解析：<li class="l-list-box rel"> ... </li> → drpy list（title/img/desc/url），url 转绝对 */
 globalThis.hgParseList = function (html) {
     var out = [];
     var re = /<li class="[^"]*\bl-list-box\b[^"]*">([\s\S]*?)<\/li>/g;
@@ -83,17 +81,18 @@ globalThis.hgParseList = function (html) {
         var score = (b.match(/<span class="f">([^<]*)<\/span>/) || [])[1] || '';
         var state = (b.match(/<span class="b">([^<]*)<\/span>/) || [])[1] || '';
         if (!href || !title) continue;
+        var absUrl = /^https?:\/\//.test(href) ? href : HG_HOST + (href.charAt(0) === '/' ? '' : '/') + href;
         out.push({
             title: hgDecode(title),
             img: pic,
             desc: (score ? score + ' · ' : '') + hgDecode(state),
-            url: href
+            url: absUrl
         });
     }
     return out;
 };
 
-/* 括号平衡提取 var player_aaaa={...} */
+/* 括号平衡提取 var player_aaaa={...}（正则会被 JSON 内特殊字符截断） */
 globalThis.hgPlayerCfg = function (html) {
     var i = String(html || '').indexOf('var player_aaaa=');
     if (i < 0) return {};
@@ -119,54 +118,57 @@ globalThis.hgPlayerCfg = function (html) {
 
 var rule = {
     title: '红果果短剧',
-    host: 'https://www.hongguoguo.tv',
+    host: HG_HOST,
+    desc: '由海阔视界「红果果短剧AI」移植；写法对齐金牌（真机验证）。视频CDN域名需本地可解析。',
+    /* 引擎按这些模板替换 fyclass/fypage/** 后，把结果作为 input 传给对应勾子 */
+    homeUrl: HG_HOST + '/vod/show/id/jingxuanduanju/page/1.html',
+    url: HG_HOST + '/vod/show/id/fyclass/page/fypage.html',
+    searchUrl: HG_HOST + '/vod/search/page/fypage/wd/**.html',
     headers: { 'User-Agent': HG_UA },
     timeout: 12000,
-    class_name: HG_CLS_NAME,
-    class_url: HG_CLS_URL,
+    class_name: '🔥精选短剧&穿越短剧&古装短剧&逆袭短剧&都市短剧&福利短剧',
+    class_url: 'jingxuanduanju&chuanyueduanju&guzhuangduanju&nixiduanju&dushiduanju&fuliduanju',
     searchable: 1,
     quickSearch: 1,
     changeable: 1,
     play_parse: true,
 
-    /* 首页推荐：取精选短剧第 1 页 */
+    /* 推荐：input 是引擎按 homeUrl 生成的完整 URL */
     推荐: `js:
         var d = [];
         try {
-            d = hgParseList(hgFetch('/vod/show/id/jingxuanduanju/page/1.html'));
+            d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果推荐错误:' + e.message); }
         setResult(d);
     `,
 
-    /* 一级：分类列表（fyclass 为 class_url 值，fypage 为页码） */
+    /* 一级：input 是引擎按 url 模板替换 fyclass/fypage 后的完整 URL */
     一级: `js:
         var d = [];
         try {
-            var cls = input.split(';')[0] || 'jingxuanduanju';
-            var pg = input.split(';')[1] || '1';
-            d = hgParseList(hgFetch('/vod/show/id/' + cls + '/page/' + pg + '.html'));
+            d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果一级错误:' + e.message); }
         setResult(d);
     `,
 
-    /* 二级：详情页 → 剧集列表。每集 url 为 /vod/play/... 相对路径，lazy 阶段换成 m3u8 */
+    /* 二级：input 是绝对播放页 URL，提取剧集；每集 url 写播放页 URL，lazy 阶段换 m3u8 */
     二级: `js:
         try {
             var html = hgFetch(input);
             var cfg = hgPlayerCfg(html);
             var vd = cfg.vod_data || {};
-            var name = vd.vod_name || (html.match(/<h1 class="tim-title">([^<]*)<\/h1>/) || [])[1] || '短剧';
+            var name = vd.vod_name || (html.match(/<h1 class="tim-title">([^<]*)<\\/h1>/) || [])[1] || '短剧';
             var picM = html.match(/<meta property="og:image" content="([^"]+)"/) || html.match(/"thumbnailUrl":"([^"]+)"/);
             var pic = picM ? picM[1] : '';
             var descM = html.match(/<meta property="og:description" content="([^"]*)"/);
             var desc = descM ? hgDecode(descM[1]) : '';
 
-            /* 直接 m3u8（单集/全集完结） */
-            var playUrl = cfg.url || '';
             var titles = [], urls = [];
-            if (playUrl) { titles.push('全集播放'); urls.push(playUrl); }
-
-            /* 选集列表 */
+            /* 单集/全集完结：player_aaaa.url 已是 m3u8 直链 */
+            if (cfg.url && /^https?:\\/\\//.test(cfg.url)) {
+                titles.push('全集播放'); urls.push(cfg.url);
+            }
+            /* 多集选集：从 anthology-list 提取播放页相对路径 */
             var eps = [];
             var s = html.indexOf('anthology-list');
             if (s >= 0) {
@@ -185,7 +187,7 @@ var rule = {
                 titles = []; urls = [];
                 for (var i = 0; i < eps.length; i++) {
                     titles.push(eps[i].n);
-                    urls.push(eps[i].u);   /* 相对路径交给 lazy 解析 */
+                    urls.push(HG_HOST + eps[i].u);
                 }
             }
 
@@ -200,27 +202,24 @@ var rule = {
         } catch (e) { log('红果果二级错误:' + e.message); }
     `,
 
-    /* 搜索 */
+    /* 搜索：input 是引擎按 searchUrl 替换 ** 关键词 + fypage 页码后的完整 URL */
     搜索: `js:
         var d = [];
         try {
-            var kw = input.split(';')[0] || '';
-            var pg = input.split(';')[1] || '1';
-            d = hgParseList(hgFetch('/vod/search/page/' + pg + '/wd/' + encodeURIComponent(kw) + '.html'));
+            d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果搜索错误:' + e.message); }
         setResult(d);
     `,
 
-    /* lazy：把 /vod/play/... 相对路径换成真实 m3u8；已是 http 直链则透传 */
+    /* lazy：播放页 → m3u8；关键必须返回对象 {jx:0,url,parse:0}，否则真机解析失败 */
     lazy: `js:
         try {
-            if (/^https?:\\/\\//.test(input)) {
-                /* 已是直链，原样播放 */
-            } else {
-                var html = hgFetch(input);
-                var cfg = hgPlayerCfg(html);
-                if (cfg.url) input = cfg.url;
+            var u = input;
+            if (/\\/vod\\/play\\//.test(u)) {
+                var cfg = hgPlayerCfg(hgFetch(u));
+                if (cfg.url) u = cfg.url;
             }
+            input = { jx: 0, url: u, parse: 0 };
         } catch (e) { log('红果果lazy错误:' + e.message); }
     `
 };
