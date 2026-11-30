@@ -355,3 +355,52 @@ maoTV 新增「双端协同定律」：项目由云电脑与本地电脑的 Work
 - Source: user_feedback
 - Related Files: /workspace/PROJECT_HANDOFF.md, /workspace/HANDOFF_LEARNINGS.md, repo README.md
 - Tags: maoTV, 双端协同定律, 交接文档, 唯一事实源, 凭证脱敏, 接手清单
+
+## [LRN-20251130-003] convention
+
+**Logged**: 2026-11-30T09:05:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+本地电脑端已正式接手 maoTV 项目；用户定排班：上班时间本地电脑优化，下班时间云电脑接手优化。
+
+### Details
+用户："已在本地电脑侧通过 workbuddy 接手该工作，你把这个事情记一下，后续下班时间由你接手优化，上班时间本地电脑完成优化工作"。
+落地：PROJECT_HANDOFF.md 第 1 定律加"排班约定"段、第 2 节快照加"协同状态"行、第 11.5 节记录当前分工状态（本地已接手/云端下班接手）。
+
+### Suggested Action
+两端接手均按第 1 定律先读后动、写完即回写；遇到属于对方时段的任务不要抢做，按第 11 节看板认领协议执行。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/PROJECT_HANDOFF.md
+- Tags: maoTV, 本地端接手, 排班约定, 双端分工
+
+## [LRN-20251130-004] best_practice
+
+**Logged**: 2026-11-30T09:05:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: config
+
+### Summary
+maoTV 双端共同执行机制：以 GitHub 仓库 `TASK_BOARD.md` 任务看板为协调层，租约认领防冲突，用户用 `runner` 字段决定任务在哪端运行。
+
+### Details
+用户诉求："有没有一种机制，可以将这个任务同时在云端和本地电脑共同执行？具体在哪一端运行由我自己定？"
+结论：两端无共享内存，仓库是唯一协调层。落地机制（PROJECT_HANDOFF.md 第 11 节）：
+1. 仓库内 `TASK_BOARD.md` 每条任务字段：id/任务/runner(cloud|local|auto)/status/claimed_by+lease_until/updated+note。
+2. 认领协议先到先得：执行前用 Git Data API 原子改 status=进行中 + claimed_by + lease_until 并推仓库，推成功才算抢到锁；租约(如2h)过期另一端可接管。
+3. 用户决定执行端三方式：①看板改 runner 字段(推荐) ②对话指派 ③定时触发(云端 WorkBuddy 定时任务下班自动认领 cloud/auto)。
+4. GitHub Actions 只能跑确定性脚本(merge_iptv.py)，不能做需判断的优化；需判断的走"端+看板"，脚本类定时重生成交 Actions。
+5. 新建 `TASK_BOARD.md` 推仓库作任务看板。
+
+### Suggested Action
+用户要派活时直接改仓库 TASK_BOARD.md 的 runner；两端每次接手先读看板+第2节快照+最新 commit；认领任务先抢租约再动手，完成回写 note/commit 并推仓库；Actions 与端任务分工不要混淆。
+
+### Metadata
+- Source: user_feedback
+- Related Files: /workspace/PROJECT_HANDOFF.md, repo TASK_BOARD.md
+- Tags: maoTV, 共同执行机制, 任务看板, 租约认领, runner指派
