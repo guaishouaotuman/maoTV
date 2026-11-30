@@ -664,3 +664,11 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端直播v7影视综艺组重构（用户不满v6+6类抓取要求）
 - Related Files: repo rebuild_live_v7.py, output/iptv2_v7.m3u, verified_cands.json
 - Tags: maoTV, 影视综艺重构, 网络直播聚合源, metshop域名, 地址可达验证, emoji分层, 标杆置顶, 点播接口非直播轮播
+
+## [LRN-20251201-003] reference
+增量源调研结论（用户问王牌对王牌/天赐的声音/抖音虎牙作者/红果短剧点播）：①版权综艺（王牌/天赐/奔跑吧/歌手等）在 2627 个公开网络轮播频道里命中 0，直播轮播抓不到，只能走点播；②新发现 live.ottiptv.cc（B站高清轮播聚合）含 195 个生活/知识/风景优质频道，云端境外连不上（0/502）但本地可试；③红果官方 SDK（skydeadpeng/hongguo-android-cast）走签名+v1_令牌无公开接口，不能并入订阅，但其内置的苹果CMS源可直接用——**360zy `https://www.360zy.com/api.php/provide/vod/` 云端验证 HTTP200、7.6万部、含"爽文短剧"(id46)与"综艺"(id3)分类**，是红果短剧点播源的最佳可行方案；④详见 /workspace/EXTRA_SOURCE_RESEARCH.md（含 A/B/C/D 四方案待用户拍板）。
+
+### Metadata
+- Source: 云端增量源调研（用户追加问题）
+- Related Files: /workspace/EXTRA_SOURCE_RESEARCH.md
+- Tags: maoTV, 增量源调研, 版权综艺抓不到, ottiptv, 360zy, 苹果CMS短剧源, 红果SDK不可并入
