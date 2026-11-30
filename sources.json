@@ -298,6 +298,20 @@
         "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/game_roundup.m3u",
         "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/game_roundup.m3u"
       ]
+    },
+    {
+      "name": "cn-game",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/cn_game.m3u",
+      "urls": [
+        "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/cn_game.m3u",
+        "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/cn_game.m3u"
+      ],
+      "enabled": true,
+      "added_at": "2026-11-30",
+      "fail_count": 0,
+      "note": "国内游戏轮播21个台(王者荣耀6线/英雄联盟4线/穿越火线3线/无畏契约3线等，源自B站/虎牙/斗鱼直播)，本机实测39/39线路全部可播，首包0.8-1.3s",
+      "last_ok": "2026-11-30",
+      "last_check": "2026-11-30"
     }
   ],
   "keep_alive_keywords": [
