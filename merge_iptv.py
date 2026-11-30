@@ -28,6 +28,10 @@ try:
         is_authoritative_news as _rc_is_authoritative_news,
         HKMO_SHOW_KW as _RC_HKMO_SHOW_KW,
         EXCLUDE_NAMES as _RC_EXCLUDE_NAMES,
+        is_show_name as _rc_is_show_name,
+        canonical_film_name as _rc_canonical_film,
+        ALIAS_KEY_FIX as _RC_ALIAS,
+        DISPLAY_CANON as _RC_DISPLAY,
     )
     _HAVE_RULES = True
 except Exception:      # pragma: no cover
@@ -1159,6 +1163,27 @@ def refine_channels_output(groups, category_order):
         if d.strip() in _RC_EXCLUDE_NAMES:
             stats["excluded"] += 1
             continue
+        # 话术式节目名（单集/轮播节目被当频道名）→ 剔除
+        if _rc_is_show_name(d):
+            stats["show_name"] = stats.get("show_name", 0) + 1
+            continue
+        # 影视题材名归一（'电影刘德华' → '刘德华电影'）
+        if orig_cat == "影视" or "电影" in d:
+            nd = _rc_canonical_film(d)
+            if nd != d:
+                d = nd
+                key = re.sub(r"[\s_\-—–·•|]+", "", nd).upper()
+        # 通用「频道」后缀归并：'上海都市频道' 与 '上海都市' 是同一个台。
+        # 归并键统一剥掉尾部「频道/电视台」，显示名保留较短的那个。
+        _base = re.sub(r"[\s_\-—–·•|]+", "", d).upper()
+        # 语序归一：'XX综合新闻频道' / 'XX综合新闻' → 'XX新闻综合'
+        _base = re.sub(r"综合新闻频道$", "新闻综合", _base)
+        _base = re.sub(r"综合新闻$", "新闻综合", _base)
+        _base2 = re.sub(r"(电视台|频道)$", "", _base)
+        if _base2 and _base2 != _base:
+            _canon = _RC_ALIAS.get(_base2)
+            key = (_canon or _base2).upper()
+            d = _RC_DISPLAY.get(key, d)
         # 影视/港澳剧集 归组
         cat = orig_cat
         # 港澳台/地方台的「XX新闻台」「XX娱乐新闻」是电视台自己的频道，
