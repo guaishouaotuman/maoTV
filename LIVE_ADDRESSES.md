@@ -6,19 +6,19 @@
 
 ### 【FongMi 影视】
 ```
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v9.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v10.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v12.json
 ```
 
 ### 【TVBox / TVBoxOSC】
 ```
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v9.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v10.json
 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v12.json
 ```
 
 ## 二、直播直连 m3u（备用填法）
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v9.m3u
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v10.m3u
 ```
 纯净版（每频道首线路）：`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/htv_v7.m3u`
 

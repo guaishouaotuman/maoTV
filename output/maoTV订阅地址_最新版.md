@@ -1,6 +1,6 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v12（点播）· v9（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v12（点播）· v10（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
 > 当前 commit：`51d5bb381b4e87ad695a0671d0e58925df0f2903`（v11/v6 基线；本轮 v7 推送后更新）
 
@@ -13,7 +13,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v9.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v10.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json` |
 
 > 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v11.json` 是版本号，整条完整复制。
@@ -22,7 +22,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v9.json` |
+| 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v10.json` |
 | 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
@@ -30,9 +30,9 @@
 ## 纯文本地址（方便直接复制）
 
 ```
-FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v9.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v10.json
 FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v9.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v10.json
 TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json
 ```
 
@@ -122,7 +122,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 直播地址采用 **vN 递增换名**规避缓存：跳转文件与 m3u 每次迭代同步换名（`fongmi_live_vN.json` → `iptv2_vN.m3u`），新路径 = 新缓存键，CDN 与电视盒子均无旧缓存滞留。jsDelivr 响应头 `s-maxage=43200`（CDN 12 小时）、`max-age=604800`（盒子 7 天），不能靠固定文件名等缓存过期。
 
-当前为 **v9**：`fongmi_live_v9.json` / `tvbox_live_v9.json` → `iptv2_v9.m3u`（393 频道，含 21 个传统文化轮播源）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5/v6/v7/v8 均已作废。
+当前为 **v10**：`fongmi_live_v10.json` / `tvbox_live_v10.json` → `iptv2_v10.m3u`（393 频道，含 21 个传统文化轮播源）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5/v6/v7/v8 均已作废。
 
 ## 本次：直播 v7 影视综艺组精品重构（2026-12-01 凌晨云端，历史）
 
@@ -172,9 +172,9 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 **v5 规模**：599 频道 / 2374 线路（v4 为 713/2749，减少部分为假源/冷门国外台/低质话术频道/重复别名，均为主动清理，非丢失）。
 
-## 本次：直播 v9 传统文化源 + 点播 v12 实测重排（2026-12-01 本地端）
+## 本次：直播 v10 传统文化源 + 点播 v12 实测重排（2026-12-01 本地端）
 
-**① 多仓库抓取中华传统文化轮播源（直播 v9）**：按指令在虎牙轮播聚合站（经 `live.metshop.top` 转发；备用 `dns.yiandrive.com` 实测 502 已剔除）等非 GitHub 渠道抓取宣扬传统文化、传统手工、国粹曲艺的轮播源。发现 22 个候选房间号，用本机连续 3 次拉取复测，筛出 **21 个 ≥2/3 稳定**（7 个 3/3 全稳）的频道补入「影视综艺」组，紧跟李子柒之后：粤剧《白蛇传·情》、国乐大典、国乐经典、邻家诗话、敦煌仙子、评书、云游故宫、千年河间寻古、茶婆婆蚕婆婆、汉服奶奶、航拍中国、登珠峰的人、黑神话悟空文化交流等。影视综艺组 64→85 频道，直播总量 372→393 频道。
+**① 多仓库抓取中华传统文化轮播源（直播 v10）**：按指令在虎牙轮播聚合站（经 `live.metshop.top` 转发；备用 `dns.yiandrive.com` 实测 502 已剔除）等非 GitHub 渠道抓取宣扬传统文化、传统手工、国粹曲艺的轮播源。发现 22 个候选房间号，用本机连续 3 次拉取复测，筛出 **21 个 ≥2/3 稳定**（7 个 3/3 全稳）的频道补入「影视综艺」组，紧跟李子柒之后：粤剧《白蛇传·情》、国乐大典、国乐经典、邻家诗话、敦煌仙子、评书、云游故宫、千年河间寻古、茶婆婆蚕婆婆、汉服奶奶、航拍中国、登珠峰的人、黑神话悟空文化交流等。影视综艺组 64→85 频道，直播总量 372→393 频道。
 
 > 关键判据：虎牙 FLV 直连地址带临时签名、会过期（首测 16/23 可用，复核只剩 9/20），因此订阅里写的是转发地址而非 FLV 直连；稳定性以「连续 3 次 HTTP 200 + `video/x-flv`」为准，只收 ≥2/3 的。
 
@@ -183,6 +183,16 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 > 实测警示：首轮用 32 并发测直播曾出现 1786/1890 超时（0.4% 可用率），降为 8 并发后前 60 条可用率回到 26.7%——证明高并发会制造大量假死链，实测结论必须结合并发数判读。
 
 **③ 红果测试源修复**：用户反馈测试订阅无法拉取分组、搜索无返回。定位根因是首选入口 `www.hongguoguo.tv` 本机 HTTP 000 不通，且缓存入口未复测。已改裸域 `hongguoguo.tv` 为首选、加缓存复测、把 `HG_HOST` 挂全局供钩子作用域引用。修复后本机端到端实测：推荐/一级/搜索各 24 条、二级取到剧名、lazy 返回标准 `{jx:0,url:m3u8,parse:0}`。视频 CDN 域名 `vodcnd*.tix8opu.cn` 本机仍无 DNS 解析，播放环节需电视端实测。
+
+## 本次：直播 v10 三组真实场景复测 + 高质量文化节目（2026-12-01）
+
+**① 游戏/少儿/国际三组按真实场景复测清理**：对 v9 这三组做两轮独立实测（每轮子进程 PyAV 首帧解码，8 并发，10 秒硬超时），只有两轮都无可用线路的频道才删除，避免轮播源开播时段与网络抖动造成的误杀。第一轮全失败的 70 个频道中，3 个第二轮救回（中华小当家、辽宁青少、穿越火线手游轮播），最终确认删除 **67 个**：少儿 41、游戏 14、国际 12。少儿 77→36、游戏 24→10、国际 22→10 频道。
+
+**② 点名清理与高质量补充**：清理粤剧《白蛇传·情》、茶婆婆蚕婆婆三个变体、汉服奶奶。其中「汉服奶奶」在 v9 里被误标为「🏺 阿木爷爷木匠技艺」（房间号 25054284 实际播放《这十年》第11集《汉服奶奶的潮流岁月》），已按房间号一并清除。新增《风味人间3》（舌尖原班陈晓卿团队，7 集聚合成 1 个多线路频道）、首都粮食博物馆、百炼成钢三个高质量源，均经严格验证（首个 Location 含 `al.flv.huya.com` 的真实虎牙流，连续 3 次 3/3 稳定）。影视综艺组 85→83 频道，直播总量 393→324。
+
+**③ 红果测试源二次修复**：上次修复后真机仍无分类/预览/搜索，定位三层原因：CDN 缓存卡在旧脚本（已 purge 且 ext 加版本号）、动态入口探测在真机拖慢且缓存残留失效 www 域（改为固定裸域）、分类名 emoji 可能导致引擎解析异常（去除）；另加搜索中文 URL 编码。本机端到端五环节全部通过。视频 CDN 域名本机无 DNS 解析，播放仍需电视端实测。
+
+> 判据说明：本轮「真实场景」指低并发（8）逐条解码首帧；32 并发曾制造 1786/1890 假死链，已弃用。删除仅针对两轮均无可用线路的频道。
 
 ## 关于浏览器缓存
 
@@ -207,7 +217,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 点播 v11（作废） | `_v11.json`（778 源，豆瓣第一+慢源降权） | 已被 v12 取代（本机全量实测重排+清死链） | 保留记录 |
 | 直播 v7（作废） | `_v7.json` → `iptv2_v7.m3u`（372 频道） | 影视综艺精品重构，已被 v8 取代 | 保留记录 |
 | **当前点播 v12** | **`_v12.json`（757 源，豆瓣第一+金牌第二+本机实测加权）** | 全量实测：可达源按分组/质量/响应加权前置，清除 21 个确认死链 | **唯一有效** |
-| **当前直播 v9** | **`_v9.json` → `iptv2_v9.m3u`（393 频道）** | v8 基础上清除实测 502 的失效备用线路，21 个传统文化源经严格复核确认为真实虎牙流 | **唯一有效** |
+| **当前直播 v10** | **`_v9.json` → `iptv2_v10.m3u`（393 频道）** | v8 基础上清除实测 502 的失效备用线路，21 个传统文化源经严格复核确认为真实虎牙流 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
 
