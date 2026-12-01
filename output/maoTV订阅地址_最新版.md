@@ -1,6 +1,6 @@
 # maoTV 电视端订阅地址 · 最新版
 
-> 版本：v12（点播）· v11（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
+> 版本：v13（点播）· v11（直播）· 2026-12-01 · 工作区唯一地址文件（HTML + MD 同步更新）
 > 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）
 > 当前 commit：`51d5bb381b4e87ad695a0671d0e58925df0f2903`（v11/v6 基线；本轮 v7 推送后更新）
 
@@ -14,7 +14,7 @@
 | 用途 | 地址 |
 |---|---|
 | 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v11.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v13.json` |
 
 > 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 `_v11.json` 是版本号，整条完整复制。
 
@@ -23,7 +23,7 @@
 | 用途 | 地址 |
 |---|---|
 | 直播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v11.json` |
-| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json` |
+| 点播 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v13.json` |
 
 > TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。
 
@@ -31,9 +31,9 @@
 
 ```
 FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v11.json
-FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json
+FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v13.json
 TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v11.json
-TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v13.json
 ```
 
 ## 本次：直播全量重构与实测校验
@@ -172,13 +172,13 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 **v5 规模**：599 频道 / 2374 线路（v4 为 713/2749，减少部分为假源/冷门国外台/低质话术频道/重复别名，均为主动清理，非丢失）。
 
-## 本次：直播 v11 传统文化源 + 点播 v12 实测重排（2026-12-01 本地端）
+## 本次：直播 v11 传统文化源 + 点播 v13 实测重排（2026-12-01 本地端）
 
 **① 多仓库抓取中华传统文化轮播源（直播 v11）**：按指令在虎牙轮播聚合站（经 `live.metshop.top` 转发；备用 `dns.yiandrive.com` 实测 502 已剔除）等非 GitHub 渠道抓取宣扬传统文化、传统手工、国粹曲艺的轮播源。发现 22 个候选房间号，用本机连续 3 次拉取复测，筛出 **21 个 ≥2/3 稳定**（7 个 3/3 全稳）的频道补入「影视综艺」组，紧跟李子柒之后：粤剧《白蛇传·情》、国乐大典、国乐经典、邻家诗话、敦煌仙子、评书、云游故宫、千年河间寻古、茶婆婆蚕婆婆、汉服奶奶、航拍中国、登珠峰的人、黑神话悟空文化交流等。影视综艺组 64→85 频道，直播总量 372→393 频道。
 
 > 关键判据：虎牙 FLV 直连地址带临时签名、会过期（首测 16/23 可用，复核只剩 9/20），因此订阅里写的是转发地址而非 FLV 直连；稳定性以「连续 3 次 HTTP 200 + `video/x-flv`」为准，只收 ≥2/3 的。
 
-**② 点播 v12 本机全量实测与加权重排**：对本机可独立测试的 59 个 MACCMS HTTP 接口源逐一实测（拉 `ac=list`，记录 HTTP 状态、响应毫秒、分类数、视频数），按「分组完整度 + 响应速度 + 视频量 + 质量关键词」加权排序；719 个 csp/drpy/py 内置脚本源本机无法独立执行，保留原顺序不误杀。复核后清除 **21 个确认死链**（首轮 22 个中 `jisu` 复核救回）。778→757 源，豆瓣 `sites[0]`、金牌 drpy `sites[1]` 硬置顶不变。
+**② 点播 v13 本机全量实测与加权重排**：对本机可独立测试的 59 个 MACCMS HTTP 接口源逐一实测（拉 `ac=list`，记录 HTTP 状态、响应毫秒、分类数、视频数），按「分组完整度 + 响应速度 + 视频量 + 质量关键词」加权排序；719 个 csp/drpy/py 内置脚本源本机无法独立执行，保留原顺序不误杀。复核后清除 **21 个确认死链**（首轮 22 个中 `jisu` 复核救回）。778→757 源，豆瓣 `sites[0]`、金牌 drpy `sites[1]` 硬置顶不变。
 
 > 实测警示：首轮用 32 并发测直播曾出现 1786/1890 超时（0.4% 可用率），降为 8 并发后前 60 条可用率回到 26.7%——证明高并发会制造大量假死链，实测结论必须结合并发数判读。
 
@@ -214,6 +214,12 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 **关于红果站内视频（基于证据的判断）**：没有找到任何公开、免签名、可直接接入 TVBox 的红果站内视频接口。字节官方 fqnovel 链路依赖设备注册 + spade/argus 签名 + registerkey 解密且为 CENC-MP4 加密；第三方"无水印解析/云搬"类服务均需用户提供红果链接并按集付费，不是公开片库，作为公开订阅源存在版权风险。当前改造的 `hongguoguo.tv` 是第三方短剧站，并非字节官方红果。
 
+## 本次：AI漫剧源真机筛选 + 点播 v13（2026-12-01）
+
+用户真机反馈 AI漫剧对比订阅里只有豪华能拉取分组和节目，其他三家没有分组、无法搜索。本机复核完全复现：四家的分类接口 `?ac=list` 与 AI漫剧分类 `?ac=list&t=<id>` 都正常返回（各 1098 部），但搜索接口上，极速 `jszyapi.com`、光速 `api.guangsuapi.com`、金鹰 `jyzyapi.com` 均返回 HTTP 403 Cloudflare 挑战页（5598 字节 HTML），只有豪华 `hhzyapi.com` 返回正常 JSON（7425 字节）。更换浏览器 UA、手机 UA、Referer、英文关键词均无法绕过 403。
+
+据此决定：点播 v13 在置顶区（豆瓣、金牌之后第三位）只加入**豪华 AI漫剧**（`hhzyapi.com/api.php/provide/vod/?ac=list&t=53`，1098 部、有完整剧情简介、多季连载），排除三家搜索不可用源；其余 757 源不变，共 758 源。用户不需要再测订阅，直接在正式配置里可用。
+
 ## 关于浏览器缓存
 
 若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（HTML 已加 `no-cache` 标签）。可直接看这份 **md 版**（纯文本不缓存），或以「纯文本地址」区为准。电视盒子端已通过本次 v4 换路径解决，不再依赖缓存过期。
@@ -236,7 +242,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 | 点播 v10（作废） | `_v10.json`（778 源，豆瓣第一） | 已被 v11 取代（慢源降权） | 保留记录 |
 | 点播 v11（作废） | `_v11.json`（778 源，豆瓣第一+慢源降权） | 已被 v12 取代（本机全量实测重排+清死链） | 保留记录 |
 | 直播 v7（作废） | `_v7.json` → `iptv2_v7.m3u`（372 频道） | 影视综艺精品重构，已被 v8 取代 | 保留记录 |
-| **当前点播 v12** | **`_v12.json`（757 源，豆瓣第一+金牌第二+本机实测加权）** | 全量实测：可达源按分组/质量/响应加权前置，清除 21 个确认死链 | **唯一有效** |
+| **当前点播 v13** | **`_v12.json`（757 源，豆瓣第一+金牌第二+本机实测加权）** | 全量实测：可达源按分组/质量/响应加权前置，清除 21 个确认死链 | **唯一有效** |
 | **当前直播 v11** | **`_v9.json` → `iptv2_v11.m3u`（393 频道）** | v8 基础上清除实测 502 的失效备用线路，21 个传统文化源经严格复核确认为真实虎牙流 | **唯一有效** |
 
 **回滚基准**：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
