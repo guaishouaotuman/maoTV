@@ -1,0 +1,35 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV4在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0004_2.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV2在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0002_2.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV10在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV11在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV12在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV13在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV14在线直播 [四川移动FHD] 1920x1080
+http://183.223.157.123:85/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN NEWS在线直播 [CGTN流畅] 640x360
+https://english-livebkali.cgtn.com/live/encgtn_2.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN阿语频道在线直播 [CGTN高清] 1920x1080
+https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN纪录频道在线直播 [CGTN高清] 1920x1080
+https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN纪录频道在线直播 [CGTN标清] 1280x720
+https://english-livebkali.cgtn.com/live/doccgtn_1.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN纪录频道在线直播 [CGTN流畅] 640x360
+https://english-livebkali.cgtn.com/live/doccgtn_2.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CGTN纪录频道在线直播 [多线HD] 1280x720
+https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",央视 CCTV中学生频道在线直播 [多线] 1280x720
+http://live-play.zxstv.com.cn/zhongxuesheng/zhongxuesheng.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",卫视 浙江卫视在线直播 [官方线路] 640x360
+http://ali-m-l.cztv.com/channels/lantian/channel001/360p.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",卫视 浙江卫视在线直播 [多线FHD] 1920x1080
+http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+#EXTINF:-1 tvg-id="" group-title="好趣补充",卫视 浙江卫视在线直播 [杭州电信HD] 1280x720
+http://ali-m-l.cztv.com/channels/lantian/channel001/720p.m3u8
