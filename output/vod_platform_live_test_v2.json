@@ -1,0 +1,64 @@
+{
+  "sites": [
+    {
+      "key": "test_bili_nock",
+      "name": "✅测试1 哔哩直播(免Cookie·9分类)",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/js/%E5%93%94%E5%93%A9%E7%9B%B4%E6%92%AD_%E5%85%8Dck.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "playerType": 1
+    },
+    {
+      "key": "test_douyu_hotfix",
+      "name": "✅测试2 斗鱼直播(热库版·9分类)",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/js/%E6%96%97%E9%B1%BC%E7%9B%B4%E6%92%AD_%E7%83%AD%E5%BA%93.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "playerType": 1
+    },
+    {
+      "key": "test_douyu_hotraw",
+      "name": "✅测试3 斗鱼直播(热库原版·8分类)",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/hjdhnx/dr_py/main/js/%E6%96%97%E9%B1%BC%E7%9B%B4%E6%92%AD.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "playerType": 1
+    },
+    {
+      "key": "test_huya_mao",
+      "name": "✅测试4 虎牙直播(maoTV·4分类)",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/%E8%99%8E%E7%89%99%E7%9B%B4%E6%92%AD.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "playerType": 1
+    },
+    {
+      "key": "test_huya_hotraw",
+      "name": "✅测试5 虎牙直播(热库原版·4分类)",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/hjdhnx/dr_py/main/js/%E8%99%8E%E7%89%99%E7%9B%B4%E6%92%AD.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "playerType": 1
+    }
+  ]
+}
