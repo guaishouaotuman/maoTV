@@ -51,12 +51,20 @@ TVBox 上没有网页登录弹窗，所以做成「搜索框提交」方式：
 - **虎牙点播**：有原画（1080×1920）档，已设为首选线路。
 - **虎牙直播**：profileRoom 有蓝光4M/超清，v5 已输出全部 flv 线路自动 failover，即平台可达的最高画质。
 
-## 五、状态与下一步
+## 五、测试地址（已推送，可直接真机导入）
 
-- 本地工作区文件已就绪、端到端实测全部通过。
-- **线上配置未改**（仍直播 v7 / 点播 v11）。
-- 待推送仓库 → 验证 CDN + raw 地址 → 输出测试订阅地址给你真机测试。
-- 测试地址推送后另行给出；你确认正常后再决定是否并入正式配置。
+**commit**：`ddcf233c4842`（2026-12-02 06:40 推送，HEAD 已确认）
+
+| 地址类型 | 链接 | 状态 |
+|---|---|---|
+| **CDN（推荐电视端）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_all_test.json` | HTTP 200 ✓ |
+| raw（备用） | `https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_platform_all_test.json` | HTTP 200 ✓ |
+
+CDN 返回内容已校验：6 站齐全、KPL 脚本 `var rule` 完整（10583 字节），raw 与 CDN 大小一致（37695 字节）。
+
+- **线上正式配置未改**（仍直播 v7 / 点播 v11），这是独立测试订阅。
+- 你真机导入测试后，确认正常再决定是否并入正式配置或出 v12。
+- 顺序建议：先进「🔐Cookie配置中心」（可不配置，免登录也能用）→ 再测 B站/虎牙点播 → KPL 赛事 → 直播。
 
 ## 六、涉及文件
 
