@@ -179,3 +179,42 @@ dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是�
 订阅：`output/vod_platform_live_test_v3.json`
 - https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_platform_live_test_v3.json
 - https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_live_test_v3.json
+
+---
+
+## 八、第三轮：v3 真机结果与最终写法（2026-12-01 22:2x）
+
+### 8.1 真机结果
+
+| 源 | 结果 | 结论 |
+|---|---|---|
+| 1️⃣ B站·直出 | ✅ 有内容 **且能播** | 「一级直出地址 + `二级:'*'`」是唯一被真机验证可用的写法 |
+| 2️⃣ B站·lazy | 有内容，嗅探失败/超时 | 真机不执行 `lazy` 钩子 |
+| 3️⃣ 斗鱼·直出 | 有内容，播放出错 | epg 代理不可用（见 8.2） |
+| 4️⃣ 虎牙·直出(hls) | 有内容，播放出错/超时 | hls 内层地址 403（见 8.3） |
+| 5️⃣ 虎牙·二级版 | 点开提示没找到数据 | 真机不执行 `二级` js 钩子（与 2️⃣ 互证） |
+
+**总结论：本机 App 只执行 `一级`；`lazy` 与 `二级` 两个钩子都不生效。**
+
+### 8.2 斗鱼：三条解析通道全部失效（都属实测）
+
+| 通道 | 实测结果 |
+|---|---|
+| JustLive `live.yj1211.work` | DNS `Non-existent domain`（域名已注销） |
+| epg 代理 `epg.112114.xyz` | 阿里 DNS 返回 `31.13.84.34`、腾讯 DNS 返回 `69.171.227.37`（均为 Facebook 段）→ **域名被污染/失活** |
+| 官方 `lapi/live/getH5Play` | 需要 `enc` 签名；`swf_api/homeH5Enc` 返回 44,925 字节混淆 JS（`re7357c2c3`/`ub98484234` 等），无签名则返回“鉴权失败” |
+| 移动端 `m.douyu.com/api/room/getPlayUrl` 等 | 一律返回 HTML 首页 |
+
+→ 斗鱼**分类能出内容、无法播放**，本轮先不收录进订阅，等出现可用解析再上。
+
+### 8.3 虎牙：hls 坏、flv 好
+
+- `profileRoom` 返回的 hls 主列表 HTTP 200，但内层 `http(s)://113.207.82.47/tx.hls.huya.com/...m3u8` **403**（加 Referer/Origin 仍 403）→ 播放器拿不到分片，表现为播放出错/超时。
+- 同一接口的 `stream.flv.multiLine[0].url` 走 302 跳转后 **HTTP 200，实测抓到 200 KB 真实流数据**（抽检 3 个房间，2 个在线房间均成功）。
+- maoTV 旧版虎牙脚本原本也是把 hls 改写成 flv 播放，与此一致。
+
+### 8.4 交付
+
+`output/vod_platform_live_test_v4.json`：只放 2 个源，均为「一级直出 + 二级 '*'」写法。
+- 1️⃣ B站直播·直出（已验证可播，保持不变）
+- 2️⃣ 虎牙直播·FLV 直出（每类 20 间，flv 地址实测出流）
