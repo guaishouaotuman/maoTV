@@ -25,19 +25,31 @@
  *   是源站 CDN 问题；本地网络若能解析即可播放，需用户本地实测。
  */
 
-var HG_HOST = 'https://www.hongguoguo.tv';
+/* 2026-12-01 修复：www.hongguoguo.tv 本机实测 HTTP 000（不通），
+   改用实测可达的裸域 + m 域作入口；www 留作末位回退。 */
+var HG_HOST = 'https://hongguoguo.tv';
+/* 钩子函数运行在独立作用域，需把常量挂到全局才能在二/三级勾子里引用 */
+globalThis.HG_HOST = HG_HOST;
 var HG_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var HG_HOSTS = [HG_HOST, 'https://hongguoguo.tv', 'https://m.hongguoguo.tv'];
+var HG_HOSTS = ['https://hongguoguo.tv', 'https://m.hongguoguo.tv', 'https://www.hongguoguo.tv'];
 
 /* 选可用入口（缓存优先，逐个探测）；模板里写主域名，运行时自动替换成可用入口 */
 globalThis.hgBestHost = function () {
     var cached = '';
     try { cached = String(getItem('hg_host_ok', '') || ''); } catch (e) { cached = ''; }
-    if (/^https?:\/\//.test(cached)) return cached.replace(/\/+$/, '');
+    /* 缓存命中也要复测，避免真机缓存了已失效的 www 入口导致全站空数据 */
+    if (/^https?:\/\//.test(cached)) {
+        var c = cached.replace(/\/+$/, '');
+        try {
+            var ch = String(request(c + '/', { headers: { 'User-Agent': HG_UA }, timeout: 5000 }) || '');
+            if (ch.indexOf('l-list-box') >= 0 || ch.indexOf('<html') >= 0) return c;
+        } catch (e0) { }
+        try { setItem('hg_host_ok', ''); } catch (e1) { }
+    }
     for (var i = 0; i < HG_HOSTS.length; i++) {
         try {
-            var h = String(request(HG_HOSTS[i] + '/', { headers: { 'User-Agent': HG_UA }, timeout: 8000 }) || '');
-            if (h.indexOf('<html') >= 0 || h.indexOf('l-list-box') >= 0) {
+            var h = String(request(HG_HOSTS[i] + '/', { headers: { 'User-Agent': HG_UA }, timeout: 5000 }) || '');
+            if (h.indexOf('l-list-box') >= 0 || h.indexOf('<html') >= 0) {
                 try { setItem('hg_host_ok', HG_HOSTS[i]); } catch (e2) { }
                 return HG_HOSTS[i];
             }
