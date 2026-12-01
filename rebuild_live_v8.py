@@ -47,7 +47,9 @@ CULTURE = [
 # 只保留 ≥2/3 的（去掉老家门口唱大戏 1/3）
 CULTURE = [(n, r) for n, r in CULTURE if r != "30439802"]
 
-HOSTS = ["https://live.metshop.top/huya/", "http://dns.yiandrive.com:15907/huya/"]
+# 备用 dns.yiandrive.com:15907 本机实测全部 502 Bad Gateway（2026-12-01），
+# 已失效，只保留主线路 live.metshop.top。
+HOSTS = ["https://live.metshop.top/huya/"]
 
 
 def parse_m3u(path):
@@ -76,6 +78,14 @@ def render(chans):
 def main():
     chans = parse_m3u(SRC)
     print("v7: %d 频道" % len(chans))
+    # 清除实测 502 的失效备用线路（dns.yiandrive.com:15907），所有组都清
+    dead_host = "dns.yiandrive.com:15907"
+    removed_urls = 0
+    for c in chans:
+        before = len(c["urls"])
+        c["urls"] = [u for u in c["urls"] if dead_host not in u]
+        removed_urls += before - len(c["urls"])
+    print("清除失效备用线路 %d 条" % removed_urls)
     # 影视综艺组现有频道
     film_idx = [i for i, c in enumerate(chans) if c["group"] == G]
     print("影视综艺组 %d 频道" % len(film_idx))
