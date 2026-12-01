@@ -46,8 +46,8 @@
       "enabled": true,
       "note": "带台标+EPG，每6小时更新，首选",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "suxuang-ipv4",
@@ -55,8 +55,8 @@
       "enabled": true,
       "note": "1274频道/136个4K标记，内容最全",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "Guovin-all",
@@ -64,8 +64,8 @@
       "enabled": true,
       "note": "1619频道，自动化生成，覆盖最广",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "Guovin-ipv4",
@@ -73,8 +73,8 @@
       "enabled": true,
       "note": "473频道，带台标+EPG，稳定性好",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "Kimentanm-aptv",
@@ -82,8 +82,8 @@
       "enabled": true,
       "note": "120频道/60个4K标记，4K资源丰富",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "YueChan-Live",
@@ -100,8 +100,8 @@
       "enabled": true,
       "note": "15分钟更新，国内频道稳定",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptv-org-cn",
@@ -109,8 +109,8 @@
       "enabled": true,
       "note": "国际库中国频道",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "hls-zho",
@@ -118,8 +118,8 @@
       "enabled": true,
       "note": "230频道中文库，境外源补充",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "trvny-playlist",
@@ -127,8 +127,8 @@
       "enabled": true,
       "note": "自动发现的小源",
       "fail_count": 0,
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "自动-liang272-f2b2",
@@ -138,8 +138,8 @@
       "added_at": "2026-11-29",
       "fail_count": 0,
       "note": "自动发现并验证通过",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "fanmingming-itv",
@@ -148,8 +148,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "热门活跃仓(29017★)，189频道含影视/游戏/电竞/动画；线路为运营商内网CDN，公网测活可能失败，靠保底机制保留供电视端尝试",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-movies",
@@ -158,8 +158,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "264个网上轮播影视频道(Pluto TV/Cinemax/Filmbox等)；抽样60条成功41条(68%)，首包中位数1635ms",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "CCSH-live",
@@ -168,8 +168,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "32个影视轮播频道233条线路(CHC/淘电影/黑莓电影/欢笑剧场等)；抽样60条成功42条(70%)，首包中位数148ms最快",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "doms9-TV",
@@ -178,8 +178,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "7个轮播影视频道(AMC/Cinemax/FX/Hallmark/TCM)；抽样14条成功12条(86%)，首包中位数824ms",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-classic",
@@ -188,8 +188,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "7个经典轮播影视频道(ARTFLIX/Pluto TV Retro Action等)；抽样14条成功9条(64%)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-11"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-kids",
@@ -198,8 +198,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "5个儿童轮播电影频道(Kids Movie Club/Pluto TV Tegnefilm等)；抽样10条成功10条(100%)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-series",
@@ -208,8 +208,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "4个剧集轮播频道；抽样8条成功7条(88%)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-comedy",
@@ -218,8 +218,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "3个喜剧轮播电影频道(alpha Cinema/MST3K)；抽样6条成功4条(67%)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "iptvorg-entertainment",
@@ -228,8 +228,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "2个轮播剧场频道；抽样4条成功2条(50%)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "lituatui-M3UPT",
@@ -238,8 +238,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "4个轮播电影频道(MyTime Movie Network BR/MovieSphere/Rakuten TV)；抽样8条成功8条(100%)，首包中位数1523ms",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "zhaozhaozha-vbsky-huya",
@@ -248,8 +248,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "731台12组，专设「轮播剧场」分组124台(虎牙影视轮播/埋堆堆品牌)，实测可播120/124=96.8%，首包中位数1614ms",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "mavin521-syiptv-dy",
@@ -258,8 +258,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "专稿电影轮播清单61台，分组「电影」60台(埋堆堆/虎牙明星电影+Pluto TV等国际电影台)，实测可播58/61=95.1%",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "vbskycn-iptv4-hacks",
@@ -268,8 +268,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "zbds.top 同源镜像，「电影频道」分组67台全部可播(67/67=100%)，作为现有 vbskycn-iptv4 的备份",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     },
     {
       "name": "hubei-guangdian",
@@ -278,8 +278,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "湖北广电IPTV公网直连源41台(湖北卫视/经视/垄上/影视/教育+武汉4台+宜昌2台+荆门+十堰2台+江夏)，HTTP/HLS电视端直连，本机实测37/37湖北广电台全部可播，首包100-450ms；替代原RTSP源(raw路径在部分网络不可达，改用jsDelivr镜像)",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30",
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01",
       "urls": [
         "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/hubei_guangdian.m3u",
         "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/hubei_guangdian.m3u"
@@ -292,8 +292,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "游戏轮播源9台(Estrella Games/Pluto TV Game Shows/eSports Max TV/Gametoon/ESPNEWS/Esport3/World of Freesports/广州竞赛/天元围棋)，本机实测9/9全部可播",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30",
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01",
       "urls": [
         "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/sources/game_roundup.m3u",
         "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/sources/game_roundup.m3u"
@@ -310,8 +310,8 @@
       "added_at": "2026-11-30",
       "fail_count": 0,
       "note": "国内游戏轮播21个台(王者荣耀6线/英雄联盟4线/穿越火线3线/无畏契约3线等，源自B站/虎牙/斗鱼直播)，本机实测39/39线路全部可播，首包0.8-1.3s",
-      "last_ok": "2026-11-30",
-      "last_check": "2026-11-30"
+      "last_ok": "2026-12-01",
+      "last_check": "2026-12-01"
     }
   ],
   "keep_alive_keywords": [
