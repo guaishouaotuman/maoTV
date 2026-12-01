@@ -699,34 +699,55 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Related Files: /workspace/maoTV红果短剧改造/drpy_hongguo_duanju.js, /workspace/maoTV红果短剧改造/红果短剧点播改造报告.md
 - Tags: maoTV, 红果短剧, 海阔视界, drpy改造, MACCMS, player_aaaa括号平衡, 字节fqnovel签名, 设备注册, CDN-DNS失效, 360zy爽文短剧, 可移植性分辨
 
----
+## [LRN-20251202-001] insight
 
-## [LRN-20261201-005] correction
-
-**Logged**: 2026-12-01T13:20:00+08:00
+**Logged**: 2026-12-02
 **Priority**: high
 **Status**: resolved
-**Area**: drpy-script
+**Area**: config
 
 ### Summary
-drpy2 脚本的注释里若出现 `var rule` 字样，会导致真机整个源加载失败（分类/预览/搜索全空），而本机常规 eval 模拟不会发现。
+drpy2 点播源真机"空白/搜不到内容"的两大根因 + 修复范式：B站搜索接口风控需 buvid3 Cookie；缺模板字段致引擎无分组无 input 注入。附 TVBox 登录界面的现实边界（无弹窗、搜索框是唯一输入口）与清晰度上限。
 
 ### Details
-红果改造脚本真机反复"看不到任何信息"，前几轮按 CDN 缓存、入口失效、emoji 分类名、中文 URL 编码逐项修复均无效。读 drpy2 引擎源码（maoystv/api 的 drpy2.min.js）定位到加载机制：
-
-```
-js = getOriginalJs(request(ext, {method:"GET"}));
-eval("(function(){" + js.replace("var rule", "rule") + "})()")
-```
-
-引擎用 `String.replace("var rule","rule")` 且只替换**第一次**出现。红果脚本第 9 行注释原本写着「1) var rule 配置 + 中文勾子...」，引擎的 replace 命中了注释而非真正的 `var rule = {...}` 定义，eval 后产生 `let rule` 与注释里被替换出的 `rule` 重复声明冲突（实测报错 `Identifier 'rule' has already been declared`），rule 对象始终未生成，源整体加载失败。金牌脚本注释里没有 `var rule` 字样，故真机正常。
-
-本机此前用 `eval(src)` 模拟，绕过了引擎的 replace 机制，所以五环节全通过、误判为真机兼容问题。改为按引擎真实机制（replace + 局部 let rule + eval）写验证器后，先复现失败（坏版本报重复声明），再把注释里的「var rule 配置」改为「规则对象配置」后 rule 加载成功、推荐/一级/搜索/二级各 24 条通过。
+用户真机反馈基于 B站/虎牙直播经验新做的两个点播源"搜不到、没分组、什么都看不到"。逐项复现定位：
+- **根因1（搜不到）**：`api.bilibili.com/x/web-interface/search/type` 不带 Cookie 时返回 HTML 风控页（curl 首字节 `<!DOCTYPE html>`），带 `buvid3=...infoc` 才返回 `code:0` + 20 条 JSON。v1 搜索勾子的 headers 只有 UA/Referer、没带 Cookie → 解析器 `JSON.parse(html)` 拿到 HTML → 抛错 → 0 条。同理 `x/web-interface/view` 取 cid 也需 buvid3，否则 412。修复：所有请求统一经 `blRequest()` 注入 `Referer + Cookie`。
+- **根因2（空白/无分组）**：对比已真机验证的红果脚本/仓库 B站精简源，它们都有 `homeUrl/url/searchUrl` 模板 + `class_name/class_url` 分组；引擎按模板替换 `fyclass/fypage/**` 后把完整 URL 作为 input 传给勾子。v1 两者皆缺，勾子自己拼 URL，引擎不给分组 tab、input 语义也不对 → 真机一片空白。修复：补齐全部模板字段，勾子改为 `request(input)` 直接消费引擎注入的 URL。这是"drpy 源真机能否显示"的硬前提，纸面语法正确不等于真机可用。
+- **登录界面边界**：调研确认 TVBox/FongMi/影视仓没有网页弹窗登录框，网盘扫码登录依赖服务端聚合器（token.json 派发），纯 drpy2 源无法弹窗。drpy2 唯一能接收用户自由文本的输入口是"搜索框"——`cookie_config.js` 方案：searchable 源 + 搜索勾子里 `setItem(key, input)` + 目标源 `getItem(key)` 读取。跨源共享 KV 可行（红果脚本已用 getItem/setItem 缓存 host 证明）。网盘 Cookie 只能引导用户去 App 原生配置。
+- **清晰度上限**：B站免登录 `playurl?fnval=0` 最高 qn=64=720P（mp4 音画合一）；1080P+ 走 DASH(fnval=16) 需 SESSDATA 且音画分离，TVBox 兼容差——故免登录锁 720P 是最优解。虎牙点播详情页 streams 内嵌 `definition=yuanhua` 的 1080×1920 原画档，按 definition 字段识别并标注即可。虎牙直播 `rateArray` 有蓝光4M/超清，profileRoom 的 flv.multiLine 已是最高可达线路。
+- **验证方法**：写 Node harness（vm 模拟 drpy 全局 request/setResult/VOD/input/getItem/setItem），直接 `runInContext` 执行脚本里的全局函数与中文勾子，用真实 curl 取数，端到端断言条数/VOD/lazy 结构。比纸面检查可靠得多。
 
 ### Suggested Action
-写 drpy2 脚本必须遵守两条硬规则：①正文注释里禁止出现 `var rule`、`let rule`、`var VOD` 等引擎会 replace 的关键声明字样，需要描述时就写「规则对象」；②验证器必须复刻引擎真实加载方式（`js.replace("var rule","rule")` 后再 eval），不能用 `eval(src)` 假装通过。真机报"整个源空白/无分类"时，优先怀疑 rule 未加载，而不是逐个钩子排查。
+新做/改 drpy2 点播源必须：①对齐已真机验证脚本的模板字段（homeUrl/url/searchUrl/class_name/class_url），勾子消费 input 而非自拼 URL；②凡 B站接口一律带 buvid3 Cookie；③改完用 Node harness 端到端实测各勾子，不通过不交付。用户要"登录界面"时先讲清 TVBox 无弹窗的现实，用"搜索框存 Cookie"的 drpy 源实现，网盘登录引导至 App 原生配置。免登录画质按平台上限定，不虚标 1080P。
 
 ### Metadata
-- Source: 本地端红果真机全空根因排查（2026-12-01）
-- Related Files: drpy/hongguo_duanju.js, maotv_tmp/test_hongguo_engine_exact.js
-- Tags: maoTV, drpy2, var-rule, 注释污染, 引擎replace, 真机空白, 沙箱与真机差异
+- Source: 云端平台点播源 v2 修复（用户4点反馈）
+- Related Files: /workspace/平台点播源/bilibili_vod.js, /workspace/平台点播源/huya_vod.js, /workspace/平台点播源/cookie_config.js, /workspace/平台点播源/vod_platform_all_test.json
+- Tags: maoTV, drpy2, B站风控buvid3, 模板驱动, class_name分组, 真机空白根因, TVBox登录界面, Cookie配置中心, searchable存Cookie, 虎牙原画definition, 清晰度上限, Node-harness实测
+
+## [LRN-20251202-002] reference
+
+**Logged**: 2026-12-02
+**Priority**: medium
+**Status**: resolved
+**Area**: config
+
+### Summary
+王者荣耀 KPL 赛事点播源的平台可抓取性分辨：虎牙/B站可抓（虎牙有真原画），腾讯视频/王者营地因签名墙不可免签抓取。
+
+### Details
+用户要求从腾讯视频、王者营地抓 KPL 赛事做点播源、目标原画级。实测四平台：
+- 虎牙：`www.huya.com/search?type=video&keyword=KPL` → 20 条 video/play/<vid>.html；详情 streams 含 `definition=yuanhua` 的 1080×1920 原画档（bitrate~3199）→ 真原画可抓。
+- B站：`search/type?search_type=video&keyword=KPL 赛事` → 20 条，含 2026 KPL 年度总决赛、2016 冠军杯、十周年等历史回放，赛事内容最全；免登录 fnval=0 最高 qn=64=720P（accept_quality [64,16]），登录 SESSDATA 才有 1080P+ DASH。
+- 腾讯视频：`pbaccess.video.qq.com/...SearchMobile` POST 返回 `ret:10401 unknow error`（缺 ckey/vusession 签名）；`v.qq.com/x/search` 仅 1.4KB 空壳（JS 渲染），无内嵌 JSON → 无签名抓不到。
+- 王者营地 `yingdi.qq.com` 是 SPA（1282 字节壳 + CSP 限制），视频接口需签名 → 无公开免签接口。
+
+按项目「可移植性分辨」原则（见 LRN-20251201-004）不硬啃签名平台，改用虎牙原画 + B站回放双平台聚合做 `kpl_vod.js`：分类前缀 `bili:` 决定平台、搜索双平台合并、原画优先。Node harness 端到端实测全通过。
+
+### Suggested Action
+处理「某赛事/内容从某平台做点播源」需求：先逐个平台实测搜索接口是否返回可用数据（curl 看首字节是 JSON 还是 HTML 空壳），再查清晰度档位。遇到需 ckey/设备签名的平台（腾讯视频/王者营地/B站1080P+）直接判定为不可免签移植，转向有公开接口的平台（虎牙/B站），用「原画档优先 + 多平台互补」满足清晰度诉求，不为单一平台复刻签名算法（易失效、维护成本高）。
+
+### Metadata
+- Source: 云端 KPL 赛事点播源平台调研（用户追加需求）
+- Related Files: /workspace/平台点播源/kpl_vod.js, /workspace/平台点播源/修复报告_2026-12-02.md
+- Tags: maoTV, KPL赛事, 王者荣耀, 虎牙原画, B站回放, 腾讯视频ckey签名, 王者营地SPA, 平台可移植性分辨, 双平台聚合

@@ -118,6 +118,18 @@
 - **待本地端**：实测测试订阅 → 判读（列表+播放都好→并入出v12；列表好但播不了→脚本对只是CDN问题，用360zy兜底出v12；对照也播不了→本地网络/导入问题）→ 出 v12 后全套文档回写并推仓库 → 主动输出新地址。
 - 经验：LRN-20251201-004；commit：`df48847`→`c64b0a7`→`2d3b154`→`957c9b2`。
 
+### 2.6 平台点播源 v2 修复 + Cookie 配置中心 + 五源合并测试订阅（2026-12-02 早，云端）——**待推送 + 真机实测**
+
+用户 4 点反馈（点播源真机空白/搜不到、要登录界面、虎牙原画、合并直播源推送测试版）全部落实，本地工作区 `/workspace/平台点播源/` 已就绪：
+
+- **根因（点播源真机空白/搜不到）**：①B站 `x/web-interface/search/type` 必须带 `buvid3` Cookie，否则返回 HTML 风控页而非 JSON——v1 搜索勾子未带 Cookie，解析器拿到 HTML→0 条；②v1 缺 `class_name/class_url/homeUrl/url/searchUrl` 模板，引擎不知分组、勾子 input 不按模板注入（对比红果/金牌真机写法）。实测证据：不带 Cookie=HTML、带 buvid3=`code:0` 20 条。
+- **v2 修复**：两个脚本补齐模板驱动 + 分组板块（B站8组热门词、虎牙20组游戏/短剧分类），所有请求统一经 `blRequest()/hyRequest()` 带 Referer+Cookie；B站列表图 http→https、虎牙图 `&amp;` 修复。Node harness 端到端实测：B站推荐/一级/搜索各20条、二级取720P直链、lazy返回对象；虎牙推荐/一级20条、搜索6条、二级取 `definition=yuanhua` 的1080×1920原画并标注「原画/超清/高清」、原画排首位。
+- **登录界面（Cookie 配置中心）**：调研确认 TVBox/FongMi/影视仓无网页弹窗登录框，drpy2 唯一输入口是搜索框。新增 `drpy/cookie_config.js`：用户搜索框粘贴 B站完整 Cookie（含 SESSDATA）→ `setItem('mao_bili_cookie')` → B站源 `blCookie()` 读取切登录态；`__clear__` 清除。网盘（夸克/UC/阿里）Cookie 属 App 原生「设置→网盘配置/扫码登录」，非 drpy 源范围，仅做说明。实测保存/读取/打码显示/清除全通过。
+- **清晰度上限定论**：B站免登录 mp4(fnval=0) 最高 qn=64=720P，1080P+ DASH 需 SESSDATA（音画分离，TVBox 兼容差），故免登录锁定720P、登录态可解锁更高；虎牙直播 `rateArray` 有蓝光4M/超清，v5 已输出全部 flv 线路 failover，即最高可达。虎牙点播原画档已实现。
+- **新增王者荣耀 KPL 赛事点播源**（用户追加）：腾讯视频搜索 API 需 ckey 签名（返回 `ret:10401`）且网页 JS 渲染、王者营地 SPA+接口签名，均无免签接口 → 按项目「可移植性分辨」原则不硬啃；改用虎牙（真原画 `definition=yuanhua` 1080×1920）+ B站（2026 年度总决赛/2016 冠军杯等历史回放最全，免登录 720P）双平台聚合做 `drpy/kpl_vod.js`，6 个分组、搜索同时搜虎牙+B站合并、原画优先排首位。实测推荐6/B站2026总决赛20/双平台搜索26/虎牙二级原画1920/B站二级720P，全通过。
+- **六源合并测试订阅**：`output/vod_platform_all_test.json`，含 6 站（🔐Cookie配置中心 + B站/虎牙点播v2 + KPL赛事 + B站/虎牙直播v5），ext 用 `@main` 固定版本地址。**本地工作区已就绪，待用户提供 PAT 推送仓库（MCP 写入仍 403）→ CDN+raw 验证 → 主动输出新地址；线上配置仍未动，仍 v11/v7**。
+- 相关文件：`/workspace/平台点播源/{bilibili_vod.js,huya_vod.js,cookie_config.js,kpl_vod.js,vod_platform_all_test.json}`；任务 T-20251202-01；报告 `修复报告_2026-12-02.md`。
+
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
 > **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。
