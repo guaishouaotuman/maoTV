@@ -698,3 +698,35 @@ drpy 脚本处理二进制加密响应时，必须用引擎原生 `toBase64: tru
 - Source: 云端红果短剧自改造（用户提供两个海阔小程序规则）
 - Related Files: /workspace/maoTV红果短剧改造/drpy_hongguo_duanju.js, /workspace/maoTV红果短剧改造/红果短剧点播改造报告.md
 - Tags: maoTV, 红果短剧, 海阔视界, drpy改造, MACCMS, player_aaaa括号平衡, 字节fqnovel签名, 设备注册, CDN-DNS失效, 360zy爽文短剧, 可移植性分辨
+
+---
+
+## [LRN-20261201-005] correction
+
+**Logged**: 2026-12-01T13:20:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: drpy-script
+
+### Summary
+drpy2 脚本的注释里若出现 `var rule` 字样，会导致真机整个源加载失败（分类/预览/搜索全空），而本机常规 eval 模拟不会发现。
+
+### Details
+红果改造脚本真机反复"看不到任何信息"，前几轮按 CDN 缓存、入口失效、emoji 分类名、中文 URL 编码逐项修复均无效。读 drpy2 引擎源码（maoystv/api 的 drpy2.min.js）定位到加载机制：
+
+```
+js = getOriginalJs(request(ext, {method:"GET"}));
+eval("(function(){" + js.replace("var rule", "rule") + "})()")
+```
+
+引擎用 `String.replace("var rule","rule")` 且只替换**第一次**出现。红果脚本第 9 行注释原本写着「1) var rule 配置 + 中文勾子...」，引擎的 replace 命中了注释而非真正的 `var rule = {...}` 定义，eval 后产生 `let rule` 与注释里被替换出的 `rule` 重复声明冲突（实测报错 `Identifier 'rule' has already been declared`），rule 对象始终未生成，源整体加载失败。金牌脚本注释里没有 `var rule` 字样，故真机正常。
+
+本机此前用 `eval(src)` 模拟，绕过了引擎的 replace 机制，所以五环节全通过、误判为真机兼容问题。改为按引擎真实机制（replace + 局部 let rule + eval）写验证器后，先复现失败（坏版本报重复声明），再把注释里的「var rule 配置」改为「规则对象配置」后 rule 加载成功、推荐/一级/搜索/二级各 24 条通过。
+
+### Suggested Action
+写 drpy2 脚本必须遵守两条硬规则：①正文注释里禁止出现 `var rule`、`let rule`、`var VOD` 等引擎会 replace 的关键声明字样，需要描述时就写「规则对象」；②验证器必须复刻引擎真实加载方式（`js.replace("var rule","rule")` 后再 eval），不能用 `eval(src)` 假装通过。真机报"整个源空白/无分类"时，优先怀疑 rule 未加载，而不是逐个钩子排查。
+
+### Metadata
+- Source: 本地端红果真机全空根因排查（2026-12-01）
+- Related Files: drpy/hongguo_duanju.js, maotv_tmp/test_hongguo_engine_exact.js
+- Tags: maoTV, drpy2, var-rule, 注释污染, 引擎replace, 真机空白, 沙箱与真机差异
