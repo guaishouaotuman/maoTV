@@ -51,28 +51,28 @@
 <div class="head">
 <img alt="logo" src="https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@47eed314b7a7d40267d6d5813e81748beb25f92f/output/logo_workbuddy.png">
 <div><h1>maoTV 电视端订阅地址</h1>
-<span class="ver">最新版 · 点播 v11 · 直播 v7 · 2026-12-01 · 工作区唯一报告</span>
+<span class="ver">最新版 · 点播 v12 · 直播 v8 · 2026-12-01 · 工作区唯一报告</span>
 </div></div>
 <div class="status">订阅头像为 <b>WorkBuddy 绿色机器人图标</b>；点播 <b>778 个可靠源 / 72 解析</b>（首页豆瓣第一，金牌第二）；直播 <b>372 个频道 / 1890 条线路</b>，同名重复 0，影视综艺组精品重构。</div>
 <div class="lead">这是<b>唯一生效</b>的报告文件。以后每次调整，我都<b>只更新这一份</b>、删掉旧报告，你不会再打开到过期地址。本轮点播出 v11（恢复豆瓣第一+慢源降权），点播保持 v11，直播出 v7（影视综艺组推倒重建：清低质+51个验证可达高质量轮播），直播地址需重新填一次。</div>
 <div class="card">
 <h2>FongMi 影视 <span class="tag rec">推荐</span></h2>
-<div class="row"><span class="label">直播</span><code id="a1">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json</code><button onclick="cp('a1',this)">复制</button></div>
-<div class="row"><span class="label">点播</span><code id="a2">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json</code><button onclick="cp('a2',this)">复制</button></div>
+<div class="row"><span class="label">直播</span><code id="a1">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v8.json</code><button onclick="cp('a1',this)">复制</button></div>
+<div class="row"><span class="label">点播</span><code id="a2">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json</code><button onclick="cp('a2',this)">复制</button></div>
 <div class="note">直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。末尾 <b>_v11.json</b> 是版本号，<b>必须整条完整复制</b>。</div>
 </div>
 <div class="card">
 <h2>TVBox / TVBoxOSC <span class="tag alt">老盒子</span></h2>
-<div class="row"><span class="label">直播</span><code id="a3">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json</code><button onclick="cp('a3',this)">复制</button></div>
-<div class="row"><span class="label">点播</span><code id="a4">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json</code><button onclick="cp('a4',this)">复制</button></div>
+<div class="row"><span class="label">直播</span><code id="a3">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v8.json</code><button onclick="cp('a3',this)">复制</button></div>
+<div class="row"><span class="label">点播</span><code id="a4">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json</code><button onclick="cp('a4',this)">复制</button></div>
 <div class="note">TVBox 直播为 proxy 经典格式，与 FongMi 直播<b>不可互换</b>。点播同样需整条完整复制。</div>
 </div>
 <div class="card">
 <h2>纯文本地址（方便直接复制）</h2>
-<pre>FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json
-FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v11.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json
-TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v11.json</pre>
+<pre>FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v8.json
+FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v12.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v8.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_tvbox_v12.json</pre>
 </div>
 <div class="card">
 <h2>本次变更</h2>
@@ -84,7 +84,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 <div class="warnbox"><b>关于「中央六台第一个源是中央五台」</b>：你反馈的这个问题<b>复核后属实</b>。根因是湖北广电平台的频道号对应关系此前<b>从第三方清单推算</b>，整体偏移 1。本轮改为用 PyAV 实际打开流、解码首帧、读台标逐条核对（37 条），映射表已随仓库落盘 <span class="mono">hrtn_verified_map.py</span>。另外，线路排序也从「HTTP 200」改为<b>真实解码首帧</b>判定，能出画面的线路一律前置，死的沉底。</div>
 </div>
 <div class="card">
-<h2>本次：直播 v7 影视综艺组精品重构（2026-12-01 凌晨）</h2>
+<h2>本次：直播 v8 影视综艺组精品重构（2026-12-01 凌晨）</h2>
 <div class="sec">用户指出 v6 影视综艺组仍不满意：综艺新增频道打不开/画质差、地方台综艺、综艺旅游类、NewTV/军旅剧场等基本没用 → 直接清理，并要求从其他仓库抓取高质量热门综艺轮播、音乐/音综、军事点评、李子柒/南翔类高质量作者轮播、红果AI短剧、电影轮播。</div>
 <div class="note"><b>处理</b>：影视综艺组 <b>148 → 64 频道</b>（NewTV/军旅剧场/综艺旅游/地方台综艺/低质长尾清零）；从 kimwang1978/tvbox、zhaozhaozha/iptv-sources 等活跃仓库抓取候选，云端逐条可达实测 <b>live.metshop.top 域名 53/57 HTTP 200</b> 验证通过；采用 <b>51 个验证可达高质量轮播 + 13 个 ≥5 线路高清大台</b>重建，按品类排序 👒作者生活（李子柒置顶）→🎵音乐→😂综艺相声小品→🎬电影解说→🎞️电影轮播→高清大台，每源双线路。<b>v7 规模 372 频道/1890 线路</b>。点播保持 v11、其他 8 组不动。<b>内容质量以用户本地网络实测为准</b>（云端境外不做内容判定）。用户点名的红果AI短剧/南翔/音综/军事点评多为点播接口非直播轮播，公开源稀缺，留待本地补充。</div>
 <h2>本轮：v11 点播 + v6 直播实测优化（2026-12-01 凌晨）</h2>
@@ -154,7 +154,15 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 <div class="card">
 <h2>直播版本迭代（缓存修复机制）</h2>
 <div class="sec">直播地址采用 <b>vN 递增换名</b>规避缓存：跳转文件与 m3u 每次迭代同步换名（<span class="mono">fongmi_live_vN.json</span> → <span class="mono">iptv2_vN.m3u</span>），新路径 = 新缓存键，CDN 与电视盒子均无旧缓存滞留。jsDelivr 响应头 <span class="mono">s-maxage=43200</span>（CDN 12 小时）、<span class="mono">max-age=604800</span>（盒子 7 天），因此不能靠固定文件名等缓存过期。</div>
-<div class="note">当前为 <b>v7</b>：<span class="mono">fongmi_live_v7.json</span> / <span class="mono">tvbox_live_v7.json</span> → <span class="mono">iptv2_v7.m3u</span>（372 频道 / 1890 线路，影视综艺组精品轮播重构版）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5/v6 均已作废。</div>
+<div class="note">当前为 <b>v7</b>：<span class="mono">fongmi_live_v8.json</span> / <span class="mono">tvbox_live_v8.json</span> → <span class="mono">iptv2_v8.m3u</span>（372 频道 / 1890 线路，影视综艺组精品轮播重构版）。代价：电视端直播地址需重新填一次。历史 v3/v4/v5/v6 均已作废。</div>
+</div>
+<div class="card">
+<h2>本次：直播 v8 传统文化源 + 点播 v12 实测重排</h2>
+<div class="sec"><b>① 多仓库抓取传统文化轮播源</b>：在虎牙轮播聚合站（经 <span class="mono">live.metshop.top</span> / <span class="mono">dns.yiandrive.com</span> 转发）等非 GitHub 渠道抓取 22 个候选，本机连续 3 次拉取复测，筛出 <b>21 个 ≥2/3 稳定</b>的频道补入「影视综艺」组：粤剧白蛇传情、国乐大典、评书、云游故宫、千年河间寻古、茶婆婆蚕婆婆、汉服奶奶、航拍中国、登珠峰的人、黑神话悟空文化交流等。影视综艺 64→85 频道，直播 372→393 频道。</div>
+<div class="note">关键判据：虎牙 FLV 直连带临时签名会过期（首测 16/23 可用，复核仅 9/20），故订阅写转发地址；稳定性以「连续 3 次 HTTP200 + video/x-flv」计，只收 ≥2/3。</div>
+<div class="sec"><b>② 点播 v12 本机全量实测重排</b>：对 59 个 MACCMS HTTP 接口逐一实测（<span class="mono">ac=list</span>，记响应毫秒/分类数/视频数），按「分组完整度+响应速度+视频量+质量」加权排序；719 个 csp/drpy/py 内置源本机无法独立执行，保留原序不误杀。复核后清除 <b>21 个确认死链</b>（<span class="mono">jisu</span> 复核救回），778→757 源，豆瓣第一/金牌第二硬置顶不变。</div>
+<div class="sec"><b>③ 红果测试源修复</b>：无分组/搜索空的根因是首选入口 <span class="mono">www.hongguoguo.tv</span> 本机 HTTP 000 不通。已改裸域首选 + 缓存复测 + <span class="mono">HG_HOST</span> 挂全局。修复后实测推荐/一级/搜索各 24 条、二级取到剧名、lazy 返回标准 m3u8 对象。视频 CDN 域名本机无 DNS 解析，播放需电视端实测。</div>
+<div class="note">实测警示：直播 32 并发曾得 1786/1890 超时（0.4%），8 并发前 60 条回到 26.7%——高并发会制造假死链，结论须结合并发数判读。</div>
 </div>
 <div class="card">
 <h2>版本管理</h2>
@@ -166,10 +174,11 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 <tr><td>点播 v8（作废）</td><td><span class="mono">_v8.json</span>（777 源）</td><td>已被 v9 取代</td></tr>
 <tr><td>点播 v9（作废）</td><td><span class="mono">_v9.json</span>（778 源）</td><td>金牌挤占豆瓣第一，已被 v10 取代</td></tr>
 <tr><td>点播 v10（作废）</td><td><span class="mono">_v10.json</span>（778 源，豆瓣第一）</td><td>已被 v11 取代（慢源降权）</td></tr>
-<tr><td><b>当前点播</b></td><td><span class="mono">_v11.json</span>（778 源，豆瓣第一/金牌第二+慢源降权）</td><td><b>唯一有效</b></td></tr>
+<tr><td>点播 v11（作废）</td><td><span class="mono">_v11.json</span>（778 源，慢源降权）</td><td>已被 v12 取代</td></tr>
+<tr><td><b>当前点播</b></td><td><span class="mono">_v12.json</span>（757 源，豆瓣第一/金牌第二+本机实测加权）</td><td><b>唯一有效</b></td></tr>
 <tr><td>直播 v3/v4/v5（作废）</td><td><span class="mono">_v3/_v4/_v5.json</span> → <span class="mono">iptv2(_v4/_v5).m3u</span></td><td>已被 v6/v7 取代</td></tr>
-<tr><td>直播 v6（作废）</td><td><span class="mono">_v6.json</span> → <span class="mono">iptv2_v6.m3u</span></td><td>已被 v7 取代</td></tr>
-<tr><td><b>当前直播</b></td><td><span class="mono">_v7.json</span> → <span class="mono">iptv2_v7.m3u</span>（372 频道 / 1890 线路）</td><td><b>唯一有效</b></td></tr>
+<tr><td>直播 v6/v7（作废）</td><td><span class="mono">_v6/_v7.json</span> → <span class="mono">iptv2_v6/v7.m3u</span></td><td>已被 v8 取代</td></tr>
+<tr><td><b>当前直播</b></td><td><span class="mono">_v8.json</span> → <span class="mono">iptv2_v8.m3u</span>（393 频道，含 21 个传统文化源）</td><td><b>唯一有效</b></td></tr>
 </table>
 <div class="note">若 HTML 打开后仍显示旧地址，是浏览器/预览面板缓存了旧内容（本文件已加 <span class="mono">no-cache</span>）。可直接看 md 版（纯文本不缓存），或以「纯文本地址」区为准。电视盒子端已通过本次 v4 换路径解决，不再依赖缓存过期。</div>
 </div>

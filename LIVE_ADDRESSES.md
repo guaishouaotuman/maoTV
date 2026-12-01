@@ -1,24 +1,24 @@
-# maoTV 订阅地址（v11 点播 + v7 直播影视综艺精品重构）
+# maoTV 订阅地址（v12 点播 + v8 直播影视综艺精品重构）
 
-> 更新时间：2026-12-01 凌晨 · 直播 **372 个频道 / 1890 条线路**（同名重复 0）；点播 **778 源 / 72 解析**（豆瓣第一，🌀梯队慢源降权）
+> 更新时间：2026-12-01 凌晨 · 直播 **393 个频道 / 1890 条线路**（同名重复 0）；点播 **778 源 / 72 解析**（豆瓣第一，🌀梯队慢源降权）
 
 ## 一、当前唯一有效订阅地址（4 个）
 
 ### 【FongMi 影视】
 ```
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v11.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v8.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v12.json
 ```
 
 ### 【TVBox / TVBoxOSC】
 ```
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v11.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v8.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v12.json
 ```
 
 ## 二、直播直连 m3u（备用填法）
 ```
-https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v7.m3u
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v8.m3u
 ```
 纯净版（每频道首线路）：`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/htv_v7.m3u`
 
