@@ -206,7 +206,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod
 
 **红果真机失败的真根因**：读 drpy2 引擎源码定位到加载机制为 `eval("(function(){" + js.replace("var rule", "rule") + "})()")`。引擎的 `replace` 只替换**第一次**出现的 `var rule`；红果脚本原第 9 行注释里写着「var rule 配置」，引擎命中注释后产生重复声明冲突（本机复现报错 `Identifier 'rule' has already been declared`），rule 对象始终没生成，所以真机连分类、预览、搜索全空。此前几轮改 CDN、入口、emoji、中文编码都没触及此因。
 
-之前本机验证器用 `eval(src)` 模拟，绕过了引擎的 replace 机制，所以一直误报通过。现已按引擎真实机制写验证器（`replace` + 局部 `let rule` + `eval`）：坏版本复现失败、修复版本 rule 加载成功且推荐/一级/搜索/二级各 24 条。脚本正文注释已改掉 `var rule` 字样，并用新文件名 + gh-proxy raw 入口绕开 jsDelivr 缓存，测试订阅已指向修复版。经验已记入 `HANDOFF_LEARNINGS.md` 的 LRN-20261201-005。
+之前本机验证器用 `eval(src)` 模拟，绕过了引擎的 replace 机制，所以一直误报通过。现已按引擎真实机制写验证器（`replace` + 局部 `let rule` + `eval`）：坏版本复现失败、修复版本 rule 加载成功且推荐/一级/搜索/二级各 24 条。脚本正文注释已改掉 `var rule` 字样，并用新文件名 + gh-proxy raw 入口绕开 jsDelivr 缓存，测试订阅已从旧名换到全新文件 `vod_test_hongguo_v2.json`（jsDelivr 对旧文件 purge 无效，换名彻底绕缓存；在线核验订阅→gh-proxy脚本→引擎式加载全通过）。经验已记入 `HANDOFF_LEARNINGS.md` 的 LRN-20261201-005。
 
 **短剧源质量**：用户实测 360zy 可用但内容质量低。本机对比了 zuidapi（总量 12.6 万，含爽文短剧 1038、漫剧 41、擦边短剧 23）——爽文短剧仍是同类流水线爽文（重生/离婚/亿万女王），漫剧略有制作感但仅 41 部。jszyapi/hongniuzy2/maotaizy 本机网络不可达。更高质量的短剧源调研仍在进行。
 
