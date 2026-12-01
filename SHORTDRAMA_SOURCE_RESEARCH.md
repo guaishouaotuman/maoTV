@@ -155,3 +155,31 @@ curl -s -m 20 -r 0-128 "https://vv.jisuzyv.com/play/eERKE84a/index.m3u8"
 curl -s -m 15 -r 0-256 "https://vv.jisuzyv.com/play/eERKE84a/enc.key"
 curl -s -m 15 -r 0-256 "https://p.jisuts.com:999/hls/1007/20261130/4652418/plist0.ts"
 ```
+
+---
+
+## 补充核查（2026-12-01 下午）：第三方点播站是否收录"红果 AI 短视频"
+
+用户追问：有没有点播网站内抓取了红果 AI 短视频，如有就加入。本次补充核查的可验证事实如下。
+
+### 已核查的渠道与结果
+
+| 渠道 | 实测结果 | 判断 |
+|---|---|---|
+| `hongguo-drama` 桌面项目（GitHub jayeeliu/jackotom） | README 明确写"红果、西饭、河马"三来源，红果分类含真人剧/漫剧/AI 剧；但取流靠官网接口 + 设备标识 + CENC 解密，**未提供可填入 TVBox 的公开苹果CMS API 地址**；其"自定义播放源"功能只是让用户自己填苹果CMS接口 | ❌ 不能直接加入订阅 |
+| 种子短剧 `zzdj.cc`（SteveWatch 配置列出，type=1 苹果CMS） | 本机 `?ac=list` 返回非 JSON（JSONDecodeError）；gh-proxy 代理该带参 URL 返回 HTTP 错误 | ❌ 本机无法验证，按项目规范不删源、也不加入 |
+| 旺旺 `api.wwzy.tv`、量子 `cj.lziapi.com`、暴风 `bfzyapi.com`、樱花 `m3u8.apiyhzy.com` | 本机网络均 URLError | ❌ 本机无法验证 |
+| `hongguoguo.tv/api.php/provide/vod/` | 返回非 JSON；该站首页是 HTML、无标准采集接口 | ❌ 只能走已改造的 drpy HTML 脚本 |
+| Apify `socialdatax-hongguo-data-api` | 页面明确是付费 API，输出需解密的视频地址，非公开片库 | ❌ 有版权与付费风险，不推荐 |
+| 仓库现有 757 源里名称含"红果"的 | 只有 `csp_ManJuAiHongGuoGuard`（漫短小红）、`csp_BookHongGuoGuard`（小红听书）两条内置源 | ⚠️ 名称带"红果"但为内置 spider，本机无法独立验证内容 |
+
+### 结论（基于证据）
+
+1. 没有发现任何**公开、可验证、带标准苹果CMS接口**且明确收录字节红果站内 AI 短视频的点播站。
+2. 唯一与"红果 AI 短视频"直接相关的是 `hongguo-drama` 桌面应用，但它走官方接口 + 设备签名 + CENC 解密，不产出可填入 TVBox 的公开片库接口。
+3. 名称含"红果"的第三方站（`hongguoguo.tv`）是蹭名的短剧 HTML 站，内容不等同字节红果官方视频；已改写为 drpy 脚本，走修复后的测试订阅验证。
+4. 之前推荐的 AI 漫剧源（jszyapi 等）是**另一类内容**（有完整简介的漫剧），不是红果站内视频的镜像，不应混淆。
+
+### 未验证与风险说明
+
+本机网络对上述多数站点不可达，无法断言它们在用户电视网络下是否有效；按项目规范，未验证源不加入正式配置、也不删除已存在的源。任何声称"无水印搬运红果"的第三方服务都依赖用户提供的红果链接且按集付费，输出加密 MP4，作为公开订阅源存在版权合规风险，本报告不推荐。
