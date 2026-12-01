@@ -1,0 +1,140 @@
+# B站 / 斗鱼 / 虎牙 点播源：热门仓库调研与实测报告
+
+- 日期：2026-12-01
+- 触发：斗鱼自修复在真机仍为空，决定放弃自研修复，改从热门 TVBox / drpy 源仓库取现成脚本
+- 验证环境：Windows 11 + Git Bash + Node v22；出口 IP 非中国大陆家宽
+- **事实 / 推测分开标注**：【实测】= 本机 curl / Node 实际输出；【推测】= 未获真机确认
+
+---
+
+## 一、去了哪些仓库，找到了什么
+
+| 仓库 | 定位 | 本次结果【实测】 |
+|---|---|---|
+| **hjdhnx/dr_py** | drpy 脚本生态的事实源头仓库（影视TV / OK影视 / TVBox 大量配置直接引用） | `js/斗鱼直播.js`(40 KB)、`js/虎牙直播.js`(22 KB)、`js/哔哩直播.js`(17 KB)、`js/我的哔哩.js`(79 KB)、`txt/lives/{douyu,huya,bili}.txt` ✅ 有效 |
+| FongMi/CatVodSpider | FongMi 官方源仓库 | 全仓库只有 `csp_*` Java 内置源，**没有** 可外链的 bili/douyu/huya js 脚本；`js/` 目录下无对应文件 |
+| qist/tvbox、PizazzGY/TVBox、gaotianliuyun/gao、UndCover/PyramidStore | 常被引用的聚合仓库 | jsDelivr 数据 API 查不到已发布版本（未打 tag / 已改名），本次未取到可外链脚本 |
+| xhztv.top（xhz 托管） | 第三方 drpy 脚本托管站 | `虎牙直播.js` 可下载可用（作为 B 方案保留） |
+
+> 一句话结论：**drpy 生态里"三平台直播脚本"真正的上游就是 hjdhnx/dr_py**，其它热门仓库基本都是转载或只做 Java 内置源。
+
+---
+
+## 二、三平台逐个实测
+
+### 2.1 哔哩哔哩：热库原版不可用，免 Cookie 版可用
+
+| 脚本 | 分类命中 | 说明 |
+|---|---:|---|
+| dr_py `js/哔哩直播.js` | **0 / 13**【实测】 | 走 `xlive/web-interface/v1/second/getList`，无 Cookie 直接 `{"code":-352}`；脚本靠 `Cookie:"<远端 txt 地址>"` 动态取 Cookie，该地址本机 25 s 超时 |
+| 自建 `哔哩直播_免ck.js`（本次入仓） | **9 / 9，268 条**【实测】 | 走 `room/v1/area/getRoomList`，**完全免 Cookie**；`Room/playUrl` 免 Cookie 返回 m3u8 |
+
+免 Cookie 版实测（每类 30 条上限）：
+
+| 分类 | parent_area_id | 条数 | 首条 |
+|---|---:|---:|---|
+| 生活 | 10 | 30 | 中国U17vs塞尔维亚U17 |
+| 网游 | 2 | 30 | NaVi vs MGLZ |
+| 手游 | 3 | 30 | 和周大哥一起卫 |
+| 单机 | 6 | 30 | 永不停歇对未知疆土的检视肃清 |
+| 娱乐 | 1 | 30 | 我带整个cos甜妹团队来跳上车舞？ |
+| 电台 | 5 | 30 | 【高质】古风戏腔民族高音 |
+| 虚拟主播 | 9 | 30 | 12月我来也!! |
+| 知识 | 11 | 30 | 艺术修养&残暴杀戮 |
+| 赛事 | 13 | 28 | 【主舞台】PGL新加坡Major |
+
+### 2.2 斗鱼：热库版直接可用，8/9 → 修 1 处后 9/9
+
+dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是关键差异：
+
+| 项 | maoTV 旧版（真机空） | dr_py 热库版 |
+|---|---|---|
+| host | `https://m.douyu.com` | 同 |
+| url | `/api/room/list?page=fypage&type=fyfilter` | 同 |
+| `class_url` | 曾被改成 cateId 值 | `yl&PCgame&djry&syxx&yz&kjwh&yp&voice&znl`（一级短名） |
+| `filter_def` 键 | 与 class_url 不配套 → `type=` 为空 → `code:2` | **键与 class_url 完全一一对应** |
+
+实测（改 vs 未改）：
+
+| 分类 | type | 原版条数 | 修后条数 |
+|---|---|---:|---:|
+| 娱乐天地 | yqk | 8 | 8 |
+| 网游竞技 | LOL | 8 | 8 |
+| 单机热游 | TVgame | 8 | 8 |
+| 手游休闲 | wzry | 8 | 8 |
+| 颜值 | yz | 8 | 8 |
+| 科技文化 | smkj | 8 | 8 |
+| 语音互动 | yiqiwan | 8 | 8 |
+| **语音直播** | 原版 `yyzs`（已失效）/ 改 `ylkh` | **0** | **8** |
+| 正能量 | znl | 4 | 6 |
+| **合计** | | 60（8/9 类） | **70（9/9 类）** |
+
+- 改动只有 1 处：`filter_def.voice.cateId: 'yyzs' → 'ylkh'`（`ylkh` 实测返回 8 个"轻娱××厅/官方派单厅"直播间）。
+- 分类接口 `https://m.douyu.com/api/room/list?page=1&type=<cateId>` 本机长期稳定返回 `code:0`。
+
+### 2.3 虎牙：两版都可用，接口同源
+
+| 脚本 | 分类命中 | 首要接口 |
+|---|---:|---|
+| maoTV `虎牙直播.js` | **4 / 4，480 条**【实测】 | `www.huya.com/cache.php?m=LiveList...`，播放用 `mp.huya.com/cache.php?m=Live&do=profileRoom` |
+| dr_py `js/虎牙直播.js` | **4 / 4，480 条**【实测】 | 列表接口相同；播放走 `live.yj1211.work`（JustLive） |
+
+实测明细：娱乐(gameId 2135) 120 条、网游(1) 120 条、单机(1732) 120 条、手游(2336) 120 条。
+⚠️ 该接口**返回 gzip**，curl 不带 `--compressed` 会拿到二进制、误判为"接口坏"；真机引擎自动解压，不影响。
+
+---
+
+## 三、播放链路的已知风险（都属事实）
+
+| 平台 | 二级解析依赖 | 本机实测 | 影响 |
+|---|---|---|---|
+| 哔哩 | `room/v1/Room/playUrl`（官方，免 Cookie） | ✅ 返回 m3u8 | 播放无第三方依赖 |
+| 斗鱼 | `live.yj1211.work`（JustLive 多线路） | ❌ DNS 000 / 代理 502 "不知道这样的主机" | 列表一定出得来；**能不能播要看真机能否访问该域名** |
+| 虎牙 | maoTV 版走 `mp.huya.com`；dr_py 版走 yj1211 | mp 接口 ✅ 返回 stream | 优先用 maoTV 版 |
+
+补充：斗鱼官方 `lapi/live/getH5Play` 需要 `tt/enc/sign` 签名（本机返回 `{"error":-9,"msg":"时间戳错误"}`），不适合放进脚本里硬实现，因此仍沿用 JustLive。
+
+---
+
+## 四、本次交付：5 个测试源
+
+订阅文件：`output/vod_platform_live_test_v2.json`（完整 FongMi/TVBox 配置骨架，sites 只放 5 个测试源）
+
+| # | 名称 | ext 来源 | 本机列表实测 |
+|---|---|---|---:|
+| 1 | ✅测试1 哔哩直播(免Cookie·9分类) | maoTV 仓库新文件 `哔哩直播_免ck.js` | 9/9，268 条 |
+| 2 | ✅测试2 斗鱼直播(热库版·9分类) | maoTV 仓库新文件 `斗鱼直播_热库.js`（dr_py + ylkh） | 9/9，70 条 |
+| 3 | ✅测试3 斗鱼直播(热库原版·8分类) | dr_py 原版外链（完全不经我方仓库/CDN） | 8/9，60 条 |
+| 4 | ✅测试4 虎牙直播(maoTV·4分类) | maoTV `虎牙直播.js` | 4/4，480 条 |
+| 5 | ✅测试5 虎牙直播(热库原版·4分类) | dr_py 原版外链 | 4/4，480 条 |
+
+**为什么斗鱼给两个**：2 号是我方仓库的修正版（9/9），3 号是 GitHub 热库原文件直链（8/9）。如果 2 号在真机仍空、3 号却能出内容，说明问题出在我方仓库/CDN 取文件这一环；如果两个都空，说明是该 App 引擎对 drpy 脚本的执行问题，与脚本内容无关。**这一组对照能一次性定位真机空的真正原因。**
+
+### 订阅地址（三选一，内容一致）
+
+- https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_platform_live_test_v2.json
+- https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_live_test_v2.json
+- https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_platform_live_test_v2.json
+
+三个入口均已实测 HTTP 200、46,070 B。
+
+---
+
+## 五、未纳入的候选与原因
+
+| 候选 | 实测 | 处理 |
+|---|---|---|
+| dr_py `js/我的哔哩.js` | 依赖登录 Cookie / 大体积 | 不纳入（免 Cookie 版已足够） |
+| dr_py `js/哔哩影视.js` | 搜索接口 412（已知问题，见 `EMPTY_SOURCES_FIX_REPORT.md`） | 不纳入 |
+| dr_py `txt/lives/douyu.txt`（1.1 MB → base64 编码） | 内容是 `https://epg.112114.xyz/douyu/<rid>` 代理 m3u；本机该域名 HTTP 000 不可达 | 不纳入，仅记录：若能访问可作为**直播源(m3u)**补充 |
+| dr_py `txt/py/py_bilibili*.py` | 需要 Python 运行时（drpy2 不支持 py 模块） | 不纳入 |
+| xhz 版虎牙 | 可用但播放接口同样是 yj1211 | 作为 4 号源的备份，不入测试列表 |
+
+---
+
+## 六、参考来源（MLA）
+
+- "hjdhnx/dr_py（js/斗鱼直播.js、js/虎牙直播.js、js/哔哩直播.js、txt/lives/*.txt）." *GitHub*, https://github.com/hjdhnx/dr_py. Accessed 1 Dec. 2026.
+- "FongMi/CatVodSpider." *GitHub*, https://github.com/FongMi/CatVodSpider. Accessed 1 Dec. 2026.
+- Bilibili. "直播间分区 / getRoomList 接口." *bilibili-API-collect*, https://github.com/RouyiLee/bilibili-API-collect/blob/master/live/live_area.md. Accessed 1 Dec. 2026.
+- "guaishouaotuman/maoTV（vodlib/libs/js 脚本与 drpy2.min.js 引擎）." *GitHub*, https://github.com/guaishouaotuman/maoTV. Accessed 1 Dec. 2026.
