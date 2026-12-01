@@ -138,3 +138,44 @@ dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是�
 - "FongMi/CatVodSpider." *GitHub*, https://github.com/FongMi/CatVodSpider. Accessed 1 Dec. 2026.
 - Bilibili. "直播间分区 / getRoomList 接口." *bilibili-API-collect*, https://github.com/RouyiLee/bilibili-API-collect/blob/master/live/live_area.md. Accessed 1 Dec. 2026.
 - "guaishouaotuman/maoTV（vodlib/libs/js 脚本与 drpy2.min.js 引擎）." *GitHub*, https://github.com/guaishouaotuman/maoTV. Accessed 1 Dec. 2026.
+
+---
+
+## 七、第二轮：真机反馈与重做（2026-12-01 22:0x）
+
+### 7.1 真机反馈（用户）
+
+- 测试1（B站）：**分类下有节目**，但点进去提示「没找到数据」。
+- 测试2~5（斗鱼×2、虎牙×2）：**分类里直接提示「没找到数据」**。
+
+### 7.2 由此得出的两条硬结论
+
+**结论 A：真机引擎不渲染 `filter_url` 模板。**
+四个全空的源全部使用 `filter_url:'{{fl.cateId}}'` + `filter_def`；唯一有内容的 B站源用的是 `fyclass` 直填。两组的差别只有这一处，且本机同一套 drpy2 引擎渲染正常 → 差异在真机执行层。【推测，但排除法只剩这一个变量】
+
+**结论 B：`live.yj1211.work`（JustLive）已彻底停服。**
+本机 `nslookup` 返回 **Non-existent domain**，不是网络不通而是域名不存在。dr_py 的斗鱼/虎牙脚本、以及我方旧版虎牙脚本，二级全部依赖它 → 即使分类出得来，点进去也必然是「没找到数据」。这条同时解释了历史上多次「板块有内容但放不出来」。
+
+### 7.3 重做方案
+
+| 改动 | 原因 |
+|---|---|
+| `class_url` 直接写分类 ID（`yqk&LOL&…`、`2135&1&1732&2336`），URL 里用 `fyclass` | 绕开模板渲染，真机才能拼出正确请求 |
+| 去掉 `filter/filter_def/filter_url/filterable` | 同上，且减少一层不确定 |
+| 播放地址在**一级**直接给全，`二级:'*'` | 绕开二级钩子（B站已证实二级在真机不生效） |
+| 虎牙播放改用 `mp.huya.com` 的 `profileRoom` | 返回的 hls 地址自带 wsSecret/wsTime，实测直接 200 可播 |
+| 斗鱼播放改用 `epg.112114.xyz/douyu/<rid>` | 唯一剩下的公开房间代理；本机该域名被 DNS 污染不可测，留给真机验证 |
+
+### 7.4 本机实测（改后）
+
+| 源 | 分类 | 条目 | 播放地址 |
+|---|---:|---:|---|
+| B站·直出 | 9/9 | 135 | 每条都是 bilivideo m3u8（playUrl 返回 code 0） |
+| B站·lazy | 9/9 | 180 | lazy 钩子产出 m3u8 |
+| 斗鱼·直出 | 9/9 | 70 | `epg.112114.xyz/douyu/<rid>` |
+| 虎牙·直出 | 4/4 | 60（每类 15） | 真实 hls，实测 HTTP 200 + `#EXTM3U` |
+| 虎牙·二级 | 4/4 | 480 | 二级产出 2 条线路，均为 hls |
+
+订阅：`output/vod_platform_live_test_v3.json`
+- https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_platform_live_test_v3.json
+- https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_live_test_v3.json
