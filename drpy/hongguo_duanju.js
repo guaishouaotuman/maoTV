@@ -6,7 +6,7 @@
  *
  * ============ 写法依据 ============
  * 完全参照仓库 drpy/jinpai.js（本机实测 + TVBoxOSC 真机验证通过）：
- *   1) var rule 配置 + 中文勾子 js: 模板 + setResult(d) + 全局 VOD；
+ *   1) 规则对象配置 + 中文勾子 js: 模板 + setResult(d) + 全局 VOD；
  *   2) rule 里写 homeUrl/url/searchUrl 模板，由引擎替换 fypage/fyclass/** 后驱动勾子；
  *   3) 列表项 title/img/desc/url 四字段，url 为绝对播放页 URL；
  *   4) lazy 阶段把播放页换成 m3u8 后，必须返回对象 {jx:0, url, parse:0} 告诉引擎停止解析 ——
