@@ -2022,11 +2022,11 @@
   ],
   "jxurl": "http://jx.84jia.com/fflzm3u8ts.php?url="
  },
- "notice": "测试版：①Cookie配置中心存B站Cookie(可不配) ②点播源有分组可搜索 ③虎牙点播/王者荣耀KPL原画优先 ④含B站/虎牙直播v5。KPL聚合虎牙+B站(腾讯视频/王者营地需签名未收录)。正式配置未改。",
+ "notice": "v3修复：①修掉导致全部源空白的加载bug(注释+变量冲突+detailUrl)，分组/搜索真机引擎实测全通过 ②B站登录改为手机App变量bili_cookie配置(电视端零操作)，不看说明可跳过 ③点播/直播/KPL分组齐全可搜索。正式配置未改。",
  "sites": [
   {
    "key": "cfg_cookie",
-   "name": "🔐Cookie配置中心(填B站Cookie)",
+   "name": "🔐B站登录说明(手机App变量配置)",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
    "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/drpy/cookie_config.js",
@@ -2097,5 +2097,5 @@
    "timeout": 20
   }
  ],
- "name": "maoTV 平台源测试v2(B站虎牙点播+KPL+直播+Cookie配置)"
+ "name": "maoTV 平台源测试v3(真机引擎修复版)"
 }

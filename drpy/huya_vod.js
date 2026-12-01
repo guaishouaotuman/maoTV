@@ -8,14 +8,14 @@
  *   - 搜索: www.huya.com/search?type=video&keyword=** → HTML，含 video/play/<vid>.html
  *   - 分类: www.huya.com/video/g/<slug>[_页码] → HTML，含 data-vid + title + img
  *   - 详情: www.huya.com/video/play/<vid>.html → 内嵌 streams.value[]（mp4 + m3u8，http→https）
- * drpy2 约定：var rule + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 要写 \\/。
+ * drpy2 约定：规则对象 + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 要写 \\/。
  */
 
-var HY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var HY_HOST = 'https://www.huya.com';
+globalThis.HY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+globalThis.HY_HOST = 'https://www.huya.com';
 
 /* 分类 slug → 中文名（云端实测 /video/g/ 导航 JSON 提取，共 20 个） */
-var HY_CATS = [
+globalThis.HY_CATS = [
     ['all', '🔥推荐'], ['jingpinduanjv', '🎬短剧'], ['vhuyawzry', '王者荣耀'],
     ['vhuyalol', '英雄联盟'], ['cjzc', '和平精英'], ['vhuyajdqs', '绝地求生'],
     ['consolegame', '主机游戏'], ['dlyx', '独立游戏'], ['nostalgicgame', '怀旧游戏'],
@@ -114,6 +114,7 @@ var rule = {
     /* 模板：一级按 fyclass(slug)/fypage(页码)，搜索按 ** 关键词 */
     homeUrl: HY_HOST + '/video/g/all',
     url: HY_HOST + '/video/g/fyclass_fypage',
+    detailUrl: HY_HOST + '/video/play/fyid.html',
     searchUrl: HY_HOST + '/search?type=video&keyword=**&page=fypage',
     headers: { 'User-Agent': HY_UA, 'Referer': HY_HOST + '/video' },
     timeout: 20000,
@@ -127,45 +128,45 @@ var rule = {
 
     /* 推荐：input = homeUrl(/video/g/all) */
     推荐: `js:
-        var d = [];
-        try { d = hyParseList(hyRequest(input)); } catch (e) { log('虎牙推荐错误:' + e.message); }
-        setResult(d);
+        var vd = [];
+        try { vd = hyParseList(hyRequest(input)); } catch (e) { log('虎牙推荐错误:' + e.message); }
+        setResult(vd);
     `,
 
     /* 一级：input 是引擎按 url 模板替换后的分类 URL；页码1时 _1 也返回首页，兼容 */
     一级: `js:
-        var d = [];
+        var vd = [];
         try {
-            var u = input;
-            if (/_1$/.test(u)) u = u.replace(/_1$/, '');
-            d = hyParseList(hyRequest(u));
+            var vu = input;
+            if (/_1$/.test(vu)) vu = vu.replace(/_1$/, '');
+            vd = hyParseList(hyRequest(vu));
         } catch (e) { log('虎牙一级错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* 二级：input = vid，取详情 streams，写 VOD（原画线路排首位） */
     二级: `js:
         try {
-            var vid = String(input).replace(/[^0-9]/g, '');
-            var h = hyRequest(HY_HOST + '/video/play/' + vid + '.html');
-            var st = hyParseStreams(h);
-            var nameM = h.match(/<h1[^>]*>([^<]*)<\\/h1>/) || h.match(/"videoName":"([^"]*)"/) || h.match(/class="video-title"[^>]*>([^<]*)/);
-            var picM = h.match(/"screenshot":"([^"]+)"/) || h.match(/og:image[^>]*content="([^"]+)"/);
+            var vvid = String(input).replace(/[^0-9]/g, '');
+            var vh = hyRequest(HY_HOST + '/video/play/' + vvid + '.html');
+            var vst = hyParseStreams(vh);
+            var vnameM = vh.match(/<h1[^>]*>([^<]*)<\\/h1>/) || vh.match(/"videoName":"([^"]*)"/) || vh.match(/class="video-title"[^>]*>([^<]*)/);
+            var vpicM = vh.match(/"screenshot":"([^"]+)"/) || vh.match(/og:image[^>]*content="([^"]+)"/);
             VOD = {
-                vod_id: vid,
-                vod_name: nameM ? String(nameM[1]).replace(/\\u002F/g, '/') : ('虎牙视频 ' + vid),
-                vod_pic: picM ? picM[1].replace(/\\\//g, '/') : '',
-                vod_content: '虎牙站内视频 ' + vid + ' · 原画质可选',
-                vod_play_from: '虎牙·' + (st.qn || '视频'),
-                vod_play_url: st.url ? ('选画质$' + st.url) : ''
+                vod_id: vvid,
+                vod_name: vnameM ? String(vnameM[1]).replace(/\\u002F/g, '/') : ('虎牙视频 ' + vvid),
+                vod_pic: vpicM ? vpicM[1].replace(/\\\//g, '/') : '',
+                vod_content: '虎牙站内视频 ' + vvid + ' · 原画质可选',
+                vod_play_from: '虎牙·' + (vst.qn || '视频'),
+                vod_play_url: vst.url ? ('选画质$' + vst.url) : ''
             };
         } catch (e) { log('虎牙二级错误:' + e.message); }
     `,
 
     /* 搜索：input 是引擎按 searchUrl 替换关键词/页码后的 URL */
     搜索: `js:
-        var d = [];
-        try { d = hyParseList(hyRequest(input)); } catch (e) { log('虎牙搜索错误:' + e.message); }
-        setResult(d);
+        var vd = [];
+        try { vd = hyParseList(hyRequest(input)); } catch (e) { log('虎牙搜索错误:' + e.message); }
+        setResult(vd);
     `
 };

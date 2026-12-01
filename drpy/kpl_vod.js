@@ -7,14 +7,14 @@
  *     含 2026 年度总决赛 / 2016 冠军杯 / KPL 十周年等历史回放；免登录 qn=64=720P（音画合一）
  *   - 腾讯视频/王者营地：搜索接口需 ckey 签名(10401) / SPA+签名，无免签接口，本源不收录（见报告）
  * 聚合方式：一个源内按分类前缀判断平台（bili: → B站，其余 → 虎牙），搜索同时搜两平台合并。
- * drpy2 约定：var rule + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 写 \\/。
+ * drpy2 约定：规则对象 + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 写 \\/。
  */
 
-var HY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var HY_HOST = 'https://www.huya.com';
-var BL_UA = HY_UA;
-var BL_API = 'https://api.bilibili.com';
-var BL_ANON_CK = 'buvid3=1A2B3C4D5E6F7890ABCDEF0123456789infoc; b_nut=1700000000';
+globalThis.HY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+globalThis.HY_HOST = 'https://www.huya.com';
+globalThis.BL_UA = HY_UA;
+globalThis.BL_API = 'https://api.bilibili.com';
+globalThis.BL_ANON_CK = 'buvid3=1A2B3C4D5E6F7890ABCDEF0123456789infoc; b_nut=1700000000';
 
 /* ---------- 通用 ---------- */
 globalThis.kplReq = function (url, headers) {
@@ -22,7 +22,10 @@ globalThis.kplReq = function (url, headers) {
 };
 globalThis.kplBiliCk = function () {
     var ck = '';
-    try { ck = String(getItem('mao_bili_cookie', '') || ''); } catch (e) { ck = ''; }
+    try {
+        ck = String(getItem('bili_cookie', '') || '');
+        if (!ck || ck.indexOf('$') === 0) ck = String(getItem('mao_bili_cookie', '') || '');
+    } catch (e) { ck = ''; }
     if (ck && ck.indexOf('$') !== 0 && ck.length > 20) return ck;
     return BL_ANON_CK;
 };
@@ -138,6 +141,7 @@ var rule = {
     /* url/homeUrl/searchUrl 模板：引擎替换 fyclass/fypage/** 后注入 input；勾子再从 input 解析关键词 */
     homeUrl: HY_HOST + '/search?type=video&keyword=KPL&page=1',
     url: HY_HOST + '/search?type=video&keyword=fyclass&page=fypage',
+    detailUrl: HY_HOST + '/video/play/fyid.html',
     searchUrl: HY_HOST + '/search?type=video&keyword=**&page=fypage',
     headers: { 'User-Agent': HY_UA, 'Referer': HY_HOST + '/' },
     timeout: 20000,
@@ -151,57 +155,57 @@ var rule = {
 
     /* 推荐：B站 KPL 赛事为主（内容精准，含 2026 总决赛/历史回放），虎牙原画作补充 */
     推荐: `js:
-        var d = [];
+        var vd = [];
         try {
-            var jo = JSON.parse(kplBlReq(BL_API + '/x/web-interface/search/type?search_type=video&page=1&keyword=' + encodeURIComponent('KPL 赛事')));
-            d = kplBlParse((jo.data || {}).result || []);
+            var vjo = JSON.parse(kplBlReq(BL_API + '/x/web-interface/search/type?search_type=video&page=1&keyword=' + encodeURIComponent('KPL 赛事')));
+            vd = kplBlParse((vjo.data || {}).result || []);
         } catch (e) { log('KPL推荐错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* 一级：从 input URL 解析 keyword/page，按 bili: 前缀决定平台 */
     一级: `js:
-        var d = [];
+        var vd = [];
         try {
-            var kw = '', pg = '1';
-            var mk = input.match(/[?&]keyword=([^&]+)/);
-            var mp = input.match(/[?&]page=([^&]+)/);
-            if (mk) kw = decodeURIComponent(mk[1]);
-            if (mp) pg = mp[1];
-            d = kplDoSearch(kw, pg);
+            var vkw = '', vpg = '1';
+            var vmk = input.match(/[?&]keyword=([^&]+)/);
+            var vmp = input.match(/[?&]page=([^&]+)/);
+            if (vmk) vkw = decodeURIComponent(vmk[1]);
+            if (vmp) vpg = vmp[1];
+            vd = kplDoSearch(vkw, vpg);
         } catch (e) { log('KPL一级错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* 二级：input = huya_<vid> 或 bili_<bvid> */
     二级: `js:
         try {
-            var s = String(input);
-            if (/^bili_/.test(s)) {
-                var bvid = s.slice(5).replace(/^av/, '');
-                var cid = kplBlCid(bvid);
-                var play = kplBlPlay(bvid, cid);
-                var jo = {};
-                try { jo = (JSON.parse(kplBlReq(BL_API + '/x/web-interface/view?bvid=' + bvid)).data || {}); } catch (e) {}
+            var vs = String(input);
+            if (/^bili_/.test(vs)) {
+                var vbvid = vs.slice(5).replace(/^av/, '');
+                var vcid = kplBlCid(vbvid);
+                var vplay = kplBlPlay(vbvid, vcid);
+                var vjo = {};
+                try { vjo = (JSON.parse(kplBlReq(BL_API + '/x/web-interface/view?bvid=' + vbvid)).data || {}); } catch (e) {}
                 VOD = {
-                    vod_id: input, vod_name: jo.title || bvid,
-                    vod_pic: String(jo.pic || '').replace(/^\\/\\//, 'https://'),
-                    vod_content: (jo.desc || '').slice(0, 300),
-                    vod_play_from: 'B站KPL·' + (play.qn >= 64 ? '720P' : '360P'),
-                    vod_play_url: play.url ? ('播放$' + play.url) : ''
+                    vod_id: input, vod_name: vjo.title || vbvid,
+                    vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
+                    vod_content: (vjo.desc || '').slice(0, 300),
+                    vod_play_from: 'B站KPL·' + (vplay.qn >= 64 ? '720P' : '360P'),
+                    vod_play_url: vplay.url ? ('播放$' + vplay.url) : ''
                 };
             } else {
-                var vid = s.replace(/^huya_/, '').replace(/[^0-9]/g, '');
-                var h = kplReq(HY_HOST + '/video/play/' + vid + '.html');
-                var st = kplHyStreams(h);
-                var nameM = h.match(/<h1[^>]*>([^<]*)<\\/h1>/) || h.match(/class="video-title"[^>]*>([^<]*)/) || h.match(/"videoName":"([^"]*)"/);
-                var picM = h.match(/"screenshot":"([^"]+)"/) || h.match(/og:image[^>]*content="([^"]+)"/);
+                var vvid = vs.replace(/^huya_/, '').replace(/[^0-9]/g, '');
+                var vh = kplReq(HY_HOST + '/video/play/' + vvid + '.html');
+                var vst = kplHyStreams(vh);
+                var vnameM = vh.match(/<h1[^>]*>([^<]*)<\\/h1>/) || vh.match(/class="video-title"[^>]*>([^<]*)/) || vh.match(/"videoName":"([^"]*)"/);
+                var vpicM = vh.match(/"screenshot":"([^"]+)"/) || vh.match(/og:image[^>]*content="([^"]+)"/);
                 VOD = {
-                    vod_id: input, vod_name: nameM ? nameM[1] : ('KPL视频 ' + vid),
-                    vod_pic: picM ? picM[1].replace(/\\\//g, '/') : '',
+                    vod_id: input, vod_name: vnameM ? vnameM[1] : ('KPL视频 ' + vvid),
+                    vod_pic: vpicM ? vpicM[1].replace(/\\\//g, '/') : '',
                     vod_content: '虎牙 KPL 赛事回放 · 原画可选',
-                    vod_play_from: '虎牙KPL·' + (st.qn || '视频'),
-                    vod_play_url: st.url ? ('选画质$' + st.url) : ''
+                    vod_play_from: '虎牙KPL·' + (vst.qn || '视频'),
+                    vod_play_url: vst.url ? ('选画质$' + vst.url) : ''
                 };
             }
         } catch (e) { log('KPL二级错误:' + e.message); }
@@ -209,34 +213,34 @@ var rule = {
 
     /* 搜索：同时搜虎牙 + B站，合并（虎牙原画在前） */
     搜索: `js:
-        var d = [];
+        var vd = [];
         try {
-            var kw = '', pg = '1';
-            var parts = String(input || '').split(';');
-            kw = parts[0] || ''; if (parts[1]) pg = parts[1];
-            var hy = kplDoSearch(kw, pg);
-            var bl = kplDoSearch('bili:' + kw, pg);
-            d = hy.concat(bl);
+            var vkw = '', vpg = '1';
+            var vparts = String(input || '').split(';');
+            vkw = vparts[0] || ''; if (vparts[1]) vpg = vparts[1];
+            var vhy = kplDoSearch(vkw, vpg);
+            var vbl = kplDoSearch('bili:' + vkw, vpg);
+            vd = vhy.concat(vbl);
         } catch (e) { log('KPL搜索错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* lazy：直链透传；bili_/huya_ 实时取播放 */
     lazy: `js:
         try {
-            var s = String(input);
-            if (/^https?:\\/\\//.test(s)) {
-                input = { jx: 0, url: s, parse: 0 };
-            } else if (/^bili_/.test(s)) {
-                var bvid = s.slice(5).replace(/^av/, '');
-                var cid = kplBlCid(bvid);
-                var play = kplBlPlay(bvid, cid);
-                input = { jx: 0, url: play.url, parse: 0, header: JSON.stringify({ 'user-agent': BL_UA, 'referer': 'https://www.bilibili.com/' }) };
+            var vs = String(input);
+            if (/^https?:\\/\\//.test(vs)) {
+                input = { jx: 0, url: vs, parse: 0 };
+            } else if (/^bili_/.test(vs)) {
+                var vbvid = vs.slice(5).replace(/^av/, '');
+                var vcid = kplBlCid(vbvid);
+                var vplay = kplBlPlay(vbvid, vcid);
+                input = { jx: 0, url: vplay.url, parse: 0, header: JSON.stringify({ 'user-agent': BL_UA, 'referer': 'https://www.bilibili.com/' }) };
             } else {
-                var vid = s.replace(/^huya_/, '').replace(/[^0-9]/g, '');
-                var h = kplReq(HY_HOST + '/video/play/' + vid + '.html');
-                var st = kplHyStreams(h);
-                input = { jx: 0, url: st.url, parse: 0 };
+                var vvid = vs.replace(/^huya_/, '').replace(/[^0-9]/g, '');
+                var vh = kplReq(HY_HOST + '/video/play/' + vvid + '.html');
+                var vst = kplHyStreams(vh);
+                input = { jx: 0, url: vst.url, parse: 0 };
             }
         } catch (e) { log('KPL lazy错误:' + e.message); }
     `

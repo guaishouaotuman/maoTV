@@ -12,13 +12,13 @@
  *   b. 同一画质把所有 CDN url_info 全量输出为多线路，播放器自动 failover
  *   c. flv(avc) 优先（兼容性最好），m3u8 次选
  *   d. 标题标注在线人数，便于用户挑高码率主播
- * drpy2 约定：var rule 配置 + 中文勾子 js: 模板 + setResult。
+ * drpy2 约定：规则对象 配置 + 中文勾子 js: 模板 + setResult。
  *
  * 说明：getRoomPlayInfo 返回的 url 需 host + base_url + extra 拼接。
  */
 
-var BL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var BL_HOST = 'https://api.live.bilibili.com';
+globalThis.BL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+globalThis.BL_HOST = 'https://api.live.bilibili.com';
 
 /* 按 qn 取该房间的播放线路串：线路名$url#... */
 globalThis.blPlayByQn = function (rid, wantQn) {
@@ -76,30 +76,30 @@ var rule = {
     play_parse: false,
 
     一级: `js:
-        var d = [];
+        var vd = [];
         try {
-            var jo = JSON.parse(request(input));
-            if (jo.code !== 0) { log('B站接口code=' + jo.code); setResult(d); }
-            (jo.data || []).forEach(function (it) {
-                var rid = it.roomid;
-                var play = '', qnTag = '';
+            var vjo = JSON.parse(request(input));
+            if (vjo.code !== 0) { log('B站接口code=' + vjo.code); setResult(vd); }
+            (vjo.data || []).forEach(function (vit) {
+                var vrid = vit.roomid;
+                var vplay = '', vqnTag = '';
                 try {
                     // 先试原画 10000，失败退超清 250
-                    var r = blPlayByQn(rid, 10000);
-                    if (!r.url) { r = blPlayByQn(rid, 250); qnTag = '超清'; }
-                    else { qnTag = '原画'; }
-                    play = r.url;
-                } catch (e) { log('B站 v5 room ' + rid + ' err: ' + e.message); }
-                if (!play) return;
-                d.push({
-                    url: play,
-                    title: (it.title || it.uname) + ' [' + qnTag + ']',
-                    img: it.system_cover || it.user_cover || it.cover || '',
-                    desc: '👁' + it.online + '  🆙' + it.uname
+                    var vr = blPlayByQn(vrid, 10000);
+                    if (!vr.url) { vr = blPlayByQn(vrid, 250); vqnTag = '超清'; }
+                    else { vqnTag = '原画'; }
+                    vplay = vr.url;
+                } catch (e) { log('B站 v5 room ' + vrid + ' err: ' + e.message); }
+                if (!vplay) return;
+                vd.push({
+                    url: vplay,
+                    title: (vit.title || vit.uname) + ' [' + vqnTag + ']',
+                    img: vit.system_cover || vit.user_cover || vit.cover || '',
+                    desc: '👁' + vit.online + '  🆙' + vit.uname
                 });
             });
         } catch (e) { log('B站 v5 一级错误: ' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
     二级: '*'
 };

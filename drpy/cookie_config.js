@@ -1,83 +1,60 @@
 /*
- * 🔐 Cookie 配置中心（drpy2）—— 在 TVBox / FongMi / 影视仓里给点播源填登录 Cookie
- * 原理：TVBox 上没有网页弹窗登录框，drpy2 源唯一能接收用户输入的地方是「搜索框」。
- *   本源开启 searchable + quickSearch，用户在搜索框粘贴 Cookie（整串），搜索勾子里
- *   setItem 保存到 drpy 全局 KV（key=mao_bili_cookie），B站点播源 blCookie() 读取它。
- * 用法（真机）：
- *   1. 进本源 → 顶部搜索框 → 粘贴 B站完整 Cookie（含 SESSDATA=...），搜索。
- *      格式为 "SESSDATA=xxx; bili_jct=xxx; DedeUserID=xxx"（可直接从浏览器 F12 Network 复制整串）。
- *   2. 返回「✅ 已保存」条目即成功；之后进 B站点播源即为登录态，可看高画质/收藏。
- *   3. 搜索 "__clear__" 清除已保存 Cookie，恢复免登录。
- *   4. 说明： Cookie 只存在电视本地 drpy 存储，不上传；SESSDATA 属个人凭证，请勿外借。
- * 另附「网盘 Cookie」说明： 网盘源（夸克/UC/阿里）在 FongMi/影视仓是通过 App 自带的
- *   「网盘配置/扫码登录」完成的，不在 drpy 源内；本源顶部有分类说明可查。
+ * 🔐 B站登录配置说明（drpy2）—— 参考热门 TVBox/影视仓源的标准做法
+ *
+ * 电视上无法弹窗登录，也不建议在遥控器搜索栏粘贴长串 Cookie。
+ * 主流做法有两种（都在手机/电脑上操作一次，电视端自动生效）：
+ *
+ * 【方法一：App 环境变量 / 变量配置 —— 推荐】
+ *   FongMi / 影视仓 / TVBox 的 drpy2 支持在 App 里配置「环境变量/站点变量」。
+ *   在 App 设置里添加一个变量：  bili_cookie  =  你的B站完整Cookie
+ *   B站点播源的 headers.Cookie 用 "$bili_cookie" 占位，引擎会自动替换成变量值。
+ *   （Cookie 获取：浏览器登录 bilibili.com → F12 → Network → 任一请求 → Request Headers → Cookie，整串复制）
+ *
+ * 【方法二：远程 Cookie URL】
+ *   把 Cookie 存到一个你自己可访问的纯文本 URL（如 GitHub Gist raw / 网盘直链），
+ *   在 App 变量里设 bili_cookie_url = https://你的地址/cookie.txt
+ *   B站点播源的「预处理」钩子会 fetch 该 URL 内容作为 Cookie。
+ *
+ * 【网盘登录】
+ *   夸克/UC/阿里的扫码登录是 App 原生功能，在 FongMi/影视仓「设置→网盘配置/扫码登录」完成，
+ *   不在 drpy 源范围内。
+ *
+ * 本源本身只是一个「说明页」（推荐/一级列出配置步骤），无需搜索、无需在电视上输入任何内容。
  */
 
-var CK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var CK_KEY = 'mao_bili_cookie';
-
-/* 读取当前已保存 Cookie（打码显示） */
-globalThis.ckMasked = function () {
-    var ck = '';
-    try { ck = String(getItem(CK_KEY, '') || ''); } catch (e) { ck = ''; }
-    if (!ck) return '（未设置，当前免登录）';
-    var m = ck.match(/SESSDATA=([^;]+)/);
-    if (m) return 'SESSDATA=' + m[1].slice(0, 6) + '****' + m[1].slice(-4) + '（已设置）';
-    return ck.slice(0, 12) + '****（已设置）';
-};
+var CK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36';
 
 var rule = {
-    title: '🔐 Cookie配置中心',
+    title: '🔐B站登录说明(手机端配置)',
     host: 'https://www.bilibili.com',
+    homeUrl: 'https://www.bilibili.com',
+    url: 'https://www.bilibili.com/fyclass',
+    detailUrl: 'https://www.bilibili.com/fyid',
     headers: { 'User-Agent': CK_UA },
     timeout: 8000,
-    searchable: 1,
-    quickSearch: 1,
+    searchable: 0,
+    quickSearch: 0,
     changeable: 0,
     filterable: 0,
     play_parse: false,
 
-    /* 推荐页：直接给出操作指引 + 当前状态，item 的 url 用 # 占位（点进去无播放） */
+    /* 推荐：配置步骤说明（url 用 # 占位，点进去不播放） */
     推荐: `js:
-        var s = ckMasked();
-        var d = [
-            { title: '当前B站Cookie: ' + s, img: '', desc: '下方搜索框粘贴 Cookie 保存', url: '#' },
-            { title: '① 保存B站Cookie：搜索框粘贴整串 SESSDATA=xxx; bili_jct=xxx; DedeUserID=xxx', img: '', desc: '保存后进B站点播源即登录态', url: '#' },
-            { title: '② 清除Cookie：搜索 __clear__', img: '', desc: '恢复免登录', url: '#' },
-            { title: '③ 如何获取Cookie：浏览器登录 bilibili.com → F12 → Network → 任一请求 → Request Headers → Cookie，整串复制', img: '', desc: '只存本地，不上传', url: '#' },
-            { title: '④ 网盘登录：夸克/UC/阿里请在App「设置→网盘配置/扫码登录」完成，非本源范围', img: '', desc: 'FongMi/影视仓原生支持', url: '#' }
+        var vd = [
+            { title: '【方法一·推荐】App里加变量: bili_cookie = 你的B站Cookie', img: '', desc: '手机App「设置→变量/环境变量」填一次，电视端自动生效', url: '#' },
+            { title: 'B站Cookie获取: 浏览器登录bilibili.com→F12→Network→任一请求→Cookie整串复制', img: '', desc: '含 SESSDATA=; bili_jct=; DedeUserID=', url: '#' },
+            { title: '【方法二】变量 bili_cookie_url = 你的Cookie文本直链(Gist/网盘)', img: '', desc: '源会 fetch 该URL自动取Cookie', url: '#' },
+            { title: '【网盘登录】夸克/UC/阿里在App「设置→网盘配置/扫码登录」完成', img: '', desc: '非drpy源范围，App原生支持', url: '#' },
+            { title: '不配置也能用: B站点播源免登录可搜索+720P播放', img: '', desc: 'Cookie只用于解锁1080P+/收藏', url: '#' }
         ];
-        setResult(d);
+        setResult(vd);
     `,
 
-    /* 一级：同推荐，保证分类 tab 有内容 */
     一级: `js:
-        var s = ckMasked();
-        var d = [
-            { title: '当前B站Cookie: ' + s, img: '', desc: '搜索框粘贴整串 Cookie 即可保存', url: '#' },
-            { title: '清除Cookie → 搜索 __clear__', img: '', desc: '恢复免登录', url: '#' }
-        ];
-        setResult(d);
-    `,
-
-    /* 搜索：关键 —— 用户输入的内容就是 input，写入 KV */
-    搜索: `js:
-        var kw = String(input || '').split(';')[0].trim();
-        var msg = '', ok = false;
-        try {
-            if (kw === '__clear__' || kw === 'clear' || kw === '清除') {
-                setItem(CK_KEY, '');
-                msg = '✅ 已清除B站Cookie，恢复免登录'; ok = true;
-            } else if (kw && kw.length > 10) {
-                /* 用户粘贴的整串 Cookie 在 input 里可能在分号后被截断，用原始 input */
-                var raw = String(input || '').trim();
-                setItem(CK_KEY, raw);
-                msg = '✅ 已保存B站Cookie（' + raw.length + ' 字符），进B站点播源生效'; ok = true;
-            } else {
-                msg = '⚠ 请粘贴完整 Cookie（SESSDATA=xxx; ...），或输入 __clear__ 清除';
-            }
-        } catch (e) { msg = '❌ 保存失败: ' + e.message; }
-        setResult([{ title: msg, img: '', desc: ok ? '现在可返回B站点播源' : '格式见推荐页说明', url: '#' }]);
+        setResult([
+            { title: 'B站登录: 手机App变量 bili_cookie = 完整Cookie', img: '', desc: '电视端无需输入', url: '#' },
+            { title: '网盘登录: App「设置→网盘配置/扫码登录」', img: '', desc: 'App原生功能', url: '#' }
+        ]);
     `,
 
     二级: '*'

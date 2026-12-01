@@ -11,18 +11,26 @@
  *   - view 取 cid：aid/bvid + buvid3 Cookie（否则 412）→ code=0
  *   - playurl：fnval=0 & qn=64 → mp4 720P（免登录上限，音画合一，TVBox 兼容最好）
  *
- * drpy2 约定：var rule + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 要写 \\/。
+ * drpy2 约定：规则对象 + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 要写 \\/。
  */
 
-var BL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-var BL_API = 'https://api.bilibili.com';
+/* 常量挂全局：勾子是 eval 进引擎函数体，须能经全局作用域访问这些顶层常量 */
+globalThis.BL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+globalThis.BL_API = 'https://api.bilibili.com';
 /* 免登录 buvid3：云端实测可绕开 search 412 风控（固定值即可，无需每次随机） */
-var BL_ANON_CK = 'buvid3=1A2B3C4D5E6F7890ABCDEF0123456789infoc; b_nut=1700000000';
+globalThis.BL_ANON_CK = 'buvid3=1A2B3C4D5E6F7890ABCDEF0123456789infoc; b_nut=1700000000';
 
-/* 读取登录 Cookie：优先 App 环境变量 mao_bili_cookie（用户填入的完整 Cookie），否则用内置 buvid3 */
+/* 读取登录 Cookie（对齐热门 TVBox 源：App 环境变量 / getItem 注入，电视端无需输入）：
+ * 顺序：① getItem('bili_cookie')（FongMi/影视仓把 App 环境变量注入到这里）
+ *       ② getItem('mao_bili_cookie')（旧键兼容）
+ *       ③ 内置 buvid3 免登录兜底（未配置也能搜索+720P）
+ * 用户在手机 App「设置→变量/环境变量」填 bili_cookie=完整Cookie 即可，电视端零操作。 */
 globalThis.blCookie = function () {
     var ck = '';
-    try { ck = String(getItem('mao_bili_cookie', '') || ''); } catch (e) { ck = ''; }
+    try {
+        ck = String(getItem('bili_cookie', '') || '');
+        if (!ck || ck.indexOf('$') === 0) ck = String(getItem('mao_bili_cookie', '') || '');
+    } catch (e) { ck = ''; }
     if (ck && ck.indexOf('$') !== 0 && ck.length > 20) return ck;
     return BL_ANON_CK;
 };
@@ -89,6 +97,7 @@ var rule = {
     /* 引擎按这些模板替换 fyclass/fypage/** 后，把 URL 作为 input 传给对应勾子 */
     homeUrl: BL_API + '/x/web-interface/popular?ps=20&pn=1',
     url: BL_API + '/x/web-interface/search/type?search_type=video&keyword=fyclass&page=fypage',
+    detailUrl: BL_API + '/x/web-interface/view?bvid=fyid',
     searchUrl: BL_API + '/x/web-interface/search/type?search_type=video&keyword=**&page=fypage',
     headers: { 'User-Agent': BL_UA, 'Referer': 'https://www.bilibili.com/', 'Cookie': BL_ANON_CK },
     timeout: 15000,
@@ -103,51 +112,54 @@ var rule = {
 
     /* 推荐：input 是 homeUrl（popular 热门），解析 data.list */
     推荐: `js:
-        var d = [];
+        var vd = [];
         try {
-            var jo = JSON.parse(blRequest(input));
-            d = blParseItems(((jo.data || {}).list || []));
+            var vjo = JSON.parse(blRequest(input));
+            vd = blParseItems(((vjo.data || {}).list || []));
         } catch (e) { log('B站推荐错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* 一级：input 是引擎按 url 模板替换后的搜索 URL，解析 data.result */
     一级: `js:
-        var d = [];
+        var vd = [];
         try {
-            var jo = JSON.parse(blRequest(input));
-            d = blParseItems(((jo.data || {}).result || []));
+            var vjo = JSON.parse(blRequest(input));
+            vd = blParseItems(((vjo.data || {}).result || []));
         } catch (e) { log('B站一级错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* 二级：input 是 bvid（或 av号），取 cid + 播放地址写 VOD */
     二级: `js:
         try {
-            var bvid = String(input).replace(/^av/, '');
-            var cid = blGetCid(bvid);
-            var play = blGetPlay(bvid, cid);
-            var jo = {};
-            try { jo = (JSON.parse(blRequest(BL_API + '/x/web-interface/view?bvid=' + bvid)).data || {}); } catch (e) {}
+            var vbvid = String(input);
+            var vm = vbvid.match(/[?&]bvid=([^&]+)/);
+            if (vm) vbvid = decodeURIComponent(vm[1]);
+            vbvid = vbvid.replace(/^av/, '').replace(/[^0-9A-Za-z].*$/, '');
+            var vcid = blGetCid(vbvid);
+            var vplay = blGetPlay(vbvid, vcid);
+            var vjo = {};
+            try { vjo = (JSON.parse(blRequest(BL_API + '/x/web-interface/view?bvid=' + vbvid)).data || {}); } catch (e) {}
             VOD = {
-                vod_id: bvid,
-                vod_name: jo.title || bvid,
-                vod_pic: String(jo.pic || '').replace(/^\\/\\//, 'https://'),
-                vod_content: (jo.desc || '').slice(0, 300),
-                vod_play_from: 'B站·' + (play.qn >= 64 ? '720P' : '360P'),
-                vod_play_url: play.url ? ('播放$' + play.url) : ''
+                vod_id: vbvid,
+                vod_name: vjo.title || vbvid,
+                vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
+                vod_content: (vjo.desc || '').slice(0, 300),
+                vod_play_from: 'B站·' + (vplay.qn >= 64 ? '720P' : '360P'),
+                vod_play_url: vplay.url ? ('播放$' + vplay.url) : ''
             };
         } catch (e) { log('B站二级错误:' + e.message); }
     `,
 
     /* 搜索：input 是引擎按 searchUrl 替换关键词/页码后的 URL */
     搜索: `js:
-        var d = [];
+        var vd = [];
         try {
-            var jo = JSON.parse(blRequest(input, 'https://search.bilibili.com/'));
-            d = blParseItems(((jo.data || {}).result || []));
+            var vjo = JSON.parse(blRequest(input, 'https://search.bilibili.com/'));
+            vd = blParseItems(((vjo.data || {}).result || []));
         } catch (e) { log('B站搜索错误:' + e.message); }
-        setResult(d);
+        setResult(vd);
     `,
 
     /* lazy：直链透传；bvid 则实时取播放地址，返回对象 {jx,url,parse,header} */
@@ -156,10 +168,10 @@ var rule = {
             if (/^https?:\\/\\//.test(input)) {
                 input = { jx: 0, url: input, parse: 0 };
             } else {
-                var bvid = String(input).replace(/^av/, '');
-                var cid = blGetCid(bvid);
-                var play = blGetPlay(bvid, cid);
-                input = { jx: 0, url: play.url, parse: 0, header: JSON.stringify({ 'user-agent': BL_UA, 'referer': 'https://www.bilibili.com/' }) };
+                var vbvid = String(input).replace(/^av/, '');
+                var vcid = blGetCid(vbvid);
+                var vplay = blGetPlay(vbvid, vcid);
+                input = { jx: 0, url: vplay.url, parse: 0, header: JSON.stringify({ 'user-agent': BL_UA, 'referer': 'https://www.bilibili.com/' }) };
             }
         } catch (e) { log('B站lazy错误:' + e.message); }
     `
