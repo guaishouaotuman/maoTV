@@ -33,29 +33,19 @@ globalThis.HG_HOST = HG_HOST;
 var HG_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 var HG_HOSTS = ['https://hongguoguo.tv', 'https://m.hongguoguo.tv', 'https://www.hongguoguo.tv'];
 
-/* 选可用入口（缓存优先，逐个探测）；模板里写主域名，运行时自动替换成可用入口 */
+/* 固定入口：不再动态探测/缓存。本机实测 www 域 HTTP000、裸域与 m 域正常；
+   真机上动态探测的 request 会拖慢甚至超时，且 getItem 缓存可能残留失效的 www 域，
+   导致「分类与搜索全空」。直接用已验证的裸域最稳。 */
 globalThis.hgBestHost = function () {
-    var cached = '';
-    try { cached = String(getItem('hg_host_ok', '') || ''); } catch (e) { cached = ''; }
-    /* 缓存命中也要复测，避免真机缓存了已失效的 www 入口导致全站空数据 */
-    if (/^https?:\/\//.test(cached)) {
-        var c = cached.replace(/\/+$/, '');
-        try {
-            var ch = String(request(c + '/', { headers: { 'User-Agent': HG_UA }, timeout: 5000 }) || '');
-            if (ch.indexOf('l-list-box') >= 0 || ch.indexOf('<html') >= 0) return c;
-        } catch (e0) { }
-        try { setItem('hg_host_ok', ''); } catch (e1) { }
-    }
-    for (var i = 0; i < HG_HOSTS.length; i++) {
-        try {
-            var h = String(request(HG_HOSTS[i] + '/', { headers: { 'User-Agent': HG_UA }, timeout: 5000 }) || '');
-            if (h.indexOf('l-list-box') >= 0 || h.indexOf('<html') >= 0) {
-                try { setItem('hg_host_ok', HG_HOSTS[i]); } catch (e2) { }
-                return HG_HOSTS[i];
-            }
-        } catch (e3) { }
-    }
     return HG_HOST;
+};
+
+/* URL 路径中文编码：drpy 引擎把搜索关键词原样放入 URL，真机 request 遇到未编码中文会失败 */
+globalThis.hgEncodeUrl = function (url) {
+    return String(url).replace(/[^\x00-\xFF]/g, function (ch) {
+        var hex = encodeURIComponent(ch);
+        return hex;
+    });
 };
 
 /* 统一取网页：绝对 URL 也强制替换成当前可用入口，兼顾多入口回退 */
@@ -64,6 +54,7 @@ globalThis.hgFetch = function (path) {
     var url;
     if (/^https?:\/\//.test(path)) url = String(path).replace(/^https?:\/\/[^/]+/, host);
     else url = host + (path.charAt(0) === '/' ? '' : '/') + path;
+    url = hgEncodeUrl(url);
     return String(request(url, {
         headers: { 'User-Agent': HG_UA, 'Referer': host + '/' },
         timeout: 12000
@@ -137,12 +128,14 @@ var rule = {
     url: HG_HOST + '/vod/show/id/fyclass/page/fypage.html',
     searchUrl: HG_HOST + '/vod/search/page/fypage/wd/**.html',
     headers: { 'User-Agent': HG_UA },
-    timeout: 12000,
-    class_name: '🔥精选短剧&穿越短剧&古装短剧&逆袭短剧&都市短剧&福利短剧',
+    timeout: 8000,
+    /* 分类名去掉 emoji：部分 drpy 引擎解析 class_name 时遇 emoji 会异常，
+       导致整个分类列表不显示；与真机验证通过的金牌写法保持一致。 */
+    class_name: '精选短剧&穿越短剧&古装短剧&逆袭短剧&都市短剧&福利短剧',
     class_url: 'jingxuanduanju&chuanyueduanju&guzhuangduanju&nixiduanju&dushiduanju&fuliduanju',
     searchable: 1,
     quickSearch: 1,
-    changeable: 1,
+    filterable: 1,
     play_parse: true,
 
     /* 推荐：input 是引擎按 homeUrl 生成的完整 URL */
