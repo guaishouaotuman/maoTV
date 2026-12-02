@@ -98,9 +98,11 @@ var rule = {
     搜索: `js:
         var vd = [];
         var vkey = '';
+        var vFromInput = false;
         try { vkey = String(KEY || ''); } catch (e) { vkey = ''; }
-        if (!vkey) vkey = String(input).replace(/^.*kw=/, '').replace(/&.*$/, '');
-        try { vkey = decodeURIComponent(vkey); } catch (e) {}
+        if (!vkey) { vkey = String(input).replace(/^.*kw=/, '').replace(/&.*$/, ''); vFromInput = true; }
+        /* 关键：SESSDATA 本身含 %2C 这类转义，直接从搜索框拿到时绝不能 decode，否则 Cookie 被改坏 */
+        if (vFromInput) { try { vkey = decodeURIComponent(vkey); } catch (e) {} }
         vkey = vkey.trim();
         var vua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36';
         if (!vkey) {
@@ -117,13 +119,31 @@ var rule = {
                 vck = 'SESSDATA=' + vck.replace(/^SESSDATA\\s*=?\\s*/, '');
             }
             var vname = '', vcode = '?';
-            try {
-                var vjo = JSON.parse(request('https://api.bilibili.com/x/web-interface/nav',
-                    { headers: { 'User-Agent': vua, 'Referer': 'https://www.bilibili.com/', 'Cookie': vck } }));
-                vcode = vjo ? vjo.code : '?';
-                if (vjo && vjo.code === 0 && vjo.data && vjo.data.isLogin) vname = vjo.data.uname || '已登录';
-            } catch (e) { vcode = 'ERR'; }
-            if (vname) {
+            var vShort = false, vLen = vck.length;
+            if (vLen < 60) { vShort = true; vck = ''; }
+            if (vck) {
+            function vTry(vcandidate) {
+                try {
+                    var vjo = JSON.parse(request('https://api.bilibili.com/x/web-interface/nav',
+                        { headers: { 'User-Agent': vua, 'Referer': 'https://www.bilibili.com/', 'Cookie': vcandidate } }));
+                    vcode = vjo ? vjo.code : '?';
+                    if (vjo && vjo.code === 0 && vjo.data && vjo.data.isLogin) { vname = vjo.data.uname || '已登录'; return vcandidate; }
+                } catch (e) { vcode = 'ERR'; }
+                return '';
+            }
+            var vok = vTry(vck);
+            if (!vok && vck.indexOf('%') >= 0) {
+                /* 少数 App 会把输入二次编码，解码后再验一次 */
+                try { var vck2 = 'SESSDATA=' + vck.replace(/^SESSDATA=/, ''); } catch (e) { var vck2 = vck; }
+                try { vck2 = decodeURIComponent(vck2); } catch (e) {}
+                vok = vTry(vck2);
+                if (vok) vck = vck2;
+            }
+            if (vok) vck = vok;
+            }
+            if (vShort) {
+                vd.push({ title: '⚠ 内容只有 ' + vLen + ' 字，疑似被截断', img: '', desc: 'SESSDATA 一般 100 字以上，请重新完整复制', url: '#' });
+            } else if (vname) {
                 try { setItem('bili_cookie', vck); } catch (e) {}
                 vd.push({ title: '✅ 保存成功，已登录：' + vname, img: '', desc: '回 B站点播，线路名应显示 1080P', url: '#' });
                 vd.push({ title: '如仍显示 720P，进 👀检查登录 再核对一次', img: '', desc: '保存长度 ' + vck.length + ' 字', url: '#' });

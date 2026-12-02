@@ -34,15 +34,31 @@ globalThis.blCookie = function () {
         ck = String(getItem('bili_cookie', '') || '');
         if (!ck || ck.indexOf('$') === 0) ck = String(getItem('mao_bili_cookie', '') || '');
     } catch (e) { ck = ''; }
-    if (ck && ck.indexOf('$') !== 0 && ck.length > 20) return ck;
+    /* 脏值保护：含空格/换行/引号的 Cookie 会让请求头非法，直接当没配，避免整源点不开 */
+    if (ck && ck.indexOf('$') !== 0 && ck.length > 20 && !/[\s"']/.test(ck)) return ck;
     return BL_ANON_CK;
 };
 
 /* 统一请求入口：所有 B站接口都带 Referer + Cookie（搜索风控的关键） */
-globalThis.blRequest = function (url, referer) {
+globalThis.blRequest = function (url, referer, ck) {
     return request(url, {
-        headers: { 'User-Agent': BL_UA, 'Referer': referer || 'https://www.bilibili.com/', 'Cookie': blCookie() }
+        headers: { 'User-Agent': BL_UA, 'Referer': referer || 'https://www.bilibili.com/', 'Cookie': ck || blCookie() }
     });
+};
+
+/* 带兜底的请求：登录 Cookie 失效（code -101/412 或空响应）时自动退回免登录 Cookie，
+   避免「存了一个过期 Cookie 导致所有视频都点不开」 */
+globalThis.blRequestSafe = function (url, referer) {
+    var vck = blCookie();
+    var vt = '';
+    try { vt = blRequest(url, referer, vck); } catch (e) { vt = ''; }
+    var vBad = !vt || /"code":\s*(-101|412)/.test(vt) || vt.indexOf('<html') === 0;
+    if (vBad && vck !== BL_ANON_CK) {
+        log('B站登录Cookie失效，改用免登录Cookie');
+        try { clearItem('bili_cookie'); } catch (e) {}
+        try { vt = blRequest(url, referer, BL_ANON_CK); } catch (e) { vt = ''; }
+    }
+    return vt;
 };
 
 /* 是否已登录（含 SESSDATA） */
@@ -71,7 +87,7 @@ globalThis.blParseItems = function (arr) {
 /* 取 cid（bvid → cid），带 buvid3 Cookie 防 412 */
 globalThis.blGetCid = function (bvid) {
     try {
-        var text = blRequest(BL_API + '/x/web-interface/view?bvid=' + bvid);
+        var text = blRequestSafe(BL_API + '/x/web-interface/view?bvid=' + bvid);
         var jo = JSON.parse(text);
         if (jo.code === 0 && jo.data) return jo.data.cid || '';
     } catch (e) { log('取cid失败:' + e.message); }
@@ -83,7 +99,7 @@ globalThis.blGetPlay = function (bvid, cid) {
     var tries = blLogined() ? [80, 74, 64, 16] : [64, 16];
     for (var i = 0; i < tries.length; i++) {
         try {
-            var jo = JSON.parse(blRequest(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1',
+            var jo = JSON.parse(blRequestSafe(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1',
                 'https://www.bilibili.com/video/' + bvid));
             var durl = ((jo.data || {}).durl || []);
             if (durl.length && durl[0].url) {
@@ -111,7 +127,7 @@ var rule = {
     quickSearch: 1,
     changeable: 1,
     filterable: 0,
-    play_parse: true,
+    play_parse: false,
 
     /* 推荐：input 是 homeUrl（popular 热门），解析 data.list */
     推荐: `js:
@@ -150,7 +166,8 @@ var rule = {
                 vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
                 vod_content: (vjo.desc || '').slice(0, 300),
                 vod_play_from: 'B站·' + (vplay.qn >= 80 ? '1080P' : (vplay.qn >= 64 ? '720P' : '360P')),
-                vod_play_url: vplay.url ? ('播放$' + vplay.url) : ''
+                vod_play_url: vplay.url ? ('播放$' + vplay.url) : '',
+                vod_content: vplay.url ? (vjo.desc || '').slice(0, 300) : ('取播放地址失败：' + (vplay.err || '未知'))
             };
         } catch (e) { log('B站二级错误:' + e.message); }
     `,
@@ -160,9 +177,10 @@ var rule = {
     搜索: `js:
         var vd = [];
         var vkey = '';
+        var vFromInput = false;
         try { vkey = String(KEY || ''); } catch (e) { vkey = ''; }
-        if (!vkey) vkey = String(input).replace(/^.*keyword=/, '').replace(/&.*$/, '');
-        try { vkey = decodeURIComponent(vkey); } catch (e) {}
+        if (!vkey) { vkey = String(input).replace(/^.*keyword=/, '').replace(/&.*$/, ''); vFromInput = true; }
+        if (vFromInput) { try { vkey = decodeURIComponent(vkey); } catch (e) {} }
         vkey = vkey.trim();
         if (/SESSDATA=/.test(vkey)) {
             try { setItem('bili_cookie', vkey); } catch (e) {}

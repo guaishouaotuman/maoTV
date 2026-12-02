@@ -98,9 +98,20 @@ globalThis.kplBlParse = function (arr) {
 globalThis.kplBlReq = function (url) {
     return request(url, { headers: { 'User-Agent': BL_UA, 'Referer': 'https://www.bilibili.com/', 'Cookie': kplBiliCk() } });
 };
+/* 登录 Cookie 失效时自动退回免登录 Cookie */
+globalThis.kplBlReqSafe = function (url) {
+    var vck = kplBiliCk();
+    var vt = kplBlReq(url);
+    if ((!vt || /"code":\s*(-101|412)/.test(vt) || vt.indexOf('<html') === 0) && vck !== BL_ANON_CK) {
+        log('KPL登录Cookie失效，改用免登录Cookie');
+        try { clearItem('bili_cookie'); } catch (e) {}
+        vt = request(url, { headers: { 'User-Agent': BL_UA, 'Referer': 'https://www.bilibili.com/', 'Cookie': BL_ANON_CK } });
+    }
+    return vt;
+};
 globalThis.kplBlCid = function (bvid) {
     try {
-        var jo = JSON.parse(kplBlReq(BL_API + '/x/web-interface/view?bvid=' + bvid));
+        var jo = JSON.parse(kplBlReqSafe(BL_API + '/x/web-interface/view?bvid=' + bvid));
         if (jo.code === 0 && jo.data) return jo.data.cid || '';
     } catch (e) { }
     return '';
@@ -111,7 +122,7 @@ globalThis.kplBlPlay = function (bvid, cid) {
     var tries = vLogged ? [80, 64, 16] : [64, 16];
     for (var i = 0; i < tries.length; i++) {
         try {
-            var jo = JSON.parse(kplBlReq(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1'));
+            var jo = JSON.parse(kplBlReqSafe(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1'));
             var durl = ((jo.data || {}).durl || []);
             if (durl.length && durl[0].url) return { url: durl[0].url, qn: (jo.data || {}).quality || tries[i] };
         } catch (e) { }
@@ -153,7 +164,7 @@ var rule = {
     quickSearch: 1,
     changeable: 1,
     filterable: 0,
-    play_parse: true,
+    play_parse: false,
 
     /* 推荐：B站 KPL 赛事为主（内容精准，含 2026 总决赛/历史回放），虎牙原画作补充 */
     推荐: `js:
