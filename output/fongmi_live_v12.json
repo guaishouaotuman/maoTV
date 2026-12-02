@@ -1,0 +1,20 @@
+{
+ "lives": [
+  {
+   "name": "央视卫视-实测精选",
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_cctv_ws.m3u"
+  },
+  {
+   "name": "主线路-jsDelivr",
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v11.m3u"
+  },
+  {
+   "name": "备用-Fastly",
+   "url": "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v11.m3u"
+  },
+  {
+   "name": "源站-Raw",
+   "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv2_v11.m3u"
+  }
+ ]
+}
