@@ -106,10 +106,12 @@ globalThis.kplBlCid = function (bvid) {
     return '';
 };
 globalThis.kplBlPlay = function (bvid, cid) {
-    var tries = [64, 16];
+    /* 有 SESSDATA 先试 1080P(qn=80)，否则 720P(64)；platform=html5 返回的地址免 Referer */
+    var vLogged = /SESSDATA=/.test(kplBiliCk());
+    var tries = vLogged ? [80, 64, 16] : [64, 16];
     for (var i = 0; i < tries.length; i++) {
         try {
-            var jo = JSON.parse(kplBlReq(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&fourk=1'));
+            var jo = JSON.parse(kplBlReq(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1'));
             var durl = ((jo.data || {}).durl || []);
             if (durl.length && durl[0].url) return { url: durl[0].url, qn: (jo.data || {}).quality || tries[i] };
         } catch (e) { }
@@ -177,12 +179,15 @@ var rule = {
         setResult(vd);
     `,
 
-    /* 二级：input = huya_<vid> 或 bili_<bvid> */
+    /* 二级：input 可能是裸 id（bili_xxx / huya_123）也可能是引擎拼好的 detailUrl，
+       所以用正则从任意位置取前缀，避免「点开提示没有找到数据」 */
     二级: `js:
         try {
             var vs = String(input);
-            if (/^bili_/.test(vs)) {
-                var vbvid = vs.slice(5).replace(/^av/, '');
+            var vmb = vs.match(/bili_([0-9A-Za-z]+)/);
+            var vmh = vs.match(/huya_(\\d+)/);
+            if (vmb) {
+                var vbvid = vmb[1].replace(/^av/, '');
                 var vcid = kplBlCid(vbvid);
                 var vplay = kplBlPlay(vbvid, vcid);
                 var vjo = {};
@@ -191,11 +196,11 @@ var rule = {
                     vod_id: input, vod_name: vjo.title || vbvid,
                     vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
                     vod_content: (vjo.desc || '').slice(0, 300),
-                    vod_play_from: 'B站KPL·' + (vplay.qn >= 64 ? '720P' : '360P'),
+                    vod_play_from: 'B站KPL·' + (vplay.qn >= 80 ? '1080P' : (vplay.qn >= 64 ? '720P' : '360P')),
                     vod_play_url: vplay.url ? ('播放$' + vplay.url) : ''
                 };
             } else {
-                var vvid = vs.replace(/^huya_/, '').replace(/[^0-9]/g, '');
+                var vvid = vmh ? vmh[1] : vs.replace(/[^0-9]/g, '');
                 var vh = kplReq(HY_HOST + '/video/play/' + vvid + '.html');
                 var vst = kplHyStreams(vh);
                 var vnameM = vh.match(/<h1[^>]*>([^<]*)<\\/h1>/) || vh.match(/class="video-title"[^>]*>([^<]*)/) || vh.match(/"videoName":"([^"]*)"/);
@@ -225,22 +230,24 @@ var rule = {
         setResult(vd);
     `,
 
-    /* lazy：直链透传；bili_/huya_ 实时取播放 */
+    /* lazy：直链透传；bili_/huya_ 从任意位置取 id 后实时取播放地址 */
     lazy: `js:
         try {
             var vs = String(input);
-            if (/^https?:\\/\\//.test(vs)) {
+            var vmb = vs.match(/bili_([0-9A-Za-z]+)/);
+            var vmh = vs.match(/huya_(\\d+)/);
+            if (/^https?:\\/\\//.test(vs) && !vmb && !vmh) {
                 input = { jx: 0, url: vs, parse: 0 };
-            } else if (/^bili_/.test(vs)) {
-                var vbvid = vs.slice(5).replace(/^av/, '');
+            } else if (vmb) {
+                var vbvid = vmb[1].replace(/^av/, '');
                 var vcid = kplBlCid(vbvid);
                 var vplay = kplBlPlay(vbvid, vcid);
-                input = { jx: 0, url: vplay.url, parse: 0, header: JSON.stringify({ 'user-agent': BL_UA, 'referer': 'https://www.bilibili.com/' }) };
+                input = { jx: 0, url: vplay.url, parse: 0 };
             } else {
-                var vvid = vs.replace(/^huya_/, '').replace(/[^0-9]/g, '');
+                var vvid = vmh ? vmh[1] : vs.replace(/[^0-9]/g, '');
                 var vh = kplReq(HY_HOST + '/video/play/' + vvid + '.html');
                 var vst = kplHyStreams(vh);
-                input = { jx: 0, url: vst.url, parse: 0 };
+                input = { jx: 0, url: (vst.url || '').split('#')[0].split('$').pop(), parse: 0 };
             }
         } catch (e) { log('KPL lazy错误:' + e.message); }
     `

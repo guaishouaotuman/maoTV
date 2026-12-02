@@ -78,9 +78,9 @@ globalThis.blGetCid = function (bvid) {
     return '';
 };
 
-/* 取播放地址：优先 720P(qn=64)，失败退 360P(qn=16) */
+/* 取播放地址：配置了 bili_cookie（含 SESSDATA）先试 1080P(qn=80)，否则 720P(qn=64) 起退 */
 globalThis.blGetPlay = function (bvid, cid) {
-    var tries = [64, 16];
+    var tries = blLogined() ? [80, 74, 64, 16] : [64, 16];
     for (var i = 0; i < tries.length; i++) {
         try {
             var jo = JSON.parse(blRequest(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1',
@@ -149,7 +149,7 @@ var rule = {
                 vod_name: vjo.title || vbvid,
                 vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
                 vod_content: (vjo.desc || '').slice(0, 300),
-                vod_play_from: 'B站·' + (vplay.qn >= 64 ? '720P' : '360P'),
+                vod_play_from: 'B站·' + (vplay.qn >= 80 ? '1080P' : (vplay.qn >= 64 ? '720P' : '360P')),
                 vod_play_url: vplay.url ? ('播放$' + vplay.url) : ''
             };
         } catch (e) { log('B站二级错误:' + e.message); }
