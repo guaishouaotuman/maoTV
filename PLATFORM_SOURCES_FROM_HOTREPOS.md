@@ -489,3 +489,28 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@de8106c97c3f497735f3f788c4a686
 短内容返回「⚠ 内容只有 15 字，疑似被截断」；长度正常但伪造的返回「未登录」。
 
 提交：`0ade4c6d`（三个脚本）→ 订阅 `a30d440d`。
+
+### 12.7 登录成功但仍 720P：画质阶梯（2026-12-02 11:0x）
+
+真机：Cookie 校验通过（显示已登录），播放仍标 720P。
+
+实测各平台在 `qn=80` 请求下的返回（免登录态）：
+
+| platform | 返回 quality | accept_quality | 播放地址 host |
+|---|---|---|---|
+| html5 | 64 | [64,16] | `upos-sz-mirror*.bilivideo.com`（**免 Referer**） |
+| pc / android / ios | 64 | [64,16] | `809al93l.edge.mountaintoys.cn:4483`（**无 Referer 必 403**） |
+
+也就是说：**唯一免 Referer 的 html5 通道把画质封在 720P**；能出 1080P 的 pc 通道，给的又是边车域名，
+而不带 Referer 就 403。另外试过把 pc 地址的 host 换成 upos 镜像域，仍然 403（`e=` 令牌绑定原 host）。
+
+因此 `bilibili_vod.js` 改为画质阶梯：登录态下 `html5 qn=80 → pc qn=80 → html5 qn=64 → 16`，
+取真实 `data.quality` 打标签，不虚标。若最终落在 pc 通道：
+
+- host 含 `edge.` / `mountaintoys` → 只输出一条 `1080P(需Referer)$url|{"Referer":"https://www.bilibili.com/"}`
+- 其它 host → 输出 `直连` + `需Referer` 两条，让播放器试
+
+**判读**：线路名显示 1080P 但播不出 → App 不支持给播放地址附带请求头，这条路在 TVBox 类 App 里走不通；
+线路名仍是 720P → B站 服务端不给 1080P mp4（1080P 只有 DASH，音画分离，TVBox 不能合并）。
+
+提交：`5da464dc`（bilibili_vod.js）→ 订阅 `dde682cb`。
