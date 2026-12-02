@@ -811,3 +811,52 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@0fc848481acf5967ade857ded935c5
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@87a5caaf204268f2f6c4c1b22ac0358000fa9839/output/vod_platform_all_test_v2.json
 ```
+
+---
+
+## 十六、快车搜索能力定性（含证据）/ 移除酷狗（2026-12-02 16:0x）
+
+### 16.1 快车：搜索是站方关掉的，不是脚本问题
+
+把所有能找到的入口都试了一遍：
+
+| 请求 | 返回 |
+|---|---|
+| `?ac=detail&wd=庆余年` | 39 字节纯文本 **「暂不支持搜索」** |
+| `?ac=videolist&wd=` / `?ac=list&wd=` / `?ac=detail&t=0&wd=` / `?ac=detail&t=11&wd=` / POST body `wd=` | 同上，一律「暂不支持搜索」 |
+| `?ac=detail&keyword=庆余年` | 返 200 和 10KB 数据，但 `total=128013`（等于全站总数）、前 5 条是「蓄谋已久的心动」等无关片 → **keyword 被忽略** |
+| 网页搜索 `/index.php/vod/search.html?wd=` | 返回 499 字节**「系统安全验证 请输入验证码」**，加 Referer/Cookie/浏览器头也一样 |
+| 镜像域 `kuaichezy.tv`/`.tv`/`.cc`/`.net`/`api.` | 000 或 520，无可用镜像 |
+
+结论：**快车的搜索被站方彻底关掉**，API 直接拒绝、网页需要人机验证。这是供应商策略，任何脚本都绕不过去——
+即使退回 `type:1` 直连，App 原生搜索打的还是同一个 `wd` 参数，同样只会收到「暂不支持搜索」。
+
+因此 `drpy/kuaiche_vod.js` 保持 `searchable: 0`，站点名改为「🌀快车资源(精简14类·站方不支持搜索)」，避免再误以为是加载失败。
+
+**它值得保留的理由**：同批对比的 5 个采集站里，只有快车有 `4K电影` 分类（256 部），
+量子/极速/红牛/360 的分类表里都没有 4K 或蓝光类（实测）。所以它的定位是「4K + 128k 片库的分类浏览补充」，搜索交给 360 与正式版里的其他源。
+
+### 16.2 移除酷狗 MV
+
+板块条数受接口限制（每组 4 条、无分页、清晰度只有 sd 档），价值不足以占据一个源位，已从订阅移除。
+脚本 `drpy/kugou_mv.js` 留在仓库存档，要用随时挂回。
+
+### 16.3 当前 7 源
+
+| # | 源 | 搜索 |
+|---|---|---|
+| 1 | 🎬B站视频·站内点播 | ✅ |
+| 2 | 🎬虎牙视频·站内点播 | ✅ |
+| 3 | 🏆王者荣耀KPL赛事 | ✅ |
+| 4 | 📺B站直播(9分类) | — |
+| 5 | 🎬CNFLIX(全集+lazy 三线兜底) | ✅ |
+| 6 | 🌀360资源(精简14类) | ✅ |
+| 7 | 🌀快车资源(精简14类·不支持搜索) | ❌ 站方关闭 |
+
+提交：`c08df9a0`（订阅 v5）。
+
+地址：
+
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@c08df9a0aa3da7c138b242f25d4b5fc5a9adb6c4/output/vod_platform_all_test_v2.json
+```
