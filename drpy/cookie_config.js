@@ -46,6 +46,9 @@ var rule = {
     /* 一级：按分类返回提示条目（分类 id 在 class_url 里） */
     一级: `js:
         var vd = [];
+        var vpg = 1;
+        try { vpg = parseInt(MY_PAGE, 10) || 1; } catch (e) { vpg = 1; }
+        if (vpg > 1) { setResult([]); } else {
         var vtid = String(input).replace(/^.*bilibili\\.com\\//, '');
         var vck = '';
         try { vck = String(getItem('bili_cookie', '') || ''); } catch (e) { vck = ''; }
@@ -74,6 +77,7 @@ var rule = {
             vd.push({ title: '④ 👀当前Cookie 可查看 / 🗑清除Cookie 可还原', img: '', desc: '支持随时改', url: '#' });
         }
         setResult(vd);
+        }
     `,
 
     /* 搜索：把搜索框内容当作 Cookie 存起来（KEY 是引擎注入的搜索框原文） */
