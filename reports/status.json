@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-03T00:13:39",
+  "trigger": "manual",
+  "config": "output/vod_fongmi_v22.json",
+  "scope": {
+    "total_sites": 493,
+    "probed": 493,
+    "workers": 8,
+    "timeout": 10
+  },
+  "counts": {
+    "needs_device": 107,
+    "reachable": 375,
+    "unreachable": 11
+  },
+  "http_reachable_rate_pct": 97.2,
+  "caveat": "HTTP 200 ≠ 可播。reachable 仅表示链路可达；needs_device 表示 drpy/csp 须真机验证搜索/播放/清晰度。",
+  "first_site": "csp_Douban",
+  "first_site_ok": true
+}

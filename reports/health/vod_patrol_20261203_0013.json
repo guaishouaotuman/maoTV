@@ -1,0 +1,3861 @@
+{
+  "summary": {
+    "generated": "2026-12-03T00:13:39",
+    "trigger": "manual",
+    "config": "output/vod_fongmi_v22.json",
+    "scope": {
+      "total_sites": 493,
+      "probed": 493,
+      "workers": 8,
+      "timeout": 10
+    },
+    "counts": {
+      "needs_device": 107,
+      "reachable": 375,
+      "unreachable": 11
+    },
+    "http_reachable_rate_pct": 97.2,
+    "caveat": "HTTP 200 ≠ 可播。reachable 仅表示链路可达；needs_device 表示 drpy/csp 须真机验证搜索/播放/清晰度。",
+    "first_site": "csp_Douban",
+    "first_site_ok": true
+  },
+  "results": [
+    {
+      "name": "🔍 搜索豆瓣jar",
+      "api": "csp_Douban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "🏆 360资源",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 CNFLIX",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 B站视频·站内点播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 虎牙视频·站内点播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 王者荣耀KPL赛事·原画",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 B站直播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🏆 快车资源",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 魔都资源",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 爱奇艺资源站",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "type": 1,
+      "status": "unreachable",
+      "http_code": "000",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 猫眼资源",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 豪华资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 火狐资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 非凡影视",
+      "api": "http://ffzy5.tv/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 非凡资源",
+      "api": "http://ffzy5.tv/api.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 非凡直连",
+      "api": "http://ffzy.tv/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 索尼资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 火狐采集",
+      "api": "https://hhzyapi.com/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 速播资源",
+      "api": "https://subocj.com/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 金鹰资源",
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 爬虫",
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 樱花资源",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 虎牙采集",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 闪电资源",
+      "api": "http://sdzyapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 闪电资源备用",
+      "api": "http://sdzyapi.com/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 丫丫资源",
+      "api": "https://cj.yayazy.net/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 无尽资源",
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 牛牛资源",
+      "api": "https://api.niuniuzy.me/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 虎牙资源",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 天涯",
+      "api": "http://tyyszy.com/api.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 茅台资源",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ AI漫剧",
+      "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list&t=53",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 红牛资源备用",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 最大资源站",
+      "api": "http://zuidazy.me/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 最大资源",
+      "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 建安",
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 百度",
+      "api": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 百度资源",
+      "api": "https://api.apibdzy.com/api.php/provide/vod/?ac=list",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "📦 360官源",
+      "api": "csp_SP360",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 1080P蚂蚁",
+      "api": "csp_AppYsV2",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 6080电影XBPQ",
+      "api": "csp_XBPQ",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 98影院XBPQ",
+      "api": "csp_XBPQ",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 荐片",
+      "api": "csp_Jianpian",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 荐片jar",
+      "api": "csp_Jianpian",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 豆瓣预告",
+      "api": "csp_YGP",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 蔬菜APP",
+      "api": "csp_AppGet",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 蜂蜜商店",
+      "api": "csp_Market",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 六九美剧",
+      "api": "csp_AppYsV2",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 厂长",
+      "api": "csp_Czsapp",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 应用商店",
+      "api": "csp_Market",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 秒看",
+      "api": "csp_AppGet",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 應用商店",
+      "api": "csp_Market",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 商店更新",
+      "api": "csp_Market",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 巴士",
+      "api": "csp_Dm84",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 急救教学",
+      "api": "csp_FirstAid",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 酷狗音乐1",
+      "api": "csp_Kugou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 哔哩小品",
+      "api": "csp_Bili",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 公众号宝盒资源",
+      "api": "csp_Douban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 看球体育",
+      "api": "csp_Kanqiu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 看球直播",
+      "api": "csp_Kanqiu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 哔哩听书",
+      "api": "csp_Bili",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "🌀 聚短视频1",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蜜蜂",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%B0%8F%E8%9C%9C%E8%9C%82.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 ANF动漫",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 博看听书js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 美视网js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 米诺",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85mino.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 聚短视频2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱壹帆js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 首播影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 斗鱼直播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 路漫漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 海兔影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 腾讯官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影侠",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%94%B5%E5%BD%B1%E4%BE%A0.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 EmBy",
+      "api": "https://easyzz.dpdns.org/js/Emby-Easy.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 糖豆",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E7%B3%96%E8%B1%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 97tvsjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 电影先生js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 马猴",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%A4%A7%E9%A9%AC%E7%8C%B4.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 芒果官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 TVB云播js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 333影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 好趣网js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 胖虎js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Fun4Kjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 高清",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E9%AB%98%E6%B8%85%E7%82%B9%E6%92%AD.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 华视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%8D%8E%E8%A7%86%E5%BD%B1%E9%99%A2.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 皮皮鸭js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 dydhhyjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 腾讯js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 菠菜",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%8F%A0%E8%8F%9C%E5%9B%AD.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 libviojs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 短视频js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 996影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 厂长资源js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 播客js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蜻蜓FMjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 i275听书js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影探V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 海洋听书js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 两个BTjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 有声小说js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 有声小说",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 迅腾",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%85%BE%E8%AE%AF4K.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 斗鱼直播",
+      "api": "http://xhztv.top/xhz/js/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 曲奇影视V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱弹幕js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 牛牛",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E7%89%9B%E7%89%9B.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 量子资源js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 路人甲V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Lib影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔哩影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 映迷影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 NY影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 素白白js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影视工场js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 懂片",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E6%87%82%E7%89%87.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 特工影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 优酷官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 B站影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奇艺",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%88%B1%E5%A5%87%E8%89%BA.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奈飞狗V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 童趣播视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 团长影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 六月听书js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔哩合集js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 童趣js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 圣城影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 人人影视搜js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 达达龟js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 AGE动漫",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 儿童启蒙2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/api/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 北川影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 小白菜电影js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔嘀影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 AGE动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 星辰影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 酷云77js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 360官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 楚门影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 在线之家js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 起飞影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 58动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 异世界动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 极速",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 优酷视频",
+      "api": "https://szyyds.cn/js/6F02.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 AYTM",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%85%BE%E7%88%B1%E4%BC%98%E8%8A%92B.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 曲奇动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 cokemvjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 虎牙直播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Jrs球迷",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 企鹅体育",
+      "api": "py_qie",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "🌀 贱贱P2P",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 朴樱影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 兔小贝js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 点播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/tv/zb.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 南瓜影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱奇艺js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 凌云影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 子子影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 直播js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/lf_live_min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 农民影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 美剧",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%BE%8E%E5%89%A7%E4%BE%A0.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 金牌",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蜥蜴影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 草莓",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%8D%89%E8%8E%93%E5%BD%B1%E8%A7%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱奇异官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 新视觉影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 儿童启蒙1",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 搜狗官",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 58动漫",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 喵次元js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 UM电影V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 广播迷FMjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 rrdywjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱看js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 美剧网js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 私人影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 69美剧V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 567电影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 开端",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%BC%80%E7%AB%AF%E5%BD%B1%E8%A7%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 JustLivejs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱看机器人js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 央视少儿",
+      "api": "py_cctv_full",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "🌀 我爱跟剧js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 小宝影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 落攻阁影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 荐片js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 玄天js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 河豚",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E6%B2%B3%E8%B1%9A.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 徕米TVjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 搜狗js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 KUBO影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 芒果js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 UrleBird飞js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 宝片V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 师兄影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 539影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 评书随身听js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 看剧",
+      "api": "https://mpimg.cn/down.php/f05fb3db58ed6eeb41e2e850f4b09115.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 咕噜V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 秋霞影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 大米",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%A4%A7%E7%B1%B3%E6%98%9F%E7%90%83.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 KOK影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Anime1动畫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 去看吧js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 4K电影网js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 校长影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 低端Js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 豆播",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%B1%86%E6%92%ADAI.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 NT动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 花猫TVjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 139影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱看机器人3js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 兄弟影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 西瓜影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 555电影V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 异世界",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 69美剧js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 片帝",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%89%87%E5%B8%9D4K.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 网飞TVjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 飞兔影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 369影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 路飞js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/lf_search3_min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影视之家V2js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 4k剧院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 一起",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E4%B8%80%E8%B5%B7%E7%9C%8B.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 妮可动漫1",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 干饭影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 被窝电影js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 多源",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%BD%B1%E6%8E%A2%E8%81%9A%E5%90%88.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 美益达V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 B站影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 555影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 华乐影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 兰花影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 人人影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 花屋影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 妮可动漫2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 布布",
+      "api": "https://pan.szfx.top/down.php/254f42dd986cccf7bec7c7f069ef5346.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 达人",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%BF%BD%E5%89%A7%E8%BE%BE%E4%BA%BA.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 全看",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E5%85%A8%E7%9C%8B.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奇米动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 咕嘟",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E5%92%95%E5%99%9C.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 大师兄影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 界影",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%95%8C%E5%BD%B1%E8%A7%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔哩直播js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 时光影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 cokemvV2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 7喜影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奈飞中文js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 酷奇js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蛋蛋剧js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱迪V2js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 米爱影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 映迷V2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 if101js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 348电影网js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 小狗影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 动漫岛js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 趣盘搜js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 骚火电影js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 电影先生",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 相声随身听js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔哩直播2",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 低端js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 meow搜js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 看了么js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 洛雪",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E8%90%BD%E9%9B%AA.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 NT动漫",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 剧迷sujs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 看看",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%B0%8F%E9%B8%A1%E7%9C%8B%E7%9C%8B.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 农民影视",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 孜然影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 珊瑚",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%8F%8A%E7%91%9A%E5%BD%B1%E8%A7%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 清风DJjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 尘落影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 探戈",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%BD%B1%E6%8E%A24K.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奇妙搜js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 阿布影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蛋蛋赞js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影巢",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E5%BD%B1%E5%B7%A2.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 免费看js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 8号影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 视觉影院",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 怡萱动漫js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 独播库js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 快看js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 多多",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/dd.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 直播1",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 未来",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%88%86%E4%BA%AB%E8%80%85%E6%9C%AA%E6%9D%A5.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Auetejs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 88看球",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 童趣cat",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/cat/boosj_open.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 兔小贝cat",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/cat/tuxiaobei_open.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 看鸭",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%9C%8B%E7%9C%8B%E9%B8%AD.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 七星短剧",
+      "api": "https://mpimg.cn/down.php/48e9d346cdf6da376c53136693bec95a.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 开眼视频js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 多瑙影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱盘搜js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 白洋",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%99%BD%E6%B4%8B%E5%BD%B1%E9%99%A2.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 热播之家js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 乐鱼影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 壹影",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E5%A3%B9%E5%BD%B1%E8%A7%86.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 果果",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E6%9E%9C%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱看影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 天天视频js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 热播库js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 武享吧js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱迪影视js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 欧乐影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 悠久影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 刺桐V2js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 央视py",
+      "api": "py_cctv",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "🌀 芒果TV",
+      "api": "https://szyyds.cn/js/6F02.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱奇艺",
+      "api": "https://szyyds.cn/js/6F02.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蓝光影院js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 腾讯视频",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 北漂",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Bookancat",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/cat/MyCatBookan.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 联盟",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/skapp.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 云朵",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/JS/%E5%88%86%E4%BA%AB%E8%80%85yunduo.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 蓝鹰",
+      "api": "https://raw.giteeusercontent.com/monosodium-glutamate/wjwj/raw/master/lib/get.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 剧圈",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/app99.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 南瓜",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/JS/llsp.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 半日",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/app99.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 剧迷",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/%E7%9C%8B%E5%AE%A2TV.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 听心",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/app99.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 灵虎",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/getapp3.4.6.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 好看",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/pack.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 魔方",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/getapp3.4.6.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 葫芦",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/JS/get.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 茉莉",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/getapp3.4.6.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 王子",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/getapp3.4.6.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 抓饭体育js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 可可",
+      "api": "https://clun.top/py/kkys.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 NyaFunjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 Acfun",
+      "api": "https://fastlink.cokey.xyz/f/XB4Oik/Acfun.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 310看球",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 JangoIndexjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 快映",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/Appfox.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 皮皮",
+      "api": "https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 有声绘本js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 NyaFun",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奥迪音乐",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱车MVjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 18哈js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 中国人js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 啦啦DJjs",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱上你听书js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 中国人线上看js",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 直播2",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 双星",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱看机器人DRPY",
+      "api": "http://home.jundie.top:666/JS/dr_py/libs/drpy.min.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "401",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 努努影院",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 综艺",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/央视综艺.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 巴卜",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享巴卜.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 有声小说吧",
+      "api": "http://xhztv.top/xhz/js/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 网易",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/网易云音乐.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 影视",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱听",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/爱听音乐.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 310直播",
+      "api": "https://github.moeyy.xyz/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "000",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 JRKAN直播",
+      "api": "http://xhztv.top/xhz/js/lib/drpy.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱听音乐",
+      "api": "https://chigua.eu.org/py/爱听音乐.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 央视",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/央库云.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 在线",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 山楂影视",
+      "api": "https://chigua.eu.org/py/山楂影视.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 泥巴",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 人人电影",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 麦田",
+      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/PY/AppV2.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 虎牙直播",
+      "api": "http://xhztv.top/xhz/js/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 采集之王",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 剧透",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/剧透社.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 网络直播",
+      "api": "https://chigua.eu.org/py/网络直播.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 七猫",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/七猫.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 4K影院",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/py/4K影院.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 饭团PY",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/py/饭团影视.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 哔哩直播1",
+      "api": "https://chigua.eu.org/py/哔哩直播.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 两个BT",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/py/两个BT.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 木兮",
+      "api": "https://fastlink.cokey.xyz/f/p6rZcj/山有木兮.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 飞牛",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 腾腾解析",
+      "api": "https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "301",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 星芽短剧",
+      "api": "https://chigua.eu.org/py/星芽短剧.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 MiFunP",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/MiFunP动漫.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 米盘搜索",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/py/米盘搜.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 官方",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/py/en_gf.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "404",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 土豆",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/土豆浏览器.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 枫叶",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/枫叶音乐.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 短剧",
+      "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/cluntop/cluntop.github.io/main/js/聚合短剧.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 酷我",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/酷我音乐.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 红叶",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/枫叶影院.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 网红直播",
+      "api": "http://alist.xn--z7x900a.live/ddrpy2.m.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "404",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 酷酷解析",
+      "api": "https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "301",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 奇奇解析",
+      "api": "https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "301",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 独播库",
+      "api": "https://files.catbox.moe/gd1tos.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "502",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱上听书",
+      "api": "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 果果解析",
+      "api": "https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "301",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 云集",
+      "api": "https://d.kstore.dev/download/4127/py/电影云集.py",
+      "type": 3,
+      "status": "unreachable",
+      "http_code": "000",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 爱剧",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/ppx.py",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 360影视",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 戏曲",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 闪雷",
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "🌀 茶杯",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "type": 3,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "📦 360",
+      "api": "csp_SP33",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 樱花动漫1",
+      "api": "csp_YHDM",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 樱花动漫2",
+      "api": "csp_Ying",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 推送",
+      "api": "csp_PushAgent",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 Aue无广",
+      "api": "csp_Auete",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 美剧影视",
+      "api": "csp_KmeiJu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 素白影视",
+      "api": "csp_SuBaiBai",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 爱看影视",
+      "api": "csp_Ikan",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 疯狗影视",
+      "api": "csp_FengGo",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 忍者影视",
+      "api": "csp_AppRZ",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 美剧迷",
+      "api": "csp_MeijuMi",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 央视大全",
+      "api": "csp_CCTV",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 WebDAV",
+      "api": "csp_WebDAV",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 小柚App",
+      "api": "csp_AppSK",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 南坊App",
+      "api": "csp_AppMao",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 繁星App",
+      "api": "csp_AppMao",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 农民直连",
+      "api": "csp_Nmys",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 七七App",
+      "api": "csp_Kunyu77",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 九六直连",
+      "api": "csp_Cs1369",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 毛驴",
+      "api": "csp_MLYS",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 新视觉",
+      "api": "csp_Xinsj",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 比特",
+      "api": "csp_Bttwoo",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 快看",
+      "api": "csp_Kuaikan",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 小窗",
+      "api": "csp_Huban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 还行",
+      "api": "csp_AppYs",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 乐猪XBiu",
+      "api": "csp_XBiu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 AliPS",
+      "api": "csp_AliPS",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 金牌APP",
+      "api": "csp_AppMuou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 森林App",
+      "api": "csp_Hmys",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 次元城",
+      "api": "csp_Cycdm",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 聚玩盒子本接口免费贩卖",
+      "api": "csp_DouDou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 在线之家XBiu",
+      "api": "csp_XBiu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 异界动漫",
+      "api": "csp_Ysj",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 日本动漫",
+      "api": "csp_Anime1",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 小虎少儿",
+      "api": "csp_BeiLeHu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 本地存储",
+      "api": "csp_Local",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 说球回放",
+      "api": "csp_Jzb",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 Vid影视",
+      "api": "csp_Vidhub2",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 在线外剧",
+      "api": "csp_Zxzj",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 至臻影视",
+      "api": "csp_Netfixtv",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 快看影视",
+      "api": "csp_Kuaikan",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 毛驴影视",
+      "api": "csp_MaoLv",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 爱看Bot",
+      "api": "csp_Ikanbot",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 泥巴飞",
+      "api": "csp_NiNi",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 Fre影视",
+      "api": "csp_FreeOK",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 皮皮影视",
+      "api": "csp_PipiXia",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 圣城影视",
+      "api": "csp_SC1080",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 Youtubejar",
+      "api": "csp_Youtube",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 哔嘀影视",
+      "api": "csp_Bdys",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 绿豆影视",
+      "api": "csp_Lvdou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 美剧天堂",
+      "api": "csp_MeijuTT",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 文件浏览",
+      "api": "csp_Local",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 剧圈影视",
+      "api": "csp_Juqq",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 低端jar",
+      "api": "csp_Ddys",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 80S影视",
+      "api": "csp_BLSGod",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 一起2K",
+      "api": "csp_YQKan",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 新6V",
+      "api": "csp_New6v",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG百度",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 观影4K3",
+      "api": "csp_GuanYing",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 4KFox",
+      "api": "csp_Wofox",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 4K指南",
+      "api": "csp_Xxzn",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG豆瓣",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 Mp44k",
+      "api": "csp_Mp4Mov",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 小学课堂",
+      "api": "csp_BiliJs",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 初中课堂",
+      "api": "csp_BiliJs",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 柠檬",
+      "api": "csp_Nmvod",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 蝴蝶",
+      "api": "csp_Xdai",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 移动",
+      "api": "csp_YDjisu",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 夸克盘搜",
+      "api": "csp_PanSou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 优囍盘搜",
+      "api": "csp_PanSou",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG夸克",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG优熙",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG123",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 PG移动",
+      "api": "csp_PgDouban",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 企鹅直播",
+      "api": "csp_XPath",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 网红直播",
+      "api": "csp_Yj1211",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 短剧1",
+      "api": "csp_Duanju",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 短剧2",
+      "api": "csp_JuheShortDrama",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 短剧AI",
+      "api": "csp_DuanJuCen",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "📦 摔跤体育",
+      "api": "csp_ShuaiJiao",
+      "type": 3,
+      "status": "needs_device",
+      "note": "csp/drpy/非URL，HTTP 层无法判断，须真机验证"
+    },
+    {
+      "name": "⚡ 淘片采集",
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "type": 1,
+      "status": "reachable",
+      "http_code": "206",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 热播",
+      "api": "https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848346373787648?token=banye666",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 天堂",
+      "api": "https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 123推送",
+      "api": "https://so.yinpai.xyz/api.php?type=123",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 优熙推送",
+      "api": "https://so.yinpai.xyz/api.php?type=uc",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 推送",
+      "api": "https://so.yinpai.xyz/api.php?type=quark",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    },
+    {
+      "name": "⚡ 移动推送",
+      "api": "https://so.yinpai.xyz/api.php?type=mobile",
+      "type": 4,
+      "status": "reachable",
+      "http_code": "200",
+      "note": "仅 HTTP 可达，非可播（铁律）"
+    }
+  ]
+}

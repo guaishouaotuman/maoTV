@@ -1,0 +1,34 @@
+{
+  "_note": "图床名单配置化（P2-10）。根因（LRN-20251129-003）：点播首屏转圈来自海报图床域名，不是播放链接/API 响应。沙箱测速不可当手机运营商体验。判据：BIG 大厂CDN白名单优先置顶→BAD 用户实测转圈的小众自建图床后置→其余按真实首屏耗时排。前 20 席位禁止 BAD 图床源混入。",
+  "version": "1.0",
+  "updated": "2026-12-03",
+  "evidence": "用户手机实测：建安秒显(iqiyipic/ykimg/hdslb)；火狐/豪华/红牛/索尼/虎牙手机20秒+转圈(hhmage/hongniuzyimage/image.huyajs)。v4 已落地大厂置顶/小众后置，v6/v7 榜单骨架沿用。",
+  "big_cdn": [
+    "doubanio.com",
+    "iqiyipic.com",
+    "ykimg.com",
+    "hdslb.com",
+    "youkupic.com",
+    "qpic.cn",
+    "gtimg.cn",
+    "360buyimg.com"
+  ],
+  "bad_slow": [
+    "hhmage.com",
+    "hongniuzyimage.com",
+    "image.huyajs.com"
+  ],
+  "rules": {
+    "top_slots": 20,
+    "forbid_bad_in_top": true,
+    "big_delta": -17,
+    "bad_delta": 8,
+    "normal_fast_delta": -2,
+    "normal_slow_delta": 2,
+    "measure_field": "首次屏耗时(API中位+海报加载)",
+    "sandbox_speed_not_trusted": true
+  },
+  "source_names_bad": ["火狐", "豪华", "红牛", "索尼", "虎牙"],
+  "source_names_good": ["建安", "豆瓣"],
+  "how_to_extend": "新增源先取 vod_pic 的 host（或 e.g. api 返回的图片域名）：命中 big_cdn 视为秒显候选；命中 bad_slow 视为转圈风险后置；未知域按真实首屏耗时归入 normal。变动需本地手机实测复验，勿仅凭沙箱测速。"
+}

@@ -1,0 +1,116 @@
+{
+  "generated": "2026-12-02T16:11:12.762Z",
+  "engine": {
+    "ok": true,
+    "mode": "引擎 API 面静态校验（非动态执行）",
+    "exports": [
+      "runMain",
+      "getRule",
+      "init",
+      "home",
+      "homeVod",
+      "category",
+      "detail",
+      "play",
+      "search",
+      "proxy",
+      "sniffer",
+      "isVideo",
+      "fixAdM3u8Ai",
+      "DRPY"
+    ],
+    "missing": [],
+    "note": "真引擎动态执行需 drpy App 的 assets:// 运行时（cheerio/crypto-js/模板.js 等）；动态可播以真机为准。"
+  },
+  "total": 5,
+  "bad": 0,
+  "note": "加载级回归（契约+真引擎加载+方法冒烟），通过≠真机可播。",
+  "results": [
+    {
+      "file": "drpy/bilibili_live_v6.js",
+      "l1": "OK",
+      "meta": {
+        "hooks": 1
+      },
+      "engine": {
+        "loaded": true,
+        "methodCount": 2,
+        "methods": [
+          "一级",
+          "二级"
+        ],
+        "note": "规则方法面对照引擎契约；实际解析/播放需真机 drpy App 运行时。"
+      }
+    },
+    {
+      "file": "drpy/cnflix.js",
+      "l1": "OK",
+      "meta": {
+        "hooks": 4
+      },
+      "engine": {
+        "loaded": true,
+        "methodCount": 5,
+        "methods": [
+          "推荐",
+          "一级",
+          "二级",
+          "搜索",
+          "lazy"
+        ],
+        "note": "规则方法面对照引擎契约；实际解析/播放需真机 drpy App 运行时。"
+      }
+    },
+    {
+      "file": "drpy/huya_live_v9.js",
+      "l1": "OK",
+      "meta": {
+        "hooks": 1
+      },
+      "engine": {
+        "loaded": true,
+        "methodCount": 2,
+        "methods": [
+          "一级",
+          "二级"
+        ],
+        "note": "规则方法面对照引擎契约；实际解析/播放需真机 drpy App 运行时。"
+      }
+    },
+    {
+      "file": "drpy/kuaiche_vod.js",
+      "l1": "OK",
+      "meta": {
+        "hooks": 2
+      },
+      "engine": {
+        "loaded": true,
+        "methodCount": 3,
+        "methods": [
+          "推荐",
+          "一级",
+          "二级"
+        ],
+        "note": "规则方法面对照引擎契约；实际解析/播放需真机 drpy App 运行时。"
+      }
+    },
+    {
+      "file": "drpy/s360_vod.js",
+      "l1": "OK",
+      "meta": {
+        "hooks": 3
+      },
+      "engine": {
+        "loaded": true,
+        "methodCount": 4,
+        "methods": [
+          "推荐",
+          "一级",
+          "二级",
+          "搜索"
+        ],
+        "note": "规则方法面对照引擎契约；实际解析/播放需真机 drpy App 运行时。"
+      }
+    }
+  ]
+}
