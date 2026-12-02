@@ -158,7 +158,8 @@ var rule = {
                 vod_pic: vpicM ? vpicM[1].replace(/\\\//g, '/') : '',
                 vod_content: '虎牙站内视频 ' + vvid + ' · 原画质可选',
                 vod_play_from: '虎牙·' + (vst.qn || '视频'),
-                vod_play_url: vst.url ? ('选画质$' + vst.url) : ''
+                /* 只给第一条（原画）；用 # 拼多线路会被 TVBoxOSC 当分集，第 2 条起地址变成线路名 */
+                vod_play_url: vst.url ? ('播放$' + (vst.url.split('#')[0].split('$').pop())) : ''
             };
         } catch (e) { log('虎牙二级错误:' + e.message); }
     `,

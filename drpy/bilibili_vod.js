@@ -202,11 +202,11 @@ var rule = {
     /* 二级：input 是 bvid（或 av号），取 cid + 播放地址写 VOD */
     二级: `js:
         function vBuildLines(vu, vplat) {
+            /* 只给一条：用 # 拼多线路会被 TVBoxOSC 当分集解析 */
             var vref = '|{"Referer":"https://www.bilibili.com/"}';
             if (vplat !== 'pc') return '播放$' + vu;
-            /* edge.* / mountaintoys 这类边车域名不带 Referer 必 403，只给带 Referer 的线路 */
-            if (/edge\.|mountaintoys/.test(vu)) return '1080P(需Referer)$' + vu + vref;
-            return '直连$' + vu + '#需Referer$' + vu + vref;
+            if (/edge\.|mountaintoys/.test(vu)) return '播放$' + vu + vref;
+            return '播放$' + vu;
         }
         try {
             var vbvid = String(input);

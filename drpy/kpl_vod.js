@@ -221,7 +221,7 @@ var rule = {
                     vod_pic: vpicM ? vpicM[1].replace(/\\\//g, '/') : '',
                     vod_content: '虎牙 KPL 赛事回放 · 原画可选',
                     vod_play_from: '虎牙KPL·' + (vst.qn || '视频'),
-                    vod_play_url: vst.url ? ('选画质$' + vst.url) : ''
+                    vod_play_url: vst.url ? ('播放$' + (vst.url.split('#')[0].split('$').pop())) : ''
                 };
             }
         } catch (e) { log('KPL二级错误:' + e.message); }
