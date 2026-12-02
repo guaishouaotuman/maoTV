@@ -2025,6 +2025,41 @@
  "notice": "一个分享者 提示：软件和接口完全免费，请勿上当购买！",
  "sites": [
   {
+   "key": "豆瓣",
+   "name": "🔍 搜索 豆瓣 jar",
+   "type": 3,
+   "api": "csp_Douban",
+   "indexs": 1,
+   "searchable": 1,
+   "changeable": 1,
+   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/json/douban.json",
+   "quickSearch": 1
+  },
+  {
+   "key": "plat_360zy",
+   "name": "🌀 360资源(精简14类·年份筛选)",
+   "type": 3,
+   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/s360_vod.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 0,
+   "filterable": 1,
+   "timeout": 30
+  },
+  {
+   "key": "plat_cnflix",
+   "name": "🌀 CNFLIX(全集·三线兜底)",
+   "type": 3,
+   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/cnflix.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 0,
+   "filterable": 0,
+   "timeout": 30
+  },
+  {
    "key": "plat_bili",
    "name": "🌀 B站视频·站内点播(720P)",
    "type": 3,
@@ -2049,42 +2084,6 @@
    "timeout": 30
   },
   {
-   "key": "plat_kpl",
-   "name": "🌀 王者荣耀KPL赛事·原画",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
-   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/kpl_vod.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "filterable": 0,
-   "timeout": 30
-  },
-  {
-   "key": "plat_cnflix",
-   "name": "🌀 CNFLIX(全集·三线兜底)",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
-   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/cnflix.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "filterable": 0,
-   "timeout": 30
-  },
-  {
-   "key": "plat_360zy",
-   "name": "🌀 360资源(精简14类·年份筛选)",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
-   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/s360_vod.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "filterable": 1,
-   "timeout": 30
-  },
-  {
    "key": "plat_kuaiche",
    "name": "🌀 快车资源(精简14类·站方不支持搜索)",
    "type": 3,
@@ -2092,6 +2091,18 @@
    "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/kuaiche_vod.js",
    "searchable": 0,
    "quickSearch": 0,
+   "changeable": 0,
+   "filterable": 0,
+   "timeout": 30
+  },
+  {
+   "key": "plat_kpl",
+   "name": "🌀 王者荣耀KPL赛事·原画",
+   "type": 3,
+   "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/vodlib/libs/js/drpy2.min.js",
+   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@4c0c248bc31afa4041705883ebe1d5e8595bf498/drpy/kpl_vod.js",
+   "searchable": 1,
+   "quickSearch": 1,
    "changeable": 0,
    "filterable": 0,
    "timeout": 30
@@ -2107,17 +2118,6 @@
    "changeable": 0,
    "filterable": 0,
    "timeout": 30
-  },
-  {
-   "key": "豆瓣",
-   "name": "🔍 搜索 豆瓣 jar",
-   "type": 3,
-   "api": "csp_Douban",
-   "indexs": 1,
-   "searchable": 1,
-   "changeable": 1,
-   "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/json/douban.json",
-   "quickSearch": 1
   },
   {
    "key": "MG",
