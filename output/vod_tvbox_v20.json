@@ -4624,8 +4624,8 @@
    "playerType": 1,
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/tv/zb.min.js",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/libs/tv/zb.json"
   },
@@ -6276,8 +6276,8 @@
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
    "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/UM%E7%94%B5%E5%BD%B1%5BV2%5D.js",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "追剧达人",
@@ -6383,8 +6383,8 @@
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/lib/drpy2.min.js",
    "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/vodlib/js/%E6%96%B0%E8%A7%86%E8%A7%89%E5%BD%B1%E8%A7%86.js",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "双星",
@@ -11228,5 +11228,5 @@
    "quickSearch": 0
   }
  ],
- "name": "maoTV 点播 v20（搜索瘦身130 + 7个平台源置顶）"
+ "name": "maoTV 点播 v20（搜索瘦身133 + 7个平台源置顶）"
 }
