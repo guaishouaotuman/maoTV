@@ -2,7 +2,7 @@
  "lives": [
   {
    "name": "央视卫视-实测精选",
-   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_cctv_ws.m3u"
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@20fccdc65906870ad9c2f97995c566c0e871176f/live/iptv_cctv_ws.m3u"
   },
   {
    "name": "主线路-jsDelivr",
