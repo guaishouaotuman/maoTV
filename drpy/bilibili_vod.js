@@ -9,7 +9,10 @@
  *                     - 未配置：内置有效 buvid3，免登录可搜索 + 720P 播放；
  *                     - 配置完整 Cookie（含 SESSDATA）：走登录态，可解锁更高画质/个人收藏（见报告）。
  *   - view 取 cid：aid/bvid + buvid3 Cookie（否则 412）→ code=0
- *   - playurl：fnval=0 & qn=64 → mp4 720P（免登录上限，音画合一，TVBox 兼容最好）
+ *   - playurl：fnval=0 & qn=64 & platform=html5 → mp4 720P（免登录上限，音画合一，TVBox 兼容最好）
+ *     【2026-12-02 本地端实测】默认 pc 平台返回的边车域名（*.edge.mountaintoys.cn）**不带 Referer 必 403**，
+ *     而 platform=html5&high_quality=1 返回 upos-sz-mirror*.bilivideo.com，**无 Referer 直接 200 可下载**
+ *     （分段请求实测拿到 ftypisom 真实数据），故改用 html5 平台，播放器无需任何请求头。
  *
  * drpy2 约定：规则对象 + 中文勾子 + setResult(d) + 全局 VOD；勾子内正则 \/ 要写 \\/。
  */
@@ -80,7 +83,7 @@ globalThis.blGetPlay = function (bvid, cid) {
     var tries = [64, 16];
     for (var i = 0; i < tries.length; i++) {
         try {
-            var jo = JSON.parse(blRequest(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&fourk=1',
+            var jo = JSON.parse(blRequest(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1',
                 'https://www.bilibili.com/video/' + bvid));
             var durl = ((jo.data || {}).durl || []);
             if (durl.length && durl[0].url) {
