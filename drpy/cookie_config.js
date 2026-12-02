@@ -58,16 +58,20 @@ var rule = {
                 if (vgd.qrcode_key && vgd.url) {
                     try { setItem('bili_qrkey', String(vgd.qrcode_key)); } catch (e) {}
                     var venc = encodeURIComponent(vgd.url);
+                    /* 卡片底部有标题遮罩，所以二维码要「缩小 + 下方留白」，避免扫不全：
+                       先在 600x600 里留 50px 静区，再由 weserv 撑成 600x800 竖版画布 */
+                    var vplain = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=50&data=' + venc;
+                    var vplainEnc = encodeURIComponent(vplain);
                     vd.push({
                         title: '👉 用手机 B站 App 扫这张码',
-                        img: 'https://api.pwmqr.com/qrcode/create/?url=' + venc,
+                        img: 'https://images.weserv.nl/?url=' + vplainEnc + '&w=600&h=800&fit=contain&cbg=white',
                         desc: '扫完在手机上点「确认登录」，然后退回本分类再进一次',
                         url: '#'
                     });
-                    /* 备用图床：主图床加载不出来时用这张（内容相同） */
+                    /* 备用：不走图片代理，直接方形码（万一上图加载不出来时用） */
                     vd.push({
-                        title: '备用二维码（上图加载不出来时用这张）',
-                        img: 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + venc,
+                        title: '备用二维码（上图显示不出来时用这张）',
+                        img: vplain,
                         desc: '两张码内容一样，扫任一张都行',
                         url: '#'
                     });
