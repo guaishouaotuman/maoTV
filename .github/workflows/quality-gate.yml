@@ -1,0 +1,76 @@
+name: 质量门禁（观察模式）
+
+# P0 工程化工具的 CI 接入。设计原则：
+#   1. 与发布链路解耦——本工作流不 push 代码、不改正式配置，绝不阻断 update/update_vod。
+#   2. 观察模式——所有步骤 continue-on-error: true，先跑一个周期看报告，确认无误报后再改强门禁。
+#   3. 报告产物化——每轮生成 artifact + Job Summary，可追溯。
+# 触发：手动 + 每日 UTC 16:00（北京次日 00:00，错开整点更新任务）。
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 设置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: P0-1 csp 类名门禁
+        continue-on-error: true
+        run: python tools/check_csp_classes.py output/vod_fongmi_v21.json --ci
+
+      - name: P0-2 drpy 三层烟测
+        continue-on-error: true
+        run: node tools/smoke_drpy.mjs
+
+      - name: P0-3 合规拦截扫描
+        continue-on-error: true
+        run: python tools/check_blocklist.py --ci
+
+      - name: P0-4 直播内容级验证（轻量，不开帧解码）
+        continue-on-error: true
+        run: python tools/check_live_content.py output/iptv2_v13.m3u
+
+      - name: P0-5 频道名归一化与缺口检测
+        continue-on-error: true
+        run: python tools/normalize_channel.py output/iptv2_v13.m3u
+
+      - name: 汇总报告到 Job Summary
+        if: always()
+        run: |
+          echo "## 质量门禁报告（观察模式）" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "本工作流仅生成报告，不阻断发布。详见 reports/ 与 Artifacts。" >> $GITHUB_STEP_SUMMARY
+          for f in reports/csp_class_check.md reports/blocklist_hits.md reports/channel_normalize_*.md reports/live_content_check_*.md; do
+            [ -f "$f" ] && { echo "" >> $GITHUB_STEP_SUMMARY; echo "### $f" >> $GITHUB_STEP_SUMMARY; head -12 "$f" >> $GITHUB_STEP_SUMMARY; }
+          done
+
+      - name: 上传报告产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gate-reports
+          path: |
+            reports/csp_class_check.md
+            output/csp_quarantine.json
+            reports/drpy_smoke.json
+            reports/blocklist_hits.md
+            reports/channel_normalize_*.md
+            reports/live_content_check_*.md
+          if-no-files-found: warn

@@ -1,0 +1,42 @@
+{
+  "_note": "Compliance blocklist. Private family project: block adult/piracy/scam sources. Match -> CI warning for human review. Keywords stored base64 (UTF-8, pipe-separated) to keep config plain ASCII.",
+  "version": "1.1",
+  "updated": "2026-12-02",
+  "categories": {
+    "nsfw": {
+      "description_b64": "5oiQ5Lq65LiO6Im+5Lya5LiO6I235Zyo5Zyw5Zy65Zyw5LiUeOS4u",
+      "keywords_b64": "5oiQ5Lq6fOiJsuaDhXwxOOemgXzljYHlhavnpoF856aP5Yip5aesfOeVquWPt3zmk6bovrl85oiQ5Lq65ZCRfOmHjOeVqnzml6DnoIF85pyJ56CBfOm6u+ixhnzonJzmoYN85YG35ouNfOiJs+eFp3xhduWls+S8mHzmiJDkurrmvKvnlLt85oiQ5Lq65b2x6KeGfOaIkOS6uuebtOaSrXzlpJzpl7Tnpo/liKk=",
+      "keywords_word_boundary": [
+        "porn",
+        "xxx",
+        "jav",
+        "nsfw"
+      ],
+      "domains": []
+    },
+    "dmca": {
+      "description": "Known high-risk piracy/unauthorized aggregate domains. Explicit list only, no generalization.",
+      "keywords_b64": "",
+      "keywords_word_boundary": [],
+      "domains": []
+    },
+    "scam": {
+      "description": "Scam/phishing/paid-recharge sources. Avoid in family environment.",
+      "keywords_b64": "5YWF5YC8fOWNmuW9qXzlvannpah86LWM5Y2afOi0t+asvnzliLfljZU=",
+      "keywords_word_boundary": [],
+      "domains": []
+    }
+  },
+  "scan_fields": [
+    "name",
+    "key",
+    "api",
+    "ext",
+    "url",
+    "group"
+  ],
+  "policy": {
+    "on_hit": "warn_and_review",
+    "note": "Hits are NOT auto-deleted (avoid false positives). Output reports/blocklist_hits.md for human review; nsfw hits fail CI (exit 1)."
+  }
+}

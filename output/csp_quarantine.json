@@ -1,0 +1,2933 @@
+{
+  "generated": "2026-12-02 22:21:17",
+  "config": "../tmp/v21_with_bad.json",
+  "jar_class_count": 183,
+  "summary": {
+    "total_sites": 752,
+    "csp_sites": 363,
+    "ok": 70,
+    "suspicious": 18,
+    "bad": 275
+  },
+  "bad_apis": [
+    "csp_AiBotAmns",
+    "csp_AiGuaAmns",
+    "csp_AiNewDuoDuoGuard",
+    "csp_AiNewGuanYingGuard",
+    "csp_AiNewHuBanGuard",
+    "csp_AiNewHuaJuanGuard",
+    "csp_AiNewJuTouGuard",
+    "csp_AiNewKuaiYingGuard",
+    "csp_AiNewLaBiGuard",
+    "csp_AiNewMuOuGuard",
+    "csp_AiNewPianKuGuard",
+    "csp_AiNewWoNiu4KGuard",
+    "csp_AiNewYiDong4KGuard",
+    "csp_AiNewZhiNan4KGuard",
+    "csp_AiQwMkvGuard",
+    "csp_AiTingMusic",
+    "csp_AiyfAmns",
+    "csp_Alllive",
+    "csp_AnimeAiGongHeGuoGuard",
+    "csp_AnimeAiMoDuGuard",
+    "csp_AnimeCiYuanChengGuard",
+    "csp_AnimeXiFanGuard",
+    "csp_App88",
+    "csp_AppDrama2",
+    "csp_AppDramaV5",
+    "csp_AppGet",
+    "csp_AppGhg",
+    "csp_AppLd",
+    "csp_AppMuou",
+    "csp_AppQi",
+    "csp_AppRJ",
+    "csp_AppSxGuard",
+    "csp_AppTT",
+    "csp_AppTTGuard",
+    "csp_AppTd",
+    "csp_AppUn",
+    "csp_AppV7Amns",
+    "csp_AppYQK",
+    "csp_AppZy",
+    "csp_AueteGuard",
+    "csp_BanDeng",
+    "csp_BbkqLiveAmns",
+    "csp_BddjAmns",
+    "csp_Bdys01",
+    "csp_BeiLeHu",
+    "csp_BiliAmns",
+    "csp_BiliGuard",
+    "csp_BiliLive",
+    "csp_BiliPGC",
+    "csp_BiliYsGuard",
+    "csp_BiliveAmns",
+    "csp_BookAi23TingShuGuard",
+    "csp_BookAiYueTingGuard",
+    "csp_BookHeMaGuard",
+    "csp_BookHongGuoGuard",
+    "csp_BttwooGuard",
+    "csp_Buguyy",
+    "csp_C919TY",
+    "csp_ChildrenAiBaoBaoGuard",
+    "csp_ChildrenAiBeiWaGuard",
+    "csp_ChuXin",
+    "csp_CntvSpider",
+    "csp_Cz4k",
+    "csp_CzyyAmns",
+    "csp_DJHub",
+    "csp_DMlmmAmns",
+    "csp_DMmoduAmns",
+    "csp_DMoxAmns",
+    "csp_DMxifanAmns",
+    "csp_DMxiguaAmns",
+    "csp_DaShiXiong",
+    "csp_Ddrk",
+    "csp_DengFeng",
+    "csp_DianYingYunJi",
+    "csp_DiyVodGuard",
+    "csp_Djuu",
+    "csp_Dm84Guard",
+    "csp_DmBus",
+    "csp_DongPian",
+    "csp_DouDouGuard",
+    "csp_Douyu",
+    "csp_DuanJuAiHaoKanGuard",
+    "csp_DuanJuAiQiMiaoGuard",
+    "csp_DuanJuAiWeiGuanGuard",
+    "csp_DuanJuAiXingYaGuard",
+    "csp_DuanJuCen",
+    "csp_DubkAmns",
+    "csp_Duboku",
+    "csp_DyGod",
+    "csp_DyXia",
+    "csp_EmbyDiyGuard",
+    "csp_EmbyGuard",
+    "csp_FaDai",
+    "csp_FanShu",
+    "csp_FeiqLiveAmns",
+    "csp_FishCloud",
+    "csp_FishDrive",
+    "csp_FishHxq",
+    "csp_FourKHDR",
+    "csp_Funletu",
+    "csp_Gaoqing",
+    "csp_Glod",
+    "csp_GuanYing",
+    "csp_Gulu",
+    "csp_Gying",
+    "csp_HHkkAmns",
+    "csp_Hdh",
+    "csp_HemaAmns",
+    "csp_HgdhAmns",
+    "csp_HgggAmns",
+    "csp_HjZhenCai",
+    "csp_HonHon",
+    "csp_HuangYou",
+    "csp_Huya",
+    "csp_HuyaLiveAmns",
+    "csp_Hxq",
+    "csp_HxqAmns",
+    "csp_Iktv",
+    "csp_JPJGuard",
+    "csp_JianSou",
+    "csp_JinPaiAmns",
+    "csp_Jpys",
+    "csp_JpysGuard",
+    "csp_JuheShortDrama",
+    "csp_JuzhiAmns",
+    "csp_Jzb",
+    "csp_KTV",
+    "csp_KZN",
+    "csp_KafLiveAmns",
+    "csp_KaiFan",
+    "csp_Kan360",
+    "csp_KanJu",
+    "csp_Kekys",
+    "csp_Kkys",
+    "csp_KuGouAmns",
+    "csp_KuKuMusic",
+    "csp_KuaiShou",
+    "csp_KuwoAmns",
+    "csp_LaiChuang",
+    "csp_LiteApple",
+    "csp_LiveAiBiLiGuard",
+    "csp_LiveAiDouYuGuard",
+    "csp_LiveAiHuYaGuard",
+    "csp_LiveGzGuard",
+    "csp_LocalDB",
+    "csp_Luck",
+    "csp_ManJuAiHeMaGuard",
+    "csp_ManJuAiHongGuoGuard",
+    "csp_ManJuAiHuoLongGuard",
+    "csp_ManJuAiXiFanGuard",
+    "csp_Meijumi",
+    "csp_Moli",
+    "csp_Music24bit",
+    "csp_MusicAi163Guard",
+    "csp_MusicAiIKtvGuard",
+    "csp_MusicAiKuWoGuard",
+    "csp_MusicAiKuWoaGuard",
+    "csp_MusicAiLiYuanGuard",
+    "csp_MusicAiLunHuiGuard",
+    "csp_MusicAiQingTingGuard",
+    "csp_MusicAiTangDouGuard",
+    "csp_MusicGuard",
+    "csp_MyAllAmns",
+    "csp_MyTianYi",
+    "csp_NanGua",
+    "csp_Nbys",
+    "csp_NetworkDB",
+    "csp_NewCz",
+    "csp_NewDouBanGuard",
+    "csp_NewGrV2Amns",
+    "csp_NiuLai",
+    "csp_Nmyswv",
+    "csp_OlyyAmns",
+    "csp_PgDouban",
+    "csp_Ppxzy",
+    "csp_QTfmAmns",
+    "csp_QingTing",
+    "csp_QiutongTY",
+    "csp_QiweiAmns",
+    "csp_QmdjAmns",
+    "csp_QnMp4",
+    "csp_Quark",
+    "csp_QuarkShare",
+    "csp_RbysAmns",
+    "csp_SaoHuo",
+    "csp_ShangTou",
+    "csp_SheQuwonAmns",
+    "csp_SheQuydAmns",
+    "csp_ShuaiJiao",
+    "csp_ShuangXing",
+    "csp_Sir88",
+    "csp_Sir88Guard",
+    "csp_SoKaKaGuard",
+    "csp_SportAiFeiQiuGuard",
+    "csp_SportAiKaFeiGuard",
+    "csp_SportAiKanQiuTongGuard",
+    "csp_SportAiKanqiuGuard",
+    "csp_SportAiWweGuard",
+    "csp_Star2",
+    "csp_StoreAmns",
+    "csp_T4Guard",
+    "csp_TSaowuAmns",
+    "csp_TStyAmns",
+    "csp_TStzgAmns",
+    "csp_TTian",
+    "csp_TZFile",
+    "csp_TangPing",
+    "csp_Tangrenjie",
+    "csp_TingBook",
+    "csp_TingChina",
+    "csp_TingYou",
+    "csp_Tingshu275Guard",
+    "csp_TuXiaoBei",
+    "csp_UCShare",
+    "csp_VideoX",
+    "csp_WPbzmAmns",
+    "csp_Wallpaper",
+    "csp_WexAiBoBoGuard",
+    "csp_WexAiDuBoKuGuard",
+    "csp_WexAiHanXiaoQuanGuard",
+    "csp_WexAiIkanBotGuard",
+    "csp_WexAiJianPianGuard",
+    "csp_WexAiJuXiaFanGuard",
+    "csp_WexAiReBoGuard",
+    "csp_WexAiWenCaiGuard",
+    "csp_WexAiYiYsGuard",
+    "csp_WexAiYueYueGuard",
+    "csp_WexAppV7Guard",
+    "csp_WexFengYe4KGuard",
+    "csp_WgdjAmns",
+    "csp_Wo4k",
+    "csp_WoNiu",
+    "csp_Wofox",
+    "csp_Wwys",
+    "csp_XfdhAmns",
+    "csp_XgAnime",
+    "csp_XiaoZhang",
+    "csp_XieHui",
+    "csp_XingHui",
+    "csp_Xinshijue",
+    "csp_Xiqu",
+    "csp_Xkyk",
+    "csp_XxxgAmns",
+    "csp_Xxzn",
+    "csp_XydjAmns",
+    "csp_Y360Amns",
+    "csp_YCyz",
+    "csp_YHDM",
+    "csp_Yidong4K",
+    "csp_Yinyuetai",
+    "csp_YspAmns",
+    "csp_YunDuo",
+    "csp_ZZZNeverExist999",
+    "csp_ZhinanAmns",
+    "csp_zhiqiu"
+  ],
+  "added_since_baseline": [
+    "csp_ZZZNeverExist999"
+  ],
+  "removed_since_baseline": [],
+  "bad": [
+    {
+      "idx": 41,
+      "key": "肥猫",
+      "name": "📦 肥猫APP",
+      "api": "csp_AppQi",
+      "class": "AppQi",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 42,
+      "key": "csp_Jpys",
+      "name": "📦 金牌影视1",
+      "api": "csp_Jpys",
+      "class": "Jpys",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 49,
+      "key": "潮流",
+      "name": "📦 潮流APP",
+      "api": "csp_AppRJ",
+      "class": "AppRJ",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 50,
+      "key": "干饭",
+      "name": "📦 干饭APP",
+      "api": "csp_AppDrama2",
+      "class": "AppDrama2",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 51,
+      "key": "光盘",
+      "name": "📦 光盘APP",
+      "api": "csp_AppQi",
+      "class": "AppQi",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 52,
+      "key": "再来",
+      "name": "📦 再来APP",
+      "api": "csp_AppDrama2",
+      "class": "AppDrama2",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 53,
+      "key": "韩圈",
+      "name": "📦 韩圈APP",
+      "api": "csp_Hxq",
+      "class": "Hxq",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 54,
+      "key": "一起",
+      "name": "📦 一起APP",
+      "api": "csp_AppYQK",
+      "class": "AppYQK",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 55,
+      "key": "咕噜",
+      "name": "📦 咕噜APP",
+      "api": "csp_Gulu",
+      "class": "Gulu",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 56,
+      "key": "蔬菜",
+      "name": "📦 蔬菜APP",
+      "api": "csp_AppGet",
+      "class": "AppGet",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 57,
+      "key": "csp_SaoHuo",
+      "name": "📦 火火影视",
+      "api": "csp_SaoHuo",
+      "class": "SaoHuo",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 64,
+      "key": "热播影视",
+      "name": "📦 热播影视",
+      "api": "csp_AppRJ",
+      "class": "AppRJ",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 69,
+      "key": "Wwys",
+      "name": "📦 糯米影视",
+      "api": "csp_Wwys",
+      "class": "Wwys",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 72,
+      "key": "alllive",
+      "name": "📦 游戏直播",
+      "api": "csp_Alllive",
+      "class": "Alllive",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 75,
+      "key": "TingBook",
+      "name": "📦 六月有声",
+      "api": "csp_TingBook",
+      "class": "TingBook",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 421,
+      "key": "WexAiYueYue",
+      "name": "📦 闪电秒播",
+      "api": "csp_WexAiYueYueGuard",
+      "class": "WexAiYueYueGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 422,
+      "key": "csp_YHDM",
+      "name": "📦 樱花动漫1",
+      "api": "csp_YHDM",
+      "class": "YHDM",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 424,
+      "key": "DMmodu",
+      "name": "📦 魔都动漫1",
+      "api": "csp_DMmoduAmns",
+      "class": "DMmoduAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 425,
+      "key": "AnimeAiMoDu",
+      "name": "📦 魔都动漫2",
+      "api": "csp_AnimeAiMoDuGuard",
+      "class": "AnimeAiMoDuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 426,
+      "key": "YunDuo",
+      "name": "📦 大鹅1080P",
+      "api": "csp_YunDuo",
+      "class": "YunDuo",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 427,
+      "key": "Gaoqing",
+      "name": "📦 高清网jar",
+      "api": "csp_Gaoqing",
+      "class": "Gaoqing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 428,
+      "key": "Ppxzy",
+      "name": "📦 皮皮虾jar",
+      "api": "csp_Ppxzy",
+      "class": "Ppxzy",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 429,
+      "key": "荐片",
+      "name": "📦 荐片不卡",
+      "api": "csp_JPJGuard",
+      "class": "JPJGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 430,
+      "key": "文采",
+      "name": "📦 文采秒播",
+      "api": "csp_JpysGuard",
+      "class": "JpysGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 431,
+      "key": "WexHanXiaoQuan",
+      "name": "📦 韩剧秒播1",
+      "api": "csp_WexAiHanXiaoQuanGuard",
+      "class": "WexAiHanXiaoQuanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 432,
+      "key": "WexAiDuBoKu",
+      "name": "📦 独播秒播",
+      "api": "csp_WexAiDuBoKuGuard",
+      "class": "WexAiDuBoKuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 433,
+      "key": "WexAiWenCai",
+      "name": "📦 文才秒播",
+      "api": "csp_WexAiWenCaiGuard",
+      "class": "WexAiWenCaiGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 434,
+      "key": "賤賤",
+      "name": "📦 贱片秒播",
+      "api": "csp_WexAiJianPianGuard",
+      "class": "WexAiJianPianGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 435,
+      "key": "下饭",
+      "name": "📦 下饭秒播",
+      "api": "csp_WexAiJuXiaFanGuard",
+      "class": "WexAiJuXiaFanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 436,
+      "key": "AppV7 | 大师兄",
+      "name": "📦 师兄秒播",
+      "api": "csp_WexAppV7Guard",
+      "class": "WexAppV7Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 437,
+      "key": "AppV7 | 粉猪追剧",
+      "name": "📦 粉猪秒播",
+      "api": "csp_WexAppV7Guard",
+      "class": "WexAppV7Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 438,
+      "key": "WexAiYiYs",
+      "name": "📦 伊影秒播",
+      "api": "csp_WexAiYiYsGuard",
+      "class": "WexAiYiYsGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 439,
+      "key": "WexAiReBo",
+      "name": "📦 热播秒播",
+      "api": "csp_WexAiReBoGuard",
+      "class": "WexAiReBoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 440,
+      "key": "WexAiBoBo",
+      "name": "📦 伯伯秒播",
+      "api": "csp_WexAiBoBoGuard",
+      "class": "WexAiBoBoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 441,
+      "key": "Hxq",
+      "name": "📦 韩剧秒播2",
+      "api": "csp_HxqAmns",
+      "class": "HxqAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 442,
+      "key": "JinPai",
+      "name": "📦 金牌秒播",
+      "api": "csp_JinPaiAmns",
+      "class": "JinPaiAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 443,
+      "key": "NewGrV2",
+      "name": "📦 秋天秒播",
+      "api": "csp_NewGrV2Amns",
+      "class": "NewGrV2Amns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 444,
+      "key": "DongPian",
+      "name": "📦 懂片秒播",
+      "api": "csp_DongPian",
+      "class": "DongPian",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 446,
+      "key": "苹果",
+      "name": "📦 苹果IJK",
+      "api": "csp_LiteApple",
+      "class": "LiteApple",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 447,
+      "key": "欢视",
+      "name": "📦 欢视多线",
+      "api": "csp_AppTT",
+      "class": "AppTT",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 448,
+      "key": "南瓜",
+      "name": "📦 南瓜多线",
+      "api": "csp_NanGua",
+      "class": "NanGua",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 449,
+      "key": "热播",
+      "name": "📦 热播多线",
+      "api": "csp_AppTTGuard",
+      "class": "AppTTGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 450,
+      "key": "低端",
+      "name": "📦 低端外剧",
+      "api": "csp_Ddrk",
+      "class": "Ddrk",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 451,
+      "key": "厂长",
+      "name": "📦 厂长不卡",
+      "api": "csp_NewCz",
+      "class": "NewCz",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 452,
+      "key": "原创",
+      "name": "📦 原创不卡",
+      "api": "csp_YCyz",
+      "class": "YCyz",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 453,
+      "key": "比特",
+      "name": "📦 比特不卡",
+      "api": "csp_BttwooGuard",
+      "class": "BttwooGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 470,
+      "key": "酷看",
+      "name": "📦 酷看",
+      "api": "csp_Kkys",
+      "class": "Kkys",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 471,
+      "key": "率率",
+      "name": "📦 率率",
+      "api": "csp_AppLd",
+      "class": "AppLd",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 476,
+      "key": "光影",
+      "name": "📦 光影多线",
+      "api": "csp_AppSxGuard",
+      "class": "AppSxGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 477,
+      "key": "播客",
+      "name": "📦 播客多线",
+      "api": "csp_AppSxGuard",
+      "class": "AppSxGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 478,
+      "key": "奥特",
+      "name": "📦 奥特多线",
+      "api": "csp_AueteGuard",
+      "class": "AueteGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 481,
+      "key": "nbys",
+      "name": "📦 泥巴墙",
+      "api": "csp_Nbys",
+      "class": "Nbys",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 484,
+      "key": "WexAiIkanBot",
+      "name": "📦 爱看采集1",
+      "api": "csp_WexAiIkanBotGuard",
+      "class": "WexAiIkanBotGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 485,
+      "key": "ManJuAiHongGuo",
+      "name": "📦 漫短小红",
+      "api": "csp_ManJuAiHongGuoGuard",
+      "class": "ManJuAiHongGuoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 486,
+      "key": "金牌影视",
+      "name": "📦 金牌影视2",
+      "api": "csp_Glod",
+      "class": "Glod",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 487,
+      "key": "蜻蜓FM",
+      "name": "📦 蜻蜓广播",
+      "api": "csp_QingTing",
+      "class": "QingTing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 488,
+      "key": "mytianyi",
+      "name": "📦 我的天懿",
+      "api": "csp_MyTianYi",
+      "class": "MyTianYi",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 489,
+      "key": "xkyk_csp",
+      "name": "📦 星光",
+      "api": "csp_Xkyk",
+      "class": "Xkyk",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 490,
+      "key": "MyAll",
+      "name": "📦 资源中心",
+      "api": "csp_MyAllAmns",
+      "class": "MyAllAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 491,
+      "key": "Xxxg",
+      "name": "📦 经典推荐",
+      "api": "csp_XxxgAmns",
+      "class": "XxxgAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 492,
+      "key": "Xfdh",
+      "name": "📦 下饭推荐",
+      "api": "csp_XfdhAmns",
+      "class": "XfdhAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 493,
+      "key": "AppV7Dsx",
+      "name": "📦 师兄APP",
+      "api": "csp_AppV7Amns",
+      "class": "AppV7Amns",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 494,
+      "key": "AppV7Fz",
+      "name": "📦 浮舟APP",
+      "api": "csp_AppV7Amns",
+      "class": "AppV7Amns",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 495,
+      "key": "Qiwei",
+      "name": "📦 七味4K",
+      "api": "csp_QiweiAmns",
+      "class": "QiweiAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 496,
+      "key": "SheQuyd",
+      "name": "📦 逸动4K",
+      "api": "csp_SheQuydAmns",
+      "class": "SheQuydAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 497,
+      "key": "SheQuwon",
+      "name": "📦 蜗牛4K",
+      "api": "csp_SheQuwonAmns",
+      "class": "SheQuwonAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 498,
+      "key": "Juzhi",
+      "name": "📦 橘汁快速",
+      "api": "csp_JuzhiAmns",
+      "class": "JuzhiAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 499,
+      "key": "Rbys",
+      "name": "📦 热播快速",
+      "api": "csp_RbysAmns",
+      "class": "RbysAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 500,
+      "key": "Dubk",
+      "name": "📦 杜北快速",
+      "api": "csp_DubkAmns",
+      "class": "DubkAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 501,
+      "key": "AiBot",
+      "name": "📦 爱看采集2",
+      "api": "csp_AiBotAmns",
+      "class": "AiBotAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 502,
+      "key": "AiGua",
+      "name": "📦 爱瓜墙外",
+      "api": "csp_AiGuaAmns",
+      "class": "AiGuaAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 503,
+      "key": "Ysp",
+      "name": "📦 U视墙外",
+      "api": "csp_YspAmns",
+      "class": "YspAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 504,
+      "key": "Olyy",
+      "name": "📦 欧乐墙外",
+      "api": "csp_OlyyAmns",
+      "class": "OlyyAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 505,
+      "key": "Aiyf",
+      "name": "📦 壹帆墙外",
+      "api": "csp_AiyfAmns",
+      "class": "AiyfAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 506,
+      "key": "Store",
+      "name": "📦 应用商店",
+      "api": "csp_StoreAmns",
+      "class": "StoreAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 507,
+      "key": "WPbzm",
+      "name": "📦 壁纸商店",
+      "api": "csp_WPbzmAmns",
+      "class": "WPbzmAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 508,
+      "key": "金牌影院",
+      "name": "📦 金牌APP",
+      "api": "csp_AppMuou",
+      "class": "AppMuou",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 511,
+      "key": "DyXia",
+      "name": "📦 影侠影视",
+      "api": "csp_DyXia",
+      "class": "DyXia",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 512,
+      "key": "橘子",
+      "name": "📦 橘子影视",
+      "api": "csp_AppDramaV5",
+      "class": "AppDramaV5",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 513,
+      "key": "AppV7_Dsx",
+      "name": "📦 师兄影视",
+      "api": "csp_DaShiXiong",
+      "class": "DaShiXiong",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 514,
+      "key": "AppTd",
+      "name": "📦 糖豆舞蹈",
+      "api": "csp_AppTd",
+      "class": "AppTd",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 515,
+      "key": "zhiqiu",
+      "name": "📦 听风知秋",
+      "api": "csp_zhiqiu",
+      "class": "zhiqiu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 516,
+      "key": "fishhxq",
+      "name": "📦 韩圈影视",
+      "api": "csp_FishHxq",
+      "class": "FishHxq",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 517,
+      "key": "Hdhive",
+      "name": "📦 影巢jar",
+      "api": "csp_Hdh",
+      "class": "Hdh",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 518,
+      "key": "NanGua",
+      "name": "📦 南瓜jar",
+      "api": "csp_NanGua",
+      "class": "NanGua",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 521,
+      "key": "Y360",
+      "name": "📦 更新日期:侏罗纪",
+      "api": "csp_Y360Amns",
+      "class": "Y360Amns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 524,
+      "key": "AnimeAiGongHeGuo",
+      "name": "📦 共和动漫",
+      "api": "csp_AnimeAiGongHeGuoGuard",
+      "class": "AnimeAiGongHeGuoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 525,
+      "key": "AnimeCiYuanCheng",
+      "name": "📦 次元动漫",
+      "api": "csp_AnimeCiYuanChengGuard",
+      "class": "AnimeCiYuanChengGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 526,
+      "key": "DmBus",
+      "name": "📦 巴士动漫1",
+      "api": "csp_DmBus",
+      "class": "DmBus",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 527,
+      "key": "DMlmm",
+      "name": "📦 嗷嗚动漫",
+      "api": "csp_DMlmmAmns",
+      "class": "DMlmmAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 528,
+      "key": "DMxifan",
+      "name": "📦 新帆动漫",
+      "api": "csp_DMxifanAmns",
+      "class": "DMxifanAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 529,
+      "key": "DMox",
+      "name": "📦 牛来动漫",
+      "api": "csp_DMoxAmns",
+      "class": "DMoxAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 530,
+      "key": "XingHui",
+      "name": "📦 星绘动漫",
+      "api": "csp_XingHui",
+      "class": "XingHui",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 531,
+      "key": "FanShu",
+      "name": "📦 番薯动漫",
+      "api": "csp_FanShu",
+      "class": "FanShu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 532,
+      "key": "XgAnime",
+      "name": "📦 西瓜动漫",
+      "api": "csp_XgAnime",
+      "class": "XgAnime",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 533,
+      "key": "TuXiaoBei",
+      "name": "📦 小兔少儿",
+      "api": "csp_TuXiaoBei",
+      "class": "TuXiaoBei",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 534,
+      "key": "BeiLeHu",
+      "name": "📦 小虎少儿",
+      "api": "csp_BeiLeHu",
+      "class": "BeiLeHu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 535,
+      "key": "MusicAiLiYuan",
+      "name": "📦 戏曲秒播",
+      "api": "csp_MusicAiLiYuanGuard",
+      "class": "MusicAiLiYuanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 537,
+      "key": "MTV1",
+      "name": "📦 易听音乐带歌词",
+      "api": "csp_MusicGuard",
+      "class": "MusicGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 538,
+      "key": "88",
+      "name": "📦 八八看球",
+      "api": "csp_Sir88Guard",
+      "class": "Sir88Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 539,
+      "key": "MusicAiTangDou",
+      "name": "📦 跳舞教学",
+      "api": "csp_MusicAiTangDouGuard",
+      "class": "MusicAiTangDouGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 540,
+      "key": "MusicAiKuWoa",
+      "name": "📦 小酷音乐",
+      "api": "csp_MusicAiKuWoaGuard",
+      "class": "MusicAiKuWoaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 541,
+      "key": "MusicAi163",
+      "name": "📦 易听音乐",
+      "api": "csp_MusicAi163Guard",
+      "class": "MusicAi163Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 542,
+      "key": "MusicAiKuWo",
+      "name": "📦 酷听音乐1",
+      "api": "csp_MusicAiKuWoGuard",
+      "class": "MusicAiKuWoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 543,
+      "key": "xiqu",
+      "name": "📦 戏曲大全",
+      "api": "csp_Xiqu",
+      "class": "Xiqu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 544,
+      "key": "Jzb",
+      "name": "📦 说球回放",
+      "api": "csp_Jzb",
+      "class": "Jzb",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 545,
+      "key": "localdb",
+      "name": "📦 本地数据库",
+      "api": "csp_LocalDB",
+      "class": "LocalDB",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 546,
+      "key": "糯米",
+      "name": "📦 糯米秒播",
+      "api": "csp_Nmyswv",
+      "class": "Nmyswv",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 548,
+      "key": "ManJuAiXiFan",
+      "name": "📦 漫短小喜",
+      "api": "csp_ManJuAiXiFanGuard",
+      "class": "ManJuAiXiFanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 549,
+      "key": "Kuwo",
+      "name": "📦 酷听音乐2",
+      "api": "csp_KuwoAmns",
+      "class": "KuwoAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 552,
+      "key": "Moli",
+      "name": "📦 HDmolijar",
+      "api": "csp_Moli",
+      "class": "Moli",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 553,
+      "key": "Wallpaper",
+      "name": "📦 摸鱼壁纸库",
+      "api": "csp_Wallpaper",
+      "class": "Wallpaper",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 555,
+      "key": "可可",
+      "name": "📦 可可多线",
+      "api": "csp_Kekys",
+      "class": "Kekys",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 558,
+      "key": "ChuXin",
+      "name": "📦 初心音乐",
+      "api": "csp_ChuXin",
+      "class": "ChuXin",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 559,
+      "key": "音范丝",
+      "name": "📦 音范丝jar",
+      "api": "csp_Gaoqing",
+      "class": "Gaoqing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 560,
+      "key": "Bdys_spider",
+      "name": "📦 哔滴jar",
+      "api": "csp_Bdys01",
+      "class": "Bdys01",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 563,
+      "key": "Czyy",
+      "name": "📦 橙子音乐",
+      "api": "csp_CzyyAmns",
+      "class": "CzyyAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 564,
+      "key": "Duboku",
+      "name": "📦 独播影视",
+      "api": "csp_Duboku",
+      "class": "Duboku",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 565,
+      "key": "DMxigua",
+      "name": "📦 冬瓜动漫",
+      "api": "csp_DMxiguaAmns",
+      "class": "DMxiguaAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 566,
+      "key": "aiting",
+      "name": "📦 爱听音乐",
+      "api": "csp_AiTingMusic",
+      "class": "AiTingMusic",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 567,
+      "key": "csp_DyGod",
+      "name": "📦 电影天堂",
+      "api": "csp_DyGod",
+      "class": "DyGod",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 568,
+      "key": "Music24bit",
+      "name": "📦 无损音乐",
+      "api": "csp_Music24bit",
+      "class": "Music24bit",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 570,
+      "key": "枕霜",
+      "name": "📦 枕霜APP",
+      "api": "csp_AppUn",
+      "class": "AppUn",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 572,
+      "key": "ManJuAiHuoLong",
+      "name": "📦 漫剧小龙",
+      "api": "csp_ManJuAiHuoLongGuard",
+      "class": "ManJuAiHuoLongGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 573,
+      "key": "美剧迷",
+      "name": "📦 美剧迷jar",
+      "api": "csp_Meijumi",
+      "class": "Meijumi",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 575,
+      "key": "ChildrenAiBaoBao",
+      "name": "📦 宝宝儿歌",
+      "api": "csp_ChildrenAiBaoBaoGuard",
+      "class": "ChildrenAiBaoBaoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 576,
+      "key": "MusicAiQingTing",
+      "name": "📦 蜻蜓电台1",
+      "api": "csp_MusicAiQingTingGuard",
+      "class": "MusicAiQingTingGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 577,
+      "key": "Fishdrive",
+      "name": "📦 摸鱼媒体库",
+      "api": "csp_FishDrive",
+      "class": "FishDrive",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 580,
+      "key": "ManJuAiHeMa",
+      "name": "📦 漫短小马",
+      "api": "csp_ManJuAiHeMaGuard",
+      "class": "ManJuAiHeMaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 581,
+      "key": "SoKaKa",
+      "name": "📦 卡卡综合",
+      "api": "csp_SoKaKaGuard",
+      "class": "SoKaKaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 582,
+      "key": "MusicAiLunHui",
+      "name": "📦 轮回舞曲",
+      "api": "csp_MusicAiLunHuiGuard",
+      "class": "MusicAiLunHuiGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 583,
+      "key": "csp_Djuu",
+      "name": "📦 DJ悠悠",
+      "api": "csp_Djuu",
+      "class": "Djuu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 584,
+      "key": "Buguyy",
+      "name": "📦 布谷音乐",
+      "api": "csp_Buguyy",
+      "class": "Buguyy",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 586,
+      "key": "Dm84",
+      "name": "📦 巴士动漫2",
+      "api": "csp_Dm84Guard",
+      "class": "Dm84Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 588,
+      "key": "AnimeXiFan",
+      "name": "📦 稀饭动漫",
+      "api": "csp_AnimeXiFanGuard",
+      "class": "AnimeXiFanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 589,
+      "key": "CNTV",
+      "name": "📦 央视综合",
+      "api": "csp_CntvSpider",
+      "class": "CntvSpider",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 590,
+      "key": "团长资源",
+      "name": "📦 团长jar",
+      "api": "csp_TZFile",
+      "class": "TZFile",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 591,
+      "key": "校长影视",
+      "name": "📦 校长jar",
+      "api": "csp_XiaoZhang",
+      "class": "XiaoZhang",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 593,
+      "key": "csp_QnMp4",
+      "name": "📦 七妹",
+      "api": "csp_QnMp4",
+      "class": "QnMp4",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 594,
+      "key": "ChildrenAiBeiWa",
+      "name": "📦 贝贝儿歌",
+      "api": "csp_ChildrenAiBeiWaGuard",
+      "class": "ChildrenAiBeiWaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 595,
+      "key": "KuKuMusic",
+      "name": "📦 库库音乐",
+      "api": "csp_KuKuMusic",
+      "class": "KuKuMusic",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 596,
+      "key": "csp_trj",
+      "name": "📦 唐人街飞",
+      "api": "csp_Tangrenjie",
+      "class": "Tangrenjie",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 597,
+      "key": "AppGhg_ghg",
+      "name": "📦 纸鸢动漫",
+      "api": "csp_AppGhg",
+      "class": "AppGhg",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 598,
+      "key": "Funletu",
+      "name": "📦 趣盘搜jar",
+      "api": "csp_Funletu",
+      "class": "Funletu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 599,
+      "key": "KuGou",
+      "name": "📦 酷狗音乐2",
+      "api": "csp_KuGouAmns",
+      "class": "KuGouAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 602,
+      "key": "奶酪",
+      "name": "📦 奶酪秒播",
+      "api": "csp_T4Guard",
+      "class": "T4Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 603,
+      "key": "Zhinan",
+      "name": "📦 原盘4K",
+      "api": "csp_ZhinanAmns",
+      "class": "ZhinanAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 605,
+      "key": "兰芷",
+      "name": "📦 兰芷APP",
+      "api": "csp_AppUn",
+      "class": "AppUn",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 606,
+      "key": "Kan360",
+      "name": "📦 三六影视",
+      "api": "csp_Kan360",
+      "class": "Kan360",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 607,
+      "key": "QTfm",
+      "name": "📦 蜻蜓电台2",
+      "api": "csp_QTfmAmns",
+      "class": "QTfmAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 609,
+      "key": "DiyVod",
+      "name": "📦 VodDIY",
+      "api": "csp_DiyVodGuard",
+      "class": "DiyVodGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 610,
+      "key": "Xinshijue",
+      "name": "📦 新视觉jar",
+      "api": "csp_Xinshijue",
+      "class": "Xinshijue",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 611,
+      "key": "追剧",
+      "name": "📦 追剧jar",
+      "api": "csp_TTian",
+      "class": "TTian",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 612,
+      "key": "HuyaLive",
+      "name": "📦 虎牙Live",
+      "api": "csp_HuyaLiveAmns",
+      "class": "HuyaLiveAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 613,
+      "key": "csp_Pg百度",
+      "name": "📦 PG百度",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 614,
+      "key": "LiveAiHuYa",
+      "name": "📦 虎牙直播1",
+      "api": "csp_LiveAiHuYaGuard",
+      "class": "LiveAiHuYaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 615,
+      "key": "Huya",
+      "name": "📦 虎牙直播2",
+      "api": "csp_Huya",
+      "class": "Huya",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 616,
+      "key": "bandeng",
+      "name": "📦 板凳4K",
+      "api": "csp_BanDeng",
+      "class": "BanDeng",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 617,
+      "key": "花卷",
+      "name": "📦 花卷4K1",
+      "api": "csp_AiNewHuaJuanGuard",
+      "class": "AiNewHuaJuanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 618,
+      "key": "AiNewGuanYing",
+      "name": "📦 观影4K1",
+      "api": "csp_AiNewGuanYingGuard",
+      "class": "AiNewGuanYingGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 619,
+      "key": "AiQwMkv",
+      "name": "📦 七味4K",
+      "api": "csp_AiQwMkvGuard",
+      "class": "AiQwMkvGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 620,
+      "key": "AiNewPianKu",
+      "name": "📦 盘库4K",
+      "api": "csp_AiNewPianKuGuard",
+      "class": "AiNewPianKuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 621,
+      "key": "AiNewHuBan",
+      "name": "📦 虎斑4K",
+      "api": "csp_AiNewHuBanGuard",
+      "class": "AiNewHuBanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 622,
+      "key": "AiNewMuOu",
+      "name": "📦 木偶4K1",
+      "api": "csp_AiNewMuOuGuard",
+      "class": "AiNewMuOuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 623,
+      "key": "AiNewDuoDuo",
+      "name": "📦 多多4K1",
+      "api": "csp_AiNewDuoDuoGuard",
+      "class": "AiNewDuoDuoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 624,
+      "key": "AiNewKuaiYing",
+      "name": "📦 快影4K",
+      "api": "csp_AiNewKuaiYingGuard",
+      "class": "AiNewKuaiYingGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 625,
+      "key": "AiNewLaBi",
+      "name": "📦 蜡笔4K",
+      "api": "csp_AiNewLaBiGuard",
+      "class": "AiNewLaBiGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 626,
+      "key": "AiNewJuTou",
+      "name": "📦 剧透4K1",
+      "api": "csp_AiNewJuTouGuard",
+      "class": "AiNewJuTouGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 627,
+      "key": "原盘",
+      "name": "📦 原盘4K",
+      "api": "csp_AiNewZhiNan4KGuard",
+      "class": "AiNewZhiNan4KGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 628,
+      "key": "蜗牛",
+      "name": "📦 蜗牛4K1",
+      "api": "csp_AiNewWoNiu4KGuard",
+      "class": "AiNewWoNiu4KGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 629,
+      "key": "AiNewYiDong4K",
+      "name": "📦 逸动4K",
+      "api": "csp_AiNewYiDong4KGuard",
+      "class": "AiNewYiDong4KGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 630,
+      "key": "Emby",
+      "name": "📦 Emby4K",
+      "api": "csp_EmbyGuard",
+      "class": "EmbyGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 631,
+      "key": "gying",
+      "name": "📦 观影4K2",
+      "api": "csp_Gying",
+      "class": "Gying",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 632,
+      "key": "csp_GuanYing",
+      "name": "📦 观影4K3",
+      "api": "csp_GuanYing",
+      "class": "GuanYing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 633,
+      "key": "csp_Wofox",
+      "name": "📦 4KFox",
+      "api": "csp_Wofox",
+      "class": "Wofox",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 634,
+      "key": "csp_Xxzn",
+      "name": "📦 4K指南",
+      "api": "csp_Xxzn",
+      "class": "Xxzn",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 635,
+      "key": "JianSou",
+      "name": "📦 简搜4K",
+      "api": "csp_JianSou",
+      "class": "JianSou",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 636,
+      "key": "hjzhencai",
+      "name": "📦 花卷4K2",
+      "api": "csp_HjZhenCai",
+      "class": "HjZhenCai",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 637,
+      "key": "Star2",
+      "name": "📦 剧透4K2",
+      "api": "csp_Star2",
+      "class": "Star2",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 638,
+      "key": "FishMuou",
+      "name": "📦 木偶4K2",
+      "api": "csp_FishCloud",
+      "class": "FishCloud",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 639,
+      "key": "bl",
+      "name": "📦 摆烂4K",
+      "api": "csp_App88",
+      "class": "App88",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 640,
+      "key": "AppZy_wanqing",
+      "name": "📦 晚晴4K",
+      "api": "csp_AppZy",
+      "class": "AppZy",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 641,
+      "key": "AppZy_qiushui",
+      "name": "📦 秋水4K",
+      "api": "csp_AppZy",
+      "class": "AppZy",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 642,
+      "key": "jz",
+      "name": "📦 煮雪4K",
+      "api": "csp_App88",
+      "class": "App88",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 643,
+      "key": "Luck",
+      "name": "📦 青禾4K",
+      "api": "csp_Luck",
+      "class": "Luck",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 644,
+      "key": "KaiFan",
+      "name": "📦 开饭4K",
+      "api": "csp_KaiFan",
+      "class": "KaiFan",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 645,
+      "key": "XieHui",
+      "name": "📦 歇会4K",
+      "api": "csp_XieHui",
+      "class": "XieHui",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 646,
+      "key": "shangtou",
+      "name": "📦 上头4K",
+      "api": "csp_ShangTou",
+      "class": "ShangTou",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 647,
+      "key": "FaDai",
+      "name": "📦 发呆4K",
+      "api": "csp_FaDai",
+      "class": "FaDai",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 648,
+      "key": "HuangYou",
+      "name": "📦 晃悠4K",
+      "api": "csp_HuangYou",
+      "class": "HuangYou",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 649,
+      "key": "TangPing",
+      "name": "📦 躺平4K",
+      "api": "csp_TangPing",
+      "class": "TangPing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 650,
+      "key": "xiaozuo",
+      "name": "📦 等风4K",
+      "api": "csp_DengFeng",
+      "class": "DengFeng",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 651,
+      "key": "KanJu",
+      "name": "📦 流映4K",
+      "api": "csp_KanJu",
+      "class": "KanJu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 652,
+      "key": "凝光",
+      "name": "📦 凝光4K",
+      "api": "csp_NiuLai",
+      "class": "NiuLai",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 653,
+      "key": "素笺",
+      "name": "📦 素笺4K",
+      "api": "csp_NiuLai",
+      "class": "NiuLai",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 654,
+      "key": "KZN",
+      "name": "📦 指南4K",
+      "api": "csp_KZN",
+      "class": "KZN",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 655,
+      "key": "WoNiu",
+      "name": "📦 蜗牛4K2",
+      "api": "csp_WoNiu",
+      "class": "WoNiu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 656,
+      "key": "FishDuoduo",
+      "name": "📦 多多4K2",
+      "api": "csp_FishCloud",
+      "class": "FishCloud",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 657,
+      "key": "ShuangXing",
+      "name": "📦 双星4K",
+      "api": "csp_ShuangXing",
+      "class": "ShuangXing",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 658,
+      "key": "DianYingYunJi",
+      "name": "📦 云集4K",
+      "api": "csp_DianYingYunJi",
+      "class": "DianYingYunJi",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 659,
+      "key": "4KHDR",
+      "name": "📦 4KHDRjar",
+      "api": "csp_FourKHDR",
+      "class": "FourKHDR",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 660,
+      "key": "LaiChuang",
+      "name": "📦 赖床4K",
+      "api": "csp_LaiChuang",
+      "class": "LaiChuang",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 661,
+      "key": "Yidong4K",
+      "name": "📦 移动4K",
+      "api": "csp_Yidong4K",
+      "class": "Yidong4K",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 662,
+      "key": "Emby001",
+      "name": "📦 Emby0014K",
+      "api": "csp_EmbyDiyGuard",
+      "class": "EmbyDiyGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 663,
+      "key": "VideoX",
+      "name": "📦 小北云视",
+      "api": "csp_VideoX",
+      "class": "VideoX",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 664,
+      "key": "Xydj",
+      "name": "📦 星星短剧",
+      "api": "csp_XydjAmns",
+      "class": "XydjAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 665,
+      "key": "csp_PgDouban",
+      "name": "📦 PG豆瓣",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 666,
+      "key": "哔哩影视",
+      "name": "📦 哔哩影视1",
+      "api": "csp_BiliPGC",
+      "class": "BiliPGC",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 667,
+      "key": "Bilive",
+      "name": "📦 哔哩Live",
+      "api": "csp_BiliveAmns",
+      "class": "BiliveAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 668,
+      "key": "BiliHeji",
+      "name": "📦 合集哔哩",
+      "api": "csp_BiliAmns",
+      "class": "BiliAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 669,
+      "key": "BiliGequ",
+      "name": "📦 歌曲哔哩",
+      "api": "csp_BiliAmns",
+      "class": "BiliAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 671,
+      "key": "Wo4k",
+      "name": "📦 玩偶4kjar",
+      "api": "csp_Wo4k",
+      "class": "Wo4k",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 672,
+      "key": "MTV",
+      "name": "📦 明星MV",
+      "api": "csp_BiliGuard",
+      "class": "BiliGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 675,
+      "key": "点我切源",
+      "name": "📦 公众号:挺好分享",
+      "api": "csp_DouDouGuard",
+      "class": "DouDouGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 676,
+      "key": "Douban",
+      "name": "📦 免费分享",
+      "api": "csp_NewDouBanGuard",
+      "class": "NewDouBanGuard",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 680,
+      "key": "networkdb",
+      "name": "📦 网络数据库合集",
+      "api": "csp_NetworkDB",
+      "class": "NetworkDB",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 683,
+      "key": "csp_Pg夸克",
+      "name": "📦 PG夸克",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 684,
+      "key": "csp_Pg优熙",
+      "name": "📦 PG优熙",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 685,
+      "key": "csp_Pg123",
+      "name": "📦 PG123",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 686,
+      "key": "csp_Pg移动",
+      "name": "📦 PG移动",
+      "api": "csp_PgDouban",
+      "class": "PgDouban",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 687,
+      "key": "song_1a48b",
+      "name": "📦 网络数据库KTV",
+      "api": "csp_KTV",
+      "class": "KTV",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 688,
+      "key": "LiveAiBiLi",
+      "name": "📦 哔哩直播1",
+      "api": "csp_LiveAiBiLiGuard",
+      "class": "LiveAiBiLiGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 689,
+      "key": "bilixiqu",
+      "name": "📦 哔哩戏曲",
+      "api": "csp_BiliGuard",
+      "class": "BiliGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 690,
+      "key": "LiveAiDouYu",
+      "name": "📦 斗鱼直播1",
+      "api": "csp_LiveAiDouYuGuard",
+      "class": "LiveAiDouYuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 691,
+      "key": "Douyu",
+      "name": "📦 斗鱼直播2",
+      "api": "csp_Douyu",
+      "class": "Douyu",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 695,
+      "key": "吃瓜",
+      "name": "📦 吃瓜看球",
+      "api": "csp_LiveGzGuard",
+      "class": "LiveGzGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 696,
+      "key": "DuanJuAiHaoKan",
+      "name": "📦 短剧好看",
+      "api": "csp_DuanJuAiHaoKanGuard",
+      "class": "DuanJuAiHaoKanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 697,
+      "key": "DuanJuAiQiMiao",
+      "name": "📦 短剧小猫",
+      "api": "csp_DuanJuAiQiMiaoGuard",
+      "class": "DuanJuAiQiMiaoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 698,
+      "key": "DuanJuAiXingYa",
+      "name": "📦 短剧星星",
+      "api": "csp_DuanJuAiXingYaGuard",
+      "class": "DuanJuAiXingYaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 699,
+      "key": "DuanJuAiWeiGuan",
+      "name": "📦 短剧小薇",
+      "api": "csp_DuanJuAiWeiGuanGuard",
+      "class": "DuanJuAiWeiGuanGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 700,
+      "key": "MusicAiIKtv",
+      "name": "📦 KTV音乐",
+      "api": "csp_MusicAiIKtvGuard",
+      "class": "MusicAiIKtvGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 701,
+      "key": "SportAiFeiQiu",
+      "name": "📦 飞球体育1",
+      "api": "csp_SportAiFeiQiuGuard",
+      "class": "SportAiFeiQiuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 702,
+      "key": "SportAiKanQiuTong",
+      "name": "📦 球通体育1",
+      "api": "csp_SportAiKanQiuTongGuard",
+      "class": "SportAiKanQiuTongGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 703,
+      "key": "SportAiKanqiu",
+      "name": "📦 八八体育",
+      "api": "csp_SportAiKanqiuGuard",
+      "class": "SportAiKanqiuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 704,
+      "key": "SportAiKaFei",
+      "name": "📦 咖啡体育1",
+      "api": "csp_SportAiKaFeiGuard",
+      "class": "SportAiKaFeiGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 705,
+      "key": "SportAiWwe",
+      "name": "📦 WWE体育",
+      "api": "csp_SportAiWweGuard",
+      "class": "SportAiWweGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 706,
+      "key": "KuaiShou",
+      "name": "📦 快手直播",
+      "api": "csp_KuaiShou",
+      "class": "KuaiShou",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 707,
+      "key": "juheduanju",
+      "name": "📦 短剧2",
+      "api": "csp_JuheShortDrama",
+      "class": "JuheShortDrama",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 708,
+      "key": "Hema",
+      "name": "📦 盒马短剧",
+      "api": "csp_HemaAmns",
+      "class": "HemaAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 709,
+      "key": "Hgdh",
+      "name": "📦 短剧推荐",
+      "api": "csp_HgdhAmns",
+      "class": "HgdhAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 710,
+      "key": "DjHggg",
+      "name": "📦 嗷嗚短剧",
+      "api": "csp_HgggAmns",
+      "class": "HgggAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 711,
+      "key": "HHkk",
+      "name": "📦 豪堪短剧",
+      "api": "csp_HHkkAmns",
+      "class": "HHkkAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 712,
+      "key": "Bddj",
+      "name": "📦 拜拜短剧",
+      "api": "csp_BddjAmns",
+      "class": "BddjAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 713,
+      "key": "Wgdj",
+      "name": "📦 围观短剧",
+      "api": "csp_WgdjAmns",
+      "class": "WgdjAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 714,
+      "key": "DJHub",
+      "name": "📦 短剧聚合",
+      "api": "csp_DJHub",
+      "class": "DJHub",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 715,
+      "key": "WexFengYe4K",
+      "name": "📦 小枫秒播",
+      "api": "csp_WexFengYe4KGuard",
+      "class": "WexFengYe4KGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 716,
+      "key": "4kcz",
+      "name": "📦 厂长秒播",
+      "api": "csp_Cz4k",
+      "class": "Cz4k",
+      "searchable": 1,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 717,
+      "key": "biliys",
+      "name": "📦 哔哩影视2",
+      "api": "csp_BiliYsGuard",
+      "class": "BiliYsGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 718,
+      "key": "QuarkShare",
+      "name": "📦 夸克分享jar",
+      "api": "csp_QuarkShare",
+      "class": "QuarkShare",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 719,
+      "key": "BiliLive",
+      "name": "📦 哔哩直播2",
+      "api": "csp_BiliLive",
+      "class": "BiliLive",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 720,
+      "key": "push_quark",
+      "name": "📦 推送",
+      "api": "csp_Quark",
+      "class": "Quark",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 721,
+      "key": "短剧AI",
+      "name": "📦 短剧AI",
+      "api": "csp_DuanJuCen",
+      "class": "DuanJuCen",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 722,
+      "key": "QiutongTY",
+      "name": "📦 球通体育2",
+      "api": "csp_QiutongTY",
+      "class": "QiutongTY",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 723,
+      "key": "BbkqLive",
+      "name": "📦 叭叭体育",
+      "api": "csp_BbkqLiveAmns",
+      "class": "BbkqLiveAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 724,
+      "key": "HonHon",
+      "name": "📦 红红短剧",
+      "api": "csp_HonHon",
+      "class": "HonHon",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 725,
+      "key": "KafLive",
+      "name": "📦 咖啡体育2",
+      "api": "csp_KafLiveAmns",
+      "class": "KafLiveAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 726,
+      "key": "csp_ShuaiJiao",
+      "name": "📦 摔跤体育",
+      "api": "csp_ShuaiJiao",
+      "class": "ShuaiJiao",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 727,
+      "key": "Yinyuetai",
+      "name": "📦 音悦台jar",
+      "api": "csp_Yinyuetai",
+      "class": "Yinyuetai",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 728,
+      "key": "UCShare",
+      "name": "📦 UC分享jar",
+      "api": "csp_UCShare",
+      "class": "UCShare",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 729,
+      "key": "Qmdj",
+      "name": "📦 喵喵短剧",
+      "api": "csp_QmdjAmns",
+      "class": "QmdjAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 730,
+      "key": "919TY",
+      "name": "📦 919体育",
+      "api": "csp_C919TY",
+      "class": "C919TY",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 731,
+      "key": "Sir88",
+      "name": "📦 超全体育",
+      "api": "csp_Sir88",
+      "class": "Sir88",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 732,
+      "key": "FeiqLive",
+      "name": "📦 飞球体育2",
+      "api": "csp_FeiqLiveAmns",
+      "class": "FeiqLiveAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 733,
+      "key": "Iktv",
+      "name": "📦 KTVjar",
+      "api": "csp_Iktv",
+      "class": "Iktv",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 734,
+      "key": "有声小说",
+      "name": "📦 有声小说",
+      "api": "csp_Tingshu275Guard",
+      "class": "Tingshu275Guard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 735,
+      "key": "TingYou",
+      "name": "📦 听友有声",
+      "api": "csp_TingYou",
+      "class": "TingYou",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 736,
+      "key": "tingchina",
+      "name": "📦 海盗听书",
+      "api": "csp_TingChina",
+      "class": "TingChina",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 737,
+      "key": "TSaowu",
+      "name": "📦 嗷嗚听书",
+      "api": "csp_TSaowuAmns",
+      "class": "TSaowuAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 738,
+      "key": "TSty",
+      "name": "📦 富强听书",
+      "api": "csp_TStyAmns",
+      "class": "TStyAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 739,
+      "key": "BookHeMa",
+      "name": "📦 小马听书",
+      "api": "csp_BookHeMaGuard",
+      "class": "BookHeMaGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 740,
+      "key": "BookAi23TingShu",
+      "name": "📦 爱上听书",
+      "api": "csp_BookAi23TingShuGuard",
+      "class": "BookAi23TingShuGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 741,
+      "key": "BookHongGuo",
+      "name": "📦 小红听书",
+      "api": "csp_BookHongGuoGuard",
+      "class": "BookHongGuoGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 742,
+      "key": "TStzg",
+      "name": "📦 文明听书",
+      "api": "csp_TStzgAmns",
+      "class": "TStzgAmns",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 743,
+      "key": "BookAiYueTing",
+      "name": "📦 悦庭听书",
+      "api": "csp_BookAiYueTingGuard",
+      "class": "BookAiYueTingGuard",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    },
+    {
+      "idx": 751,
+      "key": "test_bad",
+      "name": "🧪测试坏源",
+      "api": "csp_ZZZNeverExist999",
+      "class": "ZZZNeverExist999",
+      "searchable": 0,
+      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
+    }
+  ],
+  "suspicious": [
+    {
+      "idx": 62,
+      "key": "秒看",
+      "name": "📦 秒看",
+      "api": "csp_AppGet",
+      "class": "AppGet",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://xiuxiu-pro.meitudata.com/posters/5199d8f8bcbe3c6d6938ded33cb90596.png"
+    },
+    {
+      "idx": 455,
+      "key": "csp_KmeiJu",
+      "name": "📦 美剧影视",
+      "api": "csp_KmeiJu",
+      "class": "KmeiJu",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 456,
+      "key": "csp_SuBaiBai",
+      "name": "📦 素白影视",
+      "api": "csp_SuBaiBai",
+      "class": "SuBaiBai",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 457,
+      "key": "csp_Ikan",
+      "name": "📦 爱看影视",
+      "api": "csp_Ikan",
+      "class": "Ikan",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 458,
+      "key": "csp_FengGo",
+      "name": "📦 疯狗影视",
+      "api": "csp_FengGo",
+      "class": "FengGo",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 469,
+      "key": "天天",
+      "name": "📦 天天影视",
+      "api": "csp_TTian",
+      "class": "TTian",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "http://tv.nxog.top/m/jar.php?id=ou;md5;59a98ed1869e26027a3ff8d6070003f8"
+    },
+    {
+      "idx": 479,
+      "key": "huban",
+      "name": "📦 小窗",
+      "api": "csp_Huban",
+      "class": "Huban",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar"
+    },
+    {
+      "idx": 510,
+      "key": "次元城",
+      "name": "📦 次元城",
+      "api": "csp_Cycdm",
+      "class": "Cycdm",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://jihulab.com/zhulr7765/tvbox/-/raw/main/jar/spider.jar"
+    },
+    {
+      "idx": 551,
+      "key": "csp_Netfixtv",
+      "name": "📦 至臻影视",
+      "api": "csp_Netfixtv",
+      "class": "Netfixtv",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 556,
+      "key": "毛驴",
+      "name": "📦 毛驴影视",
+      "api": "csp_MaoLv",
+      "class": "MaoLv",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 562,
+      "key": "FreeOK",
+      "name": "📦 Fre影视",
+      "api": "csp_FreeOK",
+      "class": "FreeOK",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 571,
+      "key": "csp_SC1080",
+      "name": "📦 圣城影视",
+      "api": "csp_SC1080",
+      "class": "SC1080",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 592,
+      "key": "csp_Juqq",
+      "name": "📦 剧圈影视",
+      "api": "csp_Juqq",
+      "class": "Juqq",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/libs/jar/Panda.jar"
+    },
+    {
+      "idx": 673,
+      "key": "小学课堂",
+      "name": "📦 小学课堂",
+      "api": "csp_BiliJs",
+      "class": "BiliJs",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/vox.jar"
+    },
+    {
+      "idx": 674,
+      "key": "初中课堂",
+      "name": "📦 初中课堂",
+      "api": "csp_BiliJs",
+      "class": "BiliJs",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/vodlib/vox.jar"
+    },
+    {
+      "idx": 677,
+      "key": "柠檬",
+      "name": "📦 柠檬",
+      "api": "csp_Nmvod",
+      "class": "Nmvod",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b8"
+    },
+    {
+      "idx": 678,
+      "key": "蝴蝶",
+      "name": "📦 蝴蝶",
+      "api": "csp_Xdai",
+      "class": "Xdai",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b8"
+    },
+    {
+      "idx": 679,
+      "key": "fxzYD",
+      "name": "📦 移动",
+      "api": "csp_YDjisu",
+      "class": "YDjisu",
+      "searchable": 0,
+      "reason": "自带外部 jar，类名待真机核实（灰区不隔离）",
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar"
+    }
+  ],
+  "note": "bad=内置jar无类且无自带jar，建议隔离（先隔离不硬删）；suspicious=自带外部jar，待真机核实，勿自动隔离。"
+}
