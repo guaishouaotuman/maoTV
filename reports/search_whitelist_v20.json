@@ -2,27 +2,27 @@
  "count": 120,
  "list": [
   {
-   "idx": 25,
-   "key": "zuid",
-   "name": "⚡ [2179ms] 最大资源",
-   "type": 1,
-   "classes": 59,
-   "total": 126600,
-   "search": 20,
-   "ms": 3028,
-   "score": 125.0,
+   "idx": 19,
+   "key": "spider_2097848346373787648",
+   "name": "⚡ 热播",
+   "type": 4,
+   "classes": 0,
+   "total": 0,
+   "search": 999999,
+   "ms": 968,
+   "score": 114.4,
    "verified": true
   },
   {
-   "idx": 9,
-   "key": "建安采集",
-   "name": "⚡ [445ms] 建安",
-   "type": 1,
-   "classes": 21,
-   "total": 65718,
-   "search": 20,
-   "ms": 5155,
-   "score": 108.4,
+   "idx": 57,
+   "key": "夸克推送",
+   "name": "🌀 推送",
+   "type": 4,
+   "classes": 0,
+   "total": 0,
+   "search": 258,
+   "ms": 4138,
+   "score": 112.2,
    "verified": true
   },
   {
@@ -32,9 +32,33 @@
    "type": 1,
    "classes": 44,
    "total": 119271,
-   "search": 8,
+   "search": 11,
    "ms": 12492,
-   "score": 94.7,
+   "score": 100.7,
+   "verified": true
+  },
+  {
+   "idx": 22,
+   "key": "site_mwekdvp9jrvf5",
+   "name": "⚡ [1736ms] 豪华资源",
+   "type": 1,
+   "classes": 48,
+   "total": 118954,
+   "search": 11,
+   "ms": 13166,
+   "score": 100.2,
+   "verified": true
+  },
+  {
+   "idx": 29,
+   "key": "速播资源",
+   "name": "⚡ [1781ms] 速播资源",
+   "type": 1,
+   "classes": 44,
+   "total": 119787,
+   "search": 11,
+   "ms": 17828,
+   "score": 97.1,
    "verified": true
   },
   {
@@ -50,27 +74,39 @@
    "verified": true
   },
   {
-   "idx": 22,
-   "key": "site_mwekdvp9jrvf5",
-   "name": "⚡ [1736ms] 豪华资源",
-   "type": 1,
-   "classes": 48,
-   "total": 118954,
-   "search": 8,
-   "ms": 13166,
-   "score": 94.2,
-   "verified": true
-  },
-  {
    "idx": 8,
    "key": "猫眼资源",
    "name": "⚡ [696ms] 猫眼资源",
    "type": 1,
    "classes": 53,
    "total": 34754,
-   "search": 1,
+   "search": 4,
    "ms": 2184,
+   "score": 93.5,
+   "verified": true
+  },
+  {
+   "idx": 47,
+   "key": "taopian",
+   "name": "🌀 淘片 采集",
+   "type": 1,
+   "classes": 30,
+   "total": 0,
+   "search": 7,
+   "ms": 8191,
    "score": 87.5,
+   "verified": true
+  },
+  {
+   "idx": 49,
+   "key": "百度",
+   "name": "🌀 [2004ms] 百度",
+   "type": 1,
+   "classes": 54,
+   "total": 49895,
+   "search": 3,
+   "ms": 9550,
+   "score": 86.6,
    "verified": true
   },
   {
@@ -98,18 +134,6 @@
    "verified": true
   },
   {
-   "idx": 49,
-   "key": "百度",
-   "name": "🌀 [2004ms] 百度",
-   "type": 1,
-   "classes": 54,
-   "total": 49895,
-   "search": 2,
-   "ms": 9550,
-   "score": 84.6,
-   "verified": true
-  },
-  {
    "idx": 94,
    "key": "drpy_js_yyets",
    "name": "🌀 人人影视搜 js",
@@ -134,39 +158,39 @@
    "verified": true
   },
   {
-   "idx": 47,
-   "key": "taopian",
-   "name": "🌀 淘片 采集",
-   "type": 1,
-   "classes": 30,
-   "total": 0,
-   "search": 2,
-   "ms": 8191,
-   "score": 77.5,
-   "verified": true
-  },
-  {
    "idx": 28,
    "key": "yinghua",
    "name": "⚡ [1827ms] 樱花资源",
    "type": 1,
    "classes": 29,
    "total": 61533,
-   "search": 3,
+   "search": 5,
    "ms": 11608,
-   "score": 76.5,
+   "score": 80.5,
    "verified": true
   },
   {
-   "idx": 57,
-   "key": "夸克推送",
-   "name": "🌀 推送",
-   "type": 4,
+   "idx": 30,
+   "key": "火狐",
+   "name": "⚡ [2818ms] 火狐采集",
+   "type": 1,
    "classes": 0,
    "total": 0,
-   "search": 10,
-   "ms": 4138,
-   "score": 72.2,
+   "search": 11,
+   "ms": 12119,
+   "score": 68.9,
+   "verified": true
+  },
+  {
+   "idx": 51,
+   "key": "金鹰资源",
+   "name": "🌀 [1585ms] 金鹰资源",
+   "type": 1,
+   "classes": 0,
+   "total": 0,
+   "search": 11,
+   "ms": 12126,
+   "score": 68.9,
    "verified": true
   },
   {
@@ -206,27 +230,15 @@
    "verified": true
   },
   {
-   "idx": 19,
-   "key": "spider_2097848346373787648",
-   "name": "⚡ 热播",
-   "type": 4,
-   "classes": 0,
-   "total": 0,
-   "search": 2,
-   "ms": 968,
-   "score": 58.4,
-   "verified": true
-  },
-  {
    "idx": 53,
    "key": "UC推送",
    "name": "🌀 优熙 推送",
    "type": 4,
    "classes": 0,
    "total": 0,
-   "search": 1,
+   "search": 2,
    "ms": 3953,
-   "score": 54.4,
+   "score": 56.4,
    "verified": true
   },
   {
@@ -238,6 +250,18 @@
    "total": 126404,
    "search": 0,
    "ms": 3049,
+   "score": 35.0,
+   "verified": false
+  },
+  {
+   "idx": 25,
+   "key": "zuid",
+   "name": "⚡ [2179ms] 最大资源",
+   "type": 1,
+   "classes": 59,
+   "total": 126600,
+   "search": 0,
+   "ms": 3028,
    "score": 35.0,
    "verified": false
   },
@@ -446,18 +470,6 @@
    "verified": false
   },
   {
-   "idx": 29,
-   "key": "速播资源",
-   "name": "⚡ [1781ms] 速播资源",
-   "type": 1,
-   "classes": 44,
-   "total": 119787,
-   "search": 0,
-   "ms": 17828,
-   "score": 25.1,
-   "verified": false
-  },
-  {
    "idx": 296,
    "key": "懂骗_py",
    "name": "🌀 懂片",
@@ -539,6 +551,18 @@
    "search": 0,
    "ms": 3779,
    "score": 19.1,
+   "verified": false
+  },
+  {
+   "idx": 9,
+   "key": "建安采集",
+   "name": "⚡ [445ms] 建安",
+   "type": 1,
+   "classes": 21,
+   "total": 65718,
+   "search": 0,
+   "ms": 5155,
+   "score": 18.4,
    "verified": false
   },
   {
@@ -1415,30 +1439,6 @@
    "search": 0,
    "ms": 2984,
    "score": 3.6,
-   "verified": false
-  },
-  {
-   "idx": 300,
-   "key": "drpy_js_新视觉影视",
-   "name": "🌀 新视觉影视 js",
-   "type": 3,
-   "classes": 6,
-   "total": 0,
-   "search": 0,
-   "ms": 2062,
-   "score": 3.4,
-   "verified": false
-  },
-  {
-   "idx": 288,
-   "key": "drpy_js_UM电影[V2]",
-   "name": "🌀 UM电影 V2",
-   "type": 3,
-   "classes": 6,
-   "total": 0,
-   "search": 0,
-   "ms": 2324,
-   "score": 3.3,
    "verified": false
   }
  ]
