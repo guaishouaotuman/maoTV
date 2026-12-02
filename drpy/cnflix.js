@@ -112,22 +112,15 @@ var rule = {
             if (vbn) vname = vbn[1];
             vname = String(vname).replace(/\\s*\\|\\s*CNFLIX\\s*$/, '').replace(/线上看[\\s\\S]*$/, '').replace(/[_\\-\\s\\|]+$/, '').trim();
             var vpic = (vdh.match(/og:image" content="([^"]*)"/) || [])[1] || '';
-            /* 线路最多给 2 条（B 值），每集一条记录，地址是播放页 URL，点开时 lazy 再取真实 m3u8 */
-            var vlines = [], vfroms = [];
-            var vmax = Math.min(vnids.length, 2);
-            for (var vl = 0; vl < vmax; vl++) {
-                var vnid = vnids[vl];
-                var veps = [];
-                for (var vi2 = 0; vi2 < vsids.length && vi2 < 120; vi2++) {
-                    var vsid = vsids[vi2];
-                    var vlab = vsids.length > 1 ? ('第' + vsid + '集') : '播放';
-                    veps.push(vlab + '$https://www.cnflix.tv/play/' + vid + '-' + vsid + '-' + vnid + '/');
-                }
-                if (veps.length) {
-                    vlines.push(veps.join('#'));
-                    vfroms.push('CNFLIX线路' + (vl + 1));
-                }
+            /* 只输出一条线路组；B（线路）的兜底交给 lazy 依次试 1→2→3 */
+            var veps = [];
+            for (var vi2 = 0; vi2 < vsids.length && vi2 < 120; vi2++) {
+                var vsid = vsids[vi2];
+                var vlab = vsids.length > 1 ? ('第' + vsid + '集') : '播放';
+                veps.push(vlab + '$https://www.cnflix.tv/play/' + vid + '-' + vsid + '-1/');
             }
+            var vlines = veps.length ? [veps.join('#')] : [];
+            var vfroms = veps.length ? [('CNFLIX·共' + vsids.length + '集')] : [];
             VOD = {
                 vod_id: vid,
                 vod_name: vname,
@@ -157,16 +150,34 @@ var rule = {
             }
             return vout;
         }
-        try {
-            var vph = request(String(input));
-            var vpm = vph.match(/var\\s+player_aaaa\\s*=\\s*(\\{[\\s\\S]*?\\})\\s*<\\/script>/);
-            if (vpm) {
+        function vDec(vs, venc) {
+            var vraw = String(vs || '');
+            if (String(venc) === '2') vraw = vB64(vraw);
+            return vraw.replace(/%([0-9A-Fa-f]{2})/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); });
+        }
+        function vGrab(vu) {
+            try {
+                var vph = request(vu);
+                var vpm = vph.match(/var\\s+player_aaaa\\s*=\\s*(\\{[\\s\\S]*?\\})\\s*<\\/script>/);
+                if (!vpm) return '';
                 var vpj = JSON.parse(vpm[1]);
-                var vraw = String(vpj.url || '');
-                if (String(vpj.encrypt) === '2') vraw = vB64(vraw);
-                vraw = vraw.replace(/%([0-9A-Fa-f]{2})/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); });
-                if (vraw && vraw.indexOf('http') === 0) input = { jx: 0, parse: 0, url: vraw };
-            } else { log('cnflix lazy: 播放页无 player_aaaa'); }
+                var vurl = vDec(vpj.url, vpj.encrypt);
+                return (vurl && vurl.indexOf('http') === 0) ? vurl : '';
+            } catch (e) { return ''; }
+        }
+        try {
+            var vm2 = String(input).match(/\\/play\\/(\\d+)-(\\d+)-(\\d+)\\//);
+            var vgot = '';
+            if (vm2) {
+                /* 同一集的 B（线路）有 1..N 条，第一条常因 CDN 抽风解不出，依次试前 3 条 */
+                for (var vn = 1; vn <= 3 && !vgot; vn++) {
+                    vgot = vGrab('https://www.cnflix.tv/play/' + vm2[1] + '-' + vm2[2] + '-' + vn + '/');
+                }
+            } else {
+                vgot = vGrab(String(input));
+            }
+            if (vgot) input = { jx: 0, parse: 0, url: vgot };
+            else log('cnflix lazy: 三条线路都没解出地址');
         } catch (e) { log('cnflix lazy错误:' + e.message); }
     `
 }

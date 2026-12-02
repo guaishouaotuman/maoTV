@@ -22,7 +22,7 @@ var rule = {
     searchUrl: 'http://msearchcdn.kugou.com/api/v3/search/mv?keyword=**&page=fypage&pagesize=20',
     headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' },
     timeout: 15000,
-    class_name: '🔥热门MV&内地&港台&日韩&韩国&欧美&新歌&现场&精选MV',
+    class_name: '🔥热门MV(50)&内地(4)&港台(4)&日韩(4)&韩国(4)&欧美(4)&新歌(4)&现场(4)&精选MV(6)',
     class_url: 'hot&mainland&hktw&japan&korea&west&new&live&choice',
     searchable: 1,
     quickSearch: 1,
