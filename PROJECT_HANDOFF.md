@@ -2,7 +2,7 @@
 
 > **本文件是 maoTV 项目的唯一事实源（Single Source of Truth）**，优先级高于任何一端 WorkBuddy 的本地记忆、历史会话或口头约定。
 > 任何智能体（云电脑 / 本地电脑 / 其他）在接手本项目任何优化前，**必须先完整读完本文件**；完成优化后，**必须把关键信息回写到本文件并推送到仓库**。
-> 最近更新：2026-12-01 早（云端→本地端交接：红果短剧点播自改造 + 测试订阅，线上配置未改；见第 2.5 节及 `CLOUD_HANDOFF_2026-12-01.md`）· 线上订阅配置基线 commit：`4a82ef329b4be882e8994545bf15b5b0b4d24430`（v11/v7，本轮未改）· 仓库 HEAD：`957c9b257780`（含红果改造脚本/报告/测试订阅存档）
+> 最近更新：2026-12-02 早（**版本对齐**：线上真实为点播 v19 / 直播 v11，此前快照误写 v11/v7 已纠正；见第 2 节）· 线上订阅配置基线 commit：点播 `610dd4be7071`（v19 内容）/ 直播 `2f883c621749`（v11 内容）· 仓库 HEAD：`6f7bdc0b8acf`（平台源 v3 真机修复 + 报告 + 测试订阅；正式配置未动）
 
 ---
 
@@ -29,17 +29,17 @@
 
 ---
 
-## 2. 项目现状快照（截至 2026-11-30）
+## 2. 项目现状快照（截至 2026-12-02，已按线上真实状态对齐）
 
 | 项目 | 当前值 |
 |---|---|
 | 仓库 | `guaishouaotuman/maoTV`（**Public**，default branch `main`） |
-| 线上订阅配置基线 commit | `4a82ef329b4be882e8994545bf15b5b0b4d24430`（v11/v7 配置内容；本轮红果改造未改线上配置） |
-| 仓库 HEAD（当前） | `957c9b257780`（红果改造脚本 `drpy/hongguo_duanju.js` + 报告 + 测试订阅 `output/vod_test_hongguo.json` 存档；均非线上配置） |
-| 点播版本 | **v11**（778 点播源 / 72 解析源；豆瓣 jar sites 首位、金牌 drpy 第二定律保持；全量 API 实测后 🌀梯队 >3000ms 慢源按 ms 沉底）。**当前唯一有效点播地址 = `vod_fongmi_v11.json` / `vod_tvbox_v11.json`**；v10 及更早作废 |
-| 直播版本 | **v7**（跳转文件 `fongmi_live_v7.json`/`tvbox_live_v7.json` → `iptv2_v7.m3u`，**372 频道 / 1890 线路**，零同名重复，9 组；影视综艺组推倒重建：148→64 频道，清 NewTV/军旅剧场/综艺旅游/地方台综艺，51 个云端验证可达高质量轮播 + 13 个高清大台，李子柒置顶）。**当前唯一有效直播地址 = v7**；v6 及更早作废 |
+| 线上订阅配置基线 commit | 点播 `610dd4be7071`（v19 内容）/ 直播 `2f883c621749`（v11 内容） |
+| 仓库 HEAD（当前） | `6f7bdc0b8acf`（平台点播/直播源 v3 真机修复 + 6 站合并测试订阅 + 报告；正式配置未动） |
+| 点播版本 | **v19**（744 点播源 / 72 解析源；豆瓣 jar sites[0] **永久第一**保持，金牌 drpy 后移属实测有意重排——用户 12-02 明确 v19 正常不回退、**金牌不再固定第二**；v16 精简无内容板块 → v17 🏆腾讯视频提第一梯队 → v18 空源移末尾当搜索源 → v19 清理 14 个死源）。**当前唯一有效点播地址 = `vod_fongmi_v19.json` / `vod_tvbox_v19.json`**；v18 及更早作废 |
+| 直播版本 | **v11**（跳转文件 `fongmi_live_v11.json`/`tvbox_live_v11.json` → `iptv2_v11.m3u`，**335 频道 / 1682 线路**，9 组；v7 影视综艺组精品重构 → v8 补 21 个传统文化轮播(393频道) → v9 清 502 失效备用线路 → v10 清 67 个死频道(少儿77→36/游戏24→10/国际22→10) → v11 清假流+补 12 个严格验证源）。**当前唯一有效直播地址 = v11**；v10 及更早作废 |
 | 版本基准 | `9a576f92569ffa4ba109d0f3a63a310e971133c0`（1096 源，永久锁定，用于回滚） |
-| 当前保留版本 | v11 / v10 / v9（v11 唯一有效；v10 豆瓣第一但慢源未降权已作废；v9 金牌挤占豆瓣第一已作废；更早保留记录勿用） |
+| 当前保留版本 | 点播 v19 / v18 / v17…（v19 唯一有效，v18 及更早作废）；直播 v11 / v10 / v9…（v11 唯一有效，v10 及更早作废） |
 | 订阅头像 | WorkBuddy 绿色机器人 logo，SHA 锁定 `47eed314b7a7d40267d6d5813e81748beb25f92f` |
 | 自动更新 | 直播 `update.yml` 每小时（北京时间每小时第 5 分钟）；点播 `update_vod.yml` 每 4 小时 |
 | 协同状态 | **本地端已正式接手（2026-11-30）**；排班：上班本地 / 下班云端；共执行机制见第 11 节，`TASK_BOARD.md` 为任务看板 |
@@ -114,7 +114,7 @@
 - 用户给两个海阔 v2 规则要求「优先自改、行不通多抓接口、分辨参考价值」。规则A「红果果短剧AI」= `hongguoguo.tv` MACCMS 纯 REST → 已改写为 `drpy/hongguo_duanju.js`；规则B「红果短剧 v277」= 字节 fqnovel 官方 API（spade/argus 设备签名 + gitee 外链 eval + registerkey 解密），作者真机都因权限无法播放 → 判定不可移植、未采用。
 - 脚本按**金牌真机写法**二次修正定稿：rule 加 `homeUrl/url/searchUrl` 模板驱动翻页、列表 URL 转绝对、`lazy` 返回对象 `{jx:0,url,parse:0}`、修复模板区正则 `\/`→`\\/` 转义 bug。端到端实测：推荐24/一级24/搜索17/二级取到m3u8/lazy对象，全通过。
 - 多抓接口：360zy（7.6万部，爽文短剧 id46 共 28291 部）为真正新增候选；其余 4 个已在线上 v11。
-- **已推测试订阅 `output/vod_test_hongguo.json`**（CDN+raw 均 HTTP200 验证），只含红果改造源 + 360zy 对照源，供本地真机实测。**线上配置仍未改，仍 v11/v7**。
+- **已推测试订阅 `output/vod_test_hongguo.json`**（CDN+raw 均 HTTP200 验证），只含红果改造源 + 360zy 对照源，供本地真机实测。**线上正式配置仍未改，仍 v19/v11**。
 - **待本地端**：实测测试订阅 → 判读（列表+播放都好→并入出v12；列表好但播不了→脚本对只是CDN问题，用360zy兜底出v12；对照也播不了→本地网络/导入问题）→ 出 v12 后全套文档回写并推仓库 → 主动输出新地址。
 - 经验：LRN-20251201-004；commit：`df48847`→`c64b0a7`→`2d3b154`→`957c9b2`。
 
@@ -127,7 +127,7 @@
 - **登录界面（Cookie 配置中心）**：调研确认 TVBox/FongMi/影视仓无网页弹窗登录框，drpy2 唯一输入口是搜索框。新增 `drpy/cookie_config.js`：用户搜索框粘贴 B站完整 Cookie（含 SESSDATA）→ `setItem('mao_bili_cookie')` → B站源 `blCookie()` 读取切登录态；`__clear__` 清除。网盘（夸克/UC/阿里）Cookie 属 App 原生「设置→网盘配置/扫码登录」，非 drpy 源范围，仅做说明。实测保存/读取/打码显示/清除全通过。
 - **清晰度上限定论**：B站免登录 mp4(fnval=0) 最高 qn=64=720P，1080P+ DASH 需 SESSDATA（音画分离，TVBox 兼容差），故免登录锁定720P、登录态可解锁更高；虎牙直播 `rateArray` 有蓝光4M/超清，v5 已输出全部 flv 线路 failover，即最高可达。虎牙点播原画档已实现。
 - **新增王者荣耀 KPL 赛事点播源**（用户追加）：腾讯视频搜索 API 需 ckey 签名（返回 `ret:10401`）且网页 JS 渲染、王者营地 SPA+接口签名，均无免签接口 → 按项目「可移植性分辨」原则不硬啃；改用虎牙（真原画 `definition=yuanhua` 1080×1920）+ B站（2026 年度总决赛/2016 冠军杯等历史回放最全，免登录 720P）双平台聚合做 `drpy/kpl_vod.js`，6 个分组、搜索同时搜虎牙+B站合并、原画优先排首位。实测推荐6/B站2026总决赛20/双平台搜索26/虎牙二级原画1920/B站二级720P，全通过。
-- **六源合并测试订阅**：`output/vod_platform_all_test.json`，含 6 站（🔐Cookie配置中心 + B站/虎牙点播v2 + KPL赛事 + B站/虎牙直播v5），ext 用 `@main` 固定版本地址。**本地工作区已就绪，待用户提供 PAT 推送仓库（MCP 写入仍 403）→ CDN+raw 验证 → 主动输出新地址；线上配置仍未动，仍 v11/v7**。
+- **六源合并测试订阅**：`output/vod_platform_all_test.json`，含 6 站（🔐Cookie配置中心 + B站/虎牙点播v2 + KPL赛事 + B站/虎牙直播v5），ext 用 `@main` 固定版本地址。**本地工作区已就绪，待用户提供 PAT 推送仓库（MCP 写入仍 403）→ CDN+raw 验证 → 主动输出新地址；线上正式配置仍未动，仍 v19/v11**。
 - 相关文件：`/workspace/平台点播源/{bilibili_vod.js,huya_vod.js,cookie_config.js,kpl_vod.js,vod_platform_all_test.json}`；任务 T-20251202-01；报告 `修复报告_2026-12-02.md`。
 
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
@@ -136,19 +136,19 @@
 
 ```
 【FongMi 影视（推荐）】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v11.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v11.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v19.json
 
 【TVBox / TVBoxOSC 老盒子】
-直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json
-点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v11.json
+直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v11.json
+点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v19.json
 ```
 
 - **红果改造测试订阅（非正式、仅本地实测用，勿当成日常地址）**：`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_test_hongguo.json`（只含红果改造源 + 360zy 对照源）。实测完按第 2.5 节判读决定是否出 v12；出 v12 后此测试订阅作废。
 - **直播/点播必须分开填，不可混填**。FongMi 与 TVBox 的直播格式不同（前者 http m3u 直链、后者 proxy 经典格式），不可互换。
-- 直播 v7 底层文件：`output/iptv2_v7.m3u`（主，372 频道 / 1890 线路）+ fastly/raw 备用线路；跳转文件 `fongmi_live_v7.json`/`tvbox_live_v7.json` 指向它。旧 v6/v5/v4/v3 均已作废。
-- **地址格式铁律（用户明确要求）**：点播用文件名末尾版本号 `vod_fongmi_vN.json` / `vod_tvbox_vN.json`，**只递增末尾 N**，不加 `@SHA`、不加 `@tag`。直播同样遵循 vN 递增（`fongmi_live_v7.json` → `iptv2_v7.m3u`），用 `@main` 引用。换新文件名=新路径，可绕开 jsDelivr 顽固缓存。
-- 旧地址全部作废：点播 `_v10.json` 及更早、`@73be4835`、`@125bdf7`、`@8cf880a`、`@b82a225`、`*_vod.json` 等；直播 `fongmi_live_v6.json`/`tvbox_live_v6.json`/`iptv2_v6.m3u` 及更早。
+- 直播 v11 底层文件：`output/iptv2_v11.m3u`（主，335 频道 / 1682 线路）+ fastly/raw 备用线路；跳转文件 `fongmi_live_v11.json`/`tvbox_live_v11.json` 指向它。旧 v10 及更早均已作废。
+- **地址格式铁律（用户明确要求）**：点播用文件名末尾版本号 `vod_fongmi_vN.json` / `vod_tvbox_vN.json`，**只递增末尾 N**，不加 `@SHA`、不加 `@tag`。直播同样遵循 vN 递增（`fongmi_live_v11.json` → `iptv2_v11.m3u`），用 `@main` 引用。换新文件名=新路径，可绕开 jsDelivr 顽固缓存。
+- 旧地址全部作废：点播 `_v18.json` 及更早、`@73be4835`、`@125bdf7`、`@8cf880a`、`@b82a225`、`*_vod.json` 等；直播 `fongmi_live_v10.json`/`tvbox_live_v10.json`/`iptv2_v10.m3u` 及更早。
 - **永久回滚基准**（仅回滚时用，含长 SHA）：`.../maoTV@9a576f92569ffa4ba109d0f3a63a310e971133c0/...`
 
 ---
@@ -166,9 +166,9 @@ maoTV/  (root)
 │   ├── update.yml             直播：每小时第 5 分钟跑 merge_iptv.py 重生成 iptv2.m3u
 │   └── update_vod.yml         点播：每 4 小时聚合
 └── output/
-    ├── iptv2_v7.m3u   直播 m3u（v7，372频道/1890线路，影视综艺精品重构版）
-    ├── fongmi_live_v7.json / tvbox_live_v7.json   直播配置（v7 当前有效）
-    ├── vod_fongmi_v11.json / vod_tvbox_v11.json   点播配置（v11 当前有效，778源/72解析，豆瓣第一+慢源降权）
+    ├── iptv2_v11.m3u   直播 m3u（v11，335频道/1682线路）
+    ├── fongmi_live_v11.json / tvbox_live_v11.json   直播配置（v11 当前有效）
+    ├── vod_fongmi_v19.json / vod_tvbox_v19.json   点播配置（v19 当前有效，744源/72解析，豆瓣第一+实测重排）
     └── logo_workbuddy.png
 ```
 
@@ -457,8 +457,8 @@ https://purge.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/<file>
 
 ## 附录 B：版本沿革（简述）
 
-- 基准 1096 源 → 精简/复核多轮 → v4 榜单骨架首屏优化 → v5 多榜综合 → v6 解析扩充 72 → v7 热门仓库补全 783（含 6 个成人源漏判）→ v8 成人源清除 + 分类白名单，777 源 → v9 金牌 drpy 源并入 778 源 → v10 恢复豆瓣第一 → **v11 全量实测+慢源降权（当前唯一有效）**。
-- 直播：v3 → v4 换名绕缓存 → v5 全量合并+感知排序(691→713频道) → v6 实测精品化(456频道/2145线路) → v7 影视综艺组推倒重建(372频道/1890线路，清低质+51验证可达轮播+13高清大台，当前)。
+- 基准 1096 源 → 精简/复核多轮 → v4 榜单骨架首屏优化 → v5 多榜综合 → v6 解析扩充 72 → v7 热门仓库补全 783（含 6 个成人源漏判）→ v8 成人源清除 + 分类白名单，777 源 → v9 金牌 drpy 源并入 778 源 → v10 恢复豆瓣第一 → v11 全量实测+慢源降权 → v12~v15 迭代 → v16 精简 15 源无内容板块 → v17 🏆腾讯视频提第一梯队 → v18 空源移末尾当搜索源 → **v19 清理 14 个死源（744 源，当前唯一有效）**。
+- 直播：v3 → v4 换名绕缓存 → v5 全量合并+感知排序(691→713频道) → v6 实测精品化(456频道/2145线路) → v7 影视综艺组推倒重建(372频道/1890线路) → v8 补21传统文化轮播(393频道) → v9 清502失效线路 → v10 清67死频道 → **v11 清假流+补12验证源(335频道/1682线路，当前)**。
 - 直播：v3 配置 → 央视重名合并 → 全 8 组重名合并 + 感知排序（691 台）→ 9 组全量重构（汉字化/影视归位/真解码排序/713 台 2749 线路）→ **v4 换名绕缓存（当前唯一有效，v3 固定名作废）**。
 
 ---

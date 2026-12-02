@@ -2,7 +2,7 @@
 
 > **用途**：云端下班前把 maoTV 项目当前状态 + 本轮红果短剧改造全部结论交接给本地端。
 > **本地端接手第一件事**：完整读 `PROJECT_HANDOFF.md`（唯一事实源）+ 本文件 + `TASK_BOARD.md`。
-> **一句话现状**：线上订阅配置**未改动**，仍为**直播 v7 / 点播 v11**；本轮只做了红果短剧的**改造存档 + 测试订阅**，等你本地实测后决定是否出 v12。
+> **一句话现状（2026-12-02 版本对齐）**：线上真实配置为**直播 v11 / 点播 v19**（此前本文写 v7/v11 系快照滞后，已纠正）；本文件记录的红果改造/测试订阅均未改动正式配置。
 
 ---
 
@@ -10,18 +10,18 @@
 
 | 项目 | 版本 | 内容 |
 |---|---|---|
-| 点播 | **v11** | 778 源 / 72 解析；豆瓣 jar `sites[0]`、金牌 drpy `sites[1]` 定律保持；🌀梯队慢源降权 |
-| 直播 | **v7** | 372 频道 / 1890 线路，9 组；影视综艺组 148→64 精品重构 |
-| 订阅配置基线 commit | `4a82ef329b4b` | v11/v7 的实际配置内容（本轮**没有**改它） |
-| 仓库 HEAD（当前） | `957c9b257780` | 含红果改造脚本/报告/测试订阅存档 |
+| 点播 | **v19** | 744 源 / 72 解析；豆瓣 jar `sites[0]` 永久第一，金牌 drpy 后移属实测重排（用户 12-02 确认不回退） |
+| 直播 | **v11** | 335 频道 / 1682 线路，9 组；v7 影视综艺重构 → v8~v11 补源清死链 |
+| 订阅配置基线 commit | 点播 `610dd4be` / 直播 `2f883c62` | v19/v11 的实际配置内容（本轮**没有**改它） |
+| 仓库 HEAD（当前） | `6f7bdc0b8acf` | 含平台源 v3 真机修复 + 6 站合并测试订阅 |
 
 **当前唯一有效地址（照常给用户，未变）**：
 
 ```
-FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v7.json
-FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v11.json
-TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v7.json
-TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v11.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v11.json
+FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v19.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v11.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v19.json
 ```
 
 ---
@@ -97,7 +97,7 @@ TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbo
 ## 5. 交接确认清单（本地端逐项打勾）
 
 - [ ] 已读 `PROJECT_HANDOFF.md` 全文 + 本文件 + `TASK_BOARD.md`
-- [ ] 已确认线上配置仍是 v11/v7，未被本轮改动
+- [x] 已确认线上配置是 v19/v11（2026-12-02 对齐），未被本轮改动
 - [ ] 已拿到红果测试订阅地址并导入真机
 - [ ] 已按 2.4 判据得出实测结论
 - [ ] 已决定 v12 方案（并入 / 360zy 兜底 / 暂缓）并完成回写与推送

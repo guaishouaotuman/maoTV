@@ -1,6 +1,6 @@
-# maoTV 订阅地址（v12 点播 + v8 直播影视综艺精品重构）
+# maoTV 订阅地址（v19 点播 + v11 直播）
 
-> 更新时间：2026-12-01 凌晨 · 直播 **393 个频道 / 1890 条线路**（同名重复 0）；点播 **778 源 / 72 解析**（豆瓣第一，🌀梯队慢源降权）
+> 更新时间：2026-12-02（版本对齐线上真实状态）· 直播 **335 个频道 / 1682 条线路**；点播 **744 源 / 72 解析**（豆瓣第一，金牌后移属实测重排）
 
 ## 一、当前唯一有效订阅地址（4 个）
 
@@ -20,7 +20,7 @@
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v11.m3u
 ```
-纯净版（每频道首线路）：`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/htv_v7.m3u`
+纯净版（每频道首线路）：`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/htv_v11.m3u`
 
 ## 三、本轮变更（v7 直播影视综艺组推倒重建）
 
@@ -34,6 +34,6 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v11.m3u
 
 ## 四、作废地址（勿用）
 
-- 点播：`_v10.json` 及更早（v10 已被 v11 取代）、所有带 `@SHA`/`@tag`/`@vN` 的旧格式。
-- 直播：`fongmi_live_v6.json` / `tvbox_live_v6.json` / `iptv2_v6.m3u` 及更早 v3/v4/v5。
+- 点播：`_v18.json` 及更早（v18 已被 v19 取代）、所有带 `@SHA`/`@tag`/`@vN` 的旧格式。
+- 直播：`fongmi_live_v10.json` / `tvbox_live_v10.json` / `iptv2_v10.m3u` 及更早。
 - 备份基准（仅回滚用）：`https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_fongmi_v3.json`
