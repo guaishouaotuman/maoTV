@@ -1,20 +1,19 @@
 /*
- * 🔐 B站 Cookie 设置（drpy2）—— 电视端可用的一键保存源
+ * 🔐 B站 Cookie 设置（drpy2）
  *
- * 为什么需要它：FongMi / TVBox / 影视仓 的 drpy 源没有网页登录框，也没有通用的「环境变量编辑」页面，
- * 唯一能输入文字的地方就是搜索框。所以本源把搜索框当成输入框：
- *   1) 进入 🔑粘贴Cookie → 按提示在搜索框粘贴整串 Cookie → 搜索 → 保存成功
- *   2) B站点播源从 getItem('bili_cookie') 读取，配一次即永久生效
- *   3) 不配置也能用（免登录 720P），Cookie 只用于解锁 1080P 及以上
+ * 电视端没有弹窗登录，只能在 App 的搜索里输入一次。为了少打字，本源接受三种输入：
+ *   ① 整串 Cookie（buvid3=...; SESSDATA=...; bili_jct=...）
+ *   ② 只贴 SESSDATA=xxxx 这一段
+ *   ③ 只贴 SESSDATA 的值（32 位左右、不含等号）
+ * 保存前会调 B站 nav 接口真实校验：能拿到用户名才算登录成功，否则明确告诉你「无效/过期」。
  *
- * Cookie 获取：手机/电脑浏览器登录 bilibili.com → F12 → Network → 任一请求 →
- *   Request Headers 里的 Cookie 整串复制（必须包含 SESSDATA）
+ * Cookie 获取：浏览器登录 bilibili.com → F12 → Network → 任一请求 → Request Headers → Cookie
  *
  * 写法约定（真机引擎兼容，勿改）：
- *   1) 全文只出现一次规则声明，注释里绝不写那四个字（引擎 replace 只替换第一处，命中注释会导致整源空白）；
+ *   1) 全文只出现一次规则声明，注释里绝不写那四个字；
  *   2) 不在规则声明之前放任何顶层语句，不依赖 globalThis；
- *   3) 钩子内变量一律 v 前缀；搜索钩子可直接用引擎注入的 KEY（= 搜索框原文）；
- *   4) 二级设为 '*'，全部内容在一级/搜索里直接返回。
+ *   3) 钩子内变量一律 v 前缀；搜索钩子用引擎注入的 KEY（= 搜索框原文）；
+ *   4) 播放地址与列表都在一级/搜索里直接返回，二级设为 '*'。
  */
 var rule = {
     title: 'maoTV平台源',
@@ -25,7 +24,7 @@ var rule = {
     searchUrl: 'https://www.bilibili.com/?kw=**',
     headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36' },
     timeout: 8000,
-    class_name: '📖使用说明&🔑粘贴Cookie&👀当前Cookie&🗑清除Cookie',
+    class_name: '📖使用说明&🔑粘贴Cookie&👀检查登录&🗑清除Cookie',
     class_url: 'help&set&show&clear',
     searchable: 1,
     quickSearch: 1,
@@ -33,17 +32,16 @@ var rule = {
     filterable: 0,
     play_parse: false,
 
-    /* 推荐：三步说明 */
+    /* 推荐：三步，尽量短 */
     推荐: `js:
         setResult([
-            { title: '第一步：点 🔑粘贴Cookie 分类', img: '', desc: '进去后按提示在搜索框粘贴整串Cookie', url: '#' },
-            { title: '第二步：搜索一下即保存', img: '', desc: '保存后回 B站点播源直接生效，无需重启', url: '#' },
-            { title: 'Cookie 从哪来：浏览器登录 bilibili.com → F12 → Network → 任一请求 → Cookie', img: '', desc: '必须包含 SESSDATA 这一段', url: '#' },
-            { title: '不配置也能看：B站点播免登录可搜索+720P', img: '', desc: 'Cookie 只用于解锁 1080P 及以上', url: '#' }
+            { title: '① 进 🔑粘贴Cookie，用搜索框粘一次（整串或只粘 SESSDATA 都行）', img: '', desc: '保存后立刻校验，能显示用户名才算成功', url: '#' },
+            { title: '② 回 B站点播，线路名从 720P 变 1080P', img: '', desc: '不配置也能看，只是锁 720P', url: '#' },
+            { title: '③ 想确认是否生效：进 👀检查登录', img: '', desc: '会直接调 B站接口告诉你用户名', url: '#' }
         ]);
     `,
 
-    /* 一级：按分类返回提示条目（分类 id 在 class_url 里） */
+    /* 一级：四个分类各自的提示页 */
     一级: `js:
         var vd = [];
         var vpg = 1;
@@ -52,35 +50,51 @@ var rule = {
         var vtid = String(input).replace(/^.*bilibili\\.com\\//, '');
         var vck = '';
         try { vck = String(getItem('bili_cookie', '') || ''); } catch (e) { vck = ''; }
+        var vua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36';
         function vMask(vs) {
             if (!vs) return '';
-            if (vs.length <= 18) return vs;
-            return vs.slice(0, 8) + '****' + vs.slice(-6);
+            if (vs.length <= 20) return vs;
+            return vs.slice(0, 10) + '****' + vs.slice(-6);
         }
         if (vtid.indexOf('set') === 0) {
-            vd.push({ title: '👉 请用搜索框粘贴整串Cookie，然后按搜索', img: '', desc: '遥控器：菜单键→搜索，粘贴后再确认', url: '#' });
-            vd.push({ title: 'Cookie 必须含 SESSDATA，否则仍是免登录 720P', img: '', desc: '整串形如 buvid3=...; SESSDATA=...; bili_jct=...', url: '#' });
-            if (vck) vd.push({ title: '当前已保存：' + vMask(vck), img: '', desc: '重新粘贴会覆盖旧值', url: '#' });
+            vd.push({ title: '👉 在搜索里粘一次，回车即保存', img: '', desc: '整串Cookie，或只粘 SESSDATA=xxx 这一小段', url: '#' });
+            vd.push({ title: 'SESSDATA 在哪：浏览器登录 bilibili.com → F12 → Network → 任一请求', img: '', desc: 'Request Headers 里 Cookie 那一行，找 SESSDATA=', url: '#' });
+            vd.push({ title: '保存时会自动校验，无效会当场告诉你', img: '', desc: '不用回 B站点播去试', url: '#' });
+            if (vck) vd.push({ title: '当前已保存：' + vMask(vck), img: '', desc: '再粘一次会覆盖', url: '#' });
         } else if (vtid.indexOf('show') === 0) {
-            if (vck) {
-                vd.push({ title: '已保存 Cookie：' + vMask(vck), img: '', desc: /SESSDATA=/.test(vck) ? '含 SESSDATA，可解锁 1080P' : '不含 SESSDATA，仅免登录 720P', url: '#' });
+            if (!vck) {
+                vd.push({ title: '尚未保存 Cookie', img: '', desc: '去 🔑粘贴Cookie 分类', url: '#' });
             } else {
-                vd.push({ title: '尚未保存 Cookie', img: '', desc: '去 🔑粘贴Cookie 分类按提示操作', url: '#' });
+                var vmsg = 'Cookie 无效或已过期', vname = '';
+                try {
+                    var vjo = JSON.parse(request('https://api.bilibili.com/x/web-interface/nav',
+                        { headers: { 'User-Agent': vua, 'Referer': 'https://www.bilibili.com/', 'Cookie': vck } }));
+                    if (vjo && vjo.code === 0 && vjo.data && vjo.data.isLogin) {
+                        vname = vjo.data.uname || '';
+                        vmsg = '已登录：' + vname;
+                    } else if (vjo && vjo.code === -101) {
+                        vmsg = 'Cookie 已失效（未登录），请重新粘贴';
+                    } else {
+                        vmsg = 'Cookie 无效（code=' + (vjo ? vjo.code : '?') + '）';
+                    }
+                } catch (e) { vmsg = '校验请求失败：' + e.message; }
+                vd.push({ title: vmsg, img: '', desc: '本地保存：' + vMask(vck), url: '#' });
+                if (vname) vd.push({ title: '✅ 1080P 已解锁', img: '', desc: '回 B站点播，线路名应显示 1080P', url: '#' });
             }
         } else if (vtid.indexOf('clear') === 0) {
             try { clearItem('bili_cookie'); } catch (e) {}
             vd.push({ title: '✅ 已清除 B站 Cookie', img: '', desc: '已回到免登录 720P', url: '#' });
         } else {
-            vd.push({ title: '① 点 🔑粘贴Cookie 分类', img: '', desc: '电视端没法弹窗登录，只能用搜索框粘贴一次', url: '#' });
-            vd.push({ title: '② 浏览器登录 bilibili.com → F12 → Network → 任一请求 → Cookie', img: '', desc: '整串复制，必须含 SESSDATA', url: '#' });
-            vd.push({ title: '③ 回 B站点播源即可，线路名会显示 1080P', img: '', desc: '不配置则固定 720P', url: '#' });
-            vd.push({ title: '④ 👀当前Cookie 可查看 / 🗑清除Cookie 可还原', img: '', desc: '支持随时改', url: '#' });
+            vd.push({ title: '① 电视端没有登录框，只能在搜索里粘一次 Cookie', img: '', desc: '粘完自动保存并校验', url: '#' });
+            vd.push({ title: '② 只粘 SESSDATA 那一段也认，不必整串', img: '', desc: '形如 SESSDATA=xxxxxxxx', url: '#' });
+            vd.push({ title: '③ 成功标志：👀检查登录 里出现你的B站用户名', img: '', desc: '失败会写明「无效/已过期」', url: '#' });
+            vd.push({ title: '④ 不配置也能看：免登录 720P', img: '', desc: '1080P 必须登录', url: '#' });
         }
         setResult(vd);
         }
     `,
 
-    /* 搜索：把搜索框内容当作 Cookie 存起来（KEY 是引擎注入的搜索框原文） */
+    /* 搜索：把搜索内容当 Cookie 存（支持整串 / SESSDATA=xxx / 只贴值） */
     搜索: `js:
         var vd = [];
         var vkey = '';
@@ -88,22 +102,36 @@ var rule = {
         if (!vkey) vkey = String(input).replace(/^.*kw=/, '').replace(/&.*$/, '');
         try { vkey = decodeURIComponent(vkey); } catch (e) {}
         vkey = vkey.trim();
+        var vua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36';
         if (!vkey) {
-            vd.push({ title: '没收到内容：请把整串Cookie粘贴到搜索框再搜索', img: '', desc: '例：buvid3=xxx; SESSDATA=xxx; bili_jct=xxx', url: '#' });
+            vd.push({ title: '没收到内容：把 Cookie 粘到搜索框再回车', img: '', desc: '整串或 SESSDATA 片段都行', url: '#' });
         } else if (vkey === '__clear__' || vkey === '清除') {
             try { clearItem('bili_cookie'); } catch (e) {}
             vd.push({ title: '✅ 已清除 B站 Cookie', img: '', desc: '已回到免登录 720P', url: '#' });
-        } else if (!/SESSDATA=/.test(vkey)) {
-            vd.push({ title: '⚠ 保存失败：这段内容里没有 SESSDATA', img: '', desc: '请复制完整 Cookie（登录后才有 SESSDATA）', url: '#' });
-            vd.push({ title: '收到内容前 60 字：' + vkey.slice(0, 60), img: '', desc: '确认粘贴是否被截断', url: '#' });
         } else {
-            try { setItem('bili_cookie', vkey); } catch (e) {}
-            var vSave = '';
-            try { vSave = String(getItem('bili_cookie', '') || ''); } catch (e) { vSave = ''; }
-            if (/SESSDATA=/.test(vSave)) {
-                vd.push({ title: '✅ 保存成功，长度 ' + vSave.length + ' 字', img: '', desc: '回 B站点播源，线路名应显示 1080P', url: '#' });
+            /* 归一化：整串 / 带 KEY= / 只贴值 三种都转成合法 Cookie */
+            var vck = vkey;
+            if (vck.indexOf('=') < 0) {
+                vck = 'SESSDATA=' + vck;
+            } else if (vck.indexOf('SESSDATA=') < 0) {
+                vck = 'SESSDATA=' + vck.replace(/^SESSDATA\\s*=?\\s*/, '');
+            }
+            var vname = '', vcode = '?';
+            try {
+                var vjo = JSON.parse(request('https://api.bilibili.com/x/web-interface/nav',
+                    { headers: { 'User-Agent': vua, 'Referer': 'https://www.bilibili.com/', 'Cookie': vck } }));
+                vcode = vjo ? vjo.code : '?';
+                if (vjo && vjo.code === 0 && vjo.data && vjo.data.isLogin) vname = vjo.data.uname || '已登录';
+            } catch (e) { vcode = 'ERR'; }
+            if (vname) {
+                try { setItem('bili_cookie', vck); } catch (e) {}
+                vd.push({ title: '✅ 保存成功，已登录：' + vname, img: '', desc: '回 B站点播，线路名应显示 1080P', url: '#' });
+                vd.push({ title: '如仍显示 720P，进 👀检查登录 再核对一次', img: '', desc: '保存长度 ' + vck.length + ' 字', url: '#' });
+            } else if (vcode === -101) {
+                vd.push({ title: '⚠ 这段 Cookie 未登录（B站返回未登录）', img: '', desc: '请确认复制的是登录后的 Cookie，且含 SESSDATA', url: '#' });
+                vd.push({ title: '收到内容前 40 字：' + vck.slice(0, 40), img: '', desc: '若明显被截断，请重新复制', url: '#' });
             } else {
-                vd.push({ title: '⚠ 写入后读回为空，本机可能不允许持久化', img: '', desc: '可改用免登录 720P，或换 App 再试', url: '#' });
+                vd.push({ title: '⚠ 校验失败，未保存（code=' + vcode + '）', img: '', desc: '可稍后重试，或先确认 Cookie 是否完整', url: '#' });
             }
         }
         setResult(vd);
