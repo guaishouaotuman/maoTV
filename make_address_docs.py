@@ -22,6 +22,7 @@ GROUP_ORDER = ["央视", "卫视", "地方", "港澳台", "新闻", "少儿", "�
 LOGO = ("https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@"
         "47eed314b7a7d40267d6d5813e81748beb25f92f/output/logo_workbuddy.png")
 BASE = "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output"
+VOD_BASE = "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output"
 CDN_ALT = "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output"
 RAW_ALT = ("https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output")
 
@@ -64,6 +65,7 @@ def collect(m3u, cachep):
 
 def build_md(ctx):
     r = ctx
+    u = r["urls"]
     L = []
     L.append("# maoTV 电视端订阅地址 · %s" % r["report_tag"])
     L.append("")
@@ -80,28 +82,29 @@ def build_md(ctx):
     L.append("")
     L.append("| 用途 | 地址 |")
     L.append("|---|---|")
-    L.append("| 直播 | `%s/fongmi_live_v3.json` |" % BASE)
-    L.append("| 点播 | `%s/vod_fongmi_v8.json` |" % BASE)
+    L.append("| 直播 | `%s` |" % u["f_live"])
+    L.append("| 点播 | `%s` |" % u["f_vod"])
     L.append("")
     L.append("> 直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。"
-             "末尾 `_v8.json` 是版本号，整条完整复制。")
+             "末尾 `_%s.json` / `_%s.json` 是版本号，整条完整复制。"
+             % (r["live_version"], r["vod_version"]))
     L.append("")
     L.append("## TVBox / TVBoxOSC（老盒子）")
     L.append("")
     L.append("| 用途 | 地址 |")
     L.append("|---|---|")
-    L.append("| 直播 | `%s/tvbox_live_v3.json` |" % BASE)
-    L.append("| 点播 | `%s/vod_tvbox_v8.json` |" % BASE)
+    L.append("| 直播 | `%s` |" % u["t_live"])
+    L.append("| 点播 | `%s` |" % u["t_vod"])
     L.append("")
     L.append("> TVBox 直播为 proxy 经典格式，与 FongMi 直播**不可互换**。点播同样整条完整复制。")
     L.append("")
     L.append("## 纯文本地址（方便直接复制）")
     L.append("")
     L.append("```")
-    L.append("FongMi 直播: %s/fongmi_live_v3.json" % BASE)
-    L.append("FongMi 点播: %s/vod_fongmi_v8.json" % BASE)
-    L.append("TVBox  直播: %s/tvbox_live_v3.json" % BASE)
-    L.append("TVBox  点播: %s/vod_tvbox_v8.json" % BASE)
+    L.append("FongMi 直播: %s" % u["f_live"])
+    L.append("FongMi 点播: %s" % u["f_vod"])
+    L.append("TVBox  直播: %s" % u["t_live"])
+    L.append("TVBox  点播: %s" % u["t_vod"])
     L.append("```")
     L.append("")
     L.append("## 本次：直播全量重构与实测校验")
@@ -248,6 +251,7 @@ CSS = """
 
 def build_html(ctx):
     r = ctx
+    u = r["urls"]
     def esc(s):
         return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
@@ -275,27 +279,27 @@ def build_html(ctx):
              '点播 <b>%d 个可靠源 / %d 解析</b>（首页豆瓣）；'
              '直播 <b>%d 个频道 / %d 条线路</b>，同名重复 0，台名全汉字。</div>'
              % (r["vod_sources"], r["vod_parses"], r["n_ch"], r["n_url"]))
-    H.append('<div class="lead">这是<b>本版本生效</b>的报告文件。以后每次调整，我都'
-             '<b>只更新这一份</b>、删掉旧报告，你不会再打开到过期地址。'
-             '本次直播做了全量重构 + 真实解码校验，直播地址不变（v3），内容已刷新。</div>')
+    H.append('<div class="lead">这是<b>本版本生效</b>的报告文件。文件名含版本号与推送戳，'
+             '旧版报告已删除；每次调整都会生成新文件名，不会再混用“最新版”。</div>')
 
     # FongMi
     H.append('<div class="card">')
     H.append('<h2>FongMi 影视 <span class="tag rec">推荐</span></h2>')
-    for i, (lab, url) in enumerate([("直播", BASE + "/fongmi_live_v3.json"),
-                                    ("点播", BASE + "/vod_fongmi_v8.json")], 1):
+    for i, (lab, url) in enumerate([("直播", u["f_live"]),
+                                    ("点播", u["f_vod"])], 1):
         H.append('<div class="row"><span class="label">%s</span>'
                  '<code id="a%d">%s</code>'
                  '<button onclick="cp(\'a%d\',this)">复制</button></div>' % (lab, i, esc(url), i))
     H.append('<div class="note">直播填「设置 → 直播 → 配置地址」，点播填「设置 → 点播 → 配置地址」。'
-             '末尾 <b>_v8.json</b> 是版本号，<b>必须整条完整复制</b>。</div>')
+             '末尾 <b>_%s.json</b> / <b>_%s.json</b> 是版本号，<b>必须整条完整复制</b>。</div>'
+             % (r["live_version"], r["vod_version"]))
     H.append("</div>")
 
     # TVBox
     H.append('<div class="card">')
     H.append('<h2>TVBox / TVBoxOSC <span class="tag alt">老盒子</span></h2>')
-    for i, (lab, url) in enumerate([("直播", BASE + "/tvbox_live_v3.json"),
-                                    ("点播", BASE + "/vod_tvbox_v8.json")], 3):
+    for i, (lab, url) in enumerate([("直播", u["t_live"]),
+                                    ("点播", u["t_vod"])], 3):
         H.append('<div class="row"><span class="label">%s</span>'
                  '<code id="a%d">%s</code>'
                  '<button onclick="cp(\'a%d\',this)">复制</button></div>' % (lab, i, esc(url), i))
@@ -307,10 +311,10 @@ def build_html(ctx):
     H.append('<div class="card">')
     H.append("<h2>纯文本地址（方便直接复制）</h2>")
     H.append("<pre>%s\n%s\n%s\n%s</pre>" % (
-        esc("FongMi 直播: " + BASE + "/fongmi_live_v3.json"),
-        esc("FongMi 点播: " + BASE + "/vod_fongmi_v8.json"),
-        esc("TVBox  直播: " + BASE + "/tvbox_live_v3.json"),
-        esc("TVBox  点播: " + BASE + "/vod_tvbox_v8.json")))
+        esc("FongMi 直播: " + u["f_live"]),
+        esc("FongMi 点播: " + u["f_vod"]),
+        esc("TVBox  直播: " + u["t_live"]),
+        esc("TVBox  点播: " + u["t_vod"])))
     H.append("</div>")
 
     # 本次变更
@@ -443,6 +447,12 @@ def main():
         "report_tag": "V%s_%s" % (args.version, args.stamp),
         "vod_version": args.vod_version,
         "live_version": args.live_version,
+        "urls": {
+            "f_live": "%s/fongmi_live_%s.json" % (BASE, args.live_version),
+            "f_vod": "%s/vod_fongmi_%s.json" % (VOD_BASE, args.vod_version),
+            "t_live": "%s/tvbox_live_%s.json" % (BASE, args.live_version),
+            "t_vod": "%s/vod_tvbox_%s.json" % (VOD_BASE, args.vod_version),
+        },
         "by": by,
         "n_ch": len(recs),
         "n_url": sum(len(x["u"]) for x in recs),
