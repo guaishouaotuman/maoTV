@@ -2083,18 +2083,6 @@
       "changeable": 0,
       "filterable": 0,
       "timeout": 15
-    },
-    {
-      "key": "live_huya_v6",
-      "name": "📺虎牙直播·单线直连v9(4分类)",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@7c030be54ff06822a54303689353e6d65e6ee27c/vodlib/libs/js/drpy2.min.js",
-      "ext": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@7c030be54ff06822a54303689353e6d65e6ee27c/drpy/huya_live_v9.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "filterable": 0,
-      "timeout": 15
     }
   ],
   "name": "maoTV 平台源测试v3(ext钉commit·Cookie设置重构)"
