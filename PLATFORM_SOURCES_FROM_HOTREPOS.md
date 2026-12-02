@@ -472,3 +472,20 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@de8106c97c3f497735f3f788c4a686
 分类页正常 4 个 tab，翻页不再重复。
 
 提交：`5c0d5825`（cookie_config.js）→ 订阅 `3f0416d2`。
+
+### 12.6 Cookie 失效 + B站"点击播放没找到数据"的修复（2026-12-02 10:4x）
+
+真机：粘贴后 👀检查登录 显示「Cookie 已失效」，且 B站点播**能出列表但点开全部「没有找到数据」**。查到三个问题：
+
+| 问题 | 成因 | 修复 |
+|---|---|---|
+| Cookie 存进去就是坏的 | 搜索框内容被 `decodeURIComponent` 处理，而 `SESSDATA` 本身含 `%2C`，解码后变成裸逗号 → Cookie 非法 → B站判未登录 | 来自搜索框（`KEY`）的值**一律不 decode**；只有从 URL 取值时才解码。校验失败且含 `%` 时再试一次解码版 |
+| 存了失效 Cookie 会把整站播放带崩 | `blCookie()` 优先返回存储值，失效 Cookie 让 `view`/`playurl` 拿到异常响应 → 播放地址为空 → 「没有找到数据」 | 新增 `blRequestSafe()`：响应为空 / `code=-101`(`-101`/`412`) / HTML 风控页时，自动清除并改用免登录 Cookie 重试；`blGetPlay` 再强制用免登录 Cookie 跑一轮 |
+| 失败不可见 | 播放地址为空时详情页什么都没写 | 失败时把原因写进 `vod_content`，例如「取播放地址失败：code=-101」，真机直接能截到 |
+| 解析器介入 | `play_parse: true` 会让 App 走解析链路 | B站/KPL 都改成 `play_parse: false`（二级给的就是直链 mp4） |
+| 输入被截断 | 搜索框有长度限制，SESSDATA 一般 100 字以上 | 小于 60 字直接提示「疑似被截断」，不写库 |
+
+本地实测：注入 `SESSDATA=abc,def ghi`、`SESSDATA=abc,def,jkl*99` 等脏值，详情仍能取到 720P 直链（自动回退生效）；
+短内容返回「⚠ 内容只有 15 字，疑似被截断」；长度正常但伪造的返回「未登录」。
+
+提交：`0ade4c6d`（三个脚本）→ 订阅 `a30d440d`。

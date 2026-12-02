@@ -25,6 +25,7 @@
 
 | id | 任务 | 执行端 | 状态 | updated | note（结论 / commit / 线上验证） |
 |---|---|---|---|---|---|
+| T-20251202-10 | Cookie失效 + B站点击播放无数据 修复 | local | 已完成(待真机复测) | 2026-12-02 10:45 | ①SESSDATA 被 decodeURIComponent 破坏（%2C→,）是「已失效」直接原因，改为搜索框值不 decode；②存失效 Cookie 会拖垮整站播放，新增 blRequestSafe 自动清 Cookie 回退免登录，blGetPlay 再强制跑一轮；③播放地址为空时把 code 写进 vod_content 便于真机取证；④B站/KPL 改 play_parse:false 走直链；⑤<60 字提示疑似截断。本地注入脏 Cookie 实测仍能取 720P。commit 0ade4c6d + 订阅 a30d440d。 |
 | T-20251202-09 | Cookie输入体验优化（电视可输入但麻烦） | local | 已完成(待真机粘贴验证) | 2026-12-02 10:25 | 三种输入都认（整串/SESSDATA=xxx/只贴值）；保存前调 x/web-interface/nav 校验 isLogin，通过才写入；失败按 code 说明（-101=未登录）并回显前40字；新增「👀检查登录」显示用户名。本地实测：伪造 SESSDATA 返回「未登录」且未写入；分类 4 tab、翻页不重复。commit 5c0d5825 + 订阅 3f0416d2。 |
 | T-20251202-08 | 真机截图反馈：Cookie源重复卡片 + 虎牙直播卡顿 | local | 已完成(虎牙降级为实验) | 2026-12-02 10:20 | ①截图证实该 App 源页面无搜索框，Cookie 只能靠主页全局搜索输入，引导需向用户说清；②同一条重复 10 张＝一级未判 MY_PAGE 的 bug，已加分页守卫；③虎牙实测：官方房 660000 五条线路 AL/TX 均 200-0字节、HS 系全 403，普通房可稳定出流 → 属「假在线」房间问题，非协议问题。新增 huya_live_v8（人气前12、砍 HS、每房≤3线）。commit 18667095 + 订阅 4751f7a3。 |
 | T-20251202-07 | Cookie设置源重做（原说明页空白无法登录） | local | 已完成(待真机确认1080P) | 2026-12-02 10:05 | 旧 cookie_config 无 class_name/class_url 且 searchable=0 → 真机空白。重做为 4 分类（说明/粘贴/查看/清除），搜索框粘贴整串 Cookie 即 setItem 并读回校验；三源 title 统一 `maoTV平台源` 使 RKEY 命名空间一致，Cookie 可跨源共享；B站点播搜索框也支持直接粘贴保存。真引擎实测：四分类正常、粘贴含 SESSDATA 串返回「✅ 已保存」、正常搜索仍 20 条。commit 59a85bc2 + 订阅 de8106c9。 |
