@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-02 22:21:17",
-  "config": "../tmp/v21_with_bad.json",
+  "generated": "2026-12-02 22:42:42",
+  "config": "output/vod_fongmi_v21.json",
   "jar_class_count": 183,
   "summary": {
-    "total_sites": 752,
-    "csp_sites": 363,
+    "total_sites": 751,
+    "csp_sites": 362,
     "ok": 70,
     "suspicious": 18,
-    "bad": 275
+    "bad": 274
   },
   "bad_apis": [
     "csp_AiBotAmns",
@@ -262,14 +262,13 @@
     "csp_Yinyuetai",
     "csp_YspAmns",
     "csp_YunDuo",
-    "csp_ZZZNeverExist999",
     "csp_ZhinanAmns",
     "csp_zhiqiu"
   ],
-  "added_since_baseline": [
+  "added_since_baseline": [],
+  "removed_since_baseline": [
     "csp_ZZZNeverExist999"
   ],
-  "removed_since_baseline": [],
   "bad": [
     {
       "idx": 41,
@@ -2734,15 +2733,6 @@
       "name": "📦 悦庭听书",
       "api": "csp_BookAiYueTingGuard",
       "class": "BookAiYueTingGuard",
-      "searchable": 0,
-      "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
-    },
-    {
-      "idx": 751,
-      "key": "test_bad",
-      "name": "🧪测试坏源",
-      "api": "csp_ZZZNeverExist999",
-      "class": "ZZZNeverExist999",
       "searchable": 0,
       "reason": "内置 jar 无此类且无自带 jar → 当前配置下必然加载失败"
     }

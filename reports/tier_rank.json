@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-02T22:43:09",
+  "tiers": {
+    "_note": "分辨率×速率分档硬门槛（MiB/s）。标称档位实测低于门槛则降级。",
+    "4K": 1.0,
+    "1080p": 0.5,
+    "720p": 0.2,
+    "SD": 0.0
+  },
+  "results": [
+    {
+      "name": "CCTV-5+ 真4K",
+      "url": "u1",
+      "label": "4K",
+      "mibps": 1.4,
+      "actual_tier": "4K",
+      "demoted": false
+    },
+    {
+      "name": "湖南卫视 真1080p",
+      "url": "u3",
+      "label": "1080p",
+      "mibps": 0.8,
+      "actual_tier": "1080p",
+      "demoted": false
+    },
+    {
+      "name": "湖北十堰 真720p",
+      "url": "u4",
+      "label": "720p",
+      "mibps": 0.35,
+      "actual_tier": "720p",
+      "demoted": false
+    },
+    {
+      "name": "CCTV-1 假1080p",
+      "url": "u2",
+      "label": "1080p",
+      "mibps": 0.15,
+      "actual_tier": "SD",
+      "demoted": true
+    },
+    {
+      "name": "某标清",
+      "url": "u5",
+      "label": "SD",
+      "mibps": 0.05,
+      "actual_tier": "SD",
+      "demoted": false
+    }
+  ]
+}

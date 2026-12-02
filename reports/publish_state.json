@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-02T22:42:11",
+  "threshold_pct": 20,
+  "fingerprint": {
+    "output/vod_fongmi_v21.json": {
+      "sha256": "eaf8673eb0d08cdfa6d44b6c7084a1641148bb103ae2381558e655a05e9cf207",
+      "size": 269302,
+      "sites": 751,
+      "parses": 72,
+      "first_site": "csp_Douban"
+    },
+    "output/vod_tvbox_v21.json": {
+      "_missing": true
+    },
+    "output/fongmi_live_v13.json": {
+      "_missing": true
+    },
+    "output/tvbox_live_v13.json": {
+      "_missing": true
+    },
+    "output/iptv2_v13.m3u": {
+      "sha256": "43d78dbc5f33c89ff5e82bfc93c5453f681764bc9384b9b549c1240adf1a9794",
+      "size": 138243,
+      "channels": 335
+    },
+    "output/htv_v13.m3u": {
+      "_missing": true
+    }
+  }
+}

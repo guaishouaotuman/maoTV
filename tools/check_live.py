@@ -24,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M3U = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'output', 'iptv2_v11.m3u')
-WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16
+WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 8
 UA = 'Mozilla/5.0 (Linux; Android 9) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'
 
 

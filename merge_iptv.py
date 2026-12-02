@@ -5,7 +5,7 @@ IPTV 源聚合器：拉取多个 m3u 源 -> 按频道名去重分组 -> 并发�
 
 用法:
     python merge_iptv.py
-    python merge_iptv.py --config sources.json --out output/iptv.m3u --workers 40 --timeout 8
+    python merge_iptv.py --config sources.json --out output/iptv.m3u --workers 8 --timeout 10
 
 设计要点:
     - 同一频道名在多个源中的 URL 会合并为「多源频道」，HTV/TiviMate 可自动换源。
@@ -1313,7 +1313,7 @@ def main():
     ap.add_argument("--config", default="sources.json")
     ap.add_argument("--out", default="output/iptv.m3u")
     ap.add_argument("--report", default="output/report.md")
-    ap.add_argument("--workers", type=int, default=25)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=12)
     ap.add_argument("--source-timeout", type=int, default=25)
     ap.add_argument("--max-urls", type=int, default=8,

@@ -74,7 +74,7 @@ def test_live():
             return c, False, 'ERR'
 
     t0 = time.time()
-    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
         probed = list(ex.map(probe, chans))
     ok = [c for c, good, _ in probed if good]
     dead = [(c, code) for c, good, code in probed if not good]

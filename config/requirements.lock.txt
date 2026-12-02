@@ -1,0 +1,5 @@
+# 依赖哈希锁（P2-4）。CI 用 --require-hashes 安装，防止供应链投毒。
+# 生成方式: pip download --no-deps av==18.1.1 && sha256sum <wheel>
+# 更新依赖时必须同步更新此文件并走审查。
+# 注意: av 为 abi3 wheel，兼容 Python 3.11+；ubuntu-latest 可用。
+av==18.1.1 --hash=sha256:99c8f12ad952f86376b80e3d3dbb792d76036018d3e25233c34d5f225faf55e1

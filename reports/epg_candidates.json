@@ -1,0 +1,9 @@
+{
+  "generated": "2026-12-02T22:44:42",
+  "input": "iptv2_v13.m3u",
+  "epg_sources": [],
+  "epg_count": 0,
+  "logo_candidates": [],
+  "logo_enabled": false,
+  "note": "EPG源候选供人工确认并入配置；台标默认不写入（历史铁律：取消台标列表才整齐）"
+}

@@ -1,0 +1,36 @@
+{
+  "_note": "统一测活参数源（P1-测活参数化）。历史铁律：高并发测活会制造大量假死链（32并发曾出现0.4%可用率假象），一律≤8并发。所有脚本优先读本文件，读不到则用内置默认值。",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "probe": {
+    "workers": 8,
+    "timeout": 10,
+    "retries": 2,
+    "retry_backoff_sec": 1,
+    "source_timeout": 45,
+    "max_urls_per_channel": 8,
+    "tail_bytes": 65536,
+    "consecutive_failures_threshold": 3,
+    "frozen_days": 7
+  },
+  "decode": {
+    "_note": "PyAV 深度解码首帧校验并发。同样≤8，避免多进程解码抢占。",
+    "workers_stage1": 8,
+    "workers_stage2": 8,
+    "probation_ratio": 0.5
+  },
+  "reliability": {
+    "_note": "长期稳定参数（Guovin 实践）。",
+    "failure_freeze_days": 7,
+    "unfreeze_probe_interval_days": 1,
+    "health_snapshot_keep": 30,
+    "publish_drop_threshold_pct": 20
+  },
+  "quality_tiers": {
+    "_note": "分辨率×速率分档硬门槛（MiB/s）。标称档位实测低于门槛则降级。",
+    "4K": 1.0,
+    "1080p": 0.5,
+    "720p": 0.2,
+    "SD": 0.0
+  }
+}

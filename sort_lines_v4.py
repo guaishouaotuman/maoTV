@@ -143,7 +143,7 @@ def main():
 
     t0 = time.time()
     res1 = []
-    with ThreadPoolExecutor(max_workers=48) as ex:
+    with ThreadPoolExecutor(max_workers=8) as ex:  # 铁律: 测活并发<=8
         for res in ex.map(stage1, targets):
             res1.append(res)
     print("一级HTTP完成 %d/%d (%.0fs)，通过 %d"
@@ -165,7 +165,7 @@ def main():
     pass2 = [r for r in res1 if r[2]]
     print("开始二级解码 %d 条..." % len(pass2), flush=True)
     n = 0
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=8) as ex:  # 铁律: 解码并发<=8
         for i, u, ok, ms in ex.map(stage2, pass2):
             n += 1
             if n % 50 == 0:

@@ -1,0 +1,35 @@
+{
+  "generated": "2026-12-02T22:46:00",
+  "version": "1.0",
+  "status": "healthy",
+  "health_score": 78,
+  "stats": {
+    "generated": "2026-12-02T22:46:00",
+    "publish": {
+      "updated": "2026-12-02T22:42:11",
+      "vod_sites": 751,
+      "live_channels": 335
+    },
+    "csp": {
+      "total_sites": 751,
+      "csp_sites": 362,
+      "ok": 70,
+      "suspicious": 18,
+      "bad": 274
+    },
+    "drpy_smoke": {
+      "total": 1,
+      "bad": 1
+    },
+    "frozen_count": 0,
+    "health_score": 78
+  },
+  "artifacts": [
+    "output/vod_fongmi_v21.json",
+    "output/vod_tvbox_v21.json",
+    "output/fongmi_live_v13.json",
+    "output/tvbox_live_v13.json",
+    "output/iptv2_v13.m3u",
+    "output/htv_v13.m3u"
+  ]
+}

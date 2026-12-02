@@ -41,7 +41,7 @@ jobs:
           python vod/merge_vod.py \
             --config vod/vod_sources.json \
             --out-dir vod/output \
-            --workers 10 \
+            --workers 8 \
             --timeout 25 \
             --write-health
 
