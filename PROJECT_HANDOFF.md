@@ -130,6 +130,28 @@
 - **六源合并测试订阅**：`output/vod_platform_all_test.json`，含 6 站（🔐Cookie配置中心 + B站/虎牙点播v2 + KPL赛事 + B站/虎牙直播v5），ext 用 `@main` 固定版本地址。**本地工作区已就绪，待用户提供 PAT 推送仓库（MCP 写入仍 403）→ CDN+raw 验证 → 主动输出新地址；线上正式配置仍未动，仍 v19/v11**。
 - 相关文件：`/workspace/平台点播源/{bilibili_vod.js,huya_vod.js,cookie_config.js,kpl_vod.js,vod_platform_all_test.json}`；任务 T-20251202-01；报告 `修复报告_2026-12-02.md`。
 
+### 2.7 六站真机全空的根因：jsDelivr `@main` 下发 v1 旧文件（2026-12-02 上午，本地端）
+
+真机反馈：6 站全部无分组、无法搜索；昨天的 B站/虎牙直播源也变成「看不到任何分组和视频」。
+
+**根因（sha1 比对实证）**：订阅里 6 个 `ext` 全部指向 `@main`，而 jsDelivr 对这批文件一直下发**首版 v1**。`drpy/bilibili_vod.js` 的 `@main` 是 6218 字节的 v1（注释「哔哩哔哩点播源」），**没有 class_name/class_url/homeUrl/url/searchUrl**；`@f437b8170794` 才是 8599 字节的 v2。v1 缺分组模板 → 引擎不知道分类、input 不按模板注入 → 界面就是「无分组、搜不到」。其余 5 个文件 hash 同样不一致。脚本本身在真引擎测试台里分组/推荐/分类/搜索/详情全部正常。
+
+**处置**：purge 7 条路径（6 个 ext + 订阅 JSON），全部 `finished`；复验 6 个文件 `@main` 与 `@f437b8170794` hash 完全一致，即 @main 已下发正确内容。
+
+**已推送（2026-12-02 09:2x，网络恢复后）**：
+- `drpy/bilibili_live_v6.js`（HLS 优先 `playUrl?platform=h5` + 原画 FLV 回退，9 分类 15 条）commit `0cee1c25`；
+- `drpy/huya_live_v6.js`（flv 全量 http→https 多线去重，4 分类 20 条）同 commit；
+- `drpy/bilibili_vod.js` 修播放 403：`playurl` 改用 `platform=html5&high_quality=1`，返回 `upos-sz-mirror*.bilivideo.com`，**无 Referer 直接 200/206 可下载**（原 pc 平台返回 `*.edge.mountaintoys.cn`，不带 Referer 必 403）commit `660a862e`；
+- 新测试订阅 `output/vod_platform_all_test_v2.json`：6 站 ext 全部钉 `@660a862e8ba3`，永不落 @main 缓存，commit `686cf49f`。
+
+**新地址（平台源测试用，非正式配置；线上正式仍 v19/v11）**：
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@686cf49fe1cb26c783d69a85a4454d07b8317b3d/output/vod_platform_all_test_v2.json
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_all_test_v2.json
+```
+
+**新增铁律（并入第 10 节陷阱）**：ext 不要长期挂 `@main`；新文件改内容后 jsDelivr 会继续下发首版。要么换文件名、要么钉 `@<commit>`、要么每次 purge。判断「脚本问题 vs 分发问题」的最快办法：比对 `@main` 与 `@<commit>` 同文件 sha1，不一致就是分发问题，别再改脚本。
+
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
 > **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。

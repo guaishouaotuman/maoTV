@@ -218,3 +218,82 @@ dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是�
 `output/vod_platform_live_test_v4.json`：只放 2 个源，均为「一级直出 + 二级 '*'」写法。
 - 1️⃣ B站直播·直出（已验证可播，保持不变）
 - 2️⃣ 虎牙直播·FLV 直出（每类 20 间，flv 地址实测出流）
+
+---
+
+## 九、第四轮：6 站真机全空 —— 根因是 CDN 缓存了 v1 旧文件（2026-12-02 上午，本地端）
+
+### 9.1 真机反馈
+
+用户导入 `output/vod_platform_all_test.json`（6 站）后反馈：**6 个站点全部无分组板块、且无法搜索**；同时昨天能用的 B站/虎牙直播源也变成「打开看不到任何分组和视频」。
+
+### 9.2 排查过程（本地端，用仓库真实引擎）
+
+按云端交接的教训，本地端重建了真引擎测试台 `maotv_tmp/engine/engine_harness.mjs`：把 `vodlib/libs/js/drpy2.min.js` 去掉 import/export 后用 Node `vm` 以非严格脚本执行，再由引擎自己的 `init()` 走 `eval(replace("var rule","rule"))` 加载 ext，与 App 的加载路径一致。
+
+用它可以拿到「规则加载 → 分组 → 推荐 → 分类 → 搜索 → 详情」全链路：
+
+| 源 | 分组 | 推荐 | 分类 | 搜索 | 详情 |
+|---|---|---|---|---|---|
+| drpy/bilibili_vod.js | 8 组 | 20 条 | 20 条 | 20 条 | 取到 720P |
+| drpy/huya_vod.js | 20 组 | 20 条 | 20 条 | — | 取到原画 1920 |
+| drpy/kpl_vod.js | 6 组 | 20 条 | — | 26 条 | — |
+| drpy/bilibili_live_v5.js | 9 组 | — | 15 条 | — | 地址为原画 FLV |
+| drpy/huya_live_v5.js | 4 组 | — | 20 条 | — | flv 实测 200 出流 |
+| drpy/cookie_config.js | 说明页 | — | — | — | — |
+
+**即脚本本身在真引擎里全部正常，问题不在脚本。**
+
+### 9.3 根因（决定性证据）
+
+逐一比对「同一文件」的四种取法，用 sha1 前 8 位判断内容：
+
+| 文件 | jsDelivr `@main` | jsDelivr `@f437b817`（固定提交） | 结论 |
+|---|---|---|---|
+| bilibili_vod.js | 6218B / `44b7b6ed` | 8599B / `f796beeb` | @main 是 **v1 旧版** |
+| huya_vod.js | `f947d365` | `0995d919` | 不一致 |
+| kpl_vod.js | `b4260309` | `07507973` | 不一致 |
+| cookie_config.js | `a3d83141` | `02760eb8` | 不一致 |
+| bilibili_live_v5.js | `8b2161c1` | `01258ab1` | 不一致 |
+| huya_live_v5.js | `a0a4597e` | `f9c17119` | 不一致 |
+
+`diff` 显示 @main 下发的是 **v1**：注释写「哔哩哔哩点播源」，**没有 class_name/class_url/homeUrl/url/searchUrl** → 引擎不知道有哪些分类、input 也不按模板注入 → **界面上就是「无分组、搜不到」**。
+
+订阅 JSON 里 6 个 `ext` 全部指向 `@main`，所以 6 站同时失效，且与「昨天能用的直播源也被弄坏」完全吻合——设备读到的不是昨天的脚本，而是 CDN 缓存下来的早期版本。
+
+### 9.4 处置
+
+1. 逐个 purge 7 条路径（6 个 ext + 订阅 JSON）：`https://purge.jsdelivr.net/gh/guaishouaotuman/maoTV@main/<path>`，全部返回 `status: finished / CF:true`。
+2. purge 后复验：6 个文件的 `@main` 与 `@f437b8170794` **hash 完全一致**，即 @main 已下发正确内容。
+3. 新写两个直播脚本待推（本地已就绪、真引擎实测通过）：
+   - `drpy/bilibili_live_v6.js`：先用 `room/v1/Room/playUrl?platform=h5`（真机已验证可播的 m3u8，实测 200 + `#EXTM3U`），取不到再回退 `getRoomPlayInfo` 的原画 FLV；9 分类 15 条。
+   - `drpy/huya_live_v6.js`：flv 线路 `http→https` 全量多线输出（去重），4 分类 20 条；抽检 flv 实测 200 且抓到 200KB 真实流。
+   - 两个脚本都不在规则声明前放顶层语句、不用 `globalThis`、钩子变量统一 `v` 前缀、播放地址一级直出、二级 `'*'`。
+
+### 9.5 推送与最终实测（网络恢复后，2026-12-02 09:2x）
+
+推送链路恢复后一次性补齐：
+
+| 文件 | commit | 内容 |
+|---|---|---|
+| `drpy/bilibili_live_v6.js` | `0cee1c25` | HLS 优先（`playUrl?platform=h5`）+ 原画 FLV 回退，9 分类 15 条 |
+| `drpy/huya_live_v6.js` | `0cee1c25` | flv 全量 http→https 多线去重，4 分类 20 条 |
+| `drpy/bilibili_vod.js` | `660a862e` | 播放改 `platform=html5&high_quality=1`，修 403 |
+| `output/vod_platform_all_test_v2.json` | `686cf49f` | 6 站 ext 全钉 `@660a862e8ba3` |
+
+本地网络实测（真引擎 + 真实拉流）：
+
+| 源 | 分组 | 推荐 | 分类 | 搜索 | 播放地址 |
+|---|---|---|---|---|---|
+| B站点播 | 8 | 20 | 20 | 20 | 720P mp4，无 Referer 200/206 |
+| 虎牙点播 | 20 | 20 | 20 | 6 | 原画1920 mp4，200 |
+| KPL | 6 | 20 | — | 26 | — |
+| B站直播v6 | 9 | — | 15 | — | m3u8 200（每类 15 条全通） |
+| 虎牙直播v6 | 4 | — | 20 | — | flv 200（每房间 2~3 线全通） |
+
+**B站点播 403 的根因与修法（新踩的坑）**：`x/player/playurl` 用默认 `platform=pc` 时，返回的是 `*.edge.mountaintoys.cn:4483` 边车域名，**请求头不带 `Referer: https://www.bilibili.com/` 一律 403**，而电视端播放器不会带 Referer。改用 `platform=html5&high_quality=1` 后返回 `upos-sz-mirror*.bilivideo.com`，**无任何请求头直接 200**，分段请求拿到 `ftypisom` 真实数据。画质仍是免登录上限 720P，与原来一致。
+
+### 9.6 可复用结论
+
+- **给 TVBox/FongMi 的 ext 不要长期挂在 `@main`**：新文件首次发布后若再改内容，jsDelivr 会一直下发首版，表现为「脚本明明改好了，设备行为没变」。要么换文件名，要么钉 `@<commit>`，要么每次改完 purge。
+- 判断「是脚本问题还是分发问题」的最快办法：比对 `@main` 与 `@<commit>` 的同文件 sha1。不一致就是分发问题，别再改脚本。
