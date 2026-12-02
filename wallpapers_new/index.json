@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-02T23:30:49",
+  "style": "科幻纯色渐变（径向光晕+星点），替换单调实景照片",
+  "count": 9,
+  "wallpapers": [
+    {
+      "name": "星云蓝",
+      "file": "01-nebula-blue.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/01-nebula-blue.jpg",
+      "size": 38642
+    },
+    {
+      "name": "极光绿",
+      "file": "02-aurora-green.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/02-aurora-green.jpg",
+      "size": 38353
+    },
+    {
+      "name": "赛博紫",
+      "file": "03-cyber-purple.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/03-cyber-purple.jpg",
+      "size": 39515
+    },
+    {
+      "name": "星海粉",
+      "file": "04-stellar-pink.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/04-stellar-pink.jpg",
+      "size": 39544
+    },
+    {
+      "name": "熔岩橙",
+      "file": "05-magma-orange.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/05-magma-orange.jpg",
+      "size": 37937
+    },
+    {
+      "name": "冰川青",
+      "file": "06-glacier-cyan.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/06-glacier-cyan.jpg",
+      "size": 40303
+    },
+    {
+      "name": "午夜靛",
+      "file": "07-midnight-indigo.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/07-midnight-indigo.jpg",
+      "size": 39768
+    },
+    {
+      "name": "曙光金",
+      "file": "08-dawn-gold.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/08-dawn-gold.jpg",
+      "size": 38669
+    },
+    {
+      "name": "矩阵墨",
+      "file": "09-matrix-dark.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/09-matrix-dark.jpg",
+      "size": 35137
+    }
+  ]
+}
