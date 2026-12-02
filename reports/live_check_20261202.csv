@@ -1,0 +1,336 @@
+频道,分组,状态码,字节,可用,地址
+CCTV-1 综合,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/1/live.m3u8
+CCTV-2 财经,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/2/live.m3u8
+CCTV-3 综艺,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/3/live.m3u8
+CCTV-4 中文国际,央视,200,93,OK,http://74.91.26.218:82/live/cctv4hd.m3u8
+CCTV-4 亚洲,央视,200,93,OK,http://74.91.26.218:82/live/cctv4hd.m3u8
+CCTV-4 美洲,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/4/live.m3u8
+CCTV-4K 超高清,央视,403,552,DEAD,http://107.150.52.50:82/live/cctv4k.m3u8
+CCTV-5 体育,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/5/live.m3u8
+CCTV-5+ 体育赛事,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/6/live.m3u8
+CCTV-6 电影,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/7/live.m3u8
+CCTV-7 国防军事,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/8/live.m3u8
+CCTV-8 电视剧,央视,404,479,DEAD,http://74.91.26.218:82/live/cctv8hd.m3u8
+CCTV-8K 超高清,央视,404,552,DEAD,http://192.151.150.154/live/cctv8k.m3u8
+CCTV-9 纪录,央视,206,1662,OK,https://xykt-fix.github.io/Y77.m3u8
+CCTV-10 科教,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/11/live.m3u8
+CCTV-11 戏曲,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/12/live.m3u8
+CCTV-12 社会与法,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/13/live.m3u8
+CCTV-13 新闻,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/14/live.m3u8
+CCTV-14 少儿,央视,404,479,DEAD,http://204.12.221.218:8181/3m1080p/cctv14.m3u8
+CCTV-15 音乐,央视,206,238,OK,http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
+CCTV-16 奥林匹克,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
+CCTV-17 农业农村,央视,200,92,OK,http://74.91.26.218:82/live/cctv17hd.m3u8
+CCTV 健康,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/wsjk.m3u8?auth=testpub
+CCTV 高尔夫·网球,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
+CCTV+ 1 频道,央视,206,295,OK,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
+CCTV+ 2 频道,央视,206,295,OK,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
+CCTV-世界地理,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub
+CCTV-兵器科技,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub
+CCTV-央视台球,央视,404,479,DEAD,http://204.12.221.218:8181/3m1080p/ystq.m3u8
+CCTV-女性时尚,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub
+CCTV-风云足球,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
+CCTV-风云音乐,央视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
+央视文化精品,央视,404,552,DEAD,http://198.204.228.26/live/ysjp.m3u8
+怀旧剧场,央视,404,479,DEAD,http://204.12.221.218:8181/3m1080p/hjjc.m3u8
+第一剧场,央视,404,552,DEAD,http://107.150.60.122/live/dyjc.m3u8
+风云剧场,央视,404,552,DEAD,http://198.204.228.26/live/fyjc.m3u8
+湖南卫视,卫视,206,4097,OK,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+浙江卫视,卫视,206,299,OK,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+江苏卫视,卫视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009
+山东卫视,卫视,404,552,DEAD,http://198.204.228.26/live/sdwshd.m3u8
+广东卫视,卫视,206,4097,OK,https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4
+东方卫视,卫视,206,851,OK,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
+北京卫视,卫视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009
+安徽卫视,卫视,404,479,DEAD,http://204.12.221.218:8181/3m1080p/ahws.m3u8
+湖北卫视,卫视,404,552,DEAD,http://107.150.60.122/live/hbwshd.m3u8
+河南卫视,卫视,404,552,DEAD,http://107.150.60.122/live/hawshd.m3u8
+四川卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd
+辽宁卫视,卫视,404,552,DEAD,http://198.204.228.26/live/lnwshd.m3u8
+天津卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
+重庆卫视,卫视,404,552,DEAD,http://107.150.60.122/live/cqwshd.m3u8
+江西卫视,卫视,206,303,OK,http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0
+河北卫视,卫视,206,393,OK,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8
+陕西卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd
+云南卫视,卫视,404,552,DEAD,http://192.151.150.154/live/ynwshd.m3u8
+贵州卫视,卫视,404,479,DEAD,http://204.12.221.218:8181/3m1080p/gzws.m3u8
+广西卫视,卫视,404,552,DEAD,http://107.150.60.122/live/gxwshd.m3u8
+东南卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+深圳卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
+黑龙江卫视,卫视,404,552,DEAD,http://107.150.60.122/live/hljwshd.m3u8
+吉林卫视,卫视,206,444,OK,http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0
+内蒙古卫视,卫视,200,330,OK,http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
+新疆卫视,卫视,200,333,OK,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd
+三沙卫视,卫视,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub
+人间卫视,卫视,206,588,OK,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
+兵团卫视,卫视,404,552,DEAD,http://107.150.60.122/live/btws.m3u8
+农林卫视,卫视,206,249,OK,http://110.72.84.47:808/hls/18/index.m3u8
+南方卫视,卫视,206,663,OK,http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
+厦门卫视,卫视,404,552,DEAD,http://198.204.228.26/live/xmws.m3u8
+大湾区卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws
+宁夏卫视,卫视,404,552,DEAD,http://107.150.60.122/live/nxws.m3u8
+安多卫视,卫视,200,255,OK,http://play.kankanlive.com/live/1711956137852982.m3u8
+山西卫视,卫视,206,278,OK,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8
+康巴卫视,卫视,206,246,OK,http://110.185.237.164:8888/hls/30/index.m3u8
+延边卫视,卫视,206,291,OK,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
+海峡卫视,卫视,206,191,OK,http://r.jdshipin.com/WtYt3
+甘肃卫视,卫视,206,439,OK,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
+西藏卫视,卫视,200,337,OK,https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8
+青海卫视,卫视,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws
+十堰新闻,地方,200,561,OK,https://p8.vzan.com/slowlive/107436374931822089/live.m3u8?zbid=351104&tpid=1182075904
+十堰经济频道,地方,200,568,OK,https://p8.vzan.com/slowlive/984657316521891422/live.m3u8?zbid=351104&tpid=1200789290
+武汉新闻综合,地方,200,311,OK,https://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=d5f030dd267db26d2311752e7cfcea76&txTime=6B352A80
+宜昌三峡旅游生活频道,地方,206,407,OK,https://liveplay.ycrmt.cn/sxgd/lysh.m3u8
+宜昌三峡综合频道,地方,206,407,OK,https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8
+荆门公共农谷频道,地方,206,380,OK,http://stream.jmtv.com.cn/ngpd/sd/live.m3u8
+荆门教育旅游频道,地方,206,380,OK,https://stream.jmtv.com.cn/ggsh/sd/live.m3u8
+北京生活,地方,206,4097,OK,http://player.cntv.cn/standard/live_HLSDRM20180524.swf?ChannelID=btv7&videoTVChannel=btv7&P2PChannelID=pd://cctv_p2p_hdbtv7&tai=btv7&VideoName=btv7&channelID=btv7
+上海都市频道,地方,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/shylhd.m3u8?auth=testpub
+广州综合,地方,200,296,OK,https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488
+杭州综合,地方,206,299,OK,https://l.cztvcloud.com/channels/lantian/sxchannel01/1080p.m3u8
+成都高新电视,地方,200,953,OK,https://livepgc.chinamcache.com/pgc/d849e3b837e34409b46124c267a8a1cf.m3u8?auth_key=1719565624-0-0-c80453df5f2edc88776ce766e497b52b
+苏州文化生活,地方,200,293,OK,https://live-auth.51kandianshi.com/szgd/csztv3.m3u8
+苏州社会经济,地方,200,293,OK,https://live-auth.51kandianshi.com/szgd/csztv2.m3u8
+天津文艺,地方,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/tjtv2.m3u8?auth=testpub
+天津都市,地方,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/tjtv4.m3u8?auth=testpub
+西安都市,地方,000,0,DEAD,http://112.46.105.20:8009/hls/29/index.m3u8
+兰州文旅频道,地方,206,339,OK,https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
+南宁都市生活,地方,200,279,OK,http://615bbf179ba53515dccad7b1da5d1ad9.livehwc3.cn/hls.nntv.cn/nnlive/WLSH_24.m3u8?sub_m3u8=true&edge_slice=true&user_session_id=2598844eaee8a4265e706fc14b3fc11d
+吉林生活频道,地方,404,552,DEAD,http://192.151.150.154/live/jlsh.m3u8
+吉林都市频道,地方,404,552,DEAD,http://192.151.150.154/live/jlds.m3u8
+哈尔滨生活,地方,206,70,OK,http://stream.hrbtv.net/shpd/playlist.m3u8
+哈尔滨都市咨询,地方,206,379,OK,http://stream.hrbtv.net/zxpd/sd/live.m3u8?zheild
+山西文体生活,地方,206,253,OK,http://113.26.251.182:8009/hls/23/index.m3u8
+广东民生,地方,206,444,OK,http://183.62.8.58:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
+延边朝鲜语综合,地方,206,527,OK,https://srs.iyb983.cn/video/ybtv1/index.m3u8
+延边汉语综合,地方,206,523,OK,https://srs.iyb983.cn/video/ybtv2/index.m3u8
+新疆卫视八频道,地方,206,422,OK,http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1
+新疆奎屯汉语综合,地方,200,333,OK,http://218.84.12.186:8001/hls/main/playlist.m3u8
+汕头综合,地方,206,252,OK,http://xhyx.gz.cn:1698/hls/59/index.m3u8
+江夏新闻综合,地方,200,259,OK,http://59.175.226.142:280/gb28181/xwzh.m3u8
+江西经济生活频道,地方,404,552,DEAD,http://192.151.150.154/live/jxtv3.m3u8
+河北公共,地方,206,375,OK,http://1.94.31.214/php/hebei.php?id=hbgg
+河北经济,地方,206,393,OK,http://1.94.31.214/php/hebei.php?id=jjsh
+河北都市,地方,206,375,OK,http://tv.pull.hebtv.com/jishi/dushipindao.m3u8?t=1893427200&k=49867ab5d80a7564abaf8ee18868992f
+河南民生,地方,000,0,DEAD,http://222.89.19.13:808/hls/18/index.m3u8
+河南都市,地方,000,0,DEAD,http://222.89.19.13:808/hls/17/index.m3u8
+浙江民生,地方,206,296,OK,https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
+浙江生活,地方,206,297,OK,http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8
+浙江经济,地方,206,299,OK,https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?
+浙江经济生活,地方,206,297,OK,http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8
+浙江钱江都市,地方,206,299,OK,https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8
+湖北经济,地方,206,439,OK,http://221.232.196.76:7777/tsfile/live/0132_3.m3u8?key=txiptv&playlive=1&authid=0
+湖南都市,地方,206,253,OK,http://218.77.84.102:85/tsfile/live/147/2003_1.m3u8?key=txiptv
+烟台经济科技,地方,206,463,OK,http://live.yantaitv.cn/live/27f84144e95a4652ae9e5c211b2a6b55/405f3e33ba384aa0a16014d0becd1261-1.m3u8
+福州生活,地方,206,510,OK,http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8
+福建经济,地方,206,206,OK,http://183.250.156.180:9999/newlive/live/hls/25/live.m3u8
+绍兴公共,地方,206,698,OK,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8
+西藏卫视藏语频道,地方,206,429,OK,https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8
+辽宁都市,地方,403,552,DEAD,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnds
+镇江二套社会民生,地方,206,443,OK,http://zjtv-wshls.homecdn.com/live/2aa16.m3u8
+陕西都市青春,地方,000,0,DEAD,http://112.46.105.20:8009/hls/19/index.m3u8
+麻城综合,地方,206,264,OK,https://video.yscxy.cn:8888/mctv1.m3u8
+黑龙江文体,地方,206,444,OK,http://112.99.195.122:65000/tsfile/live/1026_1.m3u8?key=txiptv&playlive=1&authid=0
+凤凰中文台,港澳台,200,869280,OK,http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv
+凤凰电影,港澳台,206,444,OK,http://221.7.175.154:8445/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0
+凤凰香港台,港澳台,200,674594,OK,http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv
+中天亚洲台,港澳台,000,0,DEAD,https://epg.pw/stream/be8f735f8310f3f3435e8331072d38ec6957817f35a03ac533e86633699616f2.m3u8
+中天新闻,港澳台,200,2457077,OK,http://128.14.206.166/pull-f5.flive.douyincdn.com/live/ztxw.flv
+中视,港澳台,000,0,DEAD,https://epg.pw/stream/850967cb490cf3c98e20a19b56de0e5a029710949cff71a4132bf059dcf656bc.m3u8
+中视新闻,港澳台,200,281,OK,http://50.7.233.114:8278/zhongshinews_twn/playlist.m3u8
+公视,港澳台,200,126,OK,https://epg.pw/stream/5c0663273403c40461cd1ae04cc5cfa4bb9d5d626270d5ec1754aeb554c3020b.m3u8
+华视,港澳台,000,0,DEAD,https://epg.pw/stream/2ef08642072574008f65939021951a59fe9fc71369c751393f40a1b2234e18c9.m3u8
+台视,港澳台,000,0,DEAD,https://epg.pw/stream/b6ef139af72b61f7963bb54d0bf7c1c33f13d61f4eb50c9346e2c8ce8812c3e9.m3u8
+明珠台,港澳台,206,434,OK,http://183.62.8.58:50085/tsfile/live/0018_1.m3u8?key=txiptv&playlive=1&authid=0
+民视,港澳台,200,126,OK,https://epg.pw/stream/446ff2630964ca5ddcb9f9cb6d4e1a5f2ca1dca875b2a4e1c462b9e5cf83b77d.m3u8
+民视第一台,港澳台,000,0,DEAD,https://epg.pw/stream/bbd5e7b76583762ea814f543dd934ea8e0839df892638fc2d49a4d4d826903f6.ctv
+三立台湾台,港澳台,000,0,DEAD,https://epg.pw/stream/79a263b6160e568f6d3cd91417334e5b08f1638bf5990da99c65d94589d35fb7.m3u8
+三立都会台,港澳台,000,0,DEAD,https://epg.pw/stream/88146d531cab5a517d5e756a2bb39e9b362c87716cc0adf1debc1cb97b3996e9.m3u8
+东森幼幼台,港澳台,200,126,OK,https://epg.pw/stream/de717f629316508933939cc9d90e62b3a86d6377aff1ca390e1717e68c960eb4.m3u8
+东森戏剧台,港澳台,200,126,OK,https://epg.pw/stream/5dc124caeeb73ea07e5542cca877600b90f87a42e72b579e267528c3411b073f.m3u8
+东森洋片台,港澳台,206,4097,OK,http://jy.bhzz.today:2026/YY1/WMHS.php?id=404c047310e78077&t=283159593080775747&line=2&token=xxx
+东森电影台,港澳台,206,4097,OK,http://jy.bhzz.today:2026/YY1/WMHS.php?id=1e378f2d1a49befa&t=318703684203160896&line=0&token=xxx
+八大精彩台,港澳台,000,0,DEAD,https://epg.pw/stream/adb797f4658363759c5a408dfec1e091e7cfe712fe04afaa3b8d7670efef57e1.m3u8
+纬来体育台,港澳台,000,0,DEAD,https://epg.pw/stream/65161be2ecd7c7b2e054dbac30922b2673b4eff6497b77c71bb81215aa826cc4.m3u8
+纬来综合台,港澳台,000,0,DEAD,https://epg.pw/stream/03ebc1a8a33908af343e09da79d9d8d08246222c793931c98184be5818a788a1.m3u8
+纬来育乐台,港澳台,404,548,DEAD,http://zby.lskk.top/cdnlive.php?mode=play&id=74cc4c3b644c367a8b56dea754e67692&token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W
+靖天戏剧台,港澳台,404,548,DEAD,http://zby.lskk.top/cdnlive.php?mode=play&id=7523f262f2a702630ac401b50879c11c&token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W
+靖天资讯台,港澳台,404,548,DEAD,http://zby.lskk.top/cdnlive.php?mode=play&id=14cc21b7b4bf570db94cd3b91fa9dea6&token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W
+龙华戏剧,港澳台,206,4097,OK,http://jy.bhzz.today:2026/YY1/WMHS.php?id=c47a015df8a7d023&t=427852316647779636&line=0&token=xxx
+港台电视31,港澳台,000,0,DEAD,https://cdn5.163189.xyz/live/rthk31/stream.m3u8
+港台电视32,港澳台,000,0,DEAD,https://cdn5.163189.xyz/live/rthk32/stream.m3u8
+东莞新闻综合,新闻,206,378,OK,https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
+中国蓝新闻,新闻,206,296,OK,http://ali-m-l.cztv.com/channels/lantian/channel009/1080p.m3u8
+兰州新闻综合,新闻,206,339,OK,https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8
+内蒙新闻,新闻,200,323,OK,http://play1-qk.nmtv.cn/live/1769652054950003.m3u8
+北京新闻,新闻,206,4097,OK,http://player.cntv.cn/standard/live_HLSDRM20180524.swf?ChannelID=btv9&videoTVChannel=btv9&P2PChannelID=pd://cctv_p2p_hdbtv9&tai=btv9&VideoName=btv9&channelID=btv9
+半岛新闻,新闻,206,385,OK,http://live-hls-web-aja.getaj.net/AJA/02.m3u8?zshijd
+南京新闻综合,新闻,206,573,OK,http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8
+南通新闻综合,新闻,200,18,OK,http://175.24.134.198:1234/955227985
+哈尔滨新闻综合,新闻,206,69,OK,https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594
+哈尔滨资讯,新闻,206,69,OK,http://stream.hrbtv.net/zxpd/playlist.m3u8
+嘉兴新闻综合,新闻,206,299,OK,https://l.cztvcloud.com/channels/lantian/sxchannel06/1080p.m3u8
+天津新闻,新闻,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/tjtv1.m3u8?auth=testpub
+广州新闻,新闻,200,293,OK,https://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=6f73647cae387d01a3c2132074132a83&txTime=18d00acf487
+徐州新闻综合,新闻,200,18,OK,http://175.24.134.198:1234/639731747
+温州新闻综合,新闻,206,299,OK,https://l.cztvcloud.com/channels/lantian/sxchannel03/1080p.m3u8
+潍坊新闻综合,新闻,206,389,OK,http://1.94.31.214/php/qilu.php?id=wfxwzh
+烟台新闻综合,新闻,206,463,OK,http://live.yantaitv.cn/live/3e81a8879da44c5dadf3bd9c10468e1c/9b776d420ee4438199b7657c8eb88f07-1.m3u8
+石家庄新闻综合,新闻,206,154,OK,https://live.sjzntv.cn/rftlive/809631088acd4294b547de1b96bb0001/809631088acd4294b547de1b96bb0001.m3u8
+绍兴新闻综合,新闻,206,299,OK,https://l.cztvcloud.com/channels/lantian/sxchannel04/1080p.m3u8
+苏州新闻综合,新闻,200,293,OK,https://live-auth.51kandianshi.com/szgd/csztv1.m3u8
+苏州生活资讯,新闻,200,290,OK,https://live-auth.51kandianshi.com/szgd/csztv5.m3u8
+荆门新闻综合,新闻,206,70,OK,https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691
+西安新闻,新闻,000,0,DEAD,http://112.46.105.20:8009/hls/28/index.m3u8
+重庆新闻,新闻,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/cqxw.m3u8?auth=testpub
+金华新闻综合,新闻,206,299,OK,https://l.cztvcloud.com/channels/lantian/sxchannel07/1080p.m3u8
+卡酷少儿,少儿,404,479,DEAD,http://sagrad.org:8181/3m1080p/btvkk.m3u8
+优漫卡通,少儿,404,479,DEAD,http://204.12.221.218:8181/3m1080p/ymkt.m3u8
+嘉佳卡通,少儿,200,18,OK,http://116.237.170.51:7788/614952364
+卡通频道,少儿,206,200,OK,https://cartooncartoons.thatsoretro.com/hls/stream.m3u8
+[地灵曲] 动画版鬼吹灯,少儿,200,5925330,OK,https://live.metshop.top/huya/30080216
+山东少儿频道,少儿,200,18,OK,http://xch819.cn:7788/609154353
+极限动画,少儿,206,500,OK,https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8
+河北少儿,少儿,206,387,OK,http://1.94.31.214/php/hebei.php?id=sekj
+浙江少儿,少儿,206,299,OK,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?
+甘肃少儿,少儿,206,357,OK,https://live.gstv.com.cn/live/456r6be.m3u8
+经典动画片,少儿,206,231,OK,https://stmv1.video.brstream.com.br/retrotv/retrotv/chunklist_w1069200121.m3u8
+黑龙江少儿,少儿,206,444,OK,http://112.99.195.122:65000/tsfile/live/1030_1.m3u8?key=txiptv&playlive=1&authid=0
+CETV-1 综合教育,少儿,502,70,DEAD,http://www.lizhinas.top:1009/rtp/239.252.220.198:5140
+CETV-3 教育服务,少儿,000,0,DEAD,http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226722/1.m3u8
+七龙珠,少儿,200,2032807,OK,https://live.metshop.top/huya/11601966
+七龙珠改,少儿,000,0,DEAD,https://live.metshop.top/huya/11601966
+中华小当家,少儿,200,1271633,OK,https://live.metshop.top/huya/11342413
+北京科教,少儿,206,4097,OK,http://player.cntv.cn/standard/live_HLSDRM20180606.swf?ChannelID=btv3&P2PChannelID=pd://cctv_p2p_hdbtv3
+名侦探柯南,少儿,200,1659428,OK,https://live.metshop.top/huya/30080236
+哆啦A梦,少儿,200,133912,OK,https://live.metshop.top/huya/11601963
+喜羊羊与灰太狼,少儿,200,791716,OK,https://live.metshop.top/huya/23865080
+四川科教,少儿,200,191,OK,http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
+樱桃小丸子,少儿,200,813262,OK,https://live.metshop.top/huya/11342394
+浙江教育,少儿,206,299,OK,https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8?
+海绵宝宝,少儿,200,1428834,OK,https://live.metshop.top/huya/11352919
+湖南教育,少儿,206,253,OK,http://218.77.84.102:85/tsfile/live/156/2011_1.m3u8?key=txiptv
+猫和老鼠,少儿,200,1456259,OK,https://live.metshop.top/huya/11352879
+辽宁青少,少儿,200,882,OK,http://120.76.248.139/live/bfgd/4200000075.m3u8
+邯郸科教,少儿,206,520,OK,https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
+ZB 动画频道,少儿,206,183,OK,https://server.zillarbarta.com/zbcatun/video.m3u8
+宝宝第一台西语,少儿,200,134,OK,http://168.196.127.137:6001/play/a06j/index.m3u8
+尼克少儿频道,少儿,200,426,OK,http://88.212.15.50/live/test_nick_jr/playlist.m3u8
+迪士尼 XD,少儿,206,182,OK,http://185.227.34.179:8080/disney-xd/index.m3u8
+迪士尼少儿,少儿,200,133,OK,http://190.14.10.19:16000/play/a02d/index.m3u8
+迪士尼频道,少儿,200,426,OK,http://88.212.15.50/live/test_disney/playlist.m3u8
+韩国EBS少儿,少儿,206,125,OK,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
+王者荣耀KPL,游戏,200,2695948,OK,https://live.metshop.top/huya/660002
+王者荣耀轮播,游戏,200,2737520,OK,https://live.metshop.top/huya/660002
+DOTA2轮播,游戏,302,0,DEAD,https://live.metshop.top/huya/660118
+QQ飞车手游轮播,游戏,200,2861235,OK,https://live.metshop.top/douyu/5040227
+和平精英轮播,游戏,200,1705614,OK,https://live.metshop.top/huya/660006
+无畏契约轮播,游戏,200,459,OK,https://live.metshop.top/bilibili/22908869
+穿越火线手游轮播,游戏,200,1866004,OK,https://live.metshop.top/huya/660102
+绝地求生轮播,游戏,200,2444550,OK,https://live.metshop.top/huya/660004
+英雄联盟轮播,游戏,200,3585970,OK,https://live.metshop.top/huya/660000
+跑跑卡丁车手游轮播,游戏,200,364133,OK,https://live.metshop.top/douyu/6672862
+👒 李子柒,影视综艺,000,0,DEAD,https://live.metshop.top/huya/21969336
+🍜 华农兄弟（乡村美食）,影视综艺,200,3058525,OK,https://live.metshop.top/huya/20523588
+🏞️ 大美中国·三江源,影视综艺,000,0,DEAD,https://live.metshop.top/huya/27175326
+🏞️ 大美中国·武夷山,影视综艺,200,6066930,OK,https://live.metshop.top/huya/27175324
+🐼 大美自然·熊猫基地,影视综艺,200,6105212,OK,https://live.metshop.top/huya/27175327
+📖 书香里的中国,影视综艺,302,0,DEAD,https://live.metshop.top/huya/27175331
+🎭 老家门口唱大戏,影视综艺,000,0,DEAD,https://live.metshop.top/huya/30439802
+🏮 年画版宣传片（非遗年画）,影视综艺,200,4403608,OK,https://live.metshop.top/huya/27175379
+📜 纸上时光（传统文化）,影视综艺,200,4863278,OK,https://live.metshop.top/huya/27175333
+🏞️ 最美中国·精选一,影视综艺,200,4434249,OK,https://live.metshop.top/huya/27949470
+🏞️ 最美中国·精选二,影视综艺,200,4406584,OK,https://live.metshop.top/huya/27949472
+🏞️ 最美中国·精选三,影视综艺,302,0,DEAD,https://live.metshop.top/huya/27949474
+🎵 声在中国音乐纪录片,影视综艺,200,6853621,OK,https://live.metshop.top/huya/17975141
+🍜 风味人间3（舌尖原班·美食纪录片）,影视综艺,200,4259097,OK,https://live.metshop.top/huya/27175380
+🏛️ 首都粮食博物馆,影视综艺,200,4069679,OK,https://live.metshop.top/huya/19743455
+📜 百炼成钢（党史微纪录片）,影视综艺,200,3633002,OK,https://live.metshop.top/huya/19743442
+🎭 国乐大典,影视综艺,200,4898581,OK,https://live.metshop.top/huya/19743416
+🎭 国乐经典,影视综艺,200,959547,OK,https://live.metshop.top/huya/25054266
+🎭 邻家诗话,影视综艺,200,1273214,OK,https://live.metshop.top/huya/27949459
+🎭 敦煌仙子,影视综艺,200,5734410,OK,https://live.metshop.top/huya/27949460
+👒 阅中国最中国,影视综艺,200,702794,OK,https://live.metshop.top/huya/27175332
+👒 云游博物馆,影视综艺,302,0,DEAD,https://live.metshop.top/huya/19743397
+👒 航拍中国第三季,影视综艺,200,5080660,OK,https://live.metshop.top/huya/22414123
+👒 端午传统中国节,影视综艺,200,1269943,OK,https://live.metshop.top/huya/27175302
+👒 最美中国拾笔绘梦,影视综艺,200,3915030,OK,https://live.metshop.top/huya/27949469
+👒 了不起的中国创造,影视综艺,000,0,DEAD,https://live.metshop.top/huya/27175370
+🏛️ 云游故宫,影视综艺,200,3883548,OK,https://live.metshop.top/huya/19743452
+📖 只爱评书,影视综艺,200,3613870,OK,https://live.metshop.top/huya/20985827
+🏞️ 千年河间寻古,影视综艺,200,4945395,OK,https://live.metshop.top/huya/19743463
+⛰️ 登珠峰的人,影视综艺,200,5834893,OK,https://live.metshop.top/huya/19743398
+🎮 黑神话悟空文化交流,影视综艺,200,1245688,OK,https://live.metshop.top/huya/26355861
+📜 怪口历史,影视综艺,200,3348097,OK,https://live.metshop.top/huya/22353851
+👒 原始美食与生活,影视综艺,200,4043734,OK,https://live.metshop.top/huya/21356214
+👒 小吃货-探秘中华美食,影视综艺,200,2703373,OK,https://live.metshop.top/yy/1354930954
+👒 德爷荒岛求生解说,影视综艺,200,2894582,OK,https://live.metshop.top/huya/16289380
+👒 荒野小哥,影视综艺,206,1426,OK,https://live.metshop.top/huya/24007208
+👒 荒野求生,影视综艺,200,2638564,OK,https://live.metshop.top/huya/593667
+🎵 下饭音乐,影视综艺,200,11847205,OK,https://live.metshop.top/douyu/8661966
+🎵 音乐991,影视综艺,000,0,DEAD,https://live.metshop.top/yy/991
+🎵 音乐石榴,影视综艺,200,600205,OK,https://live.metshop.top/huya/17091681
+😂 大碗娱乐小品轮播,影视综艺,200,2277389,OK,https://live.metshop.top/yy/1454859415
+😂 宋小宝小品,影视综艺,200,479658,OK,https://live.metshop.top/douyu/9817729
+😂 正恒-紫宸【相声木兰】,影视综艺,000,0,DEAD,https://live.metshop.top/huya/859042
+😂 相声,影视综艺,200,608114,OK,https://live.metshop.top/douyu/9273031
+😂 相声搜,影视综艺,000,0,DEAD,https://live.metshop.top/yy/34025318
+😂 老郭相声,影视综艺,206,1378,OK,https://live.metshop.top/huya/25343324
+😂 贾玲经典小品,影视综艺,200,940549,OK,https://live.metshop.top/douyu/10419541
+😂 赵本山小品,影视综艺,200,604601,OK,https://live.metshop.top/douyu/9817716
+😂 郭德纲于谦精选相声,影视综艺,206,1426,OK,https://live.metshop.top/huya/28274529
+🎬 亮哥讲电影,影视综艺,200,2104236,OK,https://live.metshop.top/huya/16144175
+🎬 刘老师说电影,影视综艺,000,0,DEAD,https://live.metshop.top/douyu/8317926
+🎬 发条电影最TOP,影视综艺,200,4180497,OK,https://live.metshop.top/douyu/2164691
+🎬 宇哥讲电影,影视综艺,200,1949639,OK,https://live.metshop.top/douyu/2104744
+🎬 止戈电影,影视综艺,200,1994287,OK,https://live.metshop.top/huya/19863777
+🎬 牛叔说电影,影视综艺,000,0,DEAD,https://live.metshop.top/douyu/2758565
+🎬 牛叔说电影二台,影视综艺,000,0,DEAD,https://live.metshop.top/douyu/10010651
+🎬 电影最top,影视综艺,200,2041138,OK,https://live.metshop.top/huya/11774959
+🎬 电影迷小雅,影视综艺,200,894116,OK,https://live.metshop.top/douyu/9639225
+🎞️ 国产大片电影,影视综艺,200,1281397,OK,https://live.metshop.top/yy/1354926655
+🎞️ 国内奇幻电影大片,影视综艺,200,1235565,OK,https://live.metshop.top/yy/1382735627
+🎞️ 搞笑一家人,影视综艺,200,1446376,OK,https://live.metshop.top/huya/11342402
+🎞️ 星球大战- 宇宙电影的起点,影视综艺,200,3062053,OK,https://live.metshop.top/huya/30080234
+🎞️ 爆笑喜剧电影 热辣滚烫保你平安,影视综艺,200,3444070,OK,https://live.metshop.top/huya/11602031
+🎞️ 狄仁杰电影,影视综艺,200,3582911,OK,https://live.metshop.top/huya/30080229
+🎞️ 电影,影视综艺,200,2762917,OK,https://live.metshop.top/huya/11352897
+🎞️ 电影_发哥,影视综艺,000,0,DEAD,https://live.metshop.top/huya/11342387
+🎞️ 电影_宇宙,影视综艺,200,1633131,OK,https://live.metshop.top/huya/11342428
+🎞️ 电影_强森,影视综艺,200,1748124,OK,https://live.metshop.top/huya/21059581
+🎞️ 电影_怪兽,影视综艺,200,2565835,OK,https://live.metshop.top/huya/21059577
+🎞️ 电影_推荐,影视综艺,200,1216505,OK,https://live.metshop.top/huya/11602041
+🎞️ 电影_枪战,影视综艺,000,0,DEAD,https://live.metshop.top/huya/21059579
+🎞️ 电影_沈腾,影视综艺,302,0,DEAD,https://live.metshop.top/huya/11601968
+🎞️ 电影_海盗,影视综艺,200,2725517,OK,https://live.metshop.top/huya/21059595
+🎞️ 电影_漫威,影视综艺,200,2816490,OK,https://live.metshop.top/huya/11602034
+🎞️ 电影_罪犯,影视综艺,200,4735238,OK,https://live.metshop.top/huya/11352962
+🎞️ 电影_警匪,影视综艺,200,1571389,OK,https://live.metshop.top/huya/11352886
+🎞️ 电影_赛车,影视综艺,200,5814144,OK,https://live.metshop.top/huya/11279247
+🎞️ 电影_黄渤,影视综艺,200,2439025,OK,https://live.metshop.top/huya/11352876
+🎞️ 粤语电影放映厅,影视综艺,200,2503733,OK,https://live.metshop.top/huya/21059572
+🎞️ 精彩玄幻电影,影视综艺,206,1426,OK,https://live.metshop.top/yy/1382688400
+🎞️ 香港喜剧电影 逃学威龙笑林小子,影视综艺,000,0,DEAD,https://live.metshop.top/huya/20969142
+乐天电影台,影视综艺,200,2009,OK,https://top-movies-rakuten-tv-pt.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rtv-6741-playout/master.m3u8
+电影轮播,影视综艺,000,0,DEAD,https://live.metshop.top/huya/30631750
+HBO 影视频道,影视综艺,502,94,DEAD,http://103.148.210.190:8000/play/a0s8/index.m3u8
+Cinemax 影视频道,影视综艺,200,426,OK,http://88.212.15.50/live/test_cinemax_hd_hevc/playlist.m3u8
+经典电影频道,影视综艺,206,4097,OK,https://cdn.iptv8k.top/dl/jrys.php?id=396&time=20240926215313&ip=111.229.253.40
+CHC动作电影,影视综艺,404,552,DEAD,http://107.150.60.122/live/chcdz.m3u8
+CHC家庭影院,影视综艺,404,552,DEAD,http://192.151.150.154/live/chcjt.m3u8
+CHC影迷电影,影视综艺,404,552,DEAD,http://107.150.60.122/live/chchd.m3u8
+东方影视,影视综艺,404,479,DEAD,http://38.75.136.137:98/gslb/dsdqpub/shdsjhd.m3u8?auth=testpub
+美亚电影,影视综艺,404,2393,DEAD,http://app.kds666.top:5566/api.php?id=13&s=1
+龙华电影,影视综艺,206,3512,OK,https://cdn8.163189.xyz/live/lhdy/stream.m3u8
+纬来电影台,影视综艺,206,4097,OK,http://jy.bhzz.today:2026/YY1/WMHS.php?id=fc7ad76c4c1e4938&t=571723351199299738&line=1&token=xxx
+MyTime 电影网,影视综艺,206,562,OK,https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8
+ABN 中国频道,国际,206,1289,OK,https://mediaserver.abnvideos.com/streams/abnchina.m3u8
+CGTN法语,国际,206,439,OK,http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+CGTN纪录,国际,206,300,OK,https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
+CGTN英语纪录,国际,200,412,OK,http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8
+CGTN西班牙语,国际,206,439,OK,http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+CGTN阿拉伯语,国际,206,439,OK,http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+亚洲一号卫视中文台,国际,206,1289,OK,https://mediaserver.abnvideos.com/streams/abnchina.m3u8
+广西国际,国际,404,552,DEAD,http://198.204.228.26/live/gxgj.m3u8
+浙江国际频道,国际,206,299,OK,https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8?
+金砖国家电视中文频道,国际,206,186,OK,https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8
