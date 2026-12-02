@@ -455,3 +455,20 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@de8106c97c3f497735f3f788c4a686
 | `drpy/cookie_config.js`（分页守卫） | `18667095` |
 | `drpy/huya_live_v8.js`（人气房精简） | `18667095` |
 | `output/vod_platform_all_test_v2.json`（钉 `@18667095`） | `4751f7a3` |
+
+### 12.5 用户反馈「电视能输入但很麻烦」后的优化（2026-12-02 10:2x）
+
+目标是**把要打的字降到最少**，并且保存当场就知道成败，不用回点播源试。
+
+| 改动 | 说明 |
+|---|---|
+| 三种输入都认 | ①整串 Cookie ②只贴 `SESSDATA=xxx` ③只贴 SESSDATA 的值（无等号时自动补 `SESSDATA=`） |
+| 保存前真实校验 | 调 `x/web-interface/nav`，只有 `isLogin=true` 才写入 `bili_cookie` |
+| 失败说清原因 | `code=-101` → 「这段 Cookie 未登录」；其他 code → 「校验失败(code=x)」；并回显前 40 字便于判断是否被截断 |
+| 新增 👀检查登录 | 随时复核：显示「已登录：用户名」或「已过期」，不用去 B站点播猜 |
+| 说明页精简 | 4 条，每条只说一件事 |
+
+本地实测：粘贴伪造 `SESSDATA=fake...` → 返回「⚠ 这段 Cookie 未登录（B站返回未登录）」，未写入；
+分类页正常 4 个 tab，翻页不再重复。
+
+提交：`5c0d5825`（cookie_config.js）→ 订阅 `3f0416d2`。
