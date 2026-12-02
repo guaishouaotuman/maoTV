@@ -96,18 +96,45 @@ globalThis.blGetCid = function (bvid) {
 
 /* 取播放地址：配置了 bili_cookie（含 SESSDATA）先试 1080P(qn=80)，否则 720P(qn=64) 起退 */
 globalThis.blGetPlay = function (bvid, cid) {
-    var tries = blLogined() ? [80, 74, 64, 16] : [64, 16];
-    for (var i = 0; i < tries.length; i++) {
+    /* 阶梯：
+       ① 登录态 html5 + qn=80：host 为 upos-*.bilivideo.com，播放器无需任何请求头；
+       ② 登录态 pc + qn=80：可能给 1080P，但 host 多为 edge.*，不带 Referer 会 403，
+          故额外产出一条「带Referer」变体线路给播放器试；
+       ③ 兜底 html5 720P。
+       每个候选都记录真实 quality，标签按实际值写，不虚标。 */
+    var vErr = '';
+    function vAsk(qn, plat) {
         try {
-            var jo = JSON.parse(blRequestSafe(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + tries[i] + '&fnval=0&platform=html5&high_quality=1',
-                'https://www.bilibili.com/video/' + bvid));
-            var durl = ((jo.data || {}).durl || []);
+            var vt = blRequest(BL_API + '/x/player/playurl?bvid=' + bvid + '&cid=' + cid + '&qn=' + qn +
+                '&fnval=0&platform=' + plat + '&high_quality=1&fourk=1',
+                'https://www.bilibili.com/video/' + bvid, blCookie());
+            var jo = JSON.parse(vt);
+            vErr = 'code=' + (jo ? jo.code : '?');
+            var dt = jo.data || {};
+            var durl = dt.durl || [];
             if (durl.length && durl[0].url) {
-                return { url: durl[0].url, qn: (jo.data || {}).quality || tries[i] };
+                return { url: durl[0].url, qn: dt.quality || qn, plat: plat };
             }
-        } catch (e) { }
+        } catch (e) { vErr = 'err:' + e.message; }
+        return null;
     }
-    return { url: '', qn: 0 };
+    if (!cid) return { url: '', qn: 0, err: 'cid为空' };
+    var vLogin = blLogined();
+    var vOrder = vLogin
+        ? [['80', 'html5'], ['80', 'pc'], ['64', 'html5'], ['16', 'html5']]
+        : [['64', 'html5'], ['16', 'html5']];
+    var vBest = null;
+    for (var i = 0; i < vOrder.length; i++) {
+        var v = vAsk(vOrder[i][0], vOrder[i][1]);
+        if (!v) continue;
+        if (!vBest || (parseInt(v.qn, 10) || 0) > (parseInt(vBest.qn, 10) || 0)) vBest = v;
+        if ((parseInt(v.qn, 10) || 0) >= 80) break;
+    }
+    if (vBest) return vBest;
+    /* 登录 Cookie 可能失效，最后再用免登录跑一轮 */
+    try { clearItem('bili_cookie'); } catch (e) {}
+    var v2 = vAsk('64', 'html5');
+    return v2 ? v2 : { url: '', qn: 0, err: vErr };
 };
 
 var rule = {
@@ -151,6 +178,13 @@ var rule = {
 
     /* 二级：input 是 bvid（或 av号），取 cid + 播放地址写 VOD */
     二级: `js:
+        function vBuildLines(vu, vplat) {
+            var vref = '|{"Referer":"https://www.bilibili.com/"}';
+            if (vplat !== 'pc') return '播放$' + vu;
+            /* edge.* / mountaintoys 这类边车域名不带 Referer 必 403，只给带 Referer 的线路 */
+            if (/edge\.|mountaintoys/.test(vu)) return '1080P(需Referer)$' + vu + vref;
+            return '直连$' + vu + '#需Referer$' + vu + vref;
+        }
         try {
             var vbvid = String(input);
             var vm = vbvid.match(/[?&]bvid=([^&]+)/);
@@ -166,7 +200,7 @@ var rule = {
                 vod_pic: String(vjo.pic || '').replace(/^\\/\\//, 'https://'),
                 vod_content: (vjo.desc || '').slice(0, 300),
                 vod_play_from: 'B站·' + (vplay.qn >= 80 ? '1080P' : (vplay.qn >= 64 ? '720P' : '360P')),
-                vod_play_url: vplay.url ? ('播放$' + vplay.url) : '',
+                vod_play_url: vplay.url ? vBuildLines(vplay.url, vplay.plat) : '',
                 vod_content: vplay.url ? (vjo.desc || '').slice(0, 300) : ('取播放地址失败：' + (vplay.err || '未知'))
             };
         } catch (e) { log('B站二级错误:' + e.message); }
