@@ -49,9 +49,19 @@ var rule = {
             var vjo = JSON.parse(request(input));
             var v = ((vjo.list) || [])[0];
             if (v) {
-                /* 采集站可能给多条线路（$$$ 分隔），只取第一条，避免多线路拼接出错 */
                 var vfroms = String(v.vod_play_from || '').split('$$$');
                 var vurls = String(v.vod_play_url || '').split('$$$');
+                /* 多线路兜底：前三条里挑第一个 m3u8 真能拉起来的，全不行就用第一条 */
+                var vpick = 0;
+                for (var vi = 0; vi < vurls.length && vi < 3; vi++) {
+                    var vfirst = String(vurls[vi] || '').split('#')[0].split('$').pop();
+                    if (!vfirst) continue;
+                    if (vfirst.indexOf('.m3u8') < 0) { vpick = vi; break; }
+                    try {
+                        var vtxt = request(vfirst);
+                        if (vtxt && vtxt.indexOf('#EXTM3U') === 0) { vpick = vi; break; }
+                    } catch (e2) { }
+                }
                 VOD = {
                     vod_id: v.vod_id,
                     vod_name: v.vod_name,
@@ -59,8 +69,8 @@ var rule = {
                     vod_year: v.vod_year,
                     vod_area: v.vod_area,
                     vod_content: v.vod_content || v.vod_blurb || '',
-                    vod_play_from: vfroms[0] || '快车资源',
-                    vod_play_url: vurls[0] || ''
+                    vod_play_from: vfroms[vpick] || '快车资源',
+                    vod_play_url: vurls[vpick] || ''
                 };
             }
         } catch (e) { log('快车二级错误:' + e.message); }
