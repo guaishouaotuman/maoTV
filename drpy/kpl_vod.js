@@ -138,7 +138,7 @@ globalThis.kplDoSearch = function (kw, pg) {
 };
 
 var rule = {
-    title: '王者荣耀KPL赛事·原画',
+    title: 'maoTV平台源',
     host: HY_HOST,
     /* url/homeUrl/searchUrl 模板：引擎替换 fyclass/fypage/** 后注入 input；勾子再从 input 解析关键词 */
     homeUrl: HY_HOST + '/search?type=video&keyword=KPL&page=1',

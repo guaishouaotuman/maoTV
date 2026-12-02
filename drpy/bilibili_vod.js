@@ -95,7 +95,7 @@ globalThis.blGetPlay = function (bvid, cid) {
 };
 
 var rule = {
-    title: 'B站视频·站内点播(720P)',
+    title: 'maoTV平台源',
     host: BL_API,
     /* 引擎按这些模板替换 fyclass/fypage/** 后，把 URL 作为 input 传给对应勾子 */
     homeUrl: BL_API + '/x/web-interface/popular?ps=20&pn=1',
@@ -155,13 +155,26 @@ var rule = {
         } catch (e) { log('B站二级错误:' + e.message); }
     `,
 
-    /* 搜索：input 是引擎按 searchUrl 替换关键词/页码后的 URL */
+    /* 搜索：①若搜索框里粘贴的是 Cookie（含 SESSDATA）→ 直接保存并提示；
+             ②否则按正常关键词搜索 */
     搜索: `js:
         var vd = [];
-        try {
-            var vjo = JSON.parse(blRequest(input, 'https://search.bilibili.com/'));
-            vd = blParseItems(((vjo.data || {}).result || []));
-        } catch (e) { log('B站搜索错误:' + e.message); }
+        var vkey = '';
+        try { vkey = String(KEY || ''); } catch (e) { vkey = ''; }
+        if (!vkey) vkey = String(input).replace(/^.*keyword=/, '').replace(/&.*$/, '');
+        try { vkey = decodeURIComponent(vkey); } catch (e) {}
+        vkey = vkey.trim();
+        if (/SESSDATA=/.test(vkey)) {
+            try { setItem('bili_cookie', vkey); } catch (e) {}
+            var vck2 = '';
+            try { vck2 = String(getItem('bili_cookie', '') || ''); } catch (e) {}
+            vd = [{ title: (/SESSDATA=/.test(vck2) ? '✅ 登录Cookie已保存' : '⚠ 保存后读回为空'), desc: '重新进一次本分类，线路名应显示 1080P', url: '#' }];
+        } else {
+            try {
+                var vjo = JSON.parse(blRequest(input, 'https://search.bilibili.com/'));
+                vd = blParseItems(((vjo.data || {}).result || []));
+            } catch (e) { log('B站搜索错误:' + e.message); }
+        }
         setResult(vd);
     `,
 
