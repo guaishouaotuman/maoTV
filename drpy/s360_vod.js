@@ -15,6 +15,8 @@ var rule = {
     title: 'maoTV平台源',
     host: 'https://www.360zy.com',
     homeUrl: 'https://www.360zy.com/api.php/provide/vod/?ac=detail&t=11&pg=1',
+    /* 首页推荐：复用一级，进入源就能看到内容 */
+    推荐: '*',
     url: 'https://www.360zy.com/api.php/provide/vod/?ac=detail&t=fyclass&pg=fypage',
     detailUrl: 'https://www.360zy.com/api.php/provide/vod/?ac=detail&ids=fyid',
     searchUrl: 'https://www.360zy.com/api.php/provide/vod/?ac=detail&wd=**&pg=1',

@@ -15,6 +15,8 @@ var rule = {
     title: 'maoTV平台源',
     host: 'http://mobilecdn.kugou.com',
     homeUrl: 'http://mobilecdn.kugou.com/api/v3/mv/hot?page=1&pagesize=20',
+    /* 首页推荐：复用一级，进入源就能看到内容 */
+    推荐: '*',
     url: 'http://mobilecdn.kugou.com/api/v3/mv/hot?page=fypage&pagesize=20&c=fyclass',
     detailUrl: 'https://m.kugou.com/app/i/mv.php?cmd=100&hash=fyid',
     searchUrl: 'http://msearchcdn.kugou.com/api/v3/search/mv?keyword=**&page=fypage&pagesize=20',

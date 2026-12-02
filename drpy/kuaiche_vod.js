@@ -15,6 +15,8 @@ var rule = {
     title: 'maoTV平台源',
     host: 'https://www.kuaichezy.com',
     homeUrl: 'https://www.kuaichezy.com/api.php/provide/vod/?ac=detail&t=11&pg=1',
+    /* 首页推荐：复用一级，进入源就能看到内容 */
+    推荐: '*',
     url: 'https://www.kuaichezy.com/api.php/provide/vod/?ac=detail&t=fyclass&pg=fypage',
     detailUrl: 'https://www.kuaichezy.com/api.php/provide/vod/?ac=detail&ids=fyid',
     headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' },

@@ -20,6 +20,8 @@ var rule = {
     title: 'maoTV平台源',
     host: 'https://www.cnflix.tv',
     homeUrl: 'https://www.cnflix.tv/type/movies/',
+    /* 首页推荐：复用一级，进入源就能看到内容 */
+    推荐: '*',
     url: 'https://www.cnflix.tv/type/fyclass/',
     detailUrl: 'https://www.cnflix.tv/detail/fyid/',
     searchUrl: 'https://www.cnflix.tv/vodsearch/?wd=**',
