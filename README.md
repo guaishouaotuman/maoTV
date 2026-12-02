@@ -1,4 +1,4 @@
-> 📘 **智能体/云端-本地接手本项目请先读 [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md)（唯一事实源）**——含双端协同定律、订阅地址、全部规则与方法、SOP、陷阱与凭证说明。经验库见 [`HANDOFF_LEARNINGS.md`](HANDOFF_LEARNINGS.md)，双端共执行任务看板见 [`TASK_BOARD.md`](TASK_BOARD.md)（谁做什么/在哪端跑由用户改 runner 字段决定）。 调用提示词见 [`PROMPTS.md`](PROMPTS.md)（怎么跟 WorkBuddy 说、指定在哪端跑）。 任务完成交付清单见 [`OUTPUT_CHECKLIST.md`](OUTPUT_CHECKLIST.md)。 新版地址输出规范见 [`ADDRESS_OUTPUT.md`](ADDRESS_OUTPUT.md)。
+> 📘 **智能体/云端-本地接手本项目请先读 [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md)（唯一事实源）**；云电脑接手请额外先读 [`CLOUD_HANDOFF_2026-12-02_家庭宽带实测收口.md`](CLOUD_HANDOFF_2026-12-02_家庭宽带实测收口.md) 与 [`交接_最新版优化说明_V21_V13_2026-12-02.md`](交接_最新版优化说明_V21_V13_2026-12-02.md)。经验库见 [`HANDOFF_LEARNINGS.md`](HANDOFF_LEARNINGS.md)，任务看板见 [`TASK_BOARD.md`](TASK_BOARD.md)，交付清单见 [`OUTPUT_CHECKLIST.md`](OUTPUT_CHECKLIST.md)，地址输出规范见 [`ADDRESS_OUTPUT.md`](ADDRESS_OUTPUT.md)。历史产物已归档至 [`archive/`](archive/README.md)，不要从归档区取正式地址。
 
 # IPTV 源聚合器
 
@@ -7,13 +7,15 @@
 
 ## 电视端只用这 4 个地址（直播/点播分开，勿混填）
 
+当前正式版本：**点播 v21 / 直播 v13**（2026-12-02 家庭宽带实测收口）。
+
 | App | 直播（填「直播/直播源地址」） | 点播（填「点播/配置地址」） |
 |---|---|---|
-| **TVBox** | `output/tvbox_live.json` | `output/vod_tvbox.json` |
-| **FongMi** | `output/fongmi_live.json` | `output/vod_fongmi.json` |
+| **FongMi** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json` | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v21.json` |
+| **TVBox** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v13.json` | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v21.json` |
 
 > 直播配置只有 `lives`、点播配置只有 `sites`，互不夹杂。tvbox 与 fongmi 的直播格式不同（前者 proxy 经典格式、后者 http m3u 直链），**不可互换**。
-> 点播用 `vod_*.json` 新文件名：jsDelivr 对旧 `*_vod.json` 缓存顽固（purge 无效），换名才能立刻拿到排序后的新内容。
+> 点播地址不带 `@main`，只递增文件名末尾版本号；直播使用 `@main`。旧 v19/v20/v11/v12 地址作废，v20/v12 仅作回滚锚点保留。
 
 ## 文件说明
 
@@ -26,7 +28,7 @@
 | `sources.json` / `vod/vod_sources.json` | 直播 / 点播源清单（自动维护） |
 | `.github/workflows/update.yml` | 直播工作流（每小时，北京时间每小时第 5 分钟） |
 | `.github/workflows/update_vod.yml` | 点播工作流（每 4 小时） |
-| `output/iptv2.m3u` | 无台标直播 m3u（8 组，供上面直播配置引用；新文件名绕开 jsDelivr 对旧 `iptv.m3u` 的顽固缓存） |
+| `output/iptv2_v13.m3u` | 当前直播后备 m3u（335 频道 / 1682 线路，按三轮实测重排）；`iptv2_v11.m3u` 保留作派生源 |
 | `output/report.md` | 统计报告 |
 
 ## 一、部署信息（已部署）

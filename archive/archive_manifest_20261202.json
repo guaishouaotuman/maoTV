@@ -1,0 +1,353 @@
+{
+  "generated": "2026-12-02 21:17",
+  "moves": [
+    {
+      "from": "output/vod_fongmi_v1.json",
+      "to": "archive/vod/vod_fongmi_v1.json"
+    },
+    {
+      "from": "output/vod_fongmi_v10.json",
+      "to": "archive/vod/vod_fongmi_v10.json"
+    },
+    {
+      "from": "output/vod_fongmi_v11.json",
+      "to": "archive/vod/vod_fongmi_v11.json"
+    },
+    {
+      "from": "output/vod_fongmi_v12.json",
+      "to": "archive/vod/vod_fongmi_v12.json"
+    },
+    {
+      "from": "output/vod_fongmi_v13.json",
+      "to": "archive/vod/vod_fongmi_v13.json"
+    },
+    {
+      "from": "output/vod_fongmi_v14.json",
+      "to": "archive/vod/vod_fongmi_v14.json"
+    },
+    {
+      "from": "output/vod_fongmi_v15.json",
+      "to": "archive/vod/vod_fongmi_v15.json"
+    },
+    {
+      "from": "output/vod_fongmi_v16.json",
+      "to": "archive/vod/vod_fongmi_v16.json"
+    },
+    {
+      "from": "output/vod_fongmi_v17.json",
+      "to": "archive/vod/vod_fongmi_v17.json"
+    },
+    {
+      "from": "output/vod_fongmi_v18.json",
+      "to": "archive/vod/vod_fongmi_v18.json"
+    },
+    {
+      "from": "output/vod_fongmi_v19.json",
+      "to": "archive/vod/vod_fongmi_v19.json"
+    },
+    {
+      "from": "output/vod_fongmi_v2.json",
+      "to": "archive/vod/vod_fongmi_v2.json"
+    },
+    {
+      "from": "output/vod_fongmi_v3.json",
+      "to": "archive/vod/vod_fongmi_v3.json"
+    },
+    {
+      "from": "output/vod_fongmi_v4.json",
+      "to": "archive/vod/vod_fongmi_v4.json"
+    },
+    {
+      "from": "output/vod_fongmi_v5.json",
+      "to": "archive/vod/vod_fongmi_v5.json"
+    },
+    {
+      "from": "output/vod_fongmi_v6.json",
+      "to": "archive/vod/vod_fongmi_v6.json"
+    },
+    {
+      "from": "output/vod_fongmi_v7.json",
+      "to": "archive/vod/vod_fongmi_v7.json"
+    },
+    {
+      "from": "output/vod_fongmi_v8.json",
+      "to": "archive/vod/vod_fongmi_v8.json"
+    },
+    {
+      "from": "output/vod_fongmi_v9.json",
+      "to": "archive/vod/vod_fongmi_v9.json"
+    },
+    {
+      "from": "output/vod_tvbox_v1.json",
+      "to": "archive/vod/vod_tvbox_v1.json"
+    },
+    {
+      "from": "output/vod_tvbox_v10.json",
+      "to": "archive/vod/vod_tvbox_v10.json"
+    },
+    {
+      "from": "output/vod_tvbox_v11.json",
+      "to": "archive/vod/vod_tvbox_v11.json"
+    },
+    {
+      "from": "output/vod_tvbox_v12.json",
+      "to": "archive/vod/vod_tvbox_v12.json"
+    },
+    {
+      "from": "output/vod_tvbox_v13.json",
+      "to": "archive/vod/vod_tvbox_v13.json"
+    },
+    {
+      "from": "output/vod_tvbox_v14.json",
+      "to": "archive/vod/vod_tvbox_v14.json"
+    },
+    {
+      "from": "output/vod_tvbox_v15.json",
+      "to": "archive/vod/vod_tvbox_v15.json"
+    },
+    {
+      "from": "output/vod_tvbox_v16.json",
+      "to": "archive/vod/vod_tvbox_v16.json"
+    },
+    {
+      "from": "output/vod_tvbox_v17.json",
+      "to": "archive/vod/vod_tvbox_v17.json"
+    },
+    {
+      "from": "output/vod_tvbox_v18.json",
+      "to": "archive/vod/vod_tvbox_v18.json"
+    },
+    {
+      "from": "output/vod_tvbox_v19.json",
+      "to": "archive/vod/vod_tvbox_v19.json"
+    },
+    {
+      "from": "output/vod_tvbox_v2.json",
+      "to": "archive/vod/vod_tvbox_v2.json"
+    },
+    {
+      "from": "output/vod_tvbox_v3.json",
+      "to": "archive/vod/vod_tvbox_v3.json"
+    },
+    {
+      "from": "output/vod_tvbox_v4.json",
+      "to": "archive/vod/vod_tvbox_v4.json"
+    },
+    {
+      "from": "output/vod_tvbox_v5.json",
+      "to": "archive/vod/vod_tvbox_v5.json"
+    },
+    {
+      "from": "output/vod_tvbox_v6.json",
+      "to": "archive/vod/vod_tvbox_v6.json"
+    },
+    {
+      "from": "output/vod_tvbox_v7.json",
+      "to": "archive/vod/vod_tvbox_v7.json"
+    },
+    {
+      "from": "output/vod_tvbox_v8.json",
+      "to": "archive/vod/vod_tvbox_v8.json"
+    },
+    {
+      "from": "output/vod_tvbox_v9.json",
+      "to": "archive/vod/vod_tvbox_v9.json"
+    },
+    {
+      "from": "output/fongmi_live_v1.json",
+      "to": "archive/live/fongmi_live_v1.json"
+    },
+    {
+      "from": "output/fongmi_live_v10.json",
+      "to": "archive/live/fongmi_live_v10.json"
+    },
+    {
+      "from": "output/fongmi_live_v11.json",
+      "to": "archive/live/fongmi_live_v11.json"
+    },
+    {
+      "from": "output/fongmi_live_v2.json",
+      "to": "archive/live/fongmi_live_v2.json"
+    },
+    {
+      "from": "output/fongmi_live_v3.json",
+      "to": "archive/live/fongmi_live_v3.json"
+    },
+    {
+      "from": "output/fongmi_live_v4.json",
+      "to": "archive/live/fongmi_live_v4.json"
+    },
+    {
+      "from": "output/fongmi_live_v5.json",
+      "to": "archive/live/fongmi_live_v5.json"
+    },
+    {
+      "from": "output/fongmi_live_v6.json",
+      "to": "archive/live/fongmi_live_v6.json"
+    },
+    {
+      "from": "output/fongmi_live_v7.json",
+      "to": "archive/live/fongmi_live_v7.json"
+    },
+    {
+      "from": "output/fongmi_live_v8.json",
+      "to": "archive/live/fongmi_live_v8.json"
+    },
+    {
+      "from": "output/fongmi_live_v9.json",
+      "to": "archive/live/fongmi_live_v9.json"
+    },
+    {
+      "from": "output/tvbox_live_v1.json",
+      "to": "archive/live/tvbox_live_v1.json"
+    },
+    {
+      "from": "output/tvbox_live_v10.json",
+      "to": "archive/live/tvbox_live_v10.json"
+    },
+    {
+      "from": "output/tvbox_live_v11.json",
+      "to": "archive/live/tvbox_live_v11.json"
+    },
+    {
+      "from": "output/tvbox_live_v2.json",
+      "to": "archive/live/tvbox_live_v2.json"
+    },
+    {
+      "from": "output/tvbox_live_v3.json",
+      "to": "archive/live/tvbox_live_v3.json"
+    },
+    {
+      "from": "output/tvbox_live_v4.json",
+      "to": "archive/live/tvbox_live_v4.json"
+    },
+    {
+      "from": "output/tvbox_live_v5.json",
+      "to": "archive/live/tvbox_live_v5.json"
+    },
+    {
+      "from": "output/tvbox_live_v6.json",
+      "to": "archive/live/tvbox_live_v6.json"
+    },
+    {
+      "from": "output/tvbox_live_v7.json",
+      "to": "archive/live/tvbox_live_v7.json"
+    },
+    {
+      "from": "output/tvbox_live_v8.json",
+      "to": "archive/live/tvbox_live_v8.json"
+    },
+    {
+      "from": "output/tvbox_live_v9.json",
+      "to": "archive/live/tvbox_live_v9.json"
+    },
+    {
+      "from": "output/iptv2_v10.m3u",
+      "to": "archive/m3u/iptv2_v10.m3u"
+    },
+    {
+      "from": "output/iptv2_v4.m3u",
+      "to": "archive/m3u/iptv2_v4.m3u"
+    },
+    {
+      "from": "output/iptv2_v5.m3u",
+      "to": "archive/m3u/iptv2_v5.m3u"
+    },
+    {
+      "from": "output/iptv2_v6.m3u",
+      "to": "archive/m3u/iptv2_v6.m3u"
+    },
+    {
+      "from": "output/iptv2_v7.m3u",
+      "to": "archive/m3u/iptv2_v7.m3u"
+    },
+    {
+      "from": "output/iptv2_v8.m3u",
+      "to": "archive/m3u/iptv2_v8.m3u"
+    },
+    {
+      "from": "output/iptv2_v9.m3u",
+      "to": "archive/m3u/iptv2_v9.m3u"
+    },
+    {
+      "from": "output/vod_test_aimanju.json",
+      "to": "archive/test-subscriptions/vod_test_aimanju.json"
+    },
+    {
+      "from": "output/vod_test_aimanju_v2.json",
+      "to": "archive/test-subscriptions/vod_test_aimanju_v2.json"
+    },
+    {
+      "from": "output/vod_test_hongguo.json",
+      "to": "archive/test-subscriptions/vod_test_hongguo.json"
+    },
+    {
+      "from": "output/vod_test_hongguo_v2.json",
+      "to": "archive/test-subscriptions/vod_test_hongguo_v2.json"
+    },
+    {
+      "from": "output/vod_platform_all_test.json",
+      "to": "archive/test-subscriptions/vod_platform_all_test.json"
+    },
+    {
+      "from": "output/vod_platform_all_test_v2.json",
+      "to": "archive/test-subscriptions/vod_platform_all_test_v2.json"
+    },
+    {
+      "from": "output/vod_platform_live_test_v2.json",
+      "to": "archive/test-subscriptions/vod_platform_live_test_v2.json"
+    },
+    {
+      "from": "output/vod_platform_live_test_v3.json",
+      "to": "archive/test-subscriptions/vod_platform_live_test_v3.json"
+    },
+    {
+      "from": "output/vod_platform_live_test_v4.json",
+      "to": "archive/test-subscriptions/vod_platform_live_test_v4.json"
+    },
+    {
+      "from": "output/vod_platform_live_test_v5.json",
+      "to": "archive/test-subscriptions/vod_platform_live_test_v5.json"
+    },
+    {
+      "from": "output/vod_platform_vod_test.json",
+      "to": "archive/test-subscriptions/vod_platform_vod_test.json"
+    },
+    {
+      "from": "output/vod_fongmi.json",
+      "to": "archive/unversioned/vod_fongmi.json"
+    },
+    {
+      "from": "output/vod_tvbox.json",
+      "to": "archive/unversioned/vod_tvbox.json"
+    },
+    {
+      "from": "output/fongmi_live.json",
+      "to": "archive/unversioned/fongmi_live.json"
+    },
+    {
+      "from": "output/tvbox_live.json",
+      "to": "archive/unversioned/tvbox_live.json"
+    },
+    {
+      "from": "output/tvbox_live_tvbox.json",
+      "to": "archive/unversioned/tvbox_live_tvbox.json"
+    },
+    {
+      "from": "output/iptv.m3u",
+      "to": "archive/unversioned/iptv.m3u"
+    },
+    {
+      "from": "output/iptv2.m3u",
+      "to": "archive/unversioned/iptv2.m3u"
+    },
+    {
+      "from": "reports/vod_fulltest_20261202_broadband_v3.log",
+      "to": "reports/vod_fulltest_20261202_broadband_r1.log"
+    }
+  ],
+  "deletes": [
+    "reports/vod_fulltest_20261202_broadband.csv"
+  ],
+  "note": "归档文件不再作为正式地址；当前正式版本点播 v21 / 直播 v13。"
+}
