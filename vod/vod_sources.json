@@ -22,8 +22,8 @@
         "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/drpy/test.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "feimao",
@@ -33,8 +33,8 @@
         "https://6296.kstore.vip/facat.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "laoliubei",
@@ -44,8 +44,8 @@
         "https://raw.liucn.cc/box/m.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "xiaohezi_4k",
@@ -55,8 +55,8 @@
         "http://xhztv.top/4k.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "xiaohezi",
@@ -66,8 +66,8 @@
         "http://xhztv.top/xhz"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "tinghao",
@@ -77,8 +77,8 @@
         "https://ztha.top/TVBox/GYCK.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "wangerxiao",
@@ -89,8 +89,8 @@
         "https://xn--4kq62z5rby2qupq9ub.top"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "xiaoma",
@@ -100,8 +100,8 @@
         "https://szyyds.cn/tv/x.json"
       ],
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "fantaiying",
@@ -112,8 +112,8 @@
         "http://www.饭太硬.cc/tv",
         "http://www.饭太硬.xyz/tv"
       ],
-      "fail_count": 1,
-      "last_check": "2026-12-01"
+      "fail_count": 2,
+      "last_check": "2026-12-02"
     },
     {
       "id": "ouge",
@@ -123,8 +123,8 @@
         "http://tv.nxog.top/m/",
         "https://欧歌.v.nxog.top/m/"
       ],
-      "fail_count": 1,
-      "last_check": "2026-12-01"
+      "fail_count": 2,
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_f0fc7d20",
@@ -137,8 +137,8 @@
         "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_368a7811",
@@ -151,8 +151,8 @@
         "https://dxawi.github.io/0/0.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_ce5189b8",
@@ -165,8 +165,8 @@
         "https://raw.githubusercontent.com/maoystv/6/main/000.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_5dfe5914",
@@ -179,8 +179,8 @@
         "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_70dc658b",
@@ -193,8 +193,8 @@
         "https://xkykmovie.com/api/tvbox/config"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_2e273f12",
@@ -207,8 +207,8 @@
         "https://9763.kstore.vip/aowu.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "liu673",
@@ -219,8 +219,8 @@
       ],
       "note": "234站点,jsDelivr稳定",
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "fish",
@@ -231,8 +231,8 @@
       ],
       "note": "111站点",
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "wex",
@@ -243,8 +243,8 @@
       ],
       "note": "95站点",
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "eggp",
@@ -255,8 +255,8 @@
       ],
       "note": "34站点",
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "rose",
@@ -267,8 +267,8 @@
       ],
       "note": "24站点",
       "fail_count": 0,
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_e7e86b1e",
@@ -281,8 +281,8 @@
         "https://www.yingm.cc/dm/dm.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     },
     {
       "id": "auto_3e6ce89c",
@@ -295,8 +295,8 @@
         "https://www.252035.xyz/z/FongMi.json"
       ],
       "note": "自动发现并验证通过",
-      "last_ok": "2026-12-01",
-      "last_check": "2026-12-01"
+      "last_ok": "2026-12-02",
+      "last_check": "2026-12-02"
     }
   ]
 }
