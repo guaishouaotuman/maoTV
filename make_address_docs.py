@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
-"""生成 maoTV「电视端订阅地址 · 最新版」两份标准输出文件。
+"""生成 maoTV 电视端订阅地址报告（按版本 + 推送时间戳命名）。
 
-标准来自 2026-11-29 版本（用户指定参照）：
-  - maoTV订阅地址_最新版.md
-  - maoTV订阅地址_最新版.html
+文件名格式：
+  maoTV订阅地址_V{version}_{MMDDHHMM}.md / .html
+例如：
+  maoTV订阅地址_V21_12022046.md
 
 用法：
-  python make_address_docs.py --m3u output/iptv2.m3u --commit <sha> \
-      --vod-sources 777 --vod-parses 72 [--out-dir .] [--title "本次变更标题"]
+  python make_address_docs.py --m3u output/iptv2_v13.m3u --commit <sha> \
+      --version 21 --stamp 12022046 --vod-version v21 --live-version v13 \
+      --vod-sources 751 --vod-parses 133 [--out-dir .] [--title "本次变更标题"]
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -62,9 +65,10 @@ def collect(m3u, cachep):
 def build_md(ctx):
     r = ctx
     L = []
-    L.append("# maoTV 电视端订阅地址 · 最新版")
+    L.append("# maoTV 电视端订阅地址 · %s" % r["report_tag"])
     L.append("")
-    L.append("> 版本：v8（点播）· v3（直播）· %s · 工作区唯一地址文件（HTML + MD 同步更新）" % r["date"])
+    L.append("> 版本：%s（点播）· %s（直播）· %s · 推送戳 %s（HTML + MD 同步更新）"
+             % (r["vod_version"], r["live_version"], r["date"], r["report_tag"]))
     L.append("> 订阅头像：WorkBuddy 绿色机器人图标（SHA 锁定）")
     L.append("> 当前 commit：`%s`" % r["commit"])
     L.append("")
@@ -256,7 +260,7 @@ def build_html(ctx):
     H.append('<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">')
     H.append('<meta http-equiv="Pragma" content="no-cache">')
     H.append('<meta http-equiv="Expires" content="0">')
-    H.append("<title>maoTV 订阅地址 · 最新版</title>")
+    H.append("<title>maoTV 订阅地址 · %s</title>" % r["report_tag"])
     H.append("<style>%s</style>" % CSS)
     H.append("</head>")
     H.append("<body>")
@@ -264,13 +268,14 @@ def build_html(ctx):
     H.append('<div class="head">')
     H.append('<img alt="logo" src="%s">' % LOGO)
     H.append('<div><h1>maoTV 电视端订阅地址</h1>')
-    H.append('<span class="ver">最新版 · 点播 v8 · 直播 v3 · %s · 工作区唯一报告</span>' % r["date"])
+    H.append('<span class="ver">%s · 点播 %s · 直播 %s · %s · 推送戳 %s</span>'
+             % (r["report_tag"], r["vod_version"], r["live_version"], r["date"], r["report_tag"]))
     H.append("</div></div>")
     H.append('<div class="status">订阅头像为 <b>WorkBuddy 绿色机器人图标</b>；'
              '点播 <b>%d 个可靠源 / %d 解析</b>（首页豆瓣）；'
              '直播 <b>%d 个频道 / %d 条线路</b>，同名重复 0，台名全汉字。</div>'
              % (r["vod_sources"], r["vod_parses"], r["n_ch"], r["n_url"]))
-    H.append('<div class="lead">这是<b>唯一生效</b>的报告文件。以后每次调整，我都'
+    H.append('<div class="lead">这是<b>本版本生效</b>的报告文件。以后每次调整，我都'
              '<b>只更新这一份</b>、删掉旧报告，你不会再打开到过期地址。'
              '本次直播做了全量重构 + 真实解码校验，直播地址不变（v3），内容已刷新。</div>')
 
@@ -422,6 +427,11 @@ def main():
     ap.add_argument("--vod-parses", type=int, default=72)
     ap.add_argument("--dead", type=int, default=0)
     ap.add_argument("--title", default="直播全量重构 + 实测校验")
+    ap.add_argument("--version", default="21", help="报告版本标签，如 21")
+    ap.add_argument("--stamp", default=datetime.datetime.now().strftime("%m%d%H%M"),
+                    help="推送时间戳，格式 MMDDHHMM")
+    ap.add_argument("--vod-version", default="v21")
+    ap.add_argument("--live-version", default="v13")
     args = ap.parse_args()
 
     recs, by, cache, first_ok, has_ok = collect(args.m3u, args.cache)
@@ -430,6 +440,9 @@ def main():
         "date": args.date,
         "commit": args.commit,
         "title": args.title,
+        "report_tag": "V%s_%s" % (args.version, args.stamp),
+        "vod_version": args.vod_version,
+        "live_version": args.live_version,
         "by": by,
         "n_ch": len(recs),
         "n_url": sum(len(x["u"]) for x in recs),
@@ -494,8 +507,9 @@ def main():
     }
 
     os.makedirs(args.out_dir, exist_ok=True)
-    md_path = os.path.join(args.out_dir, "maoTV订阅地址_最新版.md")
-    html_path = os.path.join(args.out_dir, "maoTV订阅地址_最新版.html")
+    base_name = "maoTV订阅地址_%s" % ctx["report_tag"]
+    md_path = os.path.join(args.out_dir, base_name + ".md")
+    html_path = os.path.join(args.out_dir, base_name + ".html")
     open(md_path, "w", encoding="utf-8").write(build_md(ctx))
     open(html_path, "w", encoding="utf-8").write(build_html(ctx))
     print("已生成 %s (%d 字节)" % (md_path, os.path.getsize(md_path)))

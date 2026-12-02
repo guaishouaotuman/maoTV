@@ -1,0 +1,24 @@
+{
+ "lives": [
+  {
+   "name": "央视卫视-三轮实测重排",
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_cctv_ws_v13.m3u"
+  },
+  {
+   "name": "央视卫视-原精选(回滚)",
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@20fccdc65906870ad9c2f97995c566c0e871176f/live/iptv_cctv_ws.m3u"
+  },
+  {
+   "name": "主线路-jsDelivr",
+   "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v13.m3u"
+  },
+  {
+   "name": "备用-Fastly",
+   "url": "https://fastly.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v13.m3u"
+  },
+  {
+   "name": "源站-Raw",
+   "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv2_v13.m3u"
+  }
+ ]
+}

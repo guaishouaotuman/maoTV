@@ -29,7 +29,7 @@ RESULTS = []
 
 
 def curl(url, t=15, extra=None, raw=False):
-    args = ['curl', '-sL', '--compressed', '-m', str(t), '-A', UA] + (extra or []) + [url]
+    args = ['curl', '-sL', '-m', str(t), '-A', UA] + (extra or []) + [url]
     r = subprocess.run(args, capture_output=True, timeout=t + 15)
     b = r.stdout
     return b if raw else b.decode('utf-8', 'ignore')

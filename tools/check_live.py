@@ -51,7 +51,7 @@ def probe(ch):
     url = ch['url']
     try:
         r = subprocess.run(
-            ['curl', '-sL', '--compressed', '-m', '8', '-r', '0-4096',
+            ['curl', '-sL', '-m', '8', '-r', '0-4096',
              '-A', UA, '-w', '\n%{http_code}', url],
             capture_output=True, timeout=20)
         raw = r.stdout

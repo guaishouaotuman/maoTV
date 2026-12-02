@@ -1,0 +1,87 @@
+{
+  "name": "maoTV 壁纸库",
+  "default": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/05-dark-sea.jpg",
+  "wallpapers": [
+    {
+      "file": "01-lake-forest.jpg",
+      "title": "湖畔森林",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "10",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/01-lake-forest.jpg"
+    },
+    {
+      "file": "02-fjord.jpg",
+      "title": "峡湾海岸",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1015",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/02-fjord.jpg"
+    },
+    {
+      "file": "03-red-mountain.jpg",
+      "title": "赤色山峦",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1016",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/03-red-mountain.jpg"
+    },
+    {
+      "file": "04-green-highland.jpg",
+      "title": "青翠高地",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1018",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/04-green-highland.jpg"
+    },
+    {
+      "file": "05-dark-sea.jpg",
+      "title": "暗海风暴",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1019",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/05-dark-sea.jpg"
+    },
+    {
+      "file": "06-waterfall.jpg",
+      "title": "森林瀑布",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1039",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/06-waterfall.jpg"
+    },
+    {
+      "file": "07-yosemite.jpg",
+      "title": "山谷晨光",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1043",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/07-yosemite.jpg"
+    },
+    {
+      "file": "08-coast.jpg",
+      "title": "海湾礁石",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1050",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/08-coast.jpg"
+    },
+    {
+      "file": "09-city-sunset.jpg",
+      "title": "城市黄昏",
+      "source": "Lorem Picsum (Unsplash)",
+      "source_id": "1067",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers/09-city-sunset.jpg"
+    }
+  ]
+}
