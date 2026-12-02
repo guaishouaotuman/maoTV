@@ -530,3 +530,23 @@ B站 对「有登录态但没有设备指纹」的请求常按可疑登录处理
 实测（本地，假 SESSDATA）请求序列确认：`finger/spi` → `view` → `playurl(html5,80)` → `playurl(pc,80)` → `playurl(html5,64)` → `playurl(html5,16)`，阶梯按预期执行。
 
 提交：`2c64d8e3`（bilibili_vod.js）→ 订阅 `790a6779`。
+
+### 12.9 新增「手机扫码登录」（2026-12-02 11:3x）
+
+用户希望有登录界面。**事实约束**：drpy2 源运行在 App 的 JS 引擎里，只有 `request()`，没有 WebView/浏览器控件，
+无法渲染网页登录页。可行替代是把 B站 官方扫码登录做成「一张海报」：
+
+| 步骤 | 接口 |
+|---|---|
+| 生成二维码 | `passport.bilibili.com/x/passport-login/web/qrcode/generate` → `url` + `qrcode_key` |
+| 显示 | `img` 字段放二维码图床：主 `api.pwmqr.com`，备用 `api.qrserver.com`（两张码内容相同） |
+| 轮询 | `.../qrcode/poll?qrcode_key=xxx` → `86038` 过期 / `86101` 未扫 / `86090` 已扫待确认 / `0` 成功 |
+| 落库 | 成功时从 `data.url` 的查询串里取 `SESSDATA`、`bili_jct`、`DedeUserID`、`DedeUserID__ckMd5`，拼 Cookie 存 `bili_cookie`，并清 `bili_buvid` 让指纹重新取 |
+
+分类结构改为：`📱扫码登录 / ✅我已扫码 / 🔑粘贴Cookie / 👀检查登录 / 🗑清除Cookie`。
+扫码页每次进入都重新生成（180 秒有效期），「我已扫码」负责轮询并把结果用人话回显。
+
+**需要向用户说明的风险**：二维码是第三方图床渲染的，登录 URL（含一次性 `qrcode_key`）会经过图床服务商一次。
+该 key 只能用于「扫码登录到你的电视」，不能读取账号数据；且扫码后仍需手机端手动确认。
+
+提交：`2f40b263`（cookie_config.js）→ 订阅 `a596e932`。
