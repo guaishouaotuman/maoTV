@@ -28,6 +28,24 @@ globalThis.BL_ANON_CK = 'buvid3=1A2B3C4D5E6F7890ABCDEF0123456789infoc; b_nut=170
  *       ② getItem('mao_bili_cookie')（旧键兼容）
  *       ③ 内置 buvid3 免登录兜底（未配置也能搜索+720P）
  * 用户在手机 App「设置→变量/环境变量」填 bili_cookie=完整Cookie 即可，电视端零操作。 */
+/* 取/缓存设备指纹：只发 SESSDATA 不带 buvid3 时，B站会按「可疑登录」降画质到 720P */
+globalThis.blBuvid = function () {
+    var v = '';
+    try { v = String(getItem('bili_buvid', '') || ''); } catch (e) { v = ''; }
+    if (v) return v;
+    try {
+        var jo = JSON.parse(request('https://api.bilibili.com/x/frontend/finger/spi',
+            { headers: { 'User-Agent': BL_UA, 'Referer': 'https://www.bilibili.com/' } }));
+        var d = (jo && jo.data) || {};
+        if (d.b_3) {
+            v = 'buvid3=' + d.b_3 + '; buvid4=' + (d.b_4 || '') + '; b_nut=1700000000';
+            try { setItem('bili_buvid', v); } catch (e) {}
+            return v;
+        }
+    } catch (e) { log('取buvid失败:' + e.message); }
+    return '';
+};
+
 globalThis.blCookie = function () {
     var ck = '';
     try {
@@ -35,8 +53,13 @@ globalThis.blCookie = function () {
         if (!ck || ck.indexOf('$') === 0) ck = String(getItem('mao_bili_cookie', '') || '');
     } catch (e) { ck = ''; }
     /* 脏值保护：含空格/换行/引号的 Cookie 会让请求头非法，直接当没配，避免整源点不开 */
-    if (ck && ck.indexOf('$') !== 0 && ck.length > 20 && !/[\s"']/.test(ck)) return ck;
-    return BL_ANON_CK;
+    if (!(ck && ck.indexOf('$') !== 0 && ck.length > 20 && !/[\s"']/.test(ck))) return BL_ANON_CK;
+    /* 登录态但缺设备指纹时自动补上，否则画质会被风控压到 720P */
+    if (/SESSDATA=/.test(ck) && ck.indexOf('buvid3=') < 0) {
+        var vfp = blBuvid();
+        if (vfp) ck = ck.replace(/;\s*$/, '') + '; ' + vfp;
+    }
+    return ck;
 };
 
 /* 统一请求入口：所有 B站接口都带 Referer + Cookie（搜索风控的关键） */
