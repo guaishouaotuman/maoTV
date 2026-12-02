@@ -25,6 +25,7 @@
 
 | id | 任务 | 执行端 | 状态 | updated | note（结论 / commit / 线上验证） |
 |---|---|---|---|---|---|
+| T-20251202-14 | 二维码显示不全修复 | local | 已完成(待真机扫码) | 2026-12-02 11:55 | 卡片竖版(≈0.76)遮罩裁掉方形二维码底部。改：先 qrserver size=600x600&margin=50 留静区（margin>50 被忽略），再 weserv fit=contain 600x800 加底部留白 → 实测二维码 y=150..649、底部白 150px；保留方形原图作备用线路。commit ab0100ed + 订阅 f2611a08。 |
 | T-20251202-13 | 新增B站扫码登录（替代网页登录页） | local | 已完成(待真机扫码) | 2026-12-02 11:35 | drpy 无 WebView，做不了网页登录；改用 passport 扫码接口：generate 取 url/qrcode_key → img 放二维码图床(pwmqr 主/qrserver 备) → poll 判 86038/86101/86090/0 → 成功从 data.url 取 SESSDATA/bili_jct/DedeUserID 存库。分类改为 扫码/我已扫码/粘贴/检查/清除。本地实测：五分类正常、扫码页返回 2 条带二维码图、无 key 时 check 给提示。commit 2f40b263 + 订阅 a596e932。 |
 | T-20251202-12 | 「是不是脚本默认720」排查 → 补 buvid3 指纹 | local | 已完成(待真机复测) | 2026-12-02 11:25 | 标签非写死，是 data.quality 实值（-1-192.mp4 为文件名不含画质义）。真因疑似：仅发 SESSDATA 缺 buvid3/buvid4 指纹，nav 仍 isLoggedIn 但 playurl 降档。已改 blCookie 自动调 x/frontend/finger/spi 取 b_3/b_4 拼接并缓存 bili_buvid。本地请求序列确认阶梯执行。commit 2c64d8e3 + 订阅 790a6779。 |
 | T-20251202-11 | B站登录成功仍720P → 画质阶梯 | local | 已完成(待真机判读) | 2026-12-02 11:05 | 实测：html5 通道免 Referer 但封顶 720P（qn=80 返回 quality=64）；pc/android/ios 返 1080P 时用 edge.mountaintoys 边车域，无 Referer 403；换 upos 镜像域仍 403（令牌绑 host）。已改阶梯 html5-80→pc-80→64→16，按真实 quality 标；pc 通道额外输出「需Referer」变体供 App 试。判读：线路名 1080P 但播不出=App 不带 Referer；仍标 720P=服务端不给 mp4 1080P（仅 DASH）。commit 5da464dc + 订阅 dde682cb。 |
