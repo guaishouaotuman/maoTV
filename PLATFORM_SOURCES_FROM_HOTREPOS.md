@@ -514,3 +514,19 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@de8106c97c3f497735f3f788c4a686
 线路名仍是 720P → B站 服务端不给 1080P mp4（1080P 只有 DASH，音画分离，TVBox 不能合并）。
 
 提交：`5da464dc`（bilibili_vod.js）→ 订阅 `dde682cb`。
+
+### 12.8 用户质疑「是不是脚本默认选 720」——不是，但查出更可能的原因（2026-12-02 11:2x）
+
+**先回答**：`B站·720P` 这个标签是脚本按接口返回的 `data.quality` 打的，不是写死的；截图里地址尾部的 `-1-192.mp4` 是 B站 的文件命名，与画质档位无关。
+
+**再查根因**：脚本此前只把 `SESSDATA` 当 Cookie 发出去，**缺 `buvid3`/`buvid4` 设备指纹**。
+B站 对「有登录态但没有设备指纹」的请求常按可疑登录处理——`nav` 照样返回 `isLogin:true`（所以显示已登录），
+但 `playurl` 会降级到 720P。这解释了「登录成功却仍 720P」的矛盾。
+
+**修复**：`blCookie()` 在「含 SESSDATA 且不含 buvid3」时，自动调
+`x/frontend/finger/spi` 取 `b_3`/`b_4`，拼成 `buvid3=...; buvid4=...; b_nut=...` 追加到 Cookie 并缓存到 `bili_buvid`，
+下次直接复用，不重复请求。
+
+实测（本地，假 SESSDATA）请求序列确认：`finger/spi` → `view` → `playurl(html5,80)` → `playurl(pc,80)` → `playurl(html5,64)` → `playurl(html5,16)`，阶梯按预期执行。
+
+提交：`2c64d8e3`（bilibili_vod.js）→ 订阅 `790a6779`。
