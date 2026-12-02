@@ -60,7 +60,8 @@ var rule = {
                     var venc = encodeURIComponent(vgd.url);
                     /* 卡片底部有标题遮罩，所以二维码要「缩小 + 下方留白」，避免扫不全：
                        先在 600x600 里留 50px 静区，再由 weserv 撑成 600x800 竖版画布 */
-                    var vplain = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=50&data=' + venc;
+                    /* margin=30 + ecc=L：静区够用、纠错降一级让格子变少变粗，电视上更好扫 */
+                    var vplain = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=30&ecc=L&data=' + venc;
                     var vplainEnc = encodeURIComponent(vplain);
                     vd.push({
                         title: '👉 用手机 B站 App 扫这张码',
