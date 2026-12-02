@@ -357,3 +357,57 @@ dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是�
 ```
 https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@759e9a4772c7349514a1180dcd3e352e7d9dae99/output/vod_platform_all_test_v2.json
 ```
+
+---
+
+## 十一、Cookie 设置源重做（2026-12-02 上午，本地端）
+
+### 11.1 为什么「选中后什么也没有」
+
+旧 `cookie_config.js` 只有 `推荐`/`一级` 两个钩子，**没有 `class_name`/`class_url`**，而且 `searchable: 0`。
+真机进入后：没有分类 tab、没有搜索入口、`一级` 也拿不到分类 id → 整个源空白。所谓「App 里配变量」这条路
+在 FongMi / TVBox / 影视仓 上并没有对应的编辑界面，等于给了一个用户无法执行的说明。
+
+### 11.2 重做后的形态（电视端可操作）
+
+| 分类 | 作用 |
+|---|---|
+| 📖使用说明 | 列出三步操作与 Cookie 来源 |
+| 🔑粘贴Cookie | 提示在搜索框粘贴整串 Cookie，搜索即保存 |
+| 👀当前Cookie | 显示已保存的 Cookie（首 8 + **** + 末 6），并判断是否含 SESSDATA |
+| 🗑清除Cookie | 直接清除，回到免登录 720P |
+
+搜索钩子读引擎注入的 `KEY`（= 搜索框原文），校验含 `SESSDATA=` 才保存，保存后**立即读回验证**，
+读回为空会明确提示「本机可能不允许持久化」。
+
+### 11.3 顺带解决跨源共享
+
+引擎里 `RKEY = key || "drpy_" + (rule.title || rule.host)`，`getItem/setItem` 都以 RKEY 为命名空间。
+三个源（设置源、B站点播、KPL）原本 title 各不相同 → 存进去的 Cookie 别的源读不到。
+现已统一 `title: 'maoTV平台源'`，命名空间一致，保存一次三处共用。
+
+另外 B站点播源的搜索钩子也加了同样的拦截：**直接把 Cookie 粘到 B站点播的搜索框里，也会被识别并保存**，
+不依赖设置源，作为兜底路径。
+
+### 11.4 本地实测（真引擎）
+
+| 动作 | 结果 |
+|---|---|
+| 分组 | 📖使用说明 / 🔑粘贴Cookie / 👀当前Cookie / 🗑清除Cookie 四类正常 |
+| 使用说明分类 | 4 条说明条目 |
+| 搜索框粘贴含 SESSDATA 的串 | `✅ 登录Cookie已保存` |
+| B站点播搜索框粘贴同串 | `✅ 登录Cookie已保存`，不影响正常关键词搜索（仍返回 20 条） |
+
+### 11.5 提交
+
+| 文件 | commit |
+|---|---|
+| `drpy/cookie_config.js`（重做） | `59a85bc2` |
+| `drpy/bilibili_vod.js`（搜索框存 Cookie + 统一 title） | `59a85bc2` |
+| `drpy/kpl_vod.js`（统一 title） | `59a85bc2` |
+| `output/vod_platform_all_test_v2.json`（钉 `@59a85bc2`） | `de8106c9` |
+
+地址：
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@de8106c97c3f497735f3f788c4a686195937587b/output/vod_platform_all_test_v2.json
+```

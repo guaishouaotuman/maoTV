@@ -163,6 +163,15 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_all_t
 
 测试订阅 v2 已改为 6 站全钉 `@e1ebc9e9`，commit `759e9a47`。
 
+### 2.9 Cookie 设置源重做（2026-12-02 上午，本地端）
+
+旧 `drpy/cookie_config.js` 没有 `class_name/class_url`、`searchable:0` → 真机进去就是空白，等于无法登录。
+已重做为 4 个分类（使用说明 / 粘贴Cookie / 当前Cookie / 清除Cookie），搜索框粘贴整串 Cookie 即保存，
+保存后立即读回校验。同时把 `cookie_config`、`bilibili_vod`、`kpl_vod` 的 `title` 统一为 `maoTV平台源`——
+引擎 `RKEY = key || "drpy_" + rule.title`，title 不同则 `getItem` 命名空间不同，Cookie 无法跨源共享。
+并在 B站点播源的搜索钩子里加了同样的 Cookie 拦截作为兜底。commit `59a85bc2`，订阅 `de8106c9`。
+**遗留待真机确认**：html5 平台在登录态下是否真的下发 1080P mp4。
+
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
 > **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。
