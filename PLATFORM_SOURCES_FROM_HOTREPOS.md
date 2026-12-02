@@ -297,3 +297,63 @@ dr_py 的斗鱼脚本和我们此前的版本**不是同一套写法**，这是�
 
 - **给 TVBox/FongMi 的 ext 不要长期挂在 `@main`**：新文件首次发布后若再改内容，jsDelivr 会一直下发首版，表现为「脚本明明改好了，设备行为没变」。要么换文件名，要么钉 `@<commit>`，要么每次改完 purge。
 - 判断「是脚本问题还是分发问题」的最快办法：比对 `@main` 与 `@<commit>` 的同文件 sha1。不一致就是分发问题，别再改脚本。
+
+---
+
+## 十、第五轮：分辨率 / KPL 点开无数据 / 虎牙直播卡顿（2026-12-02 上午，本地端）
+
+### 10.1 KPL「点击提示没有找到数据」——根因确定并已修
+
+引擎 `detail(id)` 会先把 id 拼进 `detailUrl` 模板（`/video/play/fyid.html`），所以二级钩子拿到的 `input` 是
+`https://www.huya.com/video/play/bili_BV1Kzs36kErx.html`，**不是裸 id**。原代码用 `/^bili_/.test(input)` 判断，
+永远不成立 → 掉进虎牙分支 → 抠不出数字 → `vod_play_url` 为空 → 真机就是「没有找到数据」。
+推荐位和一级默认给的都是 B站条目，所以几乎每个视频都打不开。
+
+修法：二级/lazy 都改用正则从任意位置取前缀 —— `/bili_([0-9A-Za-z]+)/`、`/huya_(\d+)/`。
+修复后实测：B站条目取到 720P 直链（无 Referer 206 可播），虎牙条目取到原画1920 共 6 条线路。
+
+### 10.2 B站分辨率：1080P 必须有登录态
+
+免登录实测 `x/player/playurl`：请求 qn=80 返回 `quality=64`、`accept_quality=[64,16]` —— **720P 就是免登录硬上限**，
+不是参数没写对。真机上 B站 App 能到 1080P 是因为它带着自己的登录态。
+
+对策：`bilibili_vod.js` 与 `kpl_vod.js` 改成「配置了含 SESSDATA 的 `bili_cookie` 时先试 qn=80/74，未配置仍从 64 起退」，
+线路名按实际 quality 标 `1080P / 720P / 360P`。
+**待真机确认**：`platform=html5` 在有登录态时是否真的下发 1080P mp4，本机没有 SESSDATA 无法验证。
+
+### 10.3 虎牙分辨率：站内视频没有 4K 档
+
+抓取虎牙视频详情页实测，`definition` 字段只有三档：
+
+| definition | 分辨率 | 含义 |
+|---|---|---|
+| `yuanhua` | 1080×1920 | 原画（竖屏 1080） |
+| `1300` | 720×1280 | 超清 |
+| `350` | 360×640 | 高清 |
+
+**接口里不存在 2160（4K）档**，所以站内视频无论如何做不到 4K。KPL 想看到 4K 只能看**直播**，
+而且取决于赛事方/主播是否推 4K；接口只给到「线路」不给清晰度标记。
+
+### 10.4 虎牙直播「4 秒转圈后黑屏」
+
+- `*.hls.huya.com` 的 m3u8 实测**一律 403**（改 `ratio` 参数、加 Referer、http/https 都试过），HLS 这条路彻底不通。
+- flv 服务端没问题：https 跟随 302 到 IP 型 CDN 后，8 秒稳定读出 1,085,945 字节（约 2.3MB/s）。
+- 同一次真机测试里 B站直播（https m3u8）正常，说明播放器本身支持 https 播放，问题更可能出在
+  **flv 302 跳转到 IP 型 CDN（bytefcdnrd 等）**这一环（推测，未证实）。
+
+对策：新增 `huya_live_v7.js`，同一房间输出 `TX-HTTP / TX-SSL / HS-HTTP / HS-SSL` 等 4~6 条线路，
+**http 原址排在前面**，真机可直接在播放器里切线路对比，一次定位是协议问题还是 CDN 问题。
+
+### 10.5 本轮提交
+
+| 文件 | commit |
+|---|---|
+| `drpy/kpl_vod.js`（二级/lazy id 解析 + 登录态 1080P） | `e1ebc9e9` |
+| `drpy/bilibili_vod.js`（登录态先试 1080P） | `e1ebc9e9` |
+| `drpy/huya_live_v7.js`（HTTP 优先多线） | `e1ebc9e9` |
+| `output/vod_platform_all_test_v2.json`（6 站钉 `@e1ebc9e9`） | `759e9a47` |
+
+测试地址：
+```
+https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@759e9a4772c7349514a1180dcd3e352e7d9dae99/output/vod_platform_all_test_v2.json
+```

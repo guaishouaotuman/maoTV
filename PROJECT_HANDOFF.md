@@ -152,6 +152,17 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_all_t
 
 **新增铁律（并入第 10 节陷阱）**：ext 不要长期挂 `@main`；新文件改内容后 jsDelivr 会继续下发首版。要么换文件名、要么钉 `@<commit>`、要么每次 purge。判断「脚本问题 vs 分发问题」的最快办法：比对 `@main` 与 `@<commit>` 同文件 sha1，不一致就是分发问题，别再改脚本。
 
+### 2.8 第五轮真机反馈处理（2026-12-02 上午，本地端）
+
+| 反馈 | 结论 | 处置 |
+|---|---|---|
+| KPL 点开「没有找到数据」 | 引擎会把 id 拼进 `detailUrl` 再交给二级，`/^bili_/` 判断永远失败 → 走虎牙分支 → 播放地址为空 | 二级/lazy 改正则 `/bili_([0-9A-Za-z]+)/`、`/huya_(\d+)/`，commit `e1ebc9e9` |
+| B站点播只有 720P | 免登录 `accept_quality=[64,16]`，**720P 是硬上限**；真机 B站 App 能 1080P 是因为带登录态 | 配 `bili_cookie`(含 SESSDATA) 时先试 qn=80/74；线路名按实际 quality 标 1080P/720P/360P |
+| 虎牙 KPL 要 4K | 站内视频 `definition` 只有 yuanhua(1080×1920)/1300(720×1280)/350(360×640)，**无 2160 档** | 站内视频做不到 4K；4K 仅直播可能有，取决于推流 |
+| 虎牙直播 4 秒转圈黑屏 | `*.hls.huya.com` m3u8 一律 403（任何参数/Referer 都无效）；flv 服务端稳定（https 8 秒 1.08MB）。B站直播 https 正常 → 疑在 flv 302 跳 IP-CDN | 新增 `huya_live_v7.js`：同房间 `TX-HTTP/TX-SSL/HS-HTTP/HS-SSL` 多线、http 在前，真机切线路定位 |
+
+测试订阅 v2 已改为 6 站全钉 `@e1ebc9e9`，commit `759e9a47`。
+
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
 > **任务完成后必须主动给用户输出新版地址**，输出规范（何时输出 / 输出哪几个 / 回复模板 / 验证 / 常见错误）见仓库根目录 `ADDRESS_OUTPUT.md`。点播出新 vN 必须报新地址；直播地址不变但汇报时列出 4 个供确认。
