@@ -171,6 +171,7 @@ https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/vod_platform_all_t
 引擎 `RKEY = key || "drpy_" + rule.title`，title 不同则 `getItem` 命名空间不同，Cookie 无法跨源共享。
 并在 B站点播源的搜索钩子里加了同样的 Cookie 拦截作为兜底。commit `59a85bc2`，订阅 `de8106c9`。
 **遗留待真机确认**：html5 平台在登录态下是否真的下发 1080P mp4。
+电视端逐步操作手册见仓库根目录 `B站Cookie配置步骤.md`（含取 SESSDATA、三种粘贴形式、成功/失败判读、撤销与安全提示）。
 
 ## 3. 订阅地址（唯一有效 · 电视端填这些）
 
