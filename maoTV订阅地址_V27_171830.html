@@ -1,0 +1,11 @@
+<html><head><meta charset="utf-8"><title>maoTV V27</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#e8eaed;background:#141821;line-height:1.65}h1{font-size:1.45em;border-bottom:2px solid #3b82f6;padding-bottom:8px}h2{color:#93c5fd;margin-top:26px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9em}th,td{border:1px solid #374151;padding:7px 9px;text-align:left}th{background:#1f2937}code{background:#1f2937;padding:2px 6px;border-radius:4px;color:#a5b4fc;word-break:break-all}li{margin:4px 0}</style></head><body><h1>maoTV 订阅地址 · V27（优酷官+平台源实测排序+引擎本地化+图标）· 2026-12-03 17:18</h1>
+<p>&gt; **本次变更**：①优酷官补位门户区[7]；②平台功能源按实测响应重排；③MG/AQY 引擎本地化（消除 szyyds.cn 外部依赖）；④11 站补 favicon 图标（图标一致性启动）。</p>
+<h2>一、正式订阅地址</h2>
+<table><tr><th>端</th><th>类型</th><th>地址</th></tr><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>FongMi</td><td>点播 v27</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v27.json`</td></tr><tr><td>TVBox</td><td>点播 v27</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v27.json`</td></tr><tr><td>FongMi</td><td>直播 v14</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json`</td></tr><tr><td>TVBox</td><td>直播 v16</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v16.json`</td></tr><tr><td>直播合并 txt</td><td>-</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_merged_v15.txt`</td></tr></table>
+<p>**作废**：点播 v19~v26、直播 v11~v15。旧地址仅回滚锚点。</p>
+<h2>二、v27 前 15 位顺序</h2>
+<p>[0] 豆瓣 → [1] 360 → [2] 芒果TV → [3] 爱奇艺 → [4] 腾讯视频 → [5] 北漂 → [6] 云朵 → **[7] 优酷官（新增门户位）** → **[8] B站直播(0.57s) → [9] KPL(0.97s) → [10] B站视频(1.76s) → [11] CNFLIX(6.15s) → [12] 快车(9.25s) → [13] 虎牙(超时末位)**（平台功能源按 12-03 16:45 实测响应排序）→ [14]+ 采集源保持（魔都/爱奇艺资源站/金鹰…）。猫眼[488] 尾部降权不变。</p>
+<h2>三、其他变更</h2>
+<p>1. **MG/AQY 引擎本地化**：`szyyds.cn/js/6F02.js`（67KB）下载入库 `vodlib/external/szyyds_6F02.js`，MG/AQY 的 api 改指向仓库 raw 地址——消除对 szyyds.cn 的外部依赖（该站一旦失效两个门户源全挂）。</p>
+<p>2. **图标一致性启动**：豆瓣/芒果/爱奇艺/腾讯视频/优酷官/北漂/B站视频/虎牙/B站直播/爱奇艺资源站 11 站已补 favicon 图标（`icon` 字段）；**新铁律：点播源调整后必须同步检查/补齐站点小图标**。</p>
+<p>3. 直播合并层 txt 化（tvbox_live_v16）：TVBox 对 m3u 同名频道不合并线路（每条 EXTINF 当独立频道），txt 原生多线路合并——CCTV-1 3 线路、CCTV-13 新闻 5 线路、湖南卫视 4 线路等全部生效，真机验证&quot;线路 1/2&quot;显示正常。</p></body></html>
