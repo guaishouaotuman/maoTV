@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><title>maoTV V25</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#e8eaed;background:#141821;line-height:1.65}
+h1{font-size:1.45em;border-bottom:2px solid #3b82f6;padding-bottom:8px}h2{color:#93c5fd;margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9em}th,td{border:1px solid #374151;padding:7px 9px;text-align:left}
+th{background:#1f2937}code{background:#1f2937;padding:2px 6px;border-radius:4px;color:#a5b4fc;word-break:break-all}
+.note{background:#1f2937;border-left:4px solid #3b82f6;padding:10px 14px;border-radius:4px;margin:12px 0}li{margin:4px 0}</style></head><body><h1>maoTV 订阅地址 · V25（猫眼降权+虎牙关搜）+ 直播 v15（合并层）· 2026-12-03 16:20</h1>
+<div class="note">**本次变更**：①点播 v25（猫眼资源回归尾部降权 + 虎牙系关搜索）；②TVBox 直播 v15（精选实测线路与 Raw 全网 335 频道合并为单层）+ FongMi 直播 v14（同步合并结构）。</div>
+<h2>一、正式订阅地址</h2>
+<table><tr><th>端</th><th>类型</th><th>地址</th><th>状态</th></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>FongMi</td><td>点播 v25</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v25.json`</td><td>**新（489 站）**</td></tr><tr><td>TVBox</td><td>点播 v25</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v25.json`</td><td>**新（489 站）**</td></tr><tr><td>FongMi</td><td>直播 v14</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json`</td><td>**新（合并层）**</td></tr><tr><td>TVBox</td><td>直播 v15</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v15.json`</td><td>**新（合并层）**</td></tr><tr><td>直播合并 m3u</td><td>-</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_merged_v15.m3u`</td><td>335 频道/412 线路</td></tr></table>
+<p>**作废**：点播 v19~v24、直播 v11/v12/v13/tvbox_live_v13/v14。旧地址仅回滚锚点。</p>
+<h2>二、点播 v25 变更（用户多轮实测驱动）</h2>
+<p>1. **猫眼资源回归**：用户多轮真机实测未复现涉黄内容，评价&quot;内部覆盖比较多，质量还行&quot;——从 v24 剔除状态恢复，放 **sites[488] 尾部降权**（searchable=1 保留）。⚠️ 12-03 12:00 曾真机实测到《庆余年》播放涉黄内容（服务端 `play.maoyanplay.top`），该风险记录保留：该源部分片源可能被污染，遇到内容不符请换源。</p>
+<p>2. **虎牙系 5 源全部 searchable=0（关闭搜索）**：搜索命中率过低基本不命中，每次搜索白白消耗等待时间（用户决定）。排位不动（sites[4] 平台源位置保持）。</p>
+<p>3. searchable 总数 115；其余排位与 v24 一致（豆瓣[0]、平台源[1..7]、魔都/爱奇艺/金鹰头部）。</p>
+<h2>三、直播 v15/v14 变更（合并层）</h2>
+<li>**单层合并**：央视卫视-三轮实测重排（46 频道/77 实测线路）+ 源站-Raw（335 频道）→ **335 频道 / 412 线路单层**；</li>
+<li>**线路排序**：频道归一化匹配（44 个精选频道匹配成功），**精选实测线路置于每频道线路最前**，Raw 线路接后；精选独有 2 频道（海南卫视/福建海峡卫视）新增；</li>
+<li>分组完整保留：央视/卫视/地方/港澳台/新闻/少儿/游戏/影视综艺/国际；</li>
+<li>真机验证：TVBox 加载成功、CCTV-1《生命树》出流、频道列表规范排序（1 CCTV-1 综合 → 2 CCTV-2 财经 → …）、分组齐全；</li>
+<li>原&quot;三轮实测重排/源站-Raw&quot;作为层2/层3 保留回退。</li>
+<h2>四、真机验收汇总（12-03 全天，雷电模拟器9）</h2>
+<h2>五、合规提示</h2>
+<li>猫眼资源已按用户决定恢复但**降权至尾部**；12-03 曾实测到涉黄片源（详见 `reports/真机验收报告_20261203.md`），该源存在部分片源被污染的可能，请知悉。</li>
+<li>魔都资源等采集源片头赌博广告水印为源站注入，无法在配置层根除。</li>
+<table><tr><th>项</th><th>结果</th></tr><tr><td>---</td><td>---</td></tr><tr><td>直播精选层 48 频道帧差</td><td>48/48 PASS</td></tr><tr><td>直播合并层</td><td>CCTV-1 出流、频道列表/分组验证通过</td></tr><tr><td>点播 HTTP 全量链路</td><td>3 PASS / 3 NEEDS_CLIENT / 8 播链路失败 / 2 搜索失败（单次采样）</td></tr><tr><td>点播真机聚合搜索</td><td>v24 90/115；v25 同构加载成功</td></tr><tr><td>点播真机播放</td><td>魔都《庆余年》出画面（片头赌博广告 P1）</td></tr><tr><td>红果短剧</td><td>**真机全链路可用**（搜索/详情/播放出画面）</td></tr><tr><td>网飞猫</td><td>加载通、搜索 0 结果待查（家庭网络复测）</td></tr></table></body></html>
