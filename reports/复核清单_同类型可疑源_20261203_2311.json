@@ -1,0 +1,303 @@
+{
+  "generated": "20261203_2311",
+  "source": "live/iptv_merged_v17.txt (372频道/837线路)",
+  "purpose": "小区宽带端实测同类型可疑源 - 用户手机端复核清单",
+  "sections": {
+    "A_mp4_ad_disguise": {
+      "count": 2,
+      "action": "建议删除（已确认药品广告mp4）",
+      "items": [
+        {
+          "group": "卫视",
+          "name": "广东卫视",
+          "url": "https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4"
+        },
+        {
+          "group": "卫视",
+          "name": "广东卫视",
+          "url": "https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4"
+        }
+      ]
+    },
+    "B_cross_channel_shared_url": {
+      "count": 9,
+      "action": "待手机端复核：内容是否与频道名一致",
+      "items": [
+        {
+          "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd",
+          "channels": [
+            "CCTV-1 综合",
+            "2026-08-2714:06:22"
+          ]
+        },
+        {
+          "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+          "channels": [
+            "CCTV-4 中文国际",
+            "CCTV-4 亚洲"
+          ]
+        },
+        {
+          "url": "http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub",
+          "channels": [
+            "CCTV 高尔夫·网球",
+            "高尔夫网球"
+          ]
+        },
+        {
+          "url": "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226722/1.m3u8",
+          "channels": [
+            "CETV-3",
+            "CETV-3 教育服务"
+          ]
+        },
+        {
+          "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8",
+          "channels": [
+            "浙江生活",
+            "浙江经济生活"
+          ]
+        },
+        {
+          "url": "https://live.metshop.top/huya/11601966",
+          "channels": [
+            "七龙珠",
+            "七龙珠改"
+          ]
+        },
+        {
+          "url": "https://live.metshop.top/huya/660002",
+          "channels": [
+            "王者荣耀KPL",
+            "王者荣耀轮播"
+          ]
+        },
+        {
+          "url": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8",
+          "channels": [
+            "ABN 中国频道",
+            "亚洲一号卫视中文台"
+          ]
+        },
+        {
+          "url": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
+          "channels": [
+            "CGTN法语",
+            "CGTN西班牙语",
+            "CGTN阿拉伯语"
+          ]
+        }
+      ]
+    },
+    "C_timestamp_fake_channel": {
+      "count": 1,
+      "action": "建议删除（采集时间戳伪频道名）",
+      "items": [
+        {
+          "group": "地方",
+          "name": "2026-08-2714:06:22",
+          "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd"
+        }
+      ]
+    },
+    "D_exact_duplicate": {
+      "groups": 70,
+      "redundant": 83,
+      "action": "已去重（保留1条）",
+      "items": [
+        {
+          "group": "央视",
+          "name": "CCTV-17 农业农村",
+          "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+          "copies": 4
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-4 亚洲",
+          "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-5+ 体育赛事",
+          "url": "http://120.76.248.139/live/bfgd/4200000246.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-8 电视剧",
+          "url": "http://74.91.26.218:82/live/cctv8hd.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-13 新闻",
+          "url": "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-13 新闻",
+          "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-16 奥林匹克",
+          "url": "http://74.91.26.218:82/live/cctv16hd.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "卫视",
+          "name": "湖南卫视",
+          "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "卫视",
+          "name": "江西卫视",
+          "url": "http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0",
+          "copies": 3
+        },
+        {
+          "group": "卫视",
+          "name": "吉林卫视",
+          "url": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",
+          "copies": 3
+        },
+        {
+          "group": "卫视",
+          "name": "内蒙古卫视",
+          "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",
+          "copies": 3
+        },
+        {
+          "group": "卫视",
+          "name": "延边卫视",
+          "url": "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
+          "copies": 3
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-1 综合",
+          "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-3 综艺",
+          "url": "http://74.91.26.218:82/live/cctv3hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-5+ 体育赛事",
+          "url": "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-6 电影",
+          "url": "http://74.91.26.218:82/live/cctv6hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-7 国防军事",
+          "url": "http://74.91.26.218:82/live/cctv7hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-9 纪录",
+          "url": "http://74.91.26.218:82/live/cctv9hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-10 科教",
+          "url": "http://74.91.26.218:82/live/cctv10hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-11 戏曲",
+          "url": "http://74.91.26.218:82/live/cctv11hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-12 社会与法",
+          "url": "http://74.91.26.218:82/live/cctv12hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-14 少儿",
+          "url": "http://74.91.26.218:82/live/cctv14hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-15 音乐",
+          "url": "http://74.91.26.218:82/live/cctv15hd.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "CCTV-17 农业农村",
+          "url": "http://120.76.248.139/live/bfgd/4200000204.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "风云剧场",
+          "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "央视",
+          "name": "海南卫视",
+          "url": "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "卫视",
+          "name": "湖南卫视",
+          "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "卫视",
+          "name": "浙江卫视",
+          "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "卫视",
+          "name": "山东卫视",
+          "url": "http://120.76.248.139/live/bfgd/4200000099.m3u8",
+          "copies": 2
+        },
+        {
+          "group": "卫视",
+          "name": "广东卫视",
+          "url": "http://120.76.248.139/live/bfgd/4200000092.m3u8",
+          "copies": 2
+        }
+      ]
+    }
+  },
+  "vod_suspects": {
+    "youku_official": {
+      "name": "🌀 优酷官 (sites[7])",
+      "problem": "官方搜索API返回逐集看点切片;播放钩子把v.youku.com网页URL交外部解析器→跳789广告页",
+      "action": "待替换/修复"
+    },
+    "youku_alt": {
+      "name": "🌀 优酷视频 (sites[133], szyyds)",
+      "problem": "searchable=0 未参与搜索",
+      "action": "可作为替换候选复核"
+    }
+  }
+}
