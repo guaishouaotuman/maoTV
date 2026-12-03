@@ -2,7 +2,7 @@
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v23 / 直播 v13(FongMi)+v14(TVBox)**。仓库 HEAD 以 GitHub 为准，v23 发布主体 `a6a23536`（12-03 09:45 北京；v22 主体 `5e583900`）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v24 / 直播 v13(FongMi)+v14(TVBox)**。仓库 HEAD 以 GitHub 为准，v24 发布主体 `e943ca20`（12-03 15:40 北京）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -10,20 +10,20 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v23（489 站 / 72 解析） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v23.json` |
+| FongMi 点播 | v24（488 站 / 剔猫眼+实测排位） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v24.json` |
 | FongMi 直播 | v13 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json` |
-| TVBox 点播 | v23（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v23.json` |
+| TVBox 点播 | v24（488 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v24.json` |
 | TVBox 直播 | **v14（12-03 修复版）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v14.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
-- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19/v20/v21/v22/v11/v12/tvbox_live_v13 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
+- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19/v20/v21/v22/v23/v11/v12/tvbox_live_v13 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
 - 订阅地址报告按「版本号+时间戳」命名：当前 `maoTV订阅地址_V22_12030840.md/.html`（12-03 08:40 本地端补出，MD+HTML 已核验入库，含假搜索复验修正与合规风险提示；commit `caa27273`）；`V21_12022048`、`V22_12030840` 作历史保留，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
 | 内容 | 说明 |
 |---|---|
-| 点播 v23 | 489 站：豆瓣搜索源固定 `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚；v23 再剔除 4 个假搜索/禁搜源 |
+| 点播 v24 | 488 站：豆瓣搜索源固定 `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚；v23 再剔除 4 个假搜索/禁搜源 |
 | 平台自建源（drpy，ext 钉版） | 🌀360资源(筛选)、🌀CNFLIX(全集+三线兜底)、🌀B站点播、🌀虎牙点播、🌀快车资源、🌀KPL、🌀B站直播 |
 | 直播 v13 | 5 层订阅：实测精选(钉版 `live/iptv_cctv_ws_v13.m3u`，77 线路) → 原精选(回滚) → jsDelivr → Fastly → Raw；后备 m3u 335 频道/1682 线路 |
 | 壁纸库 | `wallpapers_new/` 9 张 1920×1080 科幻纯色渐变（共约 364KB），默认 `01-nebula-blue.jpg`；旧 `wallpapers/` 实景照弃用 |
@@ -55,7 +55,7 @@
 
 | # | 问题 | 现状 |
 |---|---|---|
-| 0 | **P0 合规事故：猫眼资源（v23 sites[10]，searchable=1）真机播放涉黄内容**（标题"庆余年第一季"实际播放成人视频；服务端 `api.maoyanapi.top` → `play.maoyanplay.top/.../index.m3u8`） | 12-03 真机发现，须立即入 blocklist 并从正式配置剔除走 v24，详见 `reports/真机验收报告_20261203.md` |
+| 0 | ~~P0 合规事故：猫眼资源~~ **已解决：v24 已剔除**（12-03 15:40） | 详见 `reports/真机验收报告_20261203.md`；同类风险：魔都资源片头赌博广告水印（P1，源站注入无法根除） |
 | 1 | **csp 缺类源**：初判 324/362 个指向 jar 中不存在的类；完整 vox.jar（1.9MB/312 类）校正后 17 个误杀救回，242 唯一 api（258 站点）确认坏源 | v22 已隔离（`reports/quarantine_20261202.json` 可回滚），主配置只保留类存在者 |
 | 2 | **type3 平台源搜索与播放未真机验证**（HTTP 层只能证明"可达"） | 12-03 雷电模拟器 adb 通道已打通（daemon 子进程保活），TVBox 搜索/详情/播放真机通过并发现 P0 涉黄源；FongMi 该版本加载 v23 失败待新版复验。详见 `reports/真机验收报告_20261203.md` |
 | 3 | 4 个假搜索稳定存在：`最大资源`、`茅台资源`、`AI漫剧[豪华·1098部]`、`建安`（wd 被忽略，返回全站列表）。**12-03 本地端实测修正**：最大资源站/最大资源/建安确认假搜索（总数=全站）；茅台资源为接口禁搜（code 1002）；AI漫剧搜索正常（搜「凡尘」→1 条、《逆袭》→4 条），属误判 | 4 源已在 v23 剔除（searchable=0，列表清理）；AI漫剧保留 |
@@ -105,6 +105,7 @@
 | `reports/发布说明_v21_v13_20261202.md` | v21 发布说明（历史） |
 | `reports/acceptance_matrix.md` | 真机验收矩阵（用户 12-03 决定推迟；本机有雷电9但窗口不在可交互会话，授权入口缺失，无法自动化） |
 | `reports/无头链路验收报告_20261203.md` | 12-03 替代验证：点播 18 源搜索→详情→分片（4 PASS/8 需真机/6 失败），直播 73/77 出流；`tools/headless_verify.py` 可复现 |
+| `reports/全量实测与排位评估报告_20261203.md` | 12-03 全量实测与排位评估（HTTP 17源+真机聚合搜索+真机播放抽查+红果真机全链路可用+网飞猫0结果待查+v24排位依据） |
 | `reports/真机验收报告_20261203.md` | **12-03 真机 GUI 验收（优先于无头报告）**：雷电模拟器 adb 通道打通方法、TVBox 搜索59/687源195结果+详情+播放全通过；**P0 猫眼资源播放涉黄内容**、建安假搜索真机实锤、FongMi 加载 v23 失败；`tools/real_device_verify.py` 可复现 |
 | `reports/TVBox真机播放验收报告_v23v13_20261203.md` | 12-03 12:55 TVBox 真机点播+直播实际播放验收**双双通过**（配置切换 9978 遥控+UI 空框输入法、"搜源 N/116"版本铁证、点播帧差 43.8、CCTV-1 1080p 帧差 55.6、EPG 正确）；新发现魔都资源片头赌博广告水印（P1）；遗留猫眼 P0 待 v24 |
 | `drpy/hongguo_duanju_v2.js` / `drpy/wangfeimao.js` | 12-03 修复 bug2(var d撞名)+bug4(常量未挂 globalThis)，两独立工具 L1 全过；接口层实测红果带 UA 200、网飞猫 DoH TXT 200；**真机可播仍待电视前验证**（commit `72b01551`） |
