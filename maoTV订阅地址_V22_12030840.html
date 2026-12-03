@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>maoTV 订阅地址 · V22_12030840</title>
+<style>
+  :root{--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--txt:#e6e9ef;--sub:#9aa3b2;--acc:#4ade80;--b:#60a5fa;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:28px;line-height:1.6}
+  .wrap{max-width:940px;margin:0 auto}
+  h1{font-size:23px;margin:0 0 6px}
+  .ver{font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px;background:rgba(74,222,128,.15);color:var(--acc);border:1px solid rgba(74,222,128,.3);display:inline-block;margin-bottom:10px}
+  .lead{color:var(--sub);font-size:13.5px;margin:14px 0 18px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0 22px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;word-break:break-all}
+  th{background:rgba(255,255,255,.04);color:var(--sub);font-weight:600;width:170px}
+  td code{background:rgba(96,165,250,.12);color:var(--b);padding:3px 7px;border-radius:6px;font-size:12.5px}
+  h2{font-size:18px;margin:26px 0 10px;border-left:4px solid var(--acc);padding-left:10px}
+  h3{font-size:15px;margin:16px 0 8px;color:var(--txt)}
+  .txt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-family:Consolas,monospace;font-size:12.5px;color:var(--b);overflow-x:auto;white-space:pre;line-height:1.9}
+  .note{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--warn);margin:14px 0}
+  ul{margin:8px 0 14px;padding-left:22px;font-size:13.5px}
+  li{margin:5px 0}
+  .ok{color:var(--acc)} .bad{color:#f87171} .sub{color:var(--sub)}
+  footer{color:var(--sub);font-size:12px;margin-top:26px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>maoTV 电视端订阅地址 · V22_12030840</h1>
+<div class="ver">点播 v22（493 站） · 直播 v13（335 频道） · 2026-12-03</div>
+<p class="lead">本文件由本地端 12-03 接手时补出（云端交接清单第 3 项）。12-03 08:40 实测：五个正式地址全部 HTTP 200。点播地址不带 <code>@main</code>，只递增文件名末尾版本号绕缓存；直播用 <code>@main</code>。</p>
+
+<h2>FongMi 影视（推荐）</h2>
+<table>
+<tr><th>点播 v22（493 站）</th><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v22.json</code></td></tr>
+<tr><th>直播 v13（335 频道）</th><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json</code></td></tr>
+<tr><th>直播直连 m3u（备选）</th><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v13.m3u</code></td></tr>
+</table>
+<p class="lead">点播填「设置 → 点播 → 配置地址」，直播填「设置 → 直播 → 配置地址」。整条完整复制。</p>
+
+<h2>TVBox / TVBoxOSC（老盒子）</h2>
+<table>
+<tr><th>点播 v22（493 站）</th><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v22.json</code></td></tr>
+<tr><th>直播 v13</th><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v13.json</code></td></tr>
+</table>
+<p class="lead">TVBox 直播为 <code>proxy://</code> 经典格式，与 FongMi 直播不可互换。</p>
+
+<h2>纯文本地址</h2>
+<div class="txt">FongMi 点播 v22: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v22.json
+FongMi 直播 v13: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json
+TVBox  点播 v22: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v22.json
+TVBox  直播 v13: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v13.json</div>
+
+<h2>当前配置概况（实测核对）</h2>
+<table>
+<tr><th>点播站点</th><td>493（FongMi / TVBox 一致，豆瓣 <code>sites[0]</code> 第一）</td></tr>
+<tr><th>搜索开关</th><td>116（两份配置一致；v21 为 133，清理坏源后自然下降）</td></tr>
+<tr><th>平台源</th><td>7：360 / CNFLIX / B站 / 虎牙 / 快车 / KPL / B站直播</td></tr>
+<tr><th>直播频道 / 线路</th><td>335 频道 / 1682 线路</td></tr>
+<tr><th>精选源线路</th><td>77，钉版 commit <code>4348581c</code></td></tr>
+<tr><th>已隔离坏源</th><td>258 站点，<code>reports/quarantine_20261202.json</code> 可回滚</td></tr>
+</table>
+
+<h2>假搜索源复验（12-03 实测，修正文档结论）</h2>
+<div class="note">交接文档称 4 个源假搜索。本次用「不存在的随机词 + 真实词」双向 HTTP 复验，结论需修正。</div>
+<table>
+<tr><th>⚡ 最大资源站 / 最大资源</th><td><span class="bad">假搜索</span>：不存在词搜索 total=126615，与全站列表完全相同，<code>wd</code> 被忽略</td></tr>
+<tr><th>⚡ 建安</th><td><span class="bad">假搜索</span>：不存在词搜索 total=65730，与全站列表完全相同</td></tr>
+<tr><th>⚡ 茅台资源</th><td><span class="bad">搜索不可用</span>：任意词返回 <code>code:1002 Current API forbids keyword search</code>；机制是接口禁搜，不是假搜索</td></tr>
+<tr><th>⚡ AI漫剧</th><td><span class="ok">搜索正常</span>：搜「凡尘」→1 条《凡尘问道第14季》，搜「逆袭」→4 条相关；<b>此前判定为误判，不应剔除</b></td></tr>
+</table>
+<p class="lead">5 个源目前仍全部留在 v22 的 <code>sites[30..37]</code>。是否剔除需用户拍板，并按「候选 → 实测 → v23 → 旧地址作废」流程走；本次只出证据、未改正式配置。</p>
+
+<h2>缓存与回滚</h2>
+<ul>
+<li>点播地址不带 <code>@main</code>，只递增末尾版本号；v22 是新路径，自绕开 jsDelivr 旧缓存。直播用 <code>@main</code>，但配置文件内精选源已钉版。</li>
+<li>jsDelivr 响应头通常 <code>s-maxage=43200</code>（12 小时）、<code>max-age=604800</code>（盒子 7 天）。</li>
+<li>回滚锚点：点播 v20/v21、直播 v12，保留在 <code>output/</code> 但不再作为正式地址发布；v19/v20/v11/v12 地址全部作废。</li>
+<li>purge 正确格式：<code>https://purge.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/&lt;文件名&gt;</code>（<code>purge.jsdelivr.net</code>，不带 <code>cdn.</code>）。</li>
+</ul>
+
+<h2>壁纸库</h2>
+<ul>
+<li>路径 <code>wallpapers_new/</code>，清单 <code>wallpapers_new/index.json</code>；默认 <code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/wallpapers_new/01-nebula-blue.jpg</code></li>
+<li>9 张 1920×1080 科幻纯色渐变 JPEG，共约 364KB；旧 <code>wallpapers/</code> 实景照弃用。</li>
+</ul>
+
+<h2>版本管理</h2>
+<table>
+<tr><th>点播 v22 / 直播 v13</th><td><span class="ok">唯一有效</span>：发布提交 <code>5e583900</code>，精选源钉版 <code>4348581c</code></td></tr>
+<tr><th>点播 v21 / v20</th><td>回滚锚点，地址作废</td></tr>
+<tr><th>直播 v12</th><td>回滚锚点，地址作废</td></tr>
+<tr><th>v19 及更早</th><td>历史归档，地址作废</td></tr>
+</table>
+<p class="lead">真机验收矩阵 <code>reports/acceptance_matrix.md</code> 的 V1–V10 / L1–L8 / E1–E9 共 27 项仍待逐项打勾，全部通过后才会考虑点播 v23 / 直播 v14。</p>
+
+<h2>第三方源风险提示</h2>
+<ul>
+<li><b>内容真实性</b>：频道名称与实际内容可能不完全一致，以实际播放为准。</li>
+<li><b>稳定性</b>：第三方源随时可能失效或变更；「长期稳定」指通过测活、隔离与冻结持续剔除坏源，不保证永久可用。</li>
+<li><b>版权与权利</b>：若任何源侵犯合法权益，请通过仓库 Issue 反馈，将尽快核实移除。</li>
+<li><b>合规使用</b>：请遵守当地法律法规，勿用于商业用途或公开传播。</li>
+<li><b>隐私</b>：登录仅通过手机 App 变量（如 <code>bili_cookie</code>）在本地完成，凭证不写入仓库或上传。</li>
+</ul>
+<div class="note">HTTP 层只验证可达性。type3 平台源的搜索与播放仍需 App drpy2 引擎真机验证。</div>
+
+<footer>生成：2026-12-03 08:40 · 本地端接手补出 · 云端综合报告见 PROJECT_HANDOFF.md</footer>
+</div></body>
+</html>
