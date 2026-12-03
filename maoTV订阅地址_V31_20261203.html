@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>maoTV 订阅地址 · V31 现行正式</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1a1a1a;line-height:1.7}
+  h1{font-size:1.5rem;border-bottom:3px solid #16a34a;padding-bottom:10px}
+  h2{font-size:1.15rem;margin-top:28px;color:#15803d}
+  .note{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 16px;border-radius:6px;color:#166534}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{border:1px solid #d1d5db;padding:9px 11px;text-align:left;font-size:.92rem}
+  th{background:#f3f4f6}
+  code{background:#f3f4f6;padding:2px 5px;border-radius:4px;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:#0d1117;color:#c9d1d9;padding:16px;border-radius:8px;overflow-x:auto;line-height:1.9;font-size:.9rem}
+  .warn{background:#fff7ed;border-left:4px solid #ea580c;padding:12px 16px;border-radius:6px;color:#9a3412}
+  ul{padding-left:22px}
+  .tag{display:inline-block;background:#16a34a;color:#fff;padding:2px 10px;border-radius:12px;font-size:.8rem;margin-left:8px}
+</style>
+</head>
+<body>
+<h1>maoTV 订阅地址 · V31 现行正式<span class="tag">2026-12-03 23:59</span></h1>
+
+<p class="note"><strong>本页为唯一现行地址页</strong>（V28 及更早页面内地址已过时勿用）。V31 = V28 基线 + 优酷官源替换（m3u8 正片直链，解决标题党/跳广告页）+ 直播 mp4 广告线路清理。点播地址<strong>不带 @main</strong>，直播地址<strong>带 @main</strong>；整条完整复制。</p>
+
+<h2>正式地址（现行唯一有效）</h2>
+<table>
+  <tr><th>端</th><th>类型</th><th>地址</th></tr>
+  <tr><td>FongMi</td><td>点播 v31</td><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v31.json</code></td></tr>
+  <tr><td>TVBox</td><td>点播 v31</td><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v31.json</code></td></tr>
+  <tr><td>FongMi</td><td>直播 v16</td><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v16.json</code></td></tr>
+  <tr><td>TVBox</td><td>直播 v19</td><td><code>https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v19.json</code></td></tr>
+  <tr><td>合并 txt</td><td>TVBox</td><td><code>https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_merged_v18.txt</code></td></tr>
+  <tr><td>合并 m3u</td><td>FongMi</td><td><code>https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_merged_v18.m3u</code></td></tr>
+</table>
+
+<h2>纯文本地址（方便直接复制）</h2>
+<pre>FongMi 点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v31.json
+TVBox  点播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v31.json
+FongMi 直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v16.json
+TVBox  直播: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v19.json</pre>
+
+<h2>本次改动</h2>
+<ul>
+  <li><strong>点播 v31</strong>（489 站，V28 基线）：豆瓣[0]、360[1]、门户区[2..6]全部不动；仅将 sites[7]「🌀 优酷官」替换为「🌀 优酷门户」（m3u8 直链采集源，搜「庆余年」返回正片直链，HTTP 200 + 标准 HLS，不再跳 789 广告页）。</li>
+  <li><strong>直播 v19(TVBox,txt) / v16(FongMi,m3u)</strong>：基于合并层 v18，837→752 线路（删广东卫视 mp4 药品广告伪装 2 条、时间戳伪频道 1 条、重复 82 条）；9 组跨频道共用 URL 列入复核清单。</li>
+</ul>
+
+<h2>作废地址</h2>
+<ul>
+  <li>点播 v19~v30 全部作废（含 v28、v30 候选、所有 <code>_test</code> 测试版），仅作回滚锚点。</li>
+  <li>直播 v11~v18（tvbox）、v13~v15（fongmi）全部作废，仅作回滚锚点。</li>
+  <li>合并层 <code>iptv_merged_v17.txt/.m3u</code> 作废。</li>
+</ul>
+
+<h2>验证与铁律</h2>
+<p>正式地址 CDN HTTP 200；点播 489 站 / 72 解析；豆瓣 sites[0]、360 sites[1] 固定；直播 372 频道 / 752 线路。</p>
+<p class="warn">HTTP 200 ≠ 可播 ≠ 内容合规；type3/采集源播放内容须真机确认。猫眼资源 12-03 曾实测涉黄片源（尾部降权保留）；第三方源片头广告水印为源站注入。</p>
+<p>换源说明见 <code>reports/候选配置说明_优酷替换与直播清理_20261203.md</code>；复核清单见 <code>reports/复核清单_同类型可疑源_20261203_2311.md</code>；门户板块复测见 <code>reports/门户源板块复测清单_20261203.md</code>。</p>
+</body>
+</html>

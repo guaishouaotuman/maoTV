@@ -2,7 +2,7 @@
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v28 / 直播 v15(FongMi,m3u)+v18(TVBox,txt)**。仓库 HEAD 以 GitHub 为准，v28 发布主体 `09a81247`、直播三级合并 `057a48f6`/`b65ef0ba`（12-03 18:12 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v31 / 直播 v16(FongMi,m3u)+v19(TVBox,txt)**。仓库 HEAD 以 GitHub 为准；v31 = v28 基线 + 优酷官源替换（m3u8 正片直链）+ 直播 mp4 广告线路清理（12-03 23:59 北京）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -10,8 +10,8 @@
 
 - **任务目标**：维护电视盒子订阅源仓库 `guaishouaotuman/maoTV`；云端/本地/家庭三端 WorkBuddy 接力，执行端由用户对话指令，动手前读本文 + `TASK_BOARD.md`，完成后回写推仓库。
 - **实机测试必读**：`reports/实机测试方法与总结_20261203.md`——adb daemon 子进程保活、截图 CRLF 坑、三帧差判据、熄屏防护、遥控 9978 接口、UI 自动化、直播 txt 格式、ext 必须 raw<5s 等全套可复现方法，接手实机工作前必读。
-- **当前正式**：点播 v28（489 站；豆瓣[0]+360[1]固定，门户区[2..7]=芒果TV/爱奇艺/腾讯视频/北漂/云朵/优酷官，平台源[8..13]按实测响应=B站直播/KPL/B站视频/CNFLIX/快车/虎牙，采集头部随实测，猫眼[488]尾部降权，虎牙系关搜索，全站 emoji 分区统一）· 直播 v18(TVBox,txt 三级合并=精选实测77+Raw335+Guovin425=372频道/837线路) / v15(FongMi,m3u)。
-- **作废**：点播 v19~v27、直播 v11~v17（tvbox）/v13~v14（fongmi），仅回滚锚点。
+- **当前正式**：点播 v31（489 站；豆瓣[0]+360[1]固定，门户区[2..6]=北漂/腾讯视频/芒果TV/爱奇艺/云朵，sites[7]=优酷门户(m3u8直链采集源，替换原优酷官)，平台源[8..13]按实测响应，猫眼[488]尾部降权，虎牙系关搜索，全站 emoji 分区统一）· 直播 v19(TVBox,txt)/v16(FongMi,m3u)，基于合并层 v18=837→752 线路（删 mp4 广告伪装2+时间戳伪频道1+重复82）。
+- **作废**：点播 v19~v30（含 v28、v30 候选、所有 _test 测试版）、直播 v11~v18（tvbox）/v13~v15（fongmi）、合并层 iptv_merged_v17，仅回滚锚点。
 - **12-03 完成**：假搜索剔除(v23)→猫眼P0发现与降权回归(v24/v25)→门户源加权(v26/v27)→emoji分区统一(v28)；直播结构性bug修复(v14/v16 txt化)→三级线路合并(v17/v18,837线路)；红果真机全链路可用、MG/AQY引擎本地化、全站icon统一、实机测试方法论沉淀。
 - **待办 P0**：网飞猫搜索0结果排查（家庭网络优先）；实机复测常态化（多关键词×多轮2/3判据）。
 - **待办 P1**：合并层837线路逐条探活；直播ext多CDN容错；猫眼内容污染监控；搜索聚合去重。
@@ -24,14 +24,14 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v28（489 站 / icon 统一） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v28.json` |
-| FongMi 直播 | v14（合并层） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json` |
-| TVBox 点播 | v28（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v28.json` |
-| TVBox 直播 | **v18（合并层 txt 版，三级线路）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v18.json` |
+| FongMi 点播 | v31（489 站 / 优酷门户替换） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v31.json` |
+| FongMi 直播 | v16（合并层 m3u，广告线路清理） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v16.json` |
+| TVBox 点播 | v31（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v31.json` |
+| TVBox 直播 | **v19（合并层 txt 版，广告线路清理）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v19.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
-- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19~v27/fongmi_live_v13/tvbox_live_v13/v14/v15/v16 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
-- 订阅地址报告按「版本号+时间戳」命名：当前 `maoTV订阅地址_V22_12030840.md/.html`（12-03 08:40 本地端补出，MD+HTML 已核验入库，含假搜索复验修正与合规风险提示；commit `caa27273`）；`V21_12022048`、`V22_12030840` 作历史保留，"最新版"命名已废弃。
+- 回滚锚点保留在 `output/`：`vod_*_v28.json`（v31 上一版）、`vod_*_v22.json`、`vod_*_v21.json`、`fongmi_live_v15.json`、`tvbox_live_v18.json`、`iptv2_v11.m3u`。**v19~v30（含 v28/v30/_test）/fongmi_live_v13~v15/tvbox_live_v13~v18 地址全部作废、禁止再发布，仅作回滚。**
+- 订阅地址报告按「版本号+时间戳」命名：当前唯一有效 `maoTV订阅地址_V31_20261203.md/.html`（MD+HTML 同步，含正式地址/作废清单/换源说明）；V28 及更早作历史保留，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
