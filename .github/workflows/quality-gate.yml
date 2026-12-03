@@ -31,9 +31,18 @@ jobs:
         with:
           node-version: '20'
 
+      - name: 读取当前正式版本（版本解耦）
+        id: ver
+        run: |
+          echo "vod_fongmi=$(python3 -c "import json;print(json.load(open('config/current.json'))['vod']['fongmi'])")" >> $GITHUB_OUTPUT
+          echo "merged_txt=$(python3 -c "import json;print(json.load(open('config/current.json'))['live']['merged_txt'])")" >> $GITHUB_OUTPUT
+          echo "### 当前门禁版本" >> $GITHUB_STEP_SUMMARY
+          echo "- 点播: $(python3 -c "import json;print(json.load(open('config/current.json'))['vod']['fongmi'])")" >> $GITHUB_STEP_SUMMARY
+          echo "- 直播: $(python3 -c "import json;print(json.load(open('config/current.json'))['live']['merged_txt'])")" >> $GITHUB_STEP_SUMMARY
+
       - name: P0-1 csp 类名门禁
         continue-on-error: true
-        run: python tools/check_csp_classes.py output/vod_fongmi_v21.json --ci
+        run: python tools/check_csp_classes.py ${{ steps.ver.outputs.vod_fongmi }} --ci
 
       - name: P0-2 drpy 三层烟测
         continue-on-error: true
@@ -45,11 +54,19 @@ jobs:
 
       - name: P0-4 直播内容级验证（轻量，不开帧解码）
         continue-on-error: true
-        run: python tools/check_live_content.py output/iptv2_v13.m3u
+        run: python tools/check_live_content.py ${{ steps.ver.outputs.merged_txt }}
 
       - name: P0-5 频道名归一化与缺口检测
         continue-on-error: true
-        run: python tools/normalize_channel.py output/iptv2_v13.m3u
+        run: python tools/normalize_channel.py ${{ steps.ver.outputs.merged_txt }}
+
+      - name: P0-6 CMS源分类名一致性检查（防优酷坑复发）
+        continue-on-error: true
+        run: python tools/check_cms_categories.py --config ${{ steps.ver.outputs.vod_fongmi }} --ci
+
+      - name: 发布产物指纹守卫
+        continue-on-error: true
+        run: python tools/guard_publish.py --ci
 
       - name: 汇总报告到 Job Summary
         if: always()

@@ -28,14 +28,25 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 需要纳入指纹的产物（相对 ROOT）
-WATCH = [
-    "output/vod_fongmi_v21.json",
-    "output/vod_tvbox_v21.json",
-    "output/fongmi_live_v13.json",
-    "output/tvbox_live_v13.json",
-    "output/iptv2_v13.m3u",
-    "output/htv_v13.m3u",
-]
+def _load_watch():
+    """从 config/current.json 读当前正式版本路径，实现版本解耦。
+    读不到则回退到内置列表（兼容旧环境）。"""
+    try:
+        cur = json.load(open(os.path.join(ROOT, 'config', 'current.json'), encoding='utf-8'))
+        paths = [
+            cur['vod']['fongmi'], cur['vod']['tvbox'],
+            cur['live']['fongmi'], cur['live']['tvbox'],
+            cur['live']['merged_txt'], cur['live']['merged_m3u'],
+        ] + cur.get('rollbacks', [])
+        return [p for p in paths if p and os.path.exists(os.path.join(ROOT, p))]
+    except Exception:
+        return [
+            "output/vod_fongmi_v32.json", "output/vod_tvbox_v32.json",
+            "output/fongmi_live_v17.json", "output/tvbox_live_v20.json",
+            "live/iptv_merged_v19.txt", "live/iptv_merged_v19.m3u",
+        ]
+
+WATCH = _load_watch()
 
 # 判定文件类型与关键计数
 def count_key(path, data=None):
@@ -106,23 +117,19 @@ def check_structure(fp):
             continue
         if info.get('_error'):
             problems.append(f'产物解析失败: {rel} ({info["_error"]})')
-    # 点播豆瓣第一
-    for rel in ('output/vod_fongmi_v21.json', 'output/vod_tvbox_v21.json'):
-        info = fp.get(rel, {})
-        if info.get('_missing'):
+    # 按内容特征自动识别（不再硬编码版本号）：含 sites 的按点播校验，含 channels 的按直播校验
+    for rel, info in fp.items():
+        if info.get('_missing') or info.get('_error'):
             continue
-        first = str(info.get('first_site', ''))
-        if first and 'Douban' not in first and '豆瓣' not in first:
-            problems.append(f'{rel} 首位非豆瓣: {first}（违反豆瓣第一定律）')
-        if info.get('sites', 0) < 50:
-            problems.append(f'{rel} 站点数过少: {info.get("sites")}')
-    # 直播频道数
-    for rel in ('output/iptv2_v13.m3u', 'output/htv_v13.m3u'):
-        info = fp.get(rel, {})
-        if info.get('_missing'):
-            continue
-        if info.get('channels', 0) < 100:
-            problems.append(f'{rel} 频道数异常: {info.get("channels")}')
+        if 'sites' in info:  # 点播配置
+            first = str(info.get('first_site', ''))
+            if first and 'Douban' not in first and '豆瓣' not in first:
+                problems.append(f'{rel} 首位非豆瓣: {first}（违反豆瓣第一定律）')
+            if info.get('sites', 0) < 50:
+                problems.append(f'{rel} 站点数过少: {info.get("sites")}')
+        if 'channels' in info:  # m3u 直播源
+            if info.get('channels', 0) < 100:
+                problems.append(f'{rel} 频道数异常: {info.get("channels")}')
     return problems
 
 

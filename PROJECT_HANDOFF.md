@@ -1,8 +1,8 @@
-# maoTV 项目交接 · 综合报告与优化指导（2026-12-02 收口版）
+# maoTV 项目交接 · 综合报告与优化指导（2026-12-04 收口版）
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v31 / 直播 v16(FongMi,m3u)+v19(TVBox,txt)**。仓库 HEAD 以 GitHub 为准；v31 = v28 基线 + 优酷官源替换（m3u8 正片直链）+ 直播 mp4 广告线路清理（12-03 23:59 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v32 / 直播 v17(FongMi,m3u)+v20(TVBox,txt)**。仓库 HEAD 以 GitHub 为准；v32 = v31 删除优酷门户源(yk_portal，分类名不匹配致板块全空)后 489→488 站；直播 v20/v17 = 基于合并层 v19（删除65个全失败频道、默认首线路改为实测可达线路，首切命中80.6%→100%）（12-04 01:xx 北京）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -24,14 +24,14 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v31（489 站 / 优酷门户替换） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v31.json` |
-| FongMi 直播 | v16（合并层 m3u，广告线路清理） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v16.json` |
-| TVBox 点播 | v31（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v31.json` |
-| TVBox 直播 | **v19（合并层 txt 版，广告线路清理）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v19.json` |
+| FongMi 点播 | v32（488 站 / 优酷源已删） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json` |
+| FongMi 直播 | v17（合并层 v19 m3u，65死源清理） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json` |
+| TVBox 点播 | v32（488 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json` |
+| TVBox 直播 | **v20（合并层 v19 txt 版，65死源清理）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v20.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
 - 回滚锚点保留在 `output/`：`vod_*_v28.json`（v31 上一版）、`vod_*_v22.json`、`vod_*_v21.json`、`fongmi_live_v15.json`、`tvbox_live_v18.json`、`iptv2_v11.m3u`。**v19~v30（含 v28/v30/_test）/fongmi_live_v13~v15/tvbox_live_v13~v18 地址全部作废、禁止再发布，仅作回滚。**
-- 订阅地址报告按「版本号+时间戳」命名：当前唯一有效 `maoTV订阅地址_V31_20261203.md/.html`（MD+HTML 同步，含正式地址/作废清单/换源说明）；V28 及更早作历史保留，"最新版"命名已废弃。
+- 订阅地址报告按「版本号+时间戳」命名：当前唯一有效 `maoTV订阅地址_V32_20261204.md/.html`（MD+HTML 同步，含正式地址/作废清单/换源说明）；V28 及更早作历史保留，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
@@ -66,6 +66,9 @@
 8. 列表项字段必须是 `url/title/img/desc`（`setResult` 只认这几个）；`vod_*` 只用于二级 `VOD={...}`。
 9. **点播源调整后必须同步检查/补齐站点小图标（icon 字段），保持图标一致性**（12-03 新增）。
 10. **TVBox 直播多线路必须用 txt 格式**（`分组,#genre#` + 同名频道多行 url）——m3u 同名频道 TVBox 不合并线路；m3u 仅 FongMi 端使用（12-03 教训）。
+11. **推送后必须 purge + 复测**（12-04 教训）：v31 于 23:59 推送、用户 00:07 测试报 HTTP 404（jsDelivr 边缘节点未同步新文件名）。发版收尾固定为：推送 → purge（`purge.jsdelivr.net/gh/...` 确认 CF+FY finished）→ 复测 4 地址 HTTP 200 + 内容体检 → 才报完成。绝不再"发版即收工"。
+12. **CMS 源分类名必须与源站一致**（12-04 教训）：type=1 源的 `categories` 名必须与源站 `ac=list` 的 `type_name` 完全一致，否则板块全空（优酷门户即因此删除）。改动前过 `tools/check_cms_categories.py`。
+13. **多端交接先校验基线**（12-04）：接手先读最新实测端交接文档（当前小区宽带端 `CLOUD_HANDOFF_2026-12-03_本机实测收口.md`），md5 校验本地与线上一致再动手；实测数据必须落地本地（非 LFS 指针）；真机 GUI 报告优先于无头报告。完整清单见 `交接流程改进_多端踩坑与检查清单_20261204.md`。
 9. **点播源调整后必须同步检查/补齐站点小图标（icon 字段），保持图标一致性**（12-03 新增）。
 10. **TVBox 直播多线路必须用 txt 格式**（`分组,#genre#` + 同名频道多行 url）——m3u 同名频道 TVBox 不合并线路；m3u 仅 FongMi 端使用（12-03 教训）。
 

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>maoTV 订阅地址 · V32 现行正式 2026-12-04</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#0f1420; color:#e8edf6; line-height:1.6; padding:18px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:#8fa0bd; font-size:13px; margin-bottom:18px; }
+  .card { background:#182033; border:1px solid #26324a; border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card h2 { font-size:15px; margin:0 0 10px; color:#7fd1ff; }
+  .ok { color:#4ade80; font-weight:600; }
+  ul { margin:8px 0 0; padding-left:20px; } li { margin-bottom:6px; font-size:14px; }
+  .addr { background:#0c111c; border:1px solid #2b3954; border-radius:10px; padding:12px; margin-bottom:12px; }
+  .addr .label { font-size:13px; color:#9fb0cc; margin-bottom:6px; }
+  .addr code { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#e8edf6; word-break:break-all; margin-bottom:8px; line-height:1.5; }
+  button.copy { background:#2563eb; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-size:13px; cursor:pointer; }
+  button.copy:active { background:#1d4ed8; }
+  .tag { display:inline-block; background:#1e3a5f; color:#7fd1ff; font-size:11px; padding:1px 8px; border-radius:20px; margin-left:6px; }
+  .note { font-size:12px; color:#8fa0bd; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th,td { border:1px solid #26324a; padding:7px 6px; text-align:left; }
+  th { color:#7fd1ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>maoTV 订阅地址 · V32 现行正式</h1>
+  <div class="sub">2026-12-04 · 唯一现行地址页 · V31 及更早已作废</div>
+
+  <div class="card">
+    <h2>本次改动 <span class="tag">相对 v31</span></h2>
+    <ul>
+      <li><b>点播 v32</b>：删除优酷门户源（分类名对不上源站，板块全空），489→488 站；豆瓣、360、门户区、平台源全部不动。</li>
+      <li><b>直播 v20/v17</b>：删 65 个全失败频道（付费/境外/单源失败），默认首线路改为实测可达线路，<b class="ok">首切命中 80.6%→100%</b>。</li>
+      <li><b>猫眼</b>：本地实测无异常，降权尾部保留。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>正式地址 · 点一下复制</h2>
+    <p class="note" style="margin-top:0;">点播不带 <code>@main</code>，直播带 <code>@main</code>。整条复制，末尾版本号别删。</p>
+
+    <div class="addr">
+      <div class="label"><span>FongMi · 点播 v32</span></div>
+      <code id="a1">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json</code>
+      <button class="copy" onclick="cp('a1',this)">复制地址</button>
+    </div>
+    <div class="addr">
+      <div class="label"><span>TVBox · 点播 v32</span></div>
+      <code id="a2">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json</code>
+      <button class="copy" onclick="cp('a2',this)">复制地址</button>
+    </div>
+    <div class="addr">
+      <div class="label"><span>FongMi · 直播 v17</span></div>
+      <code id="a3">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json</code>
+      <button class="copy" onclick="cp('a3',this)">复制地址</button>
+    </div>
+    <div class="addr">
+      <div class="label"><span>TVBox · 直播 v20</span></div>
+      <code id="a4">https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v20.json</code>
+      <button class="copy" onclick="cp('a4',this)">复制地址</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>验证结果 <span class="tag">发布前</span></h2>
+    <table>
+      <tr><th>项</th><th>结果</th></tr>
+      <tr><td>点播 v32</td><td class="ok">488 站 / 72 解析 / 豆瓣[0] / 360[1] 固定</td></tr>
+      <tr><td>直播 v20/v17</td><td class="ok">306 频道 / 644 线路 / 首切命中 100%</td></tr>
+      <tr><td>发布门禁</td><td class="ok">guard_publish 通过</td></tr>
+      <tr><td>CMS 分类检查</td><td class="ok">优酷坑已抓出并移除</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>注意</h2>
+    <ul>
+      <li>换地址后如果报 <b>HTTP 404</b>：新文件刚推送，CDN 边缘未同步，等几分钟或换网络重试即可（已 purge）。</li>
+      <li>旧地址（v31 及更早、所有 <code>_test</code>）全部作废，填了必然 404。</li>
+      <li>HTTP 200 ≠ 可播 ≠ 内容合规；播放内容以真机为准。</li>
+    </ul>
+  </div>
+
+  <div class="note" style="text-align:center;margin-top:16px;">maoTV · 多端接力维护 · 2026-12-04</div>
+</div>
+<script>
+function cp(id,btn){
+  var t=document.getElementById(id).textContent.trim();
+  var done=function(){var o=btn.textContent;btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent=o;},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb);}else{fb();}
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+}
+</script>
+</body>
+</html>
