@@ -1,0 +1,33 @@
+<html><head><meta charset="utf-8"><title>maoTV V24</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#e8eaed;background:#141821;line-height:1.65}
+h1{font-size:1.45em;border-bottom:2px solid #3b82f6;padding-bottom:8px}h2{color:#93c5fd;margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9em}th,td{border:1px solid #374151;padding:7px 9px;text-align:left}
+th{background:#1f2937}code{background:#1f2937;padding:2px 6px;border-radius:4px;color:#a5b4fc;word-break:break-all}
+.note{background:#1f2937;border-left:4px solid #3b82f6;padding:10px 14px;border-radius:4px;margin:12px 0}li{margin:4px 0}</style></head><body><h1>maoTV 订阅地址 · V24（实测排位版）· 2026-12-03 15:40</h1>
+<div class="note">**本次变更**：点播升 v24（剔猫眼 P0 + 按 12-03 全量实测排位）；TVBox 直播 v14（上午已发布，修复结构性 bug）。</div>
+<h2>一、正式订阅地址</h2>
+<table>
+<tr><th>端</th><th>类型</th><th>地址</th><th>状态</th></tr>
+<tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+<tr><td>FongMi</td><td>点播 v24</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v24.json`</td><td>**新（488 站）**</td></tr>
+<tr><td>TVBox</td><td>点播 v24</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v24.json`</td><td>**新（488 站）**</td></tr>
+<tr><td>FongMi</td><td>直播 v13</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json`</td><td>不变</td></tr>
+<tr><td>TVBox</td><td>直播 v14</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v14.json`</td><td>12-03 修复版</td></tr>
+<tr><td>直播精选 m3u</td><td>-</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_cctv_ws_v13.m3u`</td><td>钉版</td></tr>
+</table>
+<p>**作废**：v19/v20/v21/v22/v23（点播）、v11/v12/tvbox_live_v13（直播）。旧地址仅回滚锚点。</p>
+<h2>二、v24 变更明细（12-03 全量实测驱动）</h2>
+<p>1. **剔除猫眼资源**（原 sites[10]）：P0 合规事故——真机播放&quot;庆余年&quot;实为涉黄内容，服务端 `play.maoyanplay.top`（12-03 12:00 发现）。</p>
+<p>2. **金鹰资源 升至 sites[10]**：12-03 HTTP 全量链路 PASS（186 分片下载成功，真机多线路兜底）。</p>
+<p>3. **速播/索尼/火狐/豪华 各降 2 位**：本轮 HTTP 播放链路 FAIL（历史轮 PASS，单次采样波动，保守微降）。</p>
+<p>4. **爬虫 降 5 位**（连接失败）、**百度 降 15 位**（搜索接口异常）。</p>
+<p>5. **不变**：豆瓣 sites[0]、7 平台源 sites[1..7]、魔都/爱奇艺资源站头部位次（真机播放均 PASS）。</p>
+<h2>三、12-03 全量实测数据摘要</h2>
+<li>**点播 HTTP 全量链路**（17 个 CMS 源，搜索→详情→m3u8 分片）：3 PASS（魔都/爱奇艺资源站/金鹰）、3 NEEDS_CLIENT（非凡/樱花/123推送）、8 播放链路失败（单次采样）、2 搜索失败。</li>
+<li>**真机聚合搜索**（TVBox 实机）：v24 配置搜源 90/115 完成、结果 103 条；猫眼/建安确认消失。</li>
+<li>**真机播放**：魔都资源《庆余年》真实出画面（正片，片头含赌博广告水印 P1）；红果短剧《庆余年之大赵逍遥王》真实出画面。</li>
+<li>**直播精选层 48/48 频道真机帧差全过**（详见 V14 订阅页）。</li>
+<li>**红果短剧**：真机全链路可用（加载/分类/搜索/详情/播放全部通过）。</li>
+<li>**网飞猫**：真机加载与搜索流程通、0 结果待查（疑似加密 API 域名网络不可达）。</li>
+<h2>四、合规提示</h2>
+<li>魔都资源播放画面内容正确但含源站注入的赌博广告水印，属盗版采集源通病，无法配置层根除。</li>
+<li>猫眼资源涉黄事故已从 v24 剔除；如需追责请通过源站方渠道。</li></body></html>
