@@ -1,6 +1,6 @@
 # 点播源聚合报告
 
-- 生成时间: 2026-12-02 14:00:14 CST
+- 生成时间: 2026-12-03 18:30:26 CST
 - 源配置数: 23
 - 成功源: 21
 - 展开后单仓数: 24
@@ -22,7 +22,7 @@
 | 讴歌 | 0 | - | http://tv.nxog.top/m/ -> HTTP 403; https |
 | 自动-XYQTVBox | 48 | https://raw.githubusercontent.com/xyq254245/x | OK |
 | 自动-0 | 48 | https://dxawi.github.io/0/0.json | OK |
-| 自动-000 | 164 | https://raw.githubusercontent.com/maoystv/6/m | OK |
+| 自动-000 | 164 | 缓存 | 缓存 |
 | 自动-api | 93 | https://raw.githubusercontent.com/chitue/dong | OK |
 | 自动-config | 3 | https://xkykmovie.com/api/tvbox/config | OK |
 | 自动-aowu | 84 | https://9763.kstore.vip/aowu.json | OK |
