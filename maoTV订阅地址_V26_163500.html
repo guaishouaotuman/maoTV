@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><title>maoTV V26</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#e8eaed;background:#141821;line-height:1.65}
+h1{font-size:1.45em;border-bottom:2px solid #3b82f6;padding-bottom:8px}h2{color:#93c5fd;margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9em}th,td{border:1px solid #374151;padding:7px 9px;text-align:left}
+th{background:#1f2937}code{background:#1f2937;padding:2px 6px;border-radius:4px;color:#a5b4fc;word-break:break-all}
+.note{background:#1f2937;border-left:4px solid #3b82f6;padding:10px 14px;border-radius:4px;margin:12px 0}li{margin:4px 0}</style></head><body><h1>maoTV 订阅地址 · V26（门户源加权版）· 2026-12-03 16:35</h1>
+<div class="note">**本次变更**：①排序铁律调整——&quot;豆瓣+360 不动，其余按权重排序&quot;；②芒果TV/爱奇艺/腾讯视频/北漂/云朵等**门户型源**（板块分类齐全+板块有内容+响应快）从尾部 300+ 位升至 **sites[2..6]**。</div>
+<h2>一、正式订阅地址</h2>
+<table><tr><th>端</th><th>类型</th><th>地址</th><th>状态</th></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>FongMi</td><td>点播 v26</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v26.json`</td><td>**新（489 站）**</td></tr><tr><td>TVBox</td><td>点播 v26</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v26.json`</td><td>**新（489 站）**</td></tr><tr><td>FongMi</td><td>直播 v14</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json`</td><td>不变（合并层）</td></tr><tr><td>TVBox</td><td>直播 v15</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v15.json`</td><td>不变（合并层）</td></tr><tr><td>直播合并 m3u</td><td>-</td><td>`https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_merged_v15.m3u`</td><td>335 频道/412 线路</td></tr></table>
+<p>**作废**：点播 v19~v25、直播 v11~v14。旧地址仅回滚锚点。</p>
+<h2>二、v26 站源顺序（前 14 位）</h2>
+<li>猫眼资源保持 sites[488] 尾部降权（v25 决策不变）；</li>
+<li>虎牙系保持 searchable=0（v25 决策不变）；</li>
+<li>门户源 searchable=0 保持（板块浏览为主，不参与聚合搜索）。</li>
+<h2>三、真机验证</h2>
+<li>设置页配置地址行确认 `vod_tvbox_v26.json` 生效；</li>
+<li>门户型源可用性由用户真机实测确认（16:19 截图：芒果TV 8 板块/北漂 10 板块/电影筛选海报墙，板块有内容、响应快）；</li>
+<li>API 层验证：szyyds.cn 0.3s、gh-proxy 1.2s 可达。</li>
+<table><tr><th>位</th><th>源</th><th>说明</th></tr><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>[0]</td><td>🔍 搜索豆瓣jar</td><td>不动</td></tr><tr><td>[1]</td><td>🏆 360资源</td><td>不动（用户指定）</td></tr><tr><td>[2]</td><td>🌀 芒果TV</td><td>**升位**（电视剧/电影/综艺/动漫/纪录片/教育/少儿 8 板块）</td></tr><tr><td>[3]</td><td>🌀 爱奇艺</td><td>**升位**</td></tr><tr><td>[4]</td><td>🌀 腾讯视频</td><td>**升位**</td></tr><tr><td>[5]</td><td>🌀 北漂</td><td>**升位**（电影/剧集/综艺/动漫/记录/少儿/短剧/漫剧/体育/中视频 10 板块）</td></tr><tr><td>[6]</td><td>🌀 云朵</td><td>**升位**</td></tr><tr><td>[7]</td><td>🏆 CNFLIX</td><td>平台源依次后移</td></tr><tr><td>[8]</td><td>🏆 B站视频·站内点播</td><td>后移</td></tr><tr><td>[9]</td><td>🏆 虎牙视频·站内点播</td><td>后移（searchable=0 保持）</td></tr><tr><td>[10]</td><td>🏆 王者荣耀KPL赛事·原画</td><td>后移</td></tr><tr><td>[11]</td><td>🏆 B站直播</td><td>后移</td></tr><tr><td>[12]</td><td>🏆 快车资源</td><td>后移</td></tr><tr><td>[13]</td><td>⚡ 魔都资源</td><td>采集源头部顺序保持（魔都/爱奇艺资源站/金鹰…）</td></tr></table></body></html>
