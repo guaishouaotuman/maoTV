@@ -85,7 +85,7 @@
 
 9. **EPG 主备 + 降级**（`tools/epg_enhance.py`）：识别真实 x-tvg-url，排除 epg.pw/stream 假 EPG。✅
 10. **图床名单配置化**：`config/pic_hosts.json`，前 20 席位禁止转圈源。✅
-11. **真机验收矩阵**：`reports/acceptance_matrix.md`（点播 V1-V10 / 直播 L1-L8 / 工程 E1-E9），**用户 12-03 决定推迟**（本机无雷电模拟器，无法自动化）。🟡 推迟
+11. **真机验收矩阵**：`reports/acceptance_matrix.md`（点播 V1-V10 / 直播 L1-L8 / 工程 E1-E9），**用户 12-03 决定推迟**。本机查实有雷电模拟器9（v9.0.24.2，`D://Program Files\LDPlayer9`）且已启动，但窗口不在可交互会话、虚拟桌面授权卡片无「去授权」按钮，GUI 无法自动化；adb 端口未开。替代证据见 `reports/无头链路验收报告_20261203.md`。🟡 推迟
 12. **type1 CMS 主力源 drpy 化**（严格可搜索的 18 个里挑前 10）：拿到筛选能力与统一兜底，消除假搜索风险。⬜ 未做（需真机验收后再定）
 13. **搜索聚合去重**：同名影片跨源去重取最优线路。⬜ 未做
 14. **引擎测试台入库**：`tools/engine/engine_harness.mjs`（真实 drpy2.min.js 加载 + cheerio 桩）。✅
@@ -102,7 +102,8 @@
 | `reports/v22生成报告_20261202.md`、`reports/quarantine_20261202.json` | v22 生成依据 + 258 条隔离站点（可回滚） |
 | `reports/三轮综合排序依据_20261202.md`、`reports/vod_rounds_aggregate_20261202.csv` | v21 排序依据（v22 沿用） |
 | `reports/发布说明_v21_v13_20261202.md` | v21 发布说明（历史） |
-| `reports/acceptance_matrix.md` | 真机验收矩阵（用户 12-03 决定推迟，本机无模拟器） |
+| `reports/acceptance_matrix.md` | 真机验收矩阵（用户 12-03 决定推迟；本机有雷电9但窗口不在可交互会话，授权入口缺失，无法自动化） |
+| `reports/无头链路验收报告_20261203.md` | 12-03 替代验证：点播 18 源搜索→详情→分片（4 PASS/8 需真机/6 失败），直播 73/77 出流；`tools/headless_verify.py` 可复现 |
 | `drpy/hongguo_duanju_v2.js` / `drpy/wangfeimao.js` | 12-03 修复 bug2(var d撞名)+bug4(常量未挂 globalThis)，两独立工具 L1 全过；接口层实测红果带 UA 200、网飞猫 DoH TXT 200；**真机可播仍待电视前验证**（commit `72b01551`） |
 | `config/pic_hosts.json`、`config/probe.json` | 图床 BIG/BAD 名单 + 统一测活参数 |
 | `tools/` | 全部工具（实测/巡检/门禁/发布/引擎台） |
