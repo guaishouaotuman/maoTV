@@ -2,7 +2,7 @@
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v27 / 直播 v14(FongMi)+v16(TVBox)**。仓库 HEAD 以 GitHub 为准，v27 发布主体 `ff3e4bf1`、直播txt化 `1357b655`（12-03 17:18 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v28 / 直播 v14(FongMi,m3u)+v16(TVBox,txt)**。仓库 HEAD 以 GitHub 为准，v28 发布主体 `09a81247`、直播三级合并 `057a48f6`/`b65ef0ba`（12-03 18:12 北京）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -10,20 +10,20 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v27（489 站 / 优酷官+平台源实测排序+图标） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v27.json` |
+| FongMi 点播 | v28（489 站 / icon 统一） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v28.json` |
 | FongMi 直播 | v14（合并层） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json` |
-| TVBox 点播 | v27（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v27.json` |
+| TVBox 点播 | v28（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v28.json` |
 | TVBox 直播 | **v16（合并层 txt 版）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v16.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
-- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19~v26/fongmi_live_v13/tvbox_live_v13/v14/v15 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
+- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19~v27/fongmi_live_v13/tvbox_live_v13/v14/v15/v16 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
 - 订阅地址报告按「版本号+时间戳」命名：当前 `maoTV订阅地址_V22_12030840.md/.html`（12-03 08:40 本地端补出，MD+HTML 已核验入库，含假搜索复验修正与合规风险提示；commit `caa27273`）；`V21_12022048`、`V22_12030840` 作历史保留，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
 | 内容 | 说明 |
 |---|---|
-| 点播 v27 | 489 站：豆瓣[0]+360[1]固定；门户区[2..7]=芒果TV/爱奇艺/腾讯视频/北漂/云朵/优酷官；平台源[8..13]按实测响应（B站直播/KPL/B站视频/CNFLIX/快车/虎牙） `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚；v23 再剔除 4 个假搜索/禁搜源 |
+| 点播 v28 | 489 站：同 v27 排序+全站 icon 统一（icons/ 18 枚 PNG） `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚；v23 再剔除 4 个假搜索/禁搜源 |
 | 平台自建源（drpy，ext 钉版） | 🌀360资源(筛选)、🌀CNFLIX(全集+三线兜底)、🌀B站点播、🌀虎牙点播、🌀快车资源、🌀KPL、🌀B站直播 |
 | 直播 v13 | 5 层订阅：实测精选(钉版 `live/iptv_cctv_ws_v13.m3u`，77 线路) → 原精选(回滚) → jsDelivr → Fastly → Raw；后备 m3u 335 频道/1682 线路 |
 | 壁纸库 | `wallpapers_new/` 9 张 1920×1080 科幻纯色渐变（共约 364KB），默认 `01-nebula-blue.jpg`；旧 `wallpapers/` 实景照弃用 |
@@ -50,6 +50,8 @@
 6. **归档区文件不得作为正式地址发布**；`archive/` 只进不出（回滚锚点除外）。
 7. **PAT/凭证不入库**。
 8. 列表项字段必须是 `url/title/img/desc`（`setResult` 只认这几个）；`vod_*` 只用于二级 `VOD={...}`。
+9. **点播源调整后必须同步检查/补齐站点小图标（icon 字段），保持图标一致性**（12-03 新增）。
+10. **TVBox 直播多线路必须用 txt 格式**（`分组,#genre#` + 同名频道多行 url）——m3u 同名频道 TVBox 不合并线路；m3u 仅 FongMi 端使用（12-03 教训）。
 9. **点播源调整后必须同步检查/补齐站点小图标（icon 字段），保持图标一致性**（12-03 新增）。
 10. **TVBox 直播多线路必须用 txt 格式**（`分组,#genre#` + 同名频道多行 url）——m3u 同名频道 TVBox 不合并线路；m3u 仅 FongMi 端使用（12-03 教训）。
 
