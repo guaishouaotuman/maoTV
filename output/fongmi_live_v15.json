@@ -1,0 +1,16 @@
+{
+ "lives": [
+  {
+   "name": "央视卫视+全网合并(三级线路优先)",
+   "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_merged_v17.m3u"
+  },
+  {
+   "name": "央视卫视-三轮实测重排",
+   "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_cctv_ws_v13.m3u"
+  },
+  {
+   "name": "源站-Raw",
+   "url": "https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/iptv2_v13.m3u"
+  }
+ ]
+}
