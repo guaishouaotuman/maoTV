@@ -104,6 +104,7 @@
 | `reports/发布说明_v21_v13_20261202.md` | v21 发布说明（历史） |
 | `reports/acceptance_matrix.md` | 真机验收矩阵（用户 12-03 决定推迟；本机有雷电9但窗口不在可交互会话，授权入口缺失，无法自动化） |
 | `reports/无头链路验收报告_20261203.md` | 12-03 替代验证：点播 18 源搜索→详情→分片（4 PASS/8 需真机/6 失败），直播 73/77 出流；`tools/headless_verify.py` 可复现 |
+| `reports/真机验收报告_20261203.md` | **12-03 真机 GUI 验收（优先于无头报告）**：雷电模拟器 adb 通道打通方法、TVBox 搜索59/687源195结果+详情+播放全通过；**P0 猫眼资源播放涉黄内容**、建安假搜索真机实锤、FongMi 加载 v23 失败；`tools/real_device_verify.py` 可复现 |
 | `drpy/hongguo_duanju_v2.js` / `drpy/wangfeimao.js` | 12-03 修复 bug2(var d撞名)+bug4(常量未挂 globalThis)，两独立工具 L1 全过；接口层实测红果带 UA 200、网飞猫 DoH TXT 200；**真机可播仍待电视前验证**（commit `72b01551`） |
 | `config/pic_hosts.json`、`config/probe.json` | 图床 BIG/BAD 名单 + 统一测活参数 |
 | `tools/` | 全部工具（实测/巡检/门禁/发布/引擎台） |
