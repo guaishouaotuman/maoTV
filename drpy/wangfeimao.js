@@ -10,19 +10,33 @@
 
 // ============ 全局常量（原样取自源文件 hanshu.js） ============
 var WFM_SIGN_KEY = "ksggsr4tp6difdo1c3im8fqd3g";
+globalThis.WFM_SIGN_KEY = WFM_SIGN_KEY;
 var WFM_DOH = "https://doh.pub/dns-query?name=v.dsmovie2019.tv&type=TXT";
+globalThis.WFM_DOH = WFM_DOH;
 var WFM_TXT_KEY = "f0c9bb729c939a350b5e56049fd562fc";
+globalThis.WFM_TXT_KEY = WFM_TXT_KEY;
 var WFM_TXT_IV = "d96b212338ec775c";
+globalThis.WFM_TXT_IV = WFM_TXT_IV;
 var WFM_BODY_KEY = "ayt5wy5afwmwrpb19k9s3psx3dymyd0n";
+globalThis.WFM_BODY_KEY = WFM_BODY_KEY;
 var WFM_BODY_IV = "b3t069ijy7pirw0j";
+globalThis.WFM_BODY_IV = WFM_BODY_IV;
 var WFM_TOKEN = "MzMwNjYwMjF8MTc1MjY0NzYxM3w3NWIwNjgzZmI2YjYxYmE1OThmMDc5YTA1YTIxZjExMDk1NmEyZWNiZjE0NGZlY2I1YzRmODJjODFkMjNjZWVj";
+globalThis.WFM_TOKEN = WFM_TOKEN;
 var WFM_UA = "com.catxk.n31/3.3.7";
+globalThis.WFM_UA = WFM_UA;
 var WFM_APPID = "ncat";
+globalThis.WFM_APPID = WFM_APPID;
 var WFM_DEVICECREATED = "1735660800000";
+globalThis.WFM_DEVICECREATED = WFM_DEVICECREATED;
 var WFM_DEVICEID = "388410732e2458a1";
+globalThis.WFM_DEVICEID = WFM_DEVICEID;
 var WFM_ST = "2";
+globalThis.WFM_ST = WFM_ST;
 var WFM_USERID = "33066021";
+globalThis.WFM_USERID = WFM_USERID;
 var WFM_CFG = null;
+globalThis.WFM_CFG = WFM_CFG;
 
 // ============ 注入全局方法（供 js: 代码块调用） ============
 // AES-CBC 解密。mode: "base64" | "hex" | "auto"
@@ -34,7 +48,7 @@ globalThis.wfmDecrypt = function (str, key, iv, mode) {
     var clean = String(str || "").trim();
     function tryDecrypt(fn) {
         try {
-            var d = fn();
+            var v_d = fn();
             var t = d.toString(CryptoJS.enc.Utf8);
             // 只接受可读文本：无替换字符且不含控制字符
             if (t && t.indexOf("\ufffd") < 0 && !/[\x00-\x08\x0e-\x1f]/.test(t)) return t;
@@ -158,17 +172,17 @@ globalThis.wfmImg = function (it) {
 };
 
 globalThis.wfmList = function (resp) {
-    var d = [];
+    var v_d = [];
     var items = (resp && resp.data && resp.data.items) || [];
     items.forEach(function (it) {
-        d.push({
+        v_d.push({
             title: String(it.title || "").replace(/<[^>]+>/g, ""),
             img: wfmImg(it),
             desc: it.bottomLabel || it.dateLabel || "",
             url: it.url || ""
         });
     });
-    return d;
+    return v_d;
 };
 
 // ============ rule 对象（按主流写法） ============
@@ -199,27 +213,27 @@ var rule = {
     `,
 
     推荐: `js:
-        var d = [];
+        var v_d = [];
         try {
             wfmInit();
             var resp = wfmApi(input);
-            d = wfmList(resp);
+            v_d = wfmList(resp);
         } catch (e) {
             log('网飞猫推荐错误:' + e.message);
         }
-        setResult(d);
+        setResult(v_d);
     `,
 
     一级: `js:
-        var d = [];
+        var v_d = [];
         try {
             wfmInit();
             var resp = wfmApi(input);
-            d = wfmList(resp);
+            v_d = wfmList(resp);
         } catch (e) {
             log('网飞猫一级错误:' + e.message);
         }
-        setResult(d);
+        setResult(v_d);
     `,
 
     二级: `js:
@@ -256,15 +270,15 @@ var rule = {
     `,
 
     搜索: `js:
-        var d = [];
+        var v_d = [];
         try {
             wfmInit();
             var resp = wfmApi(input);
-            d = wfmList(resp);
-            if (!d.length && resp && resp.message) log('网飞猫搜索返回:' + resp.message);
+            v_d = wfmList(resp);
+            if (!v_d.length && resp && resp.message) log('网飞猫搜索返回:' + resp.message);
         } catch (e) {
             log('网飞猫搜索错误:' + e.message);
         }
-        setResult(d);
+        setResult(v_d);
     `
 };

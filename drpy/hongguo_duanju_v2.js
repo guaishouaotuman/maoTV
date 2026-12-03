@@ -31,7 +31,9 @@ var HG_HOST = 'https://hongguoguo.tv';
 /* 钩子函数运行在独立作用域，需把常量挂到全局才能在二/三级勾子里引用 */
 globalThis.HG_HOST = HG_HOST;
 var HG_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+globalThis.HG_UA = HG_UA;
 var HG_HOSTS = ['https://hongguoguo.tv', 'https://m.hongguoguo.tv', 'https://www.hongguoguo.tv'];
+globalThis.HG_HOSTS = HG_HOSTS;
 
 /* 固定入口：不再动态探测/缓存。本机实测 www 域 HTTP000、裸域与 m 域正常；
    真机上动态探测的 request 会拖慢甚至超时，且 getItem 缓存可能残留失效的 www 域，
@@ -140,20 +142,20 @@ var rule = {
 
     /* 推荐：input 是引擎按 homeUrl 生成的完整 URL */
     推荐: `js:
-        var d = [];
+        var v_d = [];
         try {
-            d = hgParseList(hgFetch(input));
+            v_d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果推荐错误:' + e.message); }
-        setResult(d);
+        setResult(v_d);
     `,
 
     /* 一级：input 是引擎按 url 模板替换 fyclass/fypage 后的完整 URL */
     一级: `js:
-        var d = [];
+        var v_d = [];
         try {
-            d = hgParseList(hgFetch(input));
+            v_d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果一级错误:' + e.message); }
-        setResult(d);
+        setResult(v_d);
     `,
 
     /* 二级：input 是绝对播放页 URL，提取剧集；每集 url 写播放页 URL，lazy 阶段换 m3u8 */
@@ -209,11 +211,11 @@ var rule = {
 
     /* 搜索：input 是引擎按 searchUrl 替换 ** 关键词 + fypage 页码后的完整 URL */
     搜索: `js:
-        var d = [];
+        var v_d = [];
         try {
-            d = hgParseList(hgFetch(input));
+            v_d = hgParseList(hgFetch(input));
         } catch (e) { log('红果果搜索错误:' + e.message); }
-        setResult(d);
+        setResult(v_d);
     `,
 
     /* lazy：播放页 → m3u8；关键必须返回对象 {jx:0,url,parse:0}，否则真机解析失败 */
