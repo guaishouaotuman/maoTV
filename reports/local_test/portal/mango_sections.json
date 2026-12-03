@@ -1,0 +1,58 @@
+[
+ {
+  "nav": "电视剧",
+  "found": true,
+  "loaded": false,
+  "seconds": 30.1,
+  "posters": 0,
+  "size": 858735
+ },
+ {
+  "nav": "电影",
+  "found": true,
+  "loaded": false,
+  "seconds": 33.0,
+  "posters": 0,
+  "size": 840257
+ },
+ {
+  "nav": "综艺",
+  "found": true,
+  "loaded": false,
+  "seconds": 30.1,
+  "posters": 0,
+  "size": 760514
+ },
+ {
+  "nav": "动漫",
+  "found": true,
+  "loaded": false,
+  "seconds": 30.1,
+  "posters": 0,
+  "size": 898156
+ },
+ {
+  "nav": "纪录片",
+  "found": true,
+  "loaded": false,
+  "seconds": 30.1,
+  "posters": 0,
+  "size": 705711
+ },
+ {
+  "nav": "教育",
+  "found": true,
+  "loaded": false,
+  "seconds": 31.1,
+  "posters": 0,
+  "size": 707328
+ },
+ {
+  "nav": "少儿",
+  "found": true,
+  "loaded": false,
+  "seconds": 30.1,
+  "posters": 0,
+  "size": 790306
+ }
+]

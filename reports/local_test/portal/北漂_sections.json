@@ -1,0 +1,62 @@
+[
+ {
+  "nav": "电影",
+  "found": true,
+  "seconds": 3.2,
+  "size": 877963
+ },
+ {
+  "nav": "剧集",
+  "found": true,
+  "seconds": 3.2,
+  "size": 822898
+ },
+ {
+  "nav": "综艺",
+  "found": true,
+  "seconds": 3.2,
+  "size": 890868
+ },
+ {
+  "nav": "动漫",
+  "found": true,
+  "seconds": 3.2,
+  "size": 919644
+ },
+ {
+  "nav": "记录",
+  "found": true,
+  "seconds": 3.2,
+  "size": 832487
+ },
+ {
+  "nav": "少儿",
+  "found": true,
+  "seconds": 3.2,
+  "size": 779832
+ },
+ {
+  "nav": "短剧",
+  "found": true,
+  "seconds": 3.2,
+  "size": 853971
+ },
+ {
+  "nav": "漫剧",
+  "found": true,
+  "seconds": 3.2,
+  "size": 821810
+ },
+ {
+  "nav": "体育",
+  "found": true,
+  "seconds": 3.2,
+  "size": 470524
+ },
+ {
+  "nav": "中视频",
+  "found": true,
+  "seconds": 3.2,
+  "size": 745606
+ }
+]

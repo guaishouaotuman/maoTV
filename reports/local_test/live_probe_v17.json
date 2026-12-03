@@ -1,0 +1,6706 @@
+{
+ "generated": "2026-12-03 21:33",
+ "source": "live/iptv_merged_v17.txt",
+ "total_channels": 372,
+ "total_lines": 837,
+ "channels_with_alive_line": 307,
+ "alive_lines": 614,
+ "results": [
+  {
+   "channel": "CCTV-1 综合",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 2,
+   "url": "https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 3,
+   "url": "http://120.40.39.246:352/newlive/live/hls/1/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv1hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 6,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv1.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 7,
+   "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-1 综合",
+   "line": 8,
+   "url": "http://198.204.228.26/live/cctv1hd.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv2hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/2/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 3,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv2.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 4,
+   "url": "http://bztv.tvbus.cc:8081/cdnlive/cctv2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 5,
+   "url": "http://198.204.228.26/live/cctv2hd.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 6,
+   "url": "http://192.151.150.154/live/cctv2hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-2 财经",
+   "line": 7,
+   "url": "http://107.150.60.122/live/cctv2hd.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv3hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 2,
+   "url": "http://222.169.85.8:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 429,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 3,
+   "url": "http://120.40.39.246:352/newlive/live/hls/3/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv3hd",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 5,
+   "url": "http://107.150.60.122/live/cctv3hd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 6,
+   "url": "http://74.91.26.218:82/live/cctv3hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 7,
+   "url": "http://112.30.73.119:229/tsfile/live/0003_2.m3u8?key=txiptv&playlive=0&authid=0",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-3 综艺",
+   "line": 8,
+   "url": "http://69.30.245.50/live/cctv3.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-4 中文国际",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 中文国际",
+   "line": 2,
+   "url": "http://107.150.52.50:82/live/cctv4k.m3u8",
+   "code": 403,
+   "bytes": 150,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 2,
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cctv_4/live.livx/playlist.m3u8",
+   "code": 200,
+   "bytes": 958,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 3,
+   "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 4,
+   "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+   "code": 206,
+   "bytes": 166,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 5,
+   "url": "http://107.150.60.122/live/cctv4hd.m3u8",
+   "code": 206,
+   "bytes": 166,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 6,
+   "url": "http://207.56.13.146:81/cdnlive/cctv4.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 7,
+   "url": "http://173.208.212.130:8181/1080p/cctv4.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 亚洲",
+   "line": 8,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-4 美洲",
+   "line": 1,
+   "url": "http://120.40.39.246:352/newlive/live/hls/4/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 1,
+   "url": "http://120.40.39.246:352/newlive/live/hls/5/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 2,
+   "url": "http://107.150.60.122/live/cctv5hd.m3u8",
+   "code": 206,
+   "bytes": 166,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 3,
+   "url": "http://207.56.13.146:81/cdnlive/cctv5.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 4,
+   "url": "http://112.30.73.119:9901/tsfile/live/0005_2.m3u8?key=txiptv&playlive=0&authid=0",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 5,
+   "url": "http://173.208.212.130:8181/720p/cctv5.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-5 体育",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv5p.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000246.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 2,
+   "url": "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 429,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 3,
+   "url": "http://120.76.248.139/live/bfgd/4200000246.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 4,
+   "url": "http://120.40.39.246:352/newlive/live/hls/6/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 6,
+   "url": "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 429,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 7,
+   "url": "http://120.76.248.139/live/bfgd/4200000246.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-5+ 体育赛事",
+   "line": 8,
+   "url": "https://myip.pdtvhd.com/Sports/streams/CCTV5pul.m3u8",
+   "code": 500,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv6hd.m3u8",
+   "code": 206,
+   "bytes": 168,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/7/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 3,
+   "url": "http://69.30.245.50/live/cctv6.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 4,
+   "url": "http://198.204.240.250:82/live/cctv6.m3u8",
+   "code": 301,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 5,
+   "url": "http://74.91.26.218:82/live/cctv6hd.m3u8",
+   "code": 206,
+   "bytes": 204,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 6,
+   "url": "http://198.204.228.26/live/cctv6hd.m3u8",
+   "code": 206,
+   "bytes": 210,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-6 电影",
+   "line": 7,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv6hd",
+   "code": 206,
+   "bytes": 210,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv7hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/8/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 3,
+   "url": "http://74.91.26.218:82/live/cctv7hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv7hd",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 5,
+   "url": "http://207.56.13.146:81/cdnlive/cctv7.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 6,
+   "url": "http://69.30.245.50/live/cctv7.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-7 国防军事",
+   "line": 7,
+   "url": "http://107.150.60.122/live/cctv7hd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv8hd.m3u8",
+   "code": 206,
+   "bytes": 168,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 2,
+   "url": "http://74.91.26.218:82/live/cctv8hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 3,
+   "url": "http://192.151.150.154/live/cctv8k.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 4,
+   "url": "http://bztv.tvbus.cc:8081/cdnlive/cctv8.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 5,
+   "url": "http://69.30.245.50/live/cctv8.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 6,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv8k",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 7,
+   "url": "http://74.91.26.218:82/live/cctv8hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-8 电视剧",
+   "line": 8,
+   "url": "http://207.56.13.146:81/cdnlive/cctv8.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv9hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 2,
+   "url": "https://xykt-fix.github.io/Y77.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 3,
+   "url": "http://120.40.39.246:352/newlive/live/hls/10/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 5,
+   "url": "http://107.150.60.122/live/cctv9hd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 6,
+   "url": "http://74.91.26.218:82/live/cctv9hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 7,
+   "url": "http://192.151.150.154/live/cctv9hd.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-9 纪录",
+   "line": 8,
+   "url": "http://198.204.228.26/live/cctv9hd.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv10hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 2,
+   "url": "https://cdn4.skygo.mn/live/disk1/CCTV-10/HLSv3-FTA/CCTV-10.m3u8",
+   "code": 206,
+   "bytes": 408,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 3,
+   "url": "http://120.40.39.246:352/newlive/live/hls/11/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv10hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 5,
+   "url": "http://74.91.26.218:82/live/cctv10hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 6,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv10.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 7,
+   "url": "http://bztv.tvbus.cc:8081/cdnlive/cctv10.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-10 科教",
+   "line": 8,
+   "url": "http://69.30.245.50/live/cctv10.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv11hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/12/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 3,
+   "url": "http://74.91.26.218:82/live/cctv11hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv11hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 5,
+   "url": "http://198.204.228.26/live/cctv11hd.m3u8",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 6,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv11.m3u8",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-11 戏曲",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv11hd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv12hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/13/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 3,
+   "url": "http://107.150.60.122/live/cctv12hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv12hd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 5,
+   "url": "http://74.91.26.218:82/live/cctv12hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 6,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv12.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-12 社会与法",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv12hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 2,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 3,
+   "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 4,
+   "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 5,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 7,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 8,
+   "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 9,
+   "url": "http://120.76.248.139/live/bfgd/4200000067.m3u8",
+   "code": 200,
+   "bytes": 879,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-13 新闻",
+   "line": 10,
+   "url": "http://bztv.tvbus.cc:8081/cdnlive/cctv13.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv14hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 2,
+   "url": "http://120.40.39.246:352/newlive/live/hls/15/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 3,
+   "url": "http://198.204.228.26/live/cctv14hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 4,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv14.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv14hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 6,
+   "url": "http://74.91.26.218:82/live/cctv14hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-14 少儿",
+   "line": 7,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv14hd",
+   "code": 206,
+   "bytes": 202,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv15hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 2,
+   "url": "http://120.76.248.139/live/bfgd/4200000133.m3u8",
+   "code": 200,
+   "bytes": 877,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 3,
+   "url": "http://120.40.39.246:352/newlive/live/hls/16/live.m3u8",
+   "code": 206,
+   "bytes": 238,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 4,
+   "url": "http://204.12.221.218:8181/3m1080p/cctv15.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv15hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 6,
+   "url": "http://74.91.26.218:82/live/cctv15hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 7,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv15hd",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-15 音乐",
+   "line": 8,
+   "url": "http://198.204.228.26/live/cctv15hd.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv16hd.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 2,
+   "url": "http://74.91.26.218:82/live/cctv16hd.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 3,
+   "url": "http://74.91.26.218:82/live/cctv16hd.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 4,
+   "url": "http://207.56.13.146:81/cdnlive/cctv16.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv16hd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226120/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-16 奥林匹克",
+   "line": 8,
+   "url": "https://hls-gateway.vpstv.net/streams/709089.m3u8",
+   "code": 403,
+   "bytes": 4570,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 2,
+   "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 3,
+   "url": "http://120.76.248.139/live/bfgd/4200000204.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 4,
+   "url": "http://120.76.248.139/live/bfgd/4200000204.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 5,
+   "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 6,
+   "url": "https://live.264788.xyz/channel/cctv17?streamid=348c8c0c04a6d2b900e5a3bcb4af8ce1&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 7,
+   "url": "https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 8,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv17hd",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 9,
+   "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-17 农业农村",
+   "line": 10,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "CCTV 健康",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/wsjk.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CCTV 高尔夫·网球",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CCTV+ 1 频道",
+   "line": 1,
+   "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
+   "code": 206,
+   "bytes": 292,
+   "ok": true
+  },
+  {
+   "channel": "CCTV+ 2 频道",
+   "line": 1,
+   "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
+   "code": 206,
+   "bytes": 295,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-世界地理",
+   "line": 1,
+   "url": "https://shcm-stream-cf1.stream.264788.xyz/cms001/ch00000090990000001620/index.m3u8?streamid=8a034b40397504e25b3775c772237996&streamkey=01vY5fRxC8VyKg4oq30vfikHXTCAKySLP29l6OG91kQlzDttHgzNLkUw5kivm3PfNsVHJv5FgdsPBYFYI2IWpt7tfRCuFHqLT2pvX67ubMds8jl2DHtvOh0&token=1775754349-4f33f4f84a4abeba-0-91687dc8c9325092efa1d00f330d2710",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-兵器科技",
+   "line": 1,
+   "url": "http://www.lizhinas.top:1009/rtp/239.252.219.98:5140",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-央视台球",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/ystq.m3u8",
+   "code": 206,
+   "bytes": 170,
+   "ok": true
+  },
+  {
+   "channel": "CCTV-女性时尚",
+   "line": 1,
+   "url": "http://www.lizhinas.top:1009/rtp/239.252.219.94:5140",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-风云足球",
+   "line": 1,
+   "url": "https://epg.pw/stream/6d7bf281e3d739806a73f5373acaa6e01988ec9739f5ac1355ce54b47a928472.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CCTV-风云音乐",
+   "line": 1,
+   "url": "http://www.lizhinas.top:1009/rtp/239.252.219.87:5140",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "央视文化精品",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/ysjp.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "怀旧剧场",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/hjjc.m3u8",
+   "code": 206,
+   "bytes": 173,
+   "ok": true
+  },
+  {
+   "channel": "怀旧剧场",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hjjc",
+   "code": 206,
+   "bytes": 173,
+   "ok": true
+  },
+  {
+   "channel": "怀旧剧场",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/huaijiujuchang?streamid=7e5d1abdddde08f588234f3f640f75ff&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "怀旧剧场",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 173,
+   "ok": true
+  },
+  {
+   "channel": "怀旧剧场",
+   "line": 5,
+   "url": "https://hls-gateway.vpstv.net/streams/708853.m3u8",
+   "code": 403,
+   "bytes": 4570,
+   "ok": false
+  },
+  {
+   "channel": "第一剧场",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/dyjc.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "第一剧场",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/diyijuchang?streamid=e9b0fb1ca135a4aeae12944494883794&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "第一剧场",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/diyijuchang?streamid=d81e188b59ece96b7e8f1ce34aea3ef8&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "第一剧场",
+   "line": 4,
+   "url": "http://107.150.60.122/live/dyjc.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "第一剧场",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc",
+   "code": 206,
+   "bytes": 172,
+   "ok": true
+  },
+  {
+   "channel": "第一剧场",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "风云剧场",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "风云剧场",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/fengyunjuchang?streamid=31e7b5b7032d25dd215a4069cdee1a48&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "风云剧场",
+   "line": 3,
+   "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "风云剧场",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "风云剧场",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyjc",
+   "code": 206,
+   "bytes": 171,
+   "ok": true
+  },
+  {
+   "channel": "风云剧场",
+   "line": 6,
+   "url": "https://hls-gateway.vpstv.net/streams/708861.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "海南卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "海南卫视",
+   "line": 2,
+   "url": "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "海南卫视",
+   "line": 3,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226154/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "海南卫视",
+   "line": 4,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227029/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EEuBMjt2kLMD8fAO7QYER7Q%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "福建海峡卫视",
+   "line": 1,
+   "url": "http://r.jdshipin.com/WtYt3",
+   "code": 206,
+   "bytes": 248,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1",
+   "line": 1,
+   "url": "http://198.204.228.26/live/cetv1hd.m3u8",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1",
+   "line": 4,
+   "url": "http://120.76.248.139/live/bfgd/4200000135.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1",
+   "line": 5,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221225775/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-2",
+   "line": 1,
+   "url": "http://gslbmgsplive.miguvideo.com/migu/kailu/cetv2/51/20240709/index.m3u8?msisdn=b637d3083747642f29b310fc5ba99367&mdspid=&spid=699004&netType=0&sid=5910022152&pid=2028597139&timestamp=20260827062127&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=923287211&ParentNodeID=-99&assertID=5910022152&client_ip=47.92.23.141&SecurityKey=20260827062127&promotionId=&mvid=5900006638&mcid=500020&playurlVersion=WX-A1-9.8.1-SNAPSHOT&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=6d02a32cc3b54abfae11971b15d053b8&ddCalcu=86bdv30a52a0aad3521cbc137b95141aebaf&sv=10004&ct=android",
+   "code": 660,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-2",
+   "line": 2,
+   "url": "http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226425/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-2",
+   "line": 3,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226537/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E7AxXs4eTU2oiWrhopr9sHw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNNxsM0Bor098BJglrhfEQTl%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "CETV-2",
+   "line": 4,
+   "url": "http://[2409:8087:1:20:20::2c]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226537/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E7AxXs4eTU2oiWrhopr9sHw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNNxsM0Bor098BJglrhfEQTl%2CEND",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-2",
+   "line": 5,
+   "url": "http://[2409:8087:1a0b:df::4013]:80/ottrrs.hl.chinamobile.com/TVOD/88888888/224/3221226425/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-3",
+   "line": 1,
+   "url": "http://107.150.60.122/live/cetv3.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "CETV-3",
+   "line": 2,
+   "url": "http://198.204.228.26/live/cetv3.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "CETV-3",
+   "line": 3,
+   "url": "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226722/1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-3",
+   "line": 4,
+   "url": "http://ott.mobaibox.com/PLTV/3/224/3221227018/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-3",
+   "line": 5,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226577/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EhE2Z89HKgsQOlN9opVn1iw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNN03yUnk4zBVk1bynPPL3hZ%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "CETV-4",
+   "line": 1,
+   "url": "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226724/1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-4",
+   "line": 2,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226153/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-4",
+   "line": 3,
+   "url": "http://gslbmgsplive.miguvideo.com/migu/kailu/cetv4/51/20240709/index.m3u8?msisdn=b637d3083747642f29b310fc5ba99367&mdspid=&spid=699004&netType=0&sid=5910022154&pid=2028597139&timestamp=20260827062127&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=923287339&ParentNodeID=-99&assertID=5910022154&client_ip=47.92.23.141&SecurityKey=20260827062127&promotionId=&mvid=5900006640&mcid=500020&playurlVersion=WX-A1-9.8.1-SNAPSHOT&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=960f499360818845510385e0e5605573&ddCalcu=3976v50a5fb04a6959e306e0588138081455&sv=10004&ct=android",
+   "code": 660,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-4",
+   "line": 4,
+   "url": "http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225783/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-4",
+   "line": 5,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226997/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EAw_OvjRgJVjtlaOa0dcgzg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "文化精品",
+   "line": 1,
+   "url": "https://live.264788.xyz/channel/yangshiwenhuajingpin?streamid=bc185d1ef1e528922e83efd845006277&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "文化精品",
+   "line": 2,
+   "url": "http://107.150.60.122/live/ysjp.m3u8",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "文化精品",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/ysjp.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "文化精品",
+   "line": 4,
+   "url": "https://hls-gateway.vpstv.net/streams/708832.m3u8",
+   "code": 403,
+   "bytes": 4570,
+   "ok": false
+  },
+  {
+   "channel": "央视台球",
+   "line": 1,
+   "url": "http://107.150.60.122/live/ystq.m3u8",
+   "code": 206,
+   "bytes": 170,
+   "ok": true
+  },
+  {
+   "channel": "央视台球",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ystq",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "央视台球",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 170,
+   "ok": true
+  },
+  {
+   "channel": "央视台球",
+   "line": 4,
+   "url": "http://207.56.13.146:81/cdnlive/ystq.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "央视台球",
+   "line": 5,
+   "url": "https://hls-gateway.vpstv.net/streams/708855.m3u8",
+   "code": 403,
+   "bytes": 4570,
+   "ok": false
+  },
+  {
+   "channel": "风云音乐",
+   "line": 1,
+   "url": "https://live.264788.xyz/channel/fengyunyinyue?streamid=be37d16b874e7ba11dd383d7ecd75752&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "风云音乐",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/fengyunyinyue?streamid=1b41fb9153cba3ee19bd5d1b323da27e&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "风云音乐",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyyy",
+   "code": 206,
+   "bytes": 176,
+   "ok": true
+  },
+  {
+   "channel": "风云音乐",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 176,
+   "ok": true
+  },
+  {
+   "channel": "风云音乐",
+   "line": 5,
+   "url": "http://207.56.13.146:81/cdnlive/fyyy.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "女性时尚",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 171,
+   "ok": true
+  },
+  {
+   "channel": "女性时尚",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nxss",
+   "code": 206,
+   "bytes": 171,
+   "ok": true
+  },
+  {
+   "channel": "女性时尚",
+   "line": 3,
+   "url": "http://207.56.13.146:81/cdnlive/nxss.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "高尔夫网球",
+   "line": 1,
+   "url": "http://207.56.13.146:81/cdnlive/gefwq.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "高尔夫网球",
+   "line": 2,
+   "url": "http://104.152.209.49:8181/720p/gefwq.m3u8",
+   "code": 200,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "高尔夫网球",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "高尔夫网球",
+   "line": 4,
+   "url": "https://hls-gateway.vpstv.net/streams/708857.m3u8",
+   "code": 403,
+   "bytes": 4543,
+   "ok": false
+  },
+  {
+   "channel": "风云足球",
+   "line": 1,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyzq",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "风云足球",
+   "line": 2,
+   "url": "http://207.56.13.146:81/cdnlive/fyzq.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "风云足球",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "电视指南",
+   "line": 1,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dszn",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "世界地理",
+   "line": 1,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sjdl",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "世界地理",
+   "line": 2,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "兵器科技",
+   "line": 1,
+   "url": "https://live.264788.xyz/channel/bingqikeji?streamid=530cb4e58bbc48b7fc26f5e0a2e47966&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "兵器科技",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/bingqikeji?streamid=6fc55a0966bdad1e1cdf39a4d37dd776&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "兵器科技",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 176,
+   "ok": true
+  },
+  {
+   "channel": "兵器科技",
+   "line": 4,
+   "url": "http://207.56.13.146:81/cdnlive/gfjs.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "兵器科技",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gfjs",
+   "code": 206,
+   "bytes": 176,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 1,
+   "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+   "code": 206,
+   "bytes": 231,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 2,
+   "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+   "code": 206,
+   "bytes": 231,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 3,
+   "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 4,
+   "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+   "code": 206,
+   "bytes": 231,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 5,
+   "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 6,
+   "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+   "code": 206,
+   "bytes": 231,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 7,
+   "url": "http://107.150.60.122/live/hnwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 8,
+   "url": "http://74.91.26.218:82/live/hnwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "湖南卫视",
+   "line": 9,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 3,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/zjwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 7,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江卫视",
+   "line": 8,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 1,
+   "url": "http://8.138.7.223/tv/jsws4k.php",
+   "code": 200,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/jswshd.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 5,
+   "url": "http://104.152.209.49:8181/720p/jsws.m3u8",
+   "code": 200,
+   "bytes": 17,
+   "ok": true
+  },
+  {
+   "channel": "江苏卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/jswshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000099.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 2,
+   "url": "http://101.35.240.114:88/live.php?id=山东卫视4K",
+   "code": 404,
+   "bytes": 146,
+   "ok": false
+  },
+  {
+   "channel": "山东卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/sdwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 5,
+   "url": "http://198.204.228.26/live/sdwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 6,
+   "url": "http://120.76.248.139/live/bfgd/4200000099.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "山东卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000092.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 2,
+   "url": "https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 3,
+   "url": "http://101.35.240.114:88/live.php?id=广东卫视4K",
+   "code": 404,
+   "bytes": 146,
+   "ok": false
+  },
+  {
+   "channel": "广东卫视",
+   "line": 4,
+   "url": "https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 6,
+   "url": "http://107.150.60.122/live/gdwshd.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 7,
+   "url": "http://120.76.248.139/live/bfgd/4200000092.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 8,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "广东卫视",
+   "line": 9,
+   "url": "https://hls-gateway.vpstv.net/streams/476943.m3u8",
+   "code": 403,
+   "bytes": 4570,
+   "ok": false
+  },
+  {
+   "channel": "东方卫视",
+   "line": 1,
+   "url": "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "东方卫视",
+   "line": 2,
+   "url": "http://101.35.240.114:88/live.php?id=东方卫视4K",
+   "code": 404,
+   "bytes": 146,
+   "ok": false
+  },
+  {
+   "channel": "东方卫视",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/dfwshd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "东方卫视",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "东方卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "东方卫视",
+   "line": 6,
+   "url": "http://107.150.60.122/live/dfwshd.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "东方卫视",
+   "line": 7,
+   "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5219953535631090825_hlsb.m3u8",
+   "code": 404,
+   "bytes": 465,
+   "ok": false
+  },
+  {
+   "channel": "北京卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000083.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "北京卫视",
+   "line": 2,
+   "url": "http://8.138.7.223/tv/btime.php?id=bjws4k",
+   "code": 403,
+   "bytes": 150,
+   "ok": false
+  },
+  {
+   "channel": "北京卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=bjwshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "北京卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/bjwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "北京卫视",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "北京卫视",
+   "line": 6,
+   "url": "http://104.152.209.49:8181/720p/bjws.m3u8",
+   "code": 200,
+   "bytes": 17,
+   "ok": true
+  },
+  {
+   "channel": "北京卫视",
+   "line": 7,
+   "url": "http://120.76.248.139/live/bfgd/4200000083.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 1,
+   "url": "http://104.152.209.49:8181/720p/ahws.m3u8",
+   "code": 200,
+   "bytes": 17,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/ahwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 4,
+   "url": "http://104.152.209.49:8181/720p/ahws.m3u8",
+   "code": 200,
+   "bytes": 17,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 5,
+   "url": "http://204.12.221.218:8181/3m1080p/ahws.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "安徽卫视",
+   "line": 6,
+   "url": "http://198.204.228.26/live/ahwshd.m3u8",
+   "code": 206,
+   "bytes": 166,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000102.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/hbwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/hbwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 5,
+   "url": "http://120.76.248.139/live/bfgd/4200000102.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 6,
+   "url": "http://iptv.huuc.edu.cn/hls/hbhd.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖北卫视",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221225729/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河南卫视",
+   "line": 1,
+   "url": "http://173.208.212.130:8181/720p/haws.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河南卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/hawshd.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "河南卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "河南卫视",
+   "line": 4,
+   "url": "http://173.208.212.130:8181/720p/haws.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河南卫视",
+   "line": 5,
+   "url": "http://111.59.139.82:11888/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河南卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "四川卫视",
+   "line": 1,
+   "url": "https://live.264788.xyz/channel/sichuanweishi4k?streamid=21be5901ee81559c827dc84e46f26452&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "四川卫视",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/sichuanweishi4k?streamid=21be5901ee81559c827dc84e46f26452&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "四川卫视",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/sichuanweishi4k?streamid=401bf692a1a8b91298f26077d53316d6&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "四川卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "四川卫视",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "四川卫视",
+   "line": 6,
+   "url": "http://107.150.60.122/live/scwshd.m3u8",
+   "code": 206,
+   "bytes": 201,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 1,
+   "url": "http://107.150.60.122/live/lnwshd.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnwshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/lnwshd.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 4,
+   "url": "http://198.204.228.26/live/lnwshd.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 5,
+   "url": "http://204.12.221.218:8181/3m1080p/lnws.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "辽宁卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/lnwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "天津卫视",
+   "line": 1,
+   "url": "http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "天津卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/tjwshd.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "天津卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "天津卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/tjwshd.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "天津卫视",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 1,
+   "url": "http://107.150.60.122/live/cqwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 2,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/cqwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 4,
+   "url": "http://iptv.huuc.edu.cn/hls/cqhd.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 5,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226171/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "重庆卫视",
+   "line": 6,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226963/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EjTXsJprEx2nE38tdvu5lhA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "江西卫视",
+   "line": 1,
+   "url": "http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 303,
+   "ok": true
+  },
+  {
+   "channel": "江西卫视",
+   "line": 2,
+   "url": "http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 303,
+   "ok": true
+  },
+  {
+   "channel": "江西卫视",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江西卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "江西卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/jxwshd.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "江西卫视",
+   "line": 6,
+   "url": "http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 303,
+   "ok": true
+  },
+  {
+   "channel": "江西卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 2,
+   "url": "https://event.pull.hebtv.com/live/live101.m3u8",
+   "code": 206,
+   "bytes": 348,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 3,
+   "url": "http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8",
+   "code": 206,
+   "bytes": 393,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hewshd",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 5,
+   "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/hewshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "河北卫视",
+   "line": 7,
+   "url": "http://204.12.221.218:8181/3m1080p/hews.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河北卫视",
+   "line": 8,
+   "url": "https://event.pull.hebtv.com/live/live101.m3u8",
+   "code": 206,
+   "bytes": 348,
+   "ok": true
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 1,
+   "url": "http://192.151.150.154/live/snwshd.m3u8",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/shaanxiweishi?streamid=9dc887dba8ecb4e4143baf4f2373800c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 3,
+   "url": "http://192.151.150.154/live/snwshd.m3u8",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/snwshd.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "陕西卫视",
+   "line": 6,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226999/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EsGLKaSqf0wDZMbAjeQtfyw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "云南卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000482.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 2,
+   "url": "http://192.151.150.154/live/ynwshd.m3u8",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 4,
+   "url": "http://192.151.150.154/live/ynwshd.m3u8",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/ynwshd.m3u8",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 6,
+   "url": "http://120.76.248.139/live/bfgd/4200000482.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "云南卫视",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226109/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 1,
+   "url": "http://107.150.60.122/live/gzwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 2,
+   "url": "https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/gzwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 4,
+   "url": "http://204.12.221.218:8181/3m1080p/gzws.m3u8",
+   "code": 206,
+   "bytes": 194,
+   "ok": true
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "贵州卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gzwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 194,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000116.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/gxwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/gxwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 5,
+   "url": "http://120.76.248.139/live/bfgd/4200000116.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 6,
+   "url": "http://198.204.228.26/live/gxwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "广西卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gxwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 1,
+   "url": "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
+   "code": 206,
+   "bytes": 510,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 2,
+   "url": "http://120.76.248.139/live/bfgd/4200000483.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 3,
+   "url": "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
+   "code": 206,
+   "bytes": 510,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd",
+   "code": 206,
+   "bytes": 193,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/dnwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 6,
+   "url": "http://120.76.248.139/live/bfgd/4200000483.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "东南卫视",
+   "line": 8,
+   "url": "http://iptv.huuc.edu.cn/hls/dnhd.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000100.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 2,
+   "url": "http://101.35.240.114:88/live.php?id=深圳卫视4K",
+   "code": 404,
+   "bytes": 146,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/szwshd.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 4,
+   "url": "http://38.64.72.148:80/hls/modn/list/4007/playlist.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 6,
+   "url": "http://120.76.248.139/live/bfgd/4200000100.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 8,
+   "url": "http://iptv.huuc.edu.cn/hls/szhd.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 9,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221225728/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 10,
+   "url": "http://php.jdshipin.com/TVOD/hnyd.php?id=200000001898/460000089800010068",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 11,
+   "url": "https://smart.pendy.dpdns.org/Smart.php?id=shenzhen",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "深圳卫视",
+   "line": 12,
+   "url": "http://z.b.bkpcp.top/m.php?id=szws",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 1,
+   "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8",
+   "code": 206,
+   "bytes": 350,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 2,
+   "url": "http://120.76.248.139/live/bfgd/4200000095.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/hljwshd.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/hljwshd.m3u8",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 6,
+   "url": "http://198.204.228.26/live/hljwshd.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 7,
+   "url": "http://120.76.248.139/live/bfgd/4200000095.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江卫视",
+   "line": 8,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 199,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 1,
+   "url": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 2,
+   "url": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 4,
+   "url": "http://107.150.60.122/live/jlwshd.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 5,
+   "url": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 6,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/jlwshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "吉林卫视",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226149/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 1,
+   "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",
+   "code": 200,
+   "bytes": 329,
+   "ok": true
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 2,
+   "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",
+   "code": 200,
+   "bytes": 329,
+   "ok": true
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 4,
+   "url": "https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nmgws",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 6,
+   "url": "http://107.150.60.122/live/nmgws.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "内蒙古卫视",
+   "line": 7,
+   "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",
+   "code": 200,
+   "bytes": 329,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 1,
+   "url": "http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd",
+   "code": 200,
+   "bytes": 333,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 2,
+   "url": "http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd",
+   "code": 200,
+   "bytes": 333,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/xinjiangweishi?streamid=4f481f56ae39ce5d24203471de9df635&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xjws",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/xjws.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 6,
+   "url": "http://198.204.228.26/live/xjws.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视",
+   "line": 7,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/xjws.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "三沙卫视",
+   "line": 1,
+   "url": "http://sagrad.org:8181/3m1080p/ssws.m3u8",
+   "code": 200,
+   "bytes": 92,
+   "ok": true
+  },
+  {
+   "channel": "三沙卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/ssws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "三沙卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "三沙卫视",
+   "line": 4,
+   "url": "http://198.204.228.26/live/ssws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "三沙卫视",
+   "line": 5,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "人间卫视",
+   "line": 1,
+   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "人间卫视",
+   "line": 2,
+   "url": "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "人间卫视",
+   "line": 3,
+   "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "兵团卫视",
+   "line": 1,
+   "url": "http://sagrad.org:8181/3m1080p/btws.m3u8",
+   "code": 200,
+   "bytes": 92,
+   "ok": true
+  },
+  {
+   "channel": "农林卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000122.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "农林卫视",
+   "line": 2,
+   "url": "http://120.76.248.139/live/bfgd/4200000122.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "农林卫视",
+   "line": 3,
+   "url": "http://sagrad.org:8181/3m1080p/snnl.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "南方卫视",
+   "line": 1,
+   "url": "http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "厦门卫视",
+   "line": 1,
+   "url": "http://107.150.60.122/live/xmws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "大湾区卫视",
+   "line": 1,
+   "url": "http://107.150.60.122/live/nfws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "大湾区卫视",
+   "line": 2,
+   "url": "http://198.204.228.26/live/nfws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "大湾区卫视",
+   "line": 3,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "大湾区卫视",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/nfws.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "大湾区卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/nfws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000118.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/nxws.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 3,
+   "url": "https://live.264788.xyz/channel/ningxiaweishi?streamid=e1236348f815c36a0429357e5b5c5f10&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 4,
+   "url": "https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 5,
+   "url": "https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 6,
+   "url": "http://107.150.60.122/live/nxws.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "宁夏卫视",
+   "line": 7,
+   "url": "http://198.204.228.26/live/nxws.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "安多卫视",
+   "line": 1,
+   "url": "http://play.kankanlive.com/live/1711956137852982.m3u8",
+   "code": 200,
+   "bytes": 255,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 1,
+   "url": "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8",
+   "code": 206,
+   "bytes": 278,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 2,
+   "url": "http://119.39.9.8:9901/tsfile/live/0118_1.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 3,
+   "url": "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8",
+   "code": 206,
+   "bytes": 278,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 4,
+   "url": "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "山西卫视",
+   "line": 5,
+   "url": "https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "山西卫视",
+   "line": 6,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd",
+   "code": 206,
+   "bytes": 189,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 7,
+   "url": "http://107.150.60.122/live/sxwshd.m3u8",
+   "code": 206,
+   "bytes": 189,
+   "ok": true
+  },
+  {
+   "channel": "山西卫视",
+   "line": 8,
+   "url": "http://204.12.221.218:8181/3m1080p/sxws.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "康巴卫视",
+   "line": 1,
+   "url": "http://110.185.237.164:8888/hls/30/index.m3u8",
+   "code": 206,
+   "bytes": 246,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 1,
+   "url": "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
+   "code": 206,
+   "bytes": 291,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 2,
+   "url": "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
+   "code": 206,
+   "bytes": 291,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 3,
+   "url": "https://srs.iyb983.cn/video/CYS/index.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 4,
+   "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 5,
+   "url": "http://120.76.248.139/live/bfgd/4200000117.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "延边卫视",
+   "line": 6,
+   "url": "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
+   "code": 206,
+   "bytes": 291,
+   "ok": true
+  },
+  {
+   "channel": "海峡卫视",
+   "line": 1,
+   "url": "http://8.138.7.223/tv/hxws.m3u8",
+   "code": 206,
+   "bytes": 103,
+   "ok": true
+  },
+  {
+   "channel": "海峡卫视",
+   "line": 2,
+   "url": "http://8.138.7.223/tv/hxws.m3u8",
+   "code": 206,
+   "bytes": 103,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000119.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 2,
+   "url": "http://218.13.170.98:9901/tsfile/live/0141_1.m3u8",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 3,
+   "url": "http://218.13.170.98:9901/tsfile/live/0141_1.m3u8",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 4,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 5,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 6,
+   "url": "http://120.76.248.139/live/bfgd/4200000119.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226090/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "甘肃卫视",
+   "line": 8,
+   "url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227020/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Err-CLugPnTcUinEM8JeySg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND",
+   "code": 403,
+   "bytes": 134,
+   "ok": false
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000121.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 2,
+   "url": "http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 3,
+   "url": "https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8",
+   "code": 200,
+   "bytes": 337,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 4,
+   "url": "https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 5,
+   "url": "http://107.150.60.122/live/xzws.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 6,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xzws",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 7,
+   "url": "http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视",
+   "line": 8,
+   "url": "http://120.76.248.139/live/bfgd/4200000121.m3u8",
+   "code": 200,
+   "bytes": 880,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 1,
+   "url": "http://120.76.248.139/live/bfgd/4200000111.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 2,
+   "url": "http://107.150.60.122/live/qhws.m3u8",
+   "code": 206,
+   "bytes": 196,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 3,
+   "url": "http://107.150.60.122/live/qhws.m3u8",
+   "code": 206,
+   "bytes": 195,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 4,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 5,
+   "url": "http://120.76.248.139/live/bfgd/4200000111.m3u8",
+   "code": 200,
+   "bytes": 883,
+   "ok": true
+  },
+  {
+   "channel": "青海卫视",
+   "line": 6,
+   "url": "https://hls-qhmh.lanzhousobey.cn/qhmh/mhds.m3u8",
+   "code": 500,
+   "bytes": 173,
+   "ok": false
+  },
+  {
+   "channel": "青海卫视",
+   "line": 7,
+   "url": "https://zby.130519.xyz/PLTV/11/224/3221226105/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "香港卫视",
+   "line": 1,
+   "url": "http://cctvtxyh5c.liveplay.myqcloud.com/cstv/xianggangweishi_2/index.m3u8",
+   "code": 403,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "香港卫视",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/5335c88a9a7d8b74173b491f480d4f94e8d3bd596af54478106aa2399e6c7917.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "香港卫视",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/c751876ae5ceaa0d82b5cf2badc152342aa92a4b45bf504d12ee45966b2fc644.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "香港卫视",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/5335c88a9a7d8b74173b491f480d4f94e8d3bd596af54478106aa2399e6c7917.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "香港卫视",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/ae7eaf28d8610cdc1651ef6a1f7dbb24b49c5a87627d0d881330afaea37a1616.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "十堰新闻",
+   "line": 1,
+   "url": "https://p8.vzan.com/slowlive/107436374931822089/live.m3u8?zbid=351104&tpid=1182075904",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "十堰经济频道",
+   "line": 1,
+   "url": "https://p8.vzan.com/slowlive/984657316521891422/live.m3u8?zbid=351104&tpid=1200789290",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "武汉新闻综合",
+   "line": 1,
+   "url": "https://ls.qingting.fm/live/20198/64k.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "宜昌三峡旅游生活频道",
+   "line": 1,
+   "url": "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8",
+   "code": 206,
+   "bytes": 408,
+   "ok": true
+  },
+  {
+   "channel": "宜昌三峡综合频道",
+   "line": 1,
+   "url": "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8",
+   "code": 206,
+   "bytes": 408,
+   "ok": true
+  },
+  {
+   "channel": "荆门公共农谷频道",
+   "line": 1,
+   "url": "http://stream.jmtv.com.cn/ngpd/sd/live.m3u8",
+   "code": 206,
+   "bytes": 380,
+   "ok": true
+  },
+  {
+   "channel": "荆门教育旅游频道",
+   "line": 1,
+   "url": "https://stream.jmtv.com.cn/ggsh/sd/live.m3u8",
+   "code": 206,
+   "bytes": 380,
+   "ok": true
+  },
+  {
+   "channel": "北京生活",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv1.m3u8?id=btv7&usign=ylrAEd0VjmOW3BhAenKV4A",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "上海都市频道",
+   "line": 1,
+   "url": "http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226347/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州综合",
+   "line": 1,
+   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488",
+   "code": 200,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "广州综合",
+   "line": 2,
+   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488",
+   "code": 200,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "广州综合",
+   "line": 3,
+   "url": "http://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=c8dbe86d6f86eb1a21999ab479fd5667&txTime=18d3c4690e8",
+   "code": 200,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "广州综合",
+   "line": 4,
+   "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487",
+   "code": 200,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "广州综合",
+   "line": 5,
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
+   "code": 403,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州综合",
+   "line": 6,
+   "url": "http://r.jdshipin.com/iR6Gq",
+   "code": 200,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "杭州综合",
+   "line": 1,
+   "url": "https://l.cztvcloud.com/channels/lantian/sxchannel01/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "杭州综合",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/hang-zhou-zong-he-3.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州综合",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/hang-zhou-zong-he-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "成都高新电视",
+   "line": 1,
+   "url": "https://livepgc.chinamcache.com/pgc/d849e3b837e34409b46124c267a8a1cf.m3u8?auth_key=1719565624-0-0-c80453df5f2edc88776ce766e497b52b",
+   "code": 200,
+   "bytes": 953,
+   "ok": true
+  },
+  {
+   "channel": "苏州文化生活",
+   "line": 1,
+   "url": "https://live-auth.51kandianshi.com/szgd/csztv3.m3u8",
+   "code": 200,
+   "bytes": 293,
+   "ok": true
+  },
+  {
+   "channel": "苏州社会经济",
+   "line": 1,
+   "url": "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8",
+   "code": 200,
+   "bytes": 293,
+   "ok": true
+  },
+  {
+   "channel": "天津文艺",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv2b.m3u8?id=tjtv2&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "天津都市",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv2b.m3u8?id=tjtv4&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "西安都市",
+   "line": 1,
+   "url": "http://112.46.105.20:8009/hls/29/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "兰州文旅频道",
+   "line": 1,
+   "url": "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "南宁都市生活",
+   "line": 1,
+   "url": "http://615bbf179ba53515dccad7b1da5d1ad9.livehwc3.cn/hls.nntv.cn/nnlive/WLSH_24.m3u8?sub_m3u8=true&edge_slice=true&user_session_id=2598844eaee8a4265e706fc14b3fc11d",
+   "code": 200,
+   "bytes": 279,
+   "ok": true
+  },
+  {
+   "channel": "吉林生活频道",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv2b.m3u8?id=jlsh&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "吉林都市频道",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv2b.m3u8?id=jlds&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "哈尔滨生活",
+   "line": 1,
+   "url": "http://stream.hrbtv.net/shpd/playlist.m3u8",
+   "code": 206,
+   "bytes": 70,
+   "ok": true
+  },
+  {
+   "channel": "哈尔滨都市咨询",
+   "line": 1,
+   "url": "http://stream.hrbtv.net/zxpd/sd/live.m3u8?zheild",
+   "code": 206,
+   "bytes": 379,
+   "ok": true
+  },
+  {
+   "channel": "山西文体生活",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/tidenew.m3u8?id=sxgg&usign=okOUUIUIlJLMkm6gnRh8kQ@@User-Agent=Mozilla/5.0@@",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "广东民生",
+   "line": 1,
+   "url": "http://183.62.8.58:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "广东民生",
+   "line": 2,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdgga.m3u8?auth=testpub",
+   "code": 200,
+   "bytes": 91,
+   "ok": true
+  },
+  {
+   "channel": "广东民生",
+   "line": 3,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdgg.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "延边朝鲜语综合",
+   "line": 1,
+   "url": "https://srs.iyb983.cn/video/ybtv1/index.m3u8",
+   "code": 206,
+   "bytes": 463,
+   "ok": true
+  },
+  {
+   "channel": "延边汉语综合",
+   "line": 1,
+   "url": "https://srs.iyb983.cn/video/ybtv2/index.m3u8",
+   "code": 206,
+   "bytes": 459,
+   "ok": true
+  },
+  {
+   "channel": "新疆卫视八频道",
+   "line": 1,
+   "url": "http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1",
+   "code": 206,
+   "bytes": 422,
+   "ok": true
+  },
+  {
+   "channel": "新疆奎屯汉语综合",
+   "line": 1,
+   "url": "http://218.84.12.186:8001/hls/main/playlist.m3u8",
+   "code": 200,
+   "bytes": 333,
+   "ok": true
+  },
+  {
+   "channel": "汕头综合",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/gdsttv.m3u8?id=gdsttv1&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "汕头综合",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/shan-tou-zong-he-5.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头综合",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/shan-tou-zong-he-9.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头综合",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/shan-tou-zong-he-3.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头综合",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/shan-tou-zong-he-4.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头综合",
+   "line": 6,
+   "url": "https://stream1.freetv.fun/shan-tou-zong-he-6.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江夏新闻综合",
+   "line": 1,
+   "url": "http://59.175.226.142:280/gb28181/xwzh.m3u8",
+   "code": 200,
+   "bytes": 257,
+   "ok": true
+  },
+  {
+   "channel": "江西经济生活频道",
+   "line": 1,
+   "url": "http://38.75.136.137:82/live2/jxtv.m3u8?id=jxtv3&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "河北公共",
+   "line": 1,
+   "url": "http://1.94.31.214/php/hebei.php?id=hbgg",
+   "code": 206,
+   "bytes": 375,
+   "ok": true
+  },
+  {
+   "channel": "河北经济",
+   "line": 1,
+   "url": "http://1.94.31.214/php/hebei.php?id=jjsh",
+   "code": 206,
+   "bytes": 393,
+   "ok": true
+  },
+  {
+   "channel": "河北都市",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/hetv.m3u8?id=heds&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "河南民生",
+   "line": 1,
+   "url": "http://222.89.19.13:808/hls/18/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "河南都市",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/hatv.m3u8?id=hatv2&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "浙江民生",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江民生",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8?",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江民生",
+   "line": 3,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel06/720p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江生活",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8",
+   "code": 206,
+   "bytes": 297,
+   "ok": true
+  },
+  {
+   "channel": "浙江生活",
+   "line": 2,
+   "url": "http://ls.qingting.fm/live/1099.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济",
+   "line": 2,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济",
+   "line": 3,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济",
+   "line": 4,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/720p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济生活",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8",
+   "code": 206,
+   "bytes": 297,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济生活",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江经济生活",
+   "line": 3,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8",
+   "code": 206,
+   "bytes": 297,
+   "ok": true
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 2,
+   "url": "https://t.freetv.fun/live/zhe-jiang-qian-jiang-du-shi-1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 3,
+   "url": "https://t.freetv.fun/live/zhe-jiang-qian-jiang-du-shi-2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 4,
+   "url": "https://t.freetv.fun/live/zhe-jiang-qian-jiang-du-shi-3.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 5,
+   "url": "http://ali-xwl.cztv.com/live/channel021080Plxw.m3u8",
+   "code": 206,
+   "bytes": 353,
+   "ok": true
+  },
+  {
+   "channel": "浙江钱江都市",
+   "line": 6,
+   "url": "http://ali-xwl.cztv.com/live/channel02720Plxw.m3u8",
+   "code": 206,
+   "bytes": 486,
+   "ok": true
+  },
+  {
+   "channel": "湖北经济",
+   "line": 1,
+   "url": "http://221.232.196.76:7777/tsfile/live/0132_3.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "湖南都市",
+   "line": 1,
+   "url": "http://218.77.84.102:85/tsfile/live/147/2003_1.m3u8?key=txiptv",
+   "code": 206,
+   "bytes": 253,
+   "ok": true
+  },
+  {
+   "channel": "烟台经济科技",
+   "line": 1,
+   "url": "http://live.yantaitv.cn/live/27f84144e95a4652ae9e5c211b2a6b55/405f3e33ba384aa0a16014d0becd1261-1.m3u8",
+   "code": 206,
+   "bytes": 463,
+   "ok": true
+  },
+  {
+   "channel": "福州生活",
+   "line": 1,
+   "url": "http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8",
+   "code": 206,
+   "bytes": 510,
+   "ok": true
+  },
+  {
+   "channel": "福建经济",
+   "line": 1,
+   "url": "http://183.250.156.180:9999/newlive/live/hls/25/live.m3u8",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "绍兴公共",
+   "line": 1,
+   "url": "http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "西藏卫视藏语频道",
+   "line": 1,
+   "url": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8",
+   "code": 206,
+   "bytes": 429,
+   "ok": true
+  },
+  {
+   "channel": "辽宁都市",
+   "line": 1,
+   "url": "https://ls.qingting.fm/live/1099/64k.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "镇江二套社会民生",
+   "line": 1,
+   "url": "http://zjtv-wshls.homecdn.com/live/2aa16.m3u8",
+   "code": 206,
+   "bytes": 443,
+   "ok": true
+  },
+  {
+   "channel": "陕西都市青春",
+   "line": 1,
+   "url": "http://112.46.105.20:8009/hls/19/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "麻城综合",
+   "line": 1,
+   "url": "https://video.yscxy.cn:8888/mctv1.m3u8",
+   "code": 206,
+   "bytes": 264,
+   "ok": true
+  },
+  {
+   "channel": "黑龙江文体",
+   "line": 1,
+   "url": "http://112.99.195.122:65000/tsfile/live/1026_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "2026-08-2714:06:22",
+   "line": 1,
+   "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "广东珠江",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "广东珠江",
+   "line": 2,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdzja.m3u8?auth=testpub",
+   "code": 200,
+   "bytes": 91,
+   "ok": true
+  },
+  {
+   "channel": "广东珠江",
+   "line": 3,
+   "url": "http://r.jdshipin.com/sE5vO",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "广东珠江",
+   "line": 4,
+   "url": "http://cdn2.163189.xyz/live/gdzj/stream.m3u8",
+   "code": 307,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广东珠江",
+   "line": 5,
+   "url": "http://gxyd.484947.xyz/PLTV/77777777/224/3221225717/index.m3u8?servicetype=2",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广东体育",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "广东新闻",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/gdxw.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "广东新闻",
+   "line": 2,
+   "url": "https://hls-gateway.vpstv.net/streams/708873.m3u8",
+   "code": 403,
+   "bytes": 4543,
+   "ok": false
+  },
+  {
+   "channel": "广州影视",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/yan-zhou-ying-shi-6.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州影视",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/yan-zhou-ying-shi-15.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州影视",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/yan-zhou-ying-shi-7.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州影视",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/yan-zhou-ying-shi-28.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州影视",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/yan-zhou-ying-shi-25.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州竞赛",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/yan-zhou-jing-sai-34.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州竞赛",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/yan-zhou-jing-sai-38.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州竞赛",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/yan-zhou-jing-sai-32.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州竞赛",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/yan-zhou-jing-sai-2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "广州竞赛",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/yan-zhou-jing-sai-33.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江门综合",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/jiang-men-zong-he-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江门综合",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/jiang-men-zong-he-7.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江门综合",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/jiang-men-zong-he-1.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江门综合",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/jiang-men-zong-he-6.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "江门综合",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/jiang-men-zong-he-4.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "佛山综合",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/fo-shan-zong-he-7.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "佛山综合",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/fo-shan-zong-he-9.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "佛山综合",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/fo-shan-zong-he-17.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "佛山综合",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/fo-shan-zong-he-22.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "佛山综合",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/fo-shan-zong-he-15.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头经济",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/shan-tou-jing-ji-1.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头经济",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/shan-tou-jing-ji-6.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头经济",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/shan-tou-jing-ji-3.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头经济",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/shan-tou-jing-ji-4.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "汕头经济",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/shan-tou-jing-ji-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江钱江",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江新闻",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江新闻",
+   "line": 2,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel007/720p.m3u8",
+   "code": 206,
+   "bytes": 294,
+   "ok": true
+  },
+  {
+   "channel": "杭州明珠",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/hang-zhou-ming-zhu-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州明珠",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/hang-zhou-ming-zhu-1.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州生活",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/hang-zhou-sheng-huo-1.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州生活",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/hang-zhou-sheng-huo-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州生活",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/hang-zhou-sheng-huo-3.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "杭州影视",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/hang-zhou-ying-shi-2.ctv",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江教科",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江教科",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "之江纪录",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "之江纪录",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江国际",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江国际",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "湖州公共",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/hu-zhou-gong-gong-9.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖州公共",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/hu-zhou-gong-gong-3.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖州公共",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/hu-zhou-gong-gong-1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖州公共",
+   "line": 4,
+   "url": "https://t.freetv.fun/live/hu-zhou-gong-gong-1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖州公共",
+   "line": 5,
+   "url": "https://t.freetv.fun/live/hu-zhou-gong-gong-2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "湖州新闻综合",
+   "line": 1,
+   "url": "http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865",
+   "code": 200,
+   "bytes": 1147,
+   "ok": true
+  },
+  {
+   "channel": "湖州文化娱乐",
+   "line": 1,
+   "url": "http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",
+   "code": 200,
+   "bytes": 1146,
+   "ok": true
+  },
+  {
+   "channel": "浙江经视",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel003/720p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江民生休闲",
+   "line": 1,
+   "url": "https://stream1.freetv.fun/zhe-jiang-min-sheng-10.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江民生休闲",
+   "line": 2,
+   "url": "https://stream1.freetv.fun/zhe-jiang-min-sheng-2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江民生休闲",
+   "line": 3,
+   "url": "https://stream1.freetv.fun/zhe-jiang-min-sheng-5.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江民生休闲",
+   "line": 4,
+   "url": "https://stream1.freetv.fun/zhe-jiang-min-sheng-9.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江民生休闲",
+   "line": 5,
+   "url": "https://stream1.freetv.fun/zhe-jiang-min-sheng-8.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "浙江数码时代",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "浙江数码时代",
+   "line": 2,
+   "url": "http://ali-m-l.cztv.com/channels/lant",
+   "code": 404,
+   "bytes": 162,
+   "ok": false
+  },
+  {
+   "channel": "凤凰中文台",
+   "line": 1,
+   "url": "http://221.7.175.154:85/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "凤凰电影",
+   "line": 1,
+   "url": "http://221.7.175.154:8445/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0",
+   "code": 206,
+   "bytes": 444,
+   "ok": true
+  },
+  {
+   "channel": "凤凰香港台",
+   "line": 1,
+   "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "中天亚洲台",
+   "line": 1,
+   "url": "https://epg.pw/stream/be8f735f8310f3f3435e8331072d38ec6957817f35a03ac533e86633699616f2.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "中天新闻",
+   "line": 1,
+   "url": "http://cdn.iptv8k.top/dl/jspd.php?id=1",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "中视",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/ctv.m3u8",
+   "code": 200,
+   "bytes": 108,
+   "ok": true
+  },
+  {
+   "channel": "中视新闻",
+   "line": 1,
+   "url": "http://50.7.233.114:8278/zhongshinews_twn/playlist.m3u8",
+   "code": 200,
+   "bytes": 284,
+   "ok": true
+  },
+  {
+   "channel": "公视",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/pts.m3u8",
+   "code": 200,
+   "bytes": 108,
+   "ok": true
+  },
+  {
+   "channel": "华视",
+   "line": 1,
+   "url": "https://epg.pw/stream/2ef08642072574008f65939021951a59fe9fc71369c751393f40a1b2234e18c9.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "台视",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/ttv.m3u8",
+   "code": 200,
+   "bytes": 108,
+   "ok": true
+  },
+  {
+   "channel": "明珠台",
+   "line": 1,
+   "url": "http://r.jdshipin.com/jUx8K",
+   "code": 200,
+   "bytes": 583,
+   "ok": true
+  },
+  {
+   "channel": "民视",
+   "line": 1,
+   "url": "https://epg.pw/stream/446ff2630964ca5ddcb9f9cb6d4e1a5f2ca1dca875b2a4e1c462b9e5cf83b77d.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "民视第一台",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/ftvdy.m3u8",
+   "code": 200,
+   "bytes": 108,
+   "ok": true
+  },
+  {
+   "channel": "三立台湾台",
+   "line": 1,
+   "url": "https://cdn.iptv8k.top/dl/jrys.php?id=269&time=20240926215313&ip=111.229.253.40",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "三立都会台",
+   "line": 1,
+   "url": "https://epg.pw/stream/88146d531cab5a517d5e756a2bb39e9b362c87716cc0adf1debc1cb97b3996e9.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "东森幼幼台",
+   "line": 1,
+   "url": "https://epg.pw/stream/de717f629316508933939cc9d90e62b3a86d6377aff1ca390e1717e68c960eb4.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "东森戏剧台",
+   "line": 1,
+   "url": "https://epg.pw/stream/5dc124caeeb73ea07e5542cca877600b90f87a42e72b579e267528c3411b073f.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "东森洋片台",
+   "line": 1,
+   "url": "http://iptv12k.com:35461/live/8032022060101/452381/1256.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "东森电影台",
+   "line": 1,
+   "url": "https://cdn.iptv8k.top/dl/jrys.php?id=231&time=20240926215313&ip=111.229.253.40",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "八大精彩台",
+   "line": 1,
+   "url": "https://epg.pw/stream/adb797f4658363759c5a408dfec1e091e7cfe712fe04afaa3b8d7670efef57e1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "纬来体育台",
+   "line": 1,
+   "url": "https://cdn.iptv8k.top/dl/jrys.php?id=292&time=20240926215313&ip=111.229.253.40",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "纬来综合台",
+   "line": 1,
+   "url": "https://epg.pw/stream/03ebc1a8a33908af343e09da79d9d8d08246222c793931c98184be5818a788a1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "纬来育乐台",
+   "line": 1,
+   "url": "http://zby.lskk.top/cdnlive.php?mode=play&id=74cc4c3b644c367a8b56dea754e67692&token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "靖天戏剧台",
+   "line": 1,
+   "url": "http://4gtv.cnlive.club/channel/3f07b409/index.m3u8?q=1782639885837",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "靖天资讯台",
+   "line": 1,
+   "url": "http://4gtv.cnlive.club/channel/3fae463b/index.m3u8?q=1782639885837",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "龙华戏剧",
+   "line": 1,
+   "url": "https://epg.pw/stream/cf908cfdb24cc4a8297f6f7fd955ca7ef3579e892600280fde9cdcfcffb4e481.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "港台电视31",
+   "line": 1,
+   "url": "https://cdn5.163189.xyz/live/rthk31/stream.m3u8",
+   "code": 206,
+   "bytes": 287,
+   "ok": true
+  },
+  {
+   "channel": "港台电视32",
+   "line": 1,
+   "url": "https://cdn5.163189.xyz/live/rthk32/stream.m3u8",
+   "code": 206,
+   "bytes": 287,
+   "ok": true
+  },
+  {
+   "channel": "东莞新闻综合",
+   "line": 1,
+   "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
+   "code": 206,
+   "bytes": 378,
+   "ok": true
+  },
+  {
+   "channel": "中国蓝新闻",
+   "line": 1,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel009/1080p.m3u8",
+   "code": 206,
+   "bytes": 296,
+   "ok": true
+  },
+  {
+   "channel": "兰州新闻综合",
+   "line": 1,
+   "url": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8",
+   "code": 206,
+   "bytes": 339,
+   "ok": true
+  },
+  {
+   "channel": "内蒙新闻",
+   "line": 1,
+   "url": "http://play1-qk.nmtv.cn/live/1769652054950003.m3u8",
+   "code": 200,
+   "bytes": 326,
+   "ok": true
+  },
+  {
+   "channel": "北京新闻",
+   "line": 1,
+   "url": "http://live.xmcdn.com/live/91/64.m3u8",
+   "code": 206,
+   "bytes": 469,
+   "ok": true
+  },
+  {
+   "channel": "半岛新闻",
+   "line": 1,
+   "url": "http://live-hls-web-aja.getaj.net/AJA/02.m3u8?zshijd",
+   "code": 200,
+   "bytes": 385,
+   "ok": true
+  },
+  {
+   "channel": "南京新闻综合",
+   "line": 1,
+   "url": "http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "南通新闻综合",
+   "line": 1,
+   "url": "http://gslbmgsplive.miguvideo.com/migu/kailu/ntxwzh/51/20250604/index.m3u8?msisdn=202509190801352ef9ff3bad3f4a65b064683f87e439c3&mdspid=&spid=699067&netType=0&sid=5910022178&pid=2028597139&timestamp=20250919080135&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=955227985&ParentNodeID=-99&assertID=5910022178&client_ip=106.13.250.88&SecurityKey=20250919080135&promotionId=&mvid=5900006706&mcid=500020&playurlVersion=WX-A1-8.9.1-RELEASE&userid=&jmhm=&videocodec=h264&bean=mgspad&tid=android&conFee=0&puData=98aea868da861defcb53a7c9f1ba5a81&ddCalcu=1988eaa15e5aa0b816f89dca78a6315dbecf",
+   "code": 660,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "哈尔滨新闻综合",
+   "line": 1,
+   "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
+   "code": 206,
+   "bytes": 69,
+   "ok": true
+  },
+  {
+   "channel": "哈尔滨资讯",
+   "line": 1,
+   "url": "http://stream.hrbtv.net/zxpd/playlist.m3u8",
+   "code": 206,
+   "bytes": 69,
+   "ok": true
+  },
+  {
+   "channel": "嘉兴新闻综合",
+   "line": 1,
+   "url": "https://l.cztvcloud.com/channels/lantian/sxchannel06/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "嘉兴新闻综合",
+   "line": 2,
+   "url": "http://live.zohi.tv/video/s10001-fztv-1/index.m3u8",
+   "code": 206,
+   "bytes": 510,
+   "ok": true
+  },
+  {
+   "channel": "天津新闻",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv1.m3u8?id=tjtv1&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "广州新闻",
+   "line": 1,
+   "url": "https://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=6f73647cae387d01a3c2132074132a83&txTime=18d00acf487",
+   "code": 200,
+   "bytes": 293,
+   "ok": true
+  },
+  {
+   "channel": "徐州新闻综合",
+   "line": 1,
+   "url": "http://stream3.huaihai.tv/xwzh1t/sd/live.m3u8",
+   "code": 206,
+   "bytes": 373,
+   "ok": true
+  },
+  {
+   "channel": "温州新闻综合",
+   "line": 1,
+   "url": "https://l.cztvcloud.com/channels/lantian/sxchannel03/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "潍坊新闻综合",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/iqilu.m3u8?id=sdwftv1&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "烟台新闻综合",
+   "line": 1,
+   "url": "http://live.yantaitv.cn/live/3e81a8879da44c5dadf3bd9c10468e1c/9b776d420ee4438199b7657c8eb88f07-1.m3u8",
+   "code": 206,
+   "bytes": 463,
+   "ok": true
+  },
+  {
+   "channel": "石家庄新闻综合",
+   "line": 1,
+   "url": "https://live.sjzntv.cn/rftlive/809631088acd4294b547de1b96bb0001/809631088acd4294b547de1b96bb0001.m3u8",
+   "code": 206,
+   "bytes": 154,
+   "ok": true
+  },
+  {
+   "channel": "绍兴新闻综合",
+   "line": 1,
+   "url": "https://l.cztvcloud.com/channels/lantian/sxchannel04/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "苏州新闻综合",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jstv1.m3u8?id=jssztv1&usign=okOUUIUIlJLMkm6gnRh8kQ@@Referer=https://live.jstv.com/@@",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "苏州生活资讯",
+   "line": 1,
+   "url": "https://live-auth.51kandianshi.com/szgd/csztv5.m3u8",
+   "code": 200,
+   "bytes": 290,
+   "ok": true
+  },
+  {
+   "channel": "荆门新闻综合",
+   "line": 1,
+   "url": "https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691",
+   "code": 206,
+   "bytes": 70,
+   "ok": true
+  },
+  {
+   "channel": "西安新闻",
+   "line": 1,
+   "url": "http://112.46.105.20:8009/hls/28/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "重庆新闻",
+   "line": 1,
+   "url": "http://38.75.136.137:98/gslb/dsdqpub/cqxw.m3u8?auth=testpub",
+   "code": 206,
+   "bytes": 206,
+   "ok": true
+  },
+  {
+   "channel": "金华新闻综合",
+   "line": 1,
+   "url": "https://l.cztvcloud.com/channels/lantian/sxchannel07/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "卡酷少儿",
+   "line": 1,
+   "url": "http://sagrad.org:8181/3m1080p/btvkk.m3u8",
+   "code": 206,
+   "bytes": 209,
+   "ok": true
+  },
+  {
+   "channel": "优漫卡通",
+   "line": 1,
+   "url": "http://192.151.150.154/live/ymkt.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "嘉佳卡通",
+   "line": 1,
+   "url": "http://sagrad.org:8181/3m1080p/gdjjkt.m3u8",
+   "code": 206,
+   "bytes": 203,
+   "ok": true
+  },
+  {
+   "channel": "卡通频道",
+   "line": 1,
+   "url": "https://cartooncartoons.thatsoretro.com/hls/stream.m3u8",
+   "code": 206,
+   "bytes": 200,
+   "ok": true
+  },
+  {
+   "channel": "[地灵曲] 动画版鬼吹灯",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30080216",
+   "code": 200,
+   "bytes": 7185763,
+   "ok": true
+  },
+  {
+   "channel": "山东少儿频道",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/sdxw.m3u8?id=sdse&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "极限动画",
+   "line": 1,
+   "url": "https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "河北少儿",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/hetv.m3u8?id=hese&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "浙江少儿",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江少儿",
+   "line": 2,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江少儿",
+   "line": 3,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "甘肃少儿",
+   "line": 1,
+   "url": "https://live.gstv.com.cn/live/456r6be.m3u8",
+   "code": 206,
+   "bytes": 357,
+   "ok": true
+  },
+  {
+   "channel": "经典动画片",
+   "line": 1,
+   "url": "https://stmv1.video.brstream.com.br/retrotv/retrotv/chunklist_w1069200121.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "黑龙江少儿",
+   "line": 1,
+   "url": "https://ls.qingting.fm/live/4972/64k.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "CETV-1 综合教育",
+   "line": 1,
+   "url": "http://117.161.133.51:81/gitv_live/G_CETV-1/G_CETV-1.m3u8?p=GITV",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CETV-3 教育服务",
+   "line": 1,
+   "url": "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226722/1.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "七龙珠",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11601966",
+   "code": 200,
+   "bytes": 2814113,
+   "ok": true
+  },
+  {
+   "channel": "七龙珠改",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11601966",
+   "code": 200,
+   "bytes": 3093735,
+   "ok": true
+  },
+  {
+   "channel": "中华小当家",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11342413",
+   "code": 200,
+   "bytes": 1548404,
+   "ok": true
+  },
+  {
+   "channel": "北京科教",
+   "line": 1,
+   "url": "http://101.35.240.114:88/brtv8k.php",
+   "code": 404,
+   "bytes": 146,
+   "ok": false
+  },
+  {
+   "channel": "名侦探柯南",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30080236",
+   "code": 200,
+   "bytes": 3034714,
+   "ok": true
+  },
+  {
+   "channel": "哆啦A梦",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11601963",
+   "code": 200,
+   "bytes": 2758032,
+   "ok": true
+  },
+  {
+   "channel": "喜羊羊与灰太狼",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/23865080",
+   "code": 200,
+   "bytes": 1328103,
+   "ok": true
+  },
+  {
+   "channel": "四川科教",
+   "line": 1,
+   "url": "http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8",
+   "code": 200,
+   "bytes": 191,
+   "ok": true
+  },
+  {
+   "channel": "樱桃小丸子",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11342394",
+   "code": 200,
+   "bytes": 1179497,
+   "ok": true
+  },
+  {
+   "channel": "浙江教育",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "浙江教育",
+   "line": 2,
+   "url": "http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8",
+   "code": 206,
+   "bytes": 294,
+   "ok": true
+  },
+  {
+   "channel": "海绵宝宝",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352919",
+   "code": 200,
+   "bytes": 1447798,
+   "ok": true
+  },
+  {
+   "channel": "湖南教育",
+   "line": 1,
+   "url": "http://218.77.84.102:85/tsfile/live/156/2011_1.m3u8?key=txiptv",
+   "code": 206,
+   "bytes": 253,
+   "ok": true
+  },
+  {
+   "channel": "猫和老鼠",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352879",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "辽宁青少",
+   "line": 1,
+   "url": "http://121.199.48.54/live1/jsbv2b.m3u8?id=lnjy&usign=okOUUIUIlJLMkm6gnRh8kQ",
+   "code": 200,
+   "bytes": 10,
+   "ok": true
+  },
+  {
+   "channel": "邯郸科教",
+   "line": 1,
+   "url": "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "ZB 动画频道",
+   "line": 1,
+   "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
+   "code": 404,
+   "bytes": 10,
+   "ok": false
+  },
+  {
+   "channel": "宝宝第一台西语",
+   "line": 1,
+   "url": "http://168.196.127.137:6001/play/a06j/index.m3u8",
+   "code": 200,
+   "bytes": 135,
+   "ok": true
+  },
+  {
+   "channel": "尼克少儿频道",
+   "line": 1,
+   "url": "http://88.212.15.50/live/test_nick_jr/playlist.m3u8",
+   "code": 200,
+   "bytes": 426,
+   "ok": true
+  },
+  {
+   "channel": "迪士尼 XD",
+   "line": 1,
+   "url": "http://185.227.34.179:8080/disney-xd/index.m3u8",
+   "code": 206,
+   "bytes": 182,
+   "ok": true
+  },
+  {
+   "channel": "迪士尼少儿",
+   "line": 1,
+   "url": "http://190.14.10.19:16000/play/a02d/index.m3u8",
+   "code": 200,
+   "bytes": 133,
+   "ok": true
+  },
+  {
+   "channel": "迪士尼频道",
+   "line": 1,
+   "url": "http://88.212.15.50/live/test_disney/playlist.m3u8",
+   "code": 200,
+   "bytes": 426,
+   "ok": true
+  },
+  {
+   "channel": "韩国EBS少儿",
+   "line": 1,
+   "url": "http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8",
+   "code": 206,
+   "bytes": 125,
+   "ok": true
+  },
+  {
+   "channel": "王者荣耀KPL",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660002",
+   "code": 200,
+   "bytes": 1270748,
+   "ok": true
+  },
+  {
+   "channel": "王者荣耀轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660002",
+   "code": 200,
+   "bytes": 1290666,
+   "ok": true
+  },
+  {
+   "channel": "DOTA2轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660118",
+   "code": 200,
+   "bytes": 11605029,
+   "ok": true
+  },
+  {
+   "channel": "QQ飞车手游轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/5040227",
+   "code": 200,
+   "bytes": 1900054,
+   "ok": true
+  },
+  {
+   "channel": "和平精英轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660006",
+   "code": 200,
+   "bytes": 4818025,
+   "ok": true
+  },
+  {
+   "channel": "无畏契约轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/bilibili/22908869",
+   "code": 200,
+   "bytes": 459,
+   "ok": true
+  },
+  {
+   "channel": "穿越火线手游轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660102",
+   "code": 302,
+   "bytes": 100,
+   "ok": true
+  },
+  {
+   "channel": "绝地求生轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660004",
+   "code": 200,
+   "bytes": 850393,
+   "ok": true
+  },
+  {
+   "channel": "英雄联盟轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/660000",
+   "code": 200,
+   "bytes": 4855971,
+   "ok": true
+  },
+  {
+   "channel": "跑跑卡丁车手游轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/6672862",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "👒 李子柒",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21969336",
+   "code": 200,
+   "bytes": 2773192,
+   "ok": true
+  },
+  {
+   "channel": "🍜 华农兄弟（乡村美食）",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/20523588",
+   "code": 200,
+   "bytes": 6995495,
+   "ok": true
+  },
+  {
+   "channel": "🏞️ 大美中国·三江源",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175326",
+   "code": 200,
+   "bytes": 7349667,
+   "ok": true
+  },
+  {
+   "channel": "🏞️ 大美中国·武夷山",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175324",
+   "code": 200,
+   "bytes": 5955764,
+   "ok": true
+  },
+  {
+   "channel": "🐼 大美自然·熊猫基地",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175327",
+   "code": 200,
+   "bytes": 6831108,
+   "ok": true
+  },
+  {
+   "channel": "📖 书香里的中国",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175331",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎭 老家门口唱大戏",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30439802",
+   "code": 200,
+   "bytes": 4671315,
+   "ok": true
+  },
+  {
+   "channel": "🏮 年画版宣传片（非遗年画）",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175379",
+   "code": 200,
+   "bytes": 4582805,
+   "ok": true
+  },
+  {
+   "channel": "📜 纸上时光（传统文化）",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175333",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🏞️ 最美中国·精选一",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949470",
+   "code": 200,
+   "bytes": 5408274,
+   "ok": true
+  },
+  {
+   "channel": "🏞️ 最美中国·精选二",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949472",
+   "code": 200,
+   "bytes": 5582851,
+   "ok": true
+  },
+  {
+   "channel": "🏞️ 最美中国·精选三",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949474",
+   "code": 200,
+   "bytes": 4980620,
+   "ok": true
+  },
+  {
+   "channel": "🎵 声在中国音乐纪录片",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/17975141",
+   "code": 200,
+   "bytes": 10030177,
+   "ok": true
+  },
+  {
+   "channel": "🍜 风味人间3（舌尖原班·美食纪录片）",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175380",
+   "code": 200,
+   "bytes": 5889950,
+   "ok": true
+  },
+  {
+   "channel": "🏛️ 首都粮食博物馆",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743455",
+   "code": 200,
+   "bytes": 8058755,
+   "ok": true
+  },
+  {
+   "channel": "📜 百炼成钢（党史微纪录片）",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743442",
+   "code": 200,
+   "bytes": 6618848,
+   "ok": true
+  },
+  {
+   "channel": "🎭 国乐大典",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743416",
+   "code": 200,
+   "bytes": 6325753,
+   "ok": true
+  },
+  {
+   "channel": "🎭 国乐经典",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/25054266",
+   "code": 200,
+   "bytes": 1749612,
+   "ok": true
+  },
+  {
+   "channel": "🎭 邻家诗话",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949459",
+   "code": 200,
+   "bytes": 1671831,
+   "ok": true
+  },
+  {
+   "channel": "🎭 敦煌仙子",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949460",
+   "code": 302,
+   "bytes": 86,
+   "ok": true
+  },
+  {
+   "channel": "👒 阅中国最中国",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175332",
+   "code": 200,
+   "bytes": 1143936,
+   "ok": true
+  },
+  {
+   "channel": "👒 云游博物馆",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743397",
+   "code": 200,
+   "bytes": 3908365,
+   "ok": true
+  },
+  {
+   "channel": "👒 航拍中国第三季",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/22414123",
+   "code": 200,
+   "bytes": 8002567,
+   "ok": true
+  },
+  {
+   "channel": "👒 端午传统中国节",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175302",
+   "code": 200,
+   "bytes": 2116952,
+   "ok": true
+  },
+  {
+   "channel": "👒 最美中国拾笔绘梦",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27949469",
+   "code": 200,
+   "bytes": 5469864,
+   "ok": true
+  },
+  {
+   "channel": "👒 了不起的中国创造",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/27175370",
+   "code": 200,
+   "bytes": 1785748,
+   "ok": true
+  },
+  {
+   "channel": "🏛️ 云游故宫",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743452",
+   "code": 200,
+   "bytes": 3544936,
+   "ok": true
+  },
+  {
+   "channel": "📖 只爱评书",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/20985827",
+   "code": 200,
+   "bytes": 5700099,
+   "ok": true
+  },
+  {
+   "channel": "🏞️ 千年河间寻古",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743463",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "⛰️ 登珠峰的人",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19743398",
+   "code": 200,
+   "bytes": 6500583,
+   "ok": true
+  },
+  {
+   "channel": "🎮 黑神话悟空文化交流",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/26355861",
+   "code": 200,
+   "bytes": 1743121,
+   "ok": true
+  },
+  {
+   "channel": "📜 怪口历史",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/22353851",
+   "code": 200,
+   "bytes": 6049116,
+   "ok": true
+  },
+  {
+   "channel": "👒 原始美食与生活",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21356214",
+   "code": 200,
+   "bytes": 4556083,
+   "ok": true
+  },
+  {
+   "channel": "👒 小吃货-探秘中华美食",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/1354930954",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "👒 德爷荒岛求生解说",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/16289380",
+   "code": 200,
+   "bytes": 3892017,
+   "ok": true
+  },
+  {
+   "channel": "👒 荒野小哥",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/24007208",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "👒 荒野求生",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/593667",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎵 下饭音乐",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/8661966",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎵 音乐991",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/991",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎵 音乐石榴",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/17091681",
+   "code": 200,
+   "bytes": 3764753,
+   "ok": true
+  },
+  {
+   "channel": "😂 大碗娱乐小品轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/1454859415",
+   "code": 200,
+   "bytes": 327693,
+   "ok": true
+  },
+  {
+   "channel": "😂 宋小宝小品",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/9817729",
+   "code": 200,
+   "bytes": 1060885,
+   "ok": true
+  },
+  {
+   "channel": "😂 正恒-紫宸【相声木兰】",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/859042",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "😂 相声",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/9273031",
+   "code": 200,
+   "bytes": 1393922,
+   "ok": true
+  },
+  {
+   "channel": "😂 相声搜",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/34025318",
+   "code": 200,
+   "bytes": 855621,
+   "ok": true
+  },
+  {
+   "channel": "😂 老郭相声",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/25343324",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "😂 贾玲经典小品",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/10419541",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "😂 赵本山小品",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/9817716",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "😂 郭德纲于谦精选相声",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/28274529",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "🎬 亮哥讲电影",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/16144175",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎬 刘老师说电影",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/8317926",
+   "code": 200,
+   "bytes": 8131725,
+   "ok": true
+  },
+  {
+   "channel": "🎬 发条电影最TOP",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/2164691",
+   "code": 200,
+   "bytes": 2475278,
+   "ok": true
+  },
+  {
+   "channel": "🎬 宇哥讲电影",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/2104744",
+   "code": 200,
+   "bytes": 2984616,
+   "ok": true
+  },
+  {
+   "channel": "🎬 止戈电影",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/19863777",
+   "code": 200,
+   "bytes": 6818297,
+   "ok": true
+  },
+  {
+   "channel": "🎬 牛叔说电影",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/2758565",
+   "code": 200,
+   "bytes": 1041242,
+   "ok": true
+  },
+  {
+   "channel": "🎬 牛叔说电影二台",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/10010651",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎬 电影最top",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11774959",
+   "code": 200,
+   "bytes": 2030407,
+   "ok": true
+  },
+  {
+   "channel": "🎬 电影迷小雅",
+   "line": 1,
+   "url": "https://live.metshop.top/douyu/9639225",
+   "code": 200,
+   "bytes": 3703749,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 国产大片电影",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/1354926655",
+   "code": 200,
+   "bytes": 3337829,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 国内奇幻电影大片",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/1382735627",
+   "code": 200,
+   "bytes": 2354413,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 搞笑一家人",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11342402",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎞️ 星球大战- 宇宙电影的起点",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30080234",
+   "code": 200,
+   "bytes": 3912752,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 爆笑喜剧电影 热辣滚烫保你平安",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11602031",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎞️ 狄仁杰电影",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30080229",
+   "code": 200,
+   "bytes": 2675860,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352897",
+   "code": 200,
+   "bytes": 4761444,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_发哥",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11342387",
+   "code": 200,
+   "bytes": 1961488,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_宇宙",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11342428",
+   "code": 302,
+   "bytes": 79,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_强森",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21059581",
+   "code": 200,
+   "bytes": 2439597,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_怪兽",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21059577",
+   "code": 200,
+   "bytes": 1961197,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_推荐",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11602041",
+   "code": 200,
+   "bytes": 2497802,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_枪战",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21059579",
+   "code": 200,
+   "bytes": 2115881,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_沈腾",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11601968",
+   "code": 200,
+   "bytes": 6134644,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_海盗",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21059595",
+   "code": 200,
+   "bytes": 2950707,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_漫威",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11602034",
+   "code": 200,
+   "bytes": 5952334,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_罪犯",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352962",
+   "code": 200,
+   "bytes": 2862302,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_警匪",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352886",
+   "code": 302,
+   "bytes": 326,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 电影_赛车",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11279247",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "🎞️ 电影_黄渤",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/11352876",
+   "code": 200,
+   "bytes": 3231662,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 粤语电影放映厅",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/21059572",
+   "code": 200,
+   "bytes": 8425180,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 精彩玄幻电影",
+   "line": 1,
+   "url": "https://live.metshop.top/yy/1382688400",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "🎞️ 香港喜剧电影 逃学威龙笑林小子",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/20969142",
+   "code": 200,
+   "bytes": 2366387,
+   "ok": true
+  },
+  {
+   "channel": "乐天电影台",
+   "line": 1,
+   "url": "https://top-movies-rakuten-tv-pt.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rtv-6741-playout/master.m3u8",
+   "code": 200,
+   "bytes": 2008,
+   "ok": true
+  },
+  {
+   "channel": "电影轮播",
+   "line": 1,
+   "url": "https://live.metshop.top/huya/30631750",
+   "code": 200,
+   "bytes": 10685932,
+   "ok": true
+  },
+  {
+   "channel": "HBO 影视频道",
+   "line": 1,
+   "url": "http://103.148.210.190:8000/play/a0s8/index.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "Cinemax 影视频道",
+   "line": 1,
+   "url": "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/xmas2/usergendxt1v8klq6rnd.m3u8",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "经典电影频道",
+   "line": 1,
+   "url": "https://cdn.iptv8k.top/dl/jrys.php?id=396&time=20240926215313&ip=111.229.253.40",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "CHC动作电影",
+   "line": 1,
+   "url": "http://107.150.60.122/live/chcdz.m3u8",
+   "code": 206,
+   "bytes": 194,
+   "ok": true
+  },
+  {
+   "channel": "CHC家庭影院",
+   "line": 1,
+   "url": "http://192.151.150.154/live/chcjt.m3u8",
+   "code": 206,
+   "bytes": 192,
+   "ok": true
+  },
+  {
+   "channel": "CHC影迷电影",
+   "line": 1,
+   "url": "http://107.150.60.122/live/chchd.m3u8",
+   "code": 206,
+   "bytes": 198,
+   "ok": true
+  },
+  {
+   "channel": "东方影视",
+   "line": 1,
+   "url": "http://111.22.153.159:35455/itv/5000000010000032212.m3u8?cdn=bestzb",
+   "code": 0,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "美亚电影",
+   "line": 1,
+   "url": "http://74.91.26.218:82/live/mydy.m3u8",
+   "code": 200,
+   "bytes": 90,
+   "ok": true
+  },
+  {
+   "channel": "龙华电影",
+   "line": 1,
+   "url": "https://cdn8.163189.xyz/live/lhdy/stream.m3u8",
+   "code": 302,
+   "bytes": 0,
+   "ok": false
+  },
+  {
+   "channel": "纬来电影台",
+   "line": 1,
+   "url": "http://50.7.233.114:8278/videolandmovie/playlist.m3u8",
+   "code": 200,
+   "bytes": 283,
+   "ok": true
+  },
+  {
+   "channel": "MyTime 电影网",
+   "line": 1,
+   "url": "https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "ABN 中国频道",
+   "line": 1,
+   "url": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "CGTN法语",
+   "line": 1,
+   "url": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "CGTN纪录",
+   "line": 1,
+   "url": "https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8",
+   "code": 206,
+   "bytes": 300,
+   "ok": true
+  },
+  {
+   "channel": "CGTN英语纪录",
+   "line": 1,
+   "url": "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+   "code": 200,
+   "bytes": 412,
+   "ok": true
+  },
+  {
+   "channel": "CGTN西班牙语",
+   "line": 1,
+   "url": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "CGTN阿拉伯语",
+   "line": 1,
+   "url": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
+   "code": 206,
+   "bytes": 439,
+   "ok": true
+  },
+  {
+   "channel": "亚洲一号卫视中文台",
+   "line": 1,
+   "url": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8",
+   "code": 206,
+   "bytes": 513,
+   "ok": true
+  },
+  {
+   "channel": "广西国际",
+   "line": 1,
+   "url": "http://107.150.60.122/live/gxgj.m3u8",
+   "code": 206,
+   "bytes": 197,
+   "ok": true
+  },
+  {
+   "channel": "浙江国际频道",
+   "line": 1,
+   "url": "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8?",
+   "code": 206,
+   "bytes": 299,
+   "ok": true
+  },
+  {
+   "channel": "金砖国家电视中文频道",
+   "line": 1,
+   "url": "https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8",
+   "code": 206,
+   "bytes": 186,
+   "ok": true
+  }
+ ]
+}
