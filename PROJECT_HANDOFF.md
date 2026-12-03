@@ -2,7 +2,7 @@
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v28 / 直播 v14(FongMi,m3u)+v16(TVBox,txt)**。仓库 HEAD 以 GitHub 为准，v28 发布主体 `09a81247`、直播三级合并 `057a48f6`/`b65ef0ba`（12-03 18:12 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v28 / 直播 v15(FongMi,m3u)+v18(TVBox,txt)**。仓库 HEAD 以 GitHub 为准，v28 发布主体 `09a81247`、直播三级合并 `057a48f6`/`b65ef0ba`（12-03 18:12 北京）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -13,7 +13,7 @@
 | FongMi 点播 | v28（489 站 / icon 统一） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v28.json` |
 | FongMi 直播 | v14（合并层） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v14.json` |
 | TVBox 点播 | v28（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v28.json` |
-| TVBox 直播 | **v16（合并层 txt 版）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v16.json` |
+| TVBox 直播 | **v18（合并层 txt 版，三级线路）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v18.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
 - 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19~v27/fongmi_live_v13/tvbox_live_v13/v14/v15/v16 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
