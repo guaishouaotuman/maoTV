@@ -2,7 +2,7 @@
 
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v22 / 直播 v13**。仓库 HEAD 以 GitHub 为准，v22 发布主体 `5e583900`（12-02 23:34 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v23 / 直播 v13**。仓库 HEAD 以 GitHub 为准，v23 发布主体 `a6a23536`（12-03 09:45 北京；v22 主体 `5e583900`）；平台源 ext 钉版 `733e95ca`。
 
 ---
 
@@ -10,20 +10,20 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v22（493 站 / 72 解析） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v22.json` |
+| FongMi 点播 | v23（489 站 / 72 解析） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v23.json` |
 | FongMi 直播 | v13 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v13.json` |
-| TVBox 点播 | v22（493 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v22.json` |
+| TVBox 点播 | v23（489 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v23.json` |
 | TVBox 直播 | v13 | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v13.json` |
 
 - 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
-- 回滚锚点保留在 `output/`：`vod_*_v21.json`（v22 上一版）、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19/v20/v11/v12 地址全部作废、禁止再发布；v21 仅作回滚，不再对外发布。**
-- 订阅地址报告按「版本号+时间戳」命名：当前 `maoTV订阅地址_V22_12030840.md/.html`（12-03 08:40 本地端补出，MD+HTML 已核验入库，含假搜索复验修正与合规风险提示；commit `caa27273`）；`V21_12022048` 作历史保留，"最新版"命名已废弃。
+- 回滚锚点保留在 `output/`：`vod_*_v22.json`（v23 上一版）、`vod_*_v21.json`、`vod_*_v20.json`、`fongmi_live_v12.json`、`tvbox_live_v12.json`、`iptv2_v11.m3u`。**v19/v20/v21/v22/v11/v12 地址全部作废、禁止再发布；v20/v21/v22 仅作回滚，不再对外发布。**
+- 订阅地址报告按「版本号+时间戳」命名：当前 `maoTV订阅地址_V22_12030840.md/.html`（12-03 08:40 本地端补出，MD+HTML 已核验入库，含假搜索复验修正与合规风险提示；commit `caa27273`）；`V21_12022048`、`V22_12030840` 作历史保留，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
 | 内容 | 说明 |
 |---|---|
-| 点播 v22 | 493 站：豆瓣搜索源固定 `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚 |
+| 点播 v23 | 489 站：豆瓣搜索源固定 `sites[0]`；7 个平台自建源置顶；其余按三轮实测综合分排序；242 个确认坏源（258 站点）已隔离、可回滚；v23 再剔除 4 个假搜索/禁搜源 |
 | 平台自建源（drpy，ext 钉版） | 🌀360资源(筛选)、🌀CNFLIX(全集+三线兜底)、🌀B站点播、🌀虎牙点播、🌀快车资源、🌀KPL、🌀B站直播 |
 | 直播 v13 | 5 层订阅：实测精选(钉版 `live/iptv_cctv_ws_v13.m3u`，77 线路) → 原精选(回滚) → jsDelivr → Fastly → Raw；后备 m3u 335 频道/1682 线路 |
 | 壁纸库 | `wallpapers_new/` 9 张 1920×1080 科幻纯色渐变（共约 364KB），默认 `01-nebula-blue.jpg`；旧 `wallpapers/` 实景照弃用 |
@@ -57,7 +57,7 @@
 |---|---|---|
 | 1 | **csp 缺类源**：初判 324/362 个指向 jar 中不存在的类；完整 vox.jar（1.9MB/312 类）校正后 17 个误杀救回，242 唯一 api（258 站点）确认坏源 | v22 已隔离（`reports/quarantine_20261202.json` 可回滚），主配置只保留类存在者 |
 | 2 | **type3 平台源搜索与播放未真机验证**（HTTP 层只能证明"可达"） | 待真机矩阵验收 |
-| 3 | 4 个假搜索稳定存在：`最大资源`、`茅台资源`、`AI漫剧[豪华·1098部]`、`建安`（wd 被忽略，返回全站列表）。**12-03 本地端实测修正**：最大资源站/最大资源/建安确认假搜索（总数=全站）；茅台资源为接口禁搜（code 1002）；AI漫剧搜索正常（搜「凡尘」→1 条、《逆袭》→4 条），属误判 | 5 源仍在 v22 `sites[30..37]`，是否剔除待用户拍板；本次只出证据未改正式配置 |
+| 3 | 4 个假搜索稳定存在：`最大资源`、`茅台资源`、`AI漫剧[豪华·1098部]`、`建安`（wd 被忽略，返回全站列表）。**12-03 本地端实测修正**：最大资源站/最大资源/建安确认假搜索（总数=全站）；茅台资源为接口禁搜（code 1002）；AI漫剧搜索正常（搜「凡尘」→1 条、《逆袭》→4 条），属误判 | 4 源已在 v23 剔除（searchable=0，列表清理）；AI漫剧保留 |
 | 4 | 稳定失败直播线路：`CCTV5+`、`CCTV-3 (720p)`、`天津卫视`；`CCTV-5` 为运营商组播，公网拿不到 | 精选源已沉底 |
 | 5 | EPG 体积 128KB/0/9.7MB 剧烈波动（限速/超时），单点无备源 | 仅判可达 |
 | 6 | 文档版本快照漂移 | 本文已收口至 v22/v13；`TASK_BOARD.md`、`acceptance_matrix.md` 同步对齐 |
