@@ -9,25 +9,25 @@
     "note": "v32 = v31 删除优酷门户源(yk_portal)后，489->488 站；豆瓣[0]/360[1] 不变"
   },
   "live": {
-    "fongmi": "output/fongmi_live_v17.json",
-    "tvbox": "output/tvbox_live_v20.json",
-    "merged_txt": "live/iptv_merged_v19.txt",
-    "merged_m3u": "live/iptv_merged_v19.m3u",
-    "channel_count": 306,
-    "line_count": 644,
-    "note": "v20/v17 基于合并层 v19：删除65个全失败频道，默认首线路改为实测可达线路(首切命中80.6%->100%)"
+    "fongmi": "output/fongmi_live_v18.json",
+    "tvbox": "output/tvbox_live_v21.json",
+    "merged_txt": "live/iptv_merged_v20.txt",
+    "merged_m3u": "live/iptv_merged_v20.m3u",
+    "channel_count": 264,
+    "line_count": 604,
+    "note": "v21/v18 基于合并层 v20：648条线路逐条PyAV实测可播性后重排(可播性>分辨率>广告率)，剔除39个全无可用线路的频道(303->264)，删除浙江卫视4条冻结快照线路；实测首切可播 267/303=88.1%"
   },
   "addresses": {
     "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json",
     "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json",
-    "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json",
-    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v20.json"
+    "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
+    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v21.json"
   },
   "rollbacks": [
+    "output/tvbox_live_v20.json",
+    "output/fongmi_live_v17.json",
+    "live/iptv_merged_v19.txt",
     "output/vod_fongmi_v31.json",
-    "output/vod_tvbox_v31.json",
-    "output/fongmi_live_v16.json",
-    "output/tvbox_live_v19.json",
-    "live/iptv_merged_v18.txt"
+    "output/vod_tvbox_v31.json"
   ]
 }
