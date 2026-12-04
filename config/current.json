@@ -1,6 +1,6 @@
 {
   "_note": "当前正式版本路径的唯一来源。所有门禁/巡检/CI 工作流从此读取，禁止在脚本里硬编码 vN 版本号。升版时第一个改这里。",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "vod": {
     "fongmi": "output/vod_fongmi_v32.json",
     "tvbox": "output/vod_tvbox_v32.json",
@@ -10,20 +10,21 @@
   },
   "live": {
     "fongmi": "output/fongmi_live_v18.json",
-    "tvbox": "output/tvbox_live_v21.json",
+    "tvbox": "output/tvbox_live_v25.json",
     "merged_txt": "live/iptv_merged_v20.txt",
     "merged_m3u": "live/iptv_merged_v20.m3u",
     "channel_count": 264,
     "line_count": 604,
-    "note": "v21/v18 基于合并层 v20：648条线路逐条PyAV实测可播性后重排(可播性>分辨率>广告率)，剔除39个全无可用线路的频道(303->264)，删除浙江卫视4条冻结快照线路；实测首切可播 267/303=88.1%"
+    "note": "v25 = 直播 ext 双源容灾，5 个并列 redirect 组（合并层v20 raw+gcore / 重排v13 raw+gcore / 源站Raw）。合并层仍为 v20（264 频道/604 线路，频道与线路集合未变，仅 ext 由单源 raw 扩展为 raw+gcore 双源）。2026-12-05 真机实测：raw 组 0.97s 出流、gcore 组出画正常、base64 ext 与明文 ext 等价；raw 走直读路径不受 goproxy 转发截断影响。fongmi 端保持单源 v18 不变。"
   },
   "addresses": {
     "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json",
     "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json",
     "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
-    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v21.json"
+    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v25.json"
   },
   "rollbacks": [
+    "output/tvbox_live_v21.json",
     "output/tvbox_live_v20.json",
     "output/fongmi_live_v17.json",
     "live/iptv_merged_v19.txt",
