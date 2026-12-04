@@ -32,5 +32,12 @@
     "1080p": 0.5,
     "720p": 0.2,
     "SD": 0.0
+  },
+  "content_gate": {
+    "_note": "内容级门禁阈值（P0-3）。DEAD 指取流失败；SUSPECT 为短循环/广告词疑似假流，只报告不拦截。",
+    "dead_ratio_max": 0.1,
+    "suspect_report_only": true,
+    "mp4_passthrough_max": 0,
+    "cms_category_regression_only": true
   }
 }

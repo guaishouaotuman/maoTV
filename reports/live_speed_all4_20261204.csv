@@ -1,0 +1,493 @@
+﻿分组,频道,线路,状态,Mbps,首字节ms,清单ms,声明分辨率,声明带宽kbps,分片字节,备注,地址
+央视,CCTV-1 综合,1,FAIL,,835,839,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv1md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv1hd.m3u8
+央视,CCTV-1 综合,2,SLOW,0.08,168,171,,,71185,,https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8
+央视,CCTV-1 综合,3,SLOW,0.41,498,501,,,357000,,http://120.40.39.246:352/newlive/live/hls/1/live.m3u8
+央视,CCTV-1 综合,4,FAIL,,846,849,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd
+央视,CCTV-1 综合,5,FAIL,,800,805,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv1hd.m3u8?auth=test20251009
+央视,CCTV-1 综合,6,FAIL,,767,769,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv1.m3u8
+央视,CCTV-1 综合,7,FAIL,,832,834,,,0,HTTP 404,http://198.204.228.26/live/cctv1hd.m3u8
+央视,CCTV-2 财经,1,FAIL,,823,826,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv2md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv2hd.m3u8
+央视,CCTV-2 财经,2,OK,1.65,871,876,,,524288,,http://120.40.39.246:352/newlive/live/hls/2/live.m3u8
+央视,CCTV-2 财经,3,FAIL,,772,775,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv2.m3u8
+央视,CCTV-2 财经,4,FAIL,,848,852,,,0,HTTP 404,http://198.204.228.26/live/cctv2hd.m3u8
+央视,CCTV-2 财经,5,FAIL,,766,771,,,0,HTTP 404,http://192.151.150.154/live/cctv2hd.m3u8
+央视,CCTV-2 财经,6,FAIL,,765,769,,,0,HTTP 404,http://107.150.60.122/live/cctv2hd.m3u8
+央视,CCTV-2 财经,7,FAIL,,3670,3672,,,0,HTTP 502,http://bztv.tvbus.cc:8081/cdnlive/cctv2.m3u8
+央视,CCTV-3 综艺,1,FAIL,,826,828,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv3md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv3hd.m3u8
+央视,CCTV-3 综艺,2,OK,3.57,971,974,,,524288,,http://222.169.85.8:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
+央视,CCTV-3 综艺,3,SLOW,0.01,570,574,,,571,,http://120.40.39.246:352/newlive/live/hls/3/live.m3u8
+央视,CCTV-3 综艺,4,FAIL,,775,778,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv3hd
+央视,CCTV-3 综艺,5,FAIL,,750,752,,,0,HTTP 404,http://107.150.60.122/live/cctv3hd.m3u8
+央视,CCTV-3 综艺,6,FAIL,,2150,2154,,,0,HTTP 502,http://112.30.73.119:229/tsfile/live/0003_2.m3u8?key=txiptv&playlive=0&authid=0
+央视,CCTV-3 综艺,7,FAIL,,,813,,,0,连接超时/不可达,http://69.30.245.50/live/cctv3.m3u8
+央视,CCTV-4 中文国际,1,FAIL,,722,725,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv4md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv4hd.m3u8
+央视,CCTV-4 中文国际,2,FAIL,,495,499,,,0,HTTP 403,http://107.150.52.50:82/live/cctv4k.m3u8
+央视,CCTV-4 亚洲,1,FAIL,,792,794,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv4md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv4hd.m3u8
+央视,CCTV-4 亚洲,2,OK,3.76,2369,2372,1280x720,5192,1305848,master分档,https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cctv_4/live.livx/playlist.m3u8
+央视,CCTV-4 亚洲,3,FAIL,,753,756,,,0,HTTP 404,http://107.150.60.122/live/cctv4hd.m3u8
+央视,CCTV-4 亚洲,4,SLOW,0.0,1847,1848,,,166,直链,http://173.208.212.130:8181/1080p/cctv4.m3u8
+央视,CCTV-4 亚洲,5,FAIL,,827,829,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub
+央视,CCTV-4 亚洲,6,FAIL,,,6002,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/cctv4.m3u8
+央视,CCTV-4 美洲,1,SLOW,1.39,538,543,,,524288,,http://120.40.39.246:352/newlive/live/hls/4/live.m3u8
+央视,CCTV-5 体育,1,SLOW,1.22,524,527,,,524288,,http://120.40.39.246:352/newlive/live/hls/5/live.m3u8
+央视,CCTV-5 体育,2,FAIL,,736,738,,,0,HTTP 404,http://107.150.60.122/live/cctv5hd.m3u8
+央视,CCTV-5 体育,3,FAIL,,870,872,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cctv5p.m3u8?auth=testpub
+央视,CCTV-5 体育,4,FAIL,,,6002,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/cctv5.m3u8
+央视,CCTV-5 体育,5,FAIL,,2115,2118,,,0,HTTP 502,http://112.30.73.119:9901/tsfile/live/0005_2.m3u8?key=txiptv&playlive=0&authid=0
+央视,CCTV-5 体育,6,SLOW,0.0,1752,1752,,,166,直链,http://173.208.212.130:8181/720p/cctv5.m3u8
+央视,CCTV-5+ 体育赛事,1,FAIL,,71,74,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000246.m3u8
+央视,CCTV-5+ 体育赛事,2,FAIL,,,6002,,,0,连接超时/不可达,http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
+央视,CCTV-5+ 体育赛事,3,OK,2.05,348,351,,,524288,,http://120.40.39.246:352/newlive/live/hls/6/live.m3u8
+央视,CCTV-5+ 体育赛事,4,FAIL,,759,764,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
+央视,CCTV-5+ 体育赛事,5,FAIL,,623,623,,,0,HTTP 500,https://myip.pdtvhd.com/Sports/streams/CCTV5pul.m3u8
+央视,CCTV-6 电影,1,FAIL,,830,834,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv6md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv6hd.m3u8
+央视,CCTV-6 电影,2,SLOW,1.39,492,495,,,524288,,http://120.40.39.246:352/newlive/live/hls/7/live.m3u8
+央视,CCTV-6 电影,3,FAIL,,802,805,,,0,HTTP 404,http://198.204.228.26/live/cctv6hd.m3u8
+央视,CCTV-6 电影,4,FAIL,,796,802,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv6hd
+央视,CCTV-6 电影,5,FAIL,,,804,,,0,连接超时/不可达,http://69.30.245.50/live/cctv6.m3u8
+央视,CCTV-6 电影,6,SLOW,0.0,1686,1687,,,166,直链,http://198.204.240.250:82/live/cctv6.m3u8
+央视,CCTV-7 国防军事,1,FAIL,,771,773,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv7md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv7hd.m3u8
+央视,CCTV-7 国防军事,2,OK,1.92,798,802,,,524288,,http://120.40.39.246:352/newlive/live/hls/8/live.m3u8
+央视,CCTV-7 国防军事,3,FAIL,,836,839,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv7hd
+央视,CCTV-7 国防军事,4,FAIL,,779,783,,,0,HTTP 404,http://107.150.60.122/live/cctv7hd.m3u8
+央视,CCTV-7 国防军事,5,FAIL,,,6004,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/cctv7.m3u8
+央视,CCTV-7 国防军事,6,FAIL,,,806,,,0,连接超时/不可达,http://69.30.245.50/live/cctv7.m3u8
+央视,CCTV-8 电视剧,1,FAIL,,774,777,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv8md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv8hd.m3u8
+央视,CCTV-8 电视剧,2,FAIL,,781,784,,,0,HTTP 404,http://192.151.150.154/live/cctv8k.m3u8
+央视,CCTV-8 电视剧,3,FAIL,,783,786,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv8k
+央视,CCTV-8 电视剧,4,FAIL,,3658,3661,,,0,HTTP 502,http://bztv.tvbus.cc:8081/cdnlive/cctv8.m3u8
+央视,CCTV-8 电视剧,5,FAIL,,,851,,,0,连接超时/不可达,http://69.30.245.50/live/cctv8.m3u8
+央视,CCTV-8 电视剧,6,FAIL,,,6002,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/cctv8.m3u8
+央视,CCTV-9 纪录,1,FAIL,,835,838,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv9md \u6ca1\u6709\u914d\u7f6e\u4ef",http://74.91.26.218:82/live/cctv9hd.m3u8
+央视,CCTV-9 纪录,2,FAIL,,891,893,1920x1080,4716,0,子清单取不到;播放列表无分片,https://xykt-fix.github.io/Y77.m3u8
+央视,CCTV-9 纪录,3,OK,2.64,456,459,,,524288,,http://120.40.39.246:352/newlive/live/hls/10/live.m3u8
+央视,CCTV-9 纪录,4,FAIL,,799,801,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
+央视,CCTV-9 纪录,5,FAIL,,771,774,,,0,HTTP 404,http://107.150.60.122/live/cctv9hd.m3u8
+央视,CCTV-9 纪录,6,FAIL,,710,713,,,0,HTTP 404,http://192.151.150.154/live/cctv9hd.m3u8
+央视,CCTV-9 纪录,7,FAIL,,857,860,,,0,HTTP 404,http://198.204.228.26/live/cctv9hd.m3u8
+央视,CCTV-10 科教,1,FAIL,,809,813,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv10md \u6ca1\u6709\u914d\u7f6e\u4e",http://74.91.26.218:82/live/cctv10hd.m3u8
+央视,CCTV-10 科教,2,SLOW,0.56,1791,1922,1280x960,3782,490959,master分档,https://cdn4.skygo.mn/live/disk1/CCTV-10/HLSv3-FTA/CCTV-10.m3u8
+央视,CCTV-10 科教,3,OK,1.78,479,481,,,524288,,http://120.40.39.246:352/newlive/live/hls/11/live.m3u8
+央视,CCTV-10 科教,4,FAIL,,847,853,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv10hd.m3u8?auth=test20251009
+央视,CCTV-10 科教,5,FAIL,,796,824,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv10.m3u8
+央视,CCTV-10 科教,6,FAIL,,3674,3678,,,0,HTTP 502,http://bztv.tvbus.cc:8081/cdnlive/cctv10.m3u8
+央视,CCTV-10 科教,7,FAIL,,,818,,,0,连接超时/不可达,http://69.30.245.50/live/cctv10.m3u8
+央视,CCTV-11 戏曲,1,FAIL,,790,793,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv11md \u6ca1\u6709\u914d\u7f6e\u4e",http://74.91.26.218:82/live/cctv11hd.m3u8
+央视,CCTV-11 戏曲,2,OK,1.82,662,670,,,524288,,http://120.40.39.246:352/newlive/live/hls/12/live.m3u8
+央视,CCTV-11 戏曲,3,FAIL,,1016,1020,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv11hd.m3u8?auth=test20251009
+央视,CCTV-11 戏曲,4,FAIL,,814,816,,,0,HTTP 404,http://198.204.228.26/live/cctv11hd.m3u8
+央视,CCTV-11 戏曲,5,FAIL,,750,755,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv11.m3u8
+央视,CCTV-11 戏曲,6,FAIL,,897,900,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cctv11hd.m3u8?auth=testpub
+央视,CCTV-12 社会与法,1,FAIL,,796,803,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv12md \u6ca1\u6709\u914d\u7f6e\u4e",http://74.91.26.218:82/live/cctv12hd.m3u8
+央视,CCTV-12 社会与法,2,SLOW,0.01,654,660,,,571,,http://120.40.39.246:352/newlive/live/hls/13/live.m3u8
+央视,CCTV-12 社会与法,3,FAIL,,781,784,,,0,HTTP 404,http://107.150.60.122/live/cctv12hd.m3u8
+央视,CCTV-12 社会与法,4,FAIL,,884,886,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cctv12hd.m3u8?auth=testpub
+央视,CCTV-12 社会与法,5,FAIL,,1662,1665,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv12hd.m3u8?auth=test20251009
+央视,CCTV-12 社会与法,6,FAIL,,792,795,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv12.m3u8
+央视,CCTV-13 新闻,1,OK,25.89,70,74,,,524288,,http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
+央视,CCTV-13 新闻,2,FAIL,,809,811,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv13md \u6ca1\u6709\u914d\u7f6e\u4e",http://74.91.26.218:82/live/cctv13hd.m3u8
+央视,CCTV-13 新闻,3,FAIL,,1014,1018,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009
+央视,CCTV-13 新闻,4,FAIL,,791,795,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd
+央视,CCTV-13 新闻,5,FAIL,,192,197,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000067.m3u8
+央视,CCTV-13 新闻,6,FAIL,,,6002,,,0,连接超时/不可达,http://bztv.tvbus.cc:8081/cdnlive/cctv13.m3u8
+央视,CCTV-14 少儿,1,FAIL,,850,852,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv14 \u6ca1\u6709\u914d\u7f6e\u4efb",http://74.91.26.218:82/live/cctv14hd.m3u8
+央视,CCTV-14 少儿,2,OK,2.19,575,578,,,524288,,http://120.40.39.246:352/newlive/live/hls/15/live.m3u8
+央视,CCTV-14 少儿,3,FAIL,,808,811,,,0,HTTP 404,http://198.204.228.26/live/cctv14hd.m3u8
+央视,CCTV-14 少儿,4,FAIL,,774,778,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv14.m3u8
+央视,CCTV-14 少儿,5,FAIL,,868,870,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv14hd.m3u8?auth=test20251009
+央视,CCTV-14 少儿,6,FAIL,,707,710,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv14hd
+央视,CCTV-15 音乐,1,FAIL,,815,817,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv15 \u6ca1\u6709\u914d\u7f6e\u4efb",http://74.91.26.218:82/live/cctv15hd.m3u8
+央视,CCTV-15 音乐,2,FAIL,,197,199,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000133.m3u8
+央视,CCTV-15 音乐,3,OK,2.27,440,442,,,524288,,http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
+央视,CCTV-15 音乐,4,FAIL,,792,796,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/cctv15.m3u8
+央视,CCTV-15 音乐,5,FAIL,,1014,1016,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv15hd.m3u8?auth=test20251009
+央视,CCTV-15 音乐,6,FAIL,,738,740,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv15hd
+央视,CCTV-15 音乐,7,FAIL,,765,768,,,0,HTTP 404,http://198.204.228.26/live/cctv15hd.m3u8
+央视,CCTV-16 奥林匹克,1,FAIL,,799,801,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv16 \u6ca1\u6709\u914d\u7f6e\u4efb",http://74.91.26.218:82/live/cctv16hd.m3u8
+央视,CCTV-16 奥林匹克,2,FAIL,,1101,1103,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
+央视,CCTV-16 奥林匹克,3,FAIL,,3539,3542,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cctv16hd.m3u8?auth=testpub
+央视,CCTV-16 奥林匹克,4,FAIL,,,6002,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/cctv16.m3u8
+央视,CCTV-16 奥林匹克,5,FAIL,,,455,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226120/index.m3u8
+央视,CCTV-16 奥林匹克,6,FAIL,,1025,1028,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/709089.m3u8
+央视,CCTV-17 农业农村,1,FAIL,,1707,1712,,,0,"非HLS内容: {""error"":""\u9891\u9053 cctv17 \u6ca1\u6709\u914d\u7f6e\u4efb",http://74.91.26.218:82/live/cctv17hd.m3u8
+央视,CCTV-17 农业农村,2,FAIL,,198,200,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000204.m3u8
+央视,CCTV-17 农业农村,3,FAIL,,715,717,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv17hd
+央视,CCTV-17 农业农村,4,FAIL,,974,979,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009
+央视,CCTV-17 农业农村,5,FAIL,,1196,3430,,,0,连接超时/不可达,https://live.264788.xyz/channel/cctv17?streamid=348c8c0c04a6d2b900e5a3bcb4af8ce1&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,CCTV-17 农业农村,6,FAIL,,1099,4764,,,0,连接超时/不可达,https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,CCTV 健康,1,FAIL,,861,865,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/wsjk.m3u8?auth=testpub
+央视,CCTV 高尔夫·网球,1,FAIL,,1016,1020,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
+央视,CCTV+ 1 频道,1,FAIL,,192,195,1280x600,1000,0,master分档;分片HTTP404,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
+央视,CCTV+ 2 频道,1,OK,13.84,192,194,1280x600,1000,524288,master分档,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
+央视,CCTV-央视台球,1,SLOW,0.0,1782,1782,,,166,直链,http://173.208.212.130:8181/720p/ystq.m3u8
+央视,央视文化精品,1,SLOW,0.0,1678,1678,,,166,直链,http://173.208.212.130:8181/720p/ysjp.m3u8
+央视,怀旧剧场,1,SLOW,0.0,1771,1771,,,166,直链,http://173.208.212.130:8181/720p/hjjc.m3u8
+央视,怀旧剧场,2,FAIL,,828,830,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hjjc
+央视,怀旧剧场,3,FAIL,,1006,1010,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub
+央视,怀旧剧场,4,FAIL,,1266,1313,,,0,连接超时/不可达,https://live.264788.xyz/channel/huaijiujuchang?streamid=7e5d1abdddde08f588234f3f640f75ff&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,怀旧剧场,5,FAIL,,1282,1284,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/708853.m3u8
+央视,第一剧场,1,SLOW,0.0,1778,1778,,,166,直链,http://173.208.212.130:8181/720p/dyjc.m3u8
+央视,第一剧场,2,FAIL,,729,733,,,0,HTTP 404,http://107.150.60.122/live/dyjc.m3u8
+央视,第一剧场,3,FAIL,,806,809,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc
+央视,第一剧场,4,FAIL,,876,878,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
+央视,第一剧场,5,FAIL,,1288,1348,,,0,连接超时/不可达,https://live.264788.xyz/channel/diyijuchang?streamid=e9b0fb1ca135a4aeae12944494883794&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,第一剧场,6,FAIL,,4464,4524,,,0,连接超时/不可达,https://live.264788.xyz/channel/diyijuchang?streamid=d81e188b59ece96b7e8f1ce34aea3ef8&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,风云剧场,1,SLOW,0.0,1766,1766,,,166,直链,http://173.208.212.130:8181/720p/fyjc.m3u8
+央视,风云剧场,2,FAIL,,872,877,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub
+央视,风云剧场,3,FAIL,,758,760,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyjc
+央视,风云剧场,4,FAIL,,1232,1289,,,0,连接超时/不可达,https://live.264788.xyz/channel/fengyunjuchang?streamid=31e7b5b7032d25dd215a4069cdee1a48&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,风云剧场,5,FAIL,,1600,2024,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/708861.m3u8
+央视,海南卫视,1,FAIL,,84,87,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000473.m3u8
+央视,海南卫视,2,FAIL,,,422,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226154/index.m3u8
+央视,海南卫视,3,FAIL,,6,10,,,0,HTTP 502,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227029/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EEuBMjt2kLMD8fAO7QYER7Q%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND
+央视,福建海峡卫视,1,SLOW,0.0,3875,3878,,,22,,http://r.jdshipin.com/WtYt3
+央视,CETV-1,1,FAIL,,729,732,,,0,HTTP 404,http://198.204.228.26/live/cetv1hd.m3u8
+央视,CETV-1,2,FAIL,,795,799,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd
+央视,CETV-1,3,FAIL,,968,971,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub
+央视,CETV-1,4,FAIL,,66,69,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000135.m3u8
+央视,CETV-1,5,FAIL,,,465,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221225775/index.m3u8
+央视,CETV-3,1,FAIL,,758,761,,,0,HTTP 404,http://107.150.60.122/live/cetv3.m3u8
+央视,CETV-3,2,FAIL,,821,823,,,0,HTTP 404,http://198.204.228.26/live/cetv3.m3u8
+央视,CETV-3,3,FAIL,,,6002,,,0,连接超时/不可达,http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226722/1.m3u8
+央视,CETV-3,4,FAIL,,,6002,,,0,连接超时/不可达,http://ott.mobaibox.com/PLTV/3/224/3221227018/index.m3u8
+央视,CETV-3,5,FAIL,,7,10,,,0,HTTP 502,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226577/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EhE2Z89HKgsQOlN9opVn1iw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNN03yUnk4zBVk1bynPPL3hZ%2CEND
+央视,文化精品,1,FAIL,,760,763,,,0,HTTP 404,http://107.150.60.122/live/ysjp.m3u8
+央视,文化精品,2,FAIL,,844,848,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/ysjp.m3u8?auth=testpub
+央视,文化精品,3,FAIL,,1218,1268,,,0,连接超时/不可达,https://live.264788.xyz/channel/yangshiwenhuajingpin?streamid=bc185d1ef1e528922e83efd845006277&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,文化精品,4,FAIL,,3584,3586,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/708832.m3u8
+央视,央视台球,1,FAIL,,733,737,,,0,HTTP 404,http://107.150.60.122/live/ystq.m3u8
+央视,央视台球,2,FAIL,,795,798,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ystq
+央视,央视台球,3,FAIL,,1004,1006,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub
+央视,央视台球,4,FAIL,,,6001,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/ystq.m3u8
+央视,央视台球,5,FAIL,,2941,3294,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/708855.m3u8
+央视,风云音乐,1,FAIL,,749,751,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyyy
+央视,风云音乐,2,FAIL,,1648,1650,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
+央视,风云音乐,3,FAIL,,1156,1211,,,0,连接超时/不可达,https://live.264788.xyz/channel/fengyunyinyue?streamid=be37d16b874e7ba11dd383d7ecd75752&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,风云音乐,4,FAIL,,2353,2404,,,0,连接超时/不可达,https://live.264788.xyz/channel/fengyunyinyue?streamid=1b41fb9153cba3ee19bd5d1b323da27e&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,风云音乐,5,FAIL,,,6003,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/fyyy.m3u8
+央视,女性时尚,1,FAIL,,1654,1656,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub
+央视,女性时尚,2,FAIL,,790,793,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nxss
+央视,女性时尚,3,FAIL,,,6003,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/nxss.m3u8
+央视,高尔夫网球,1,FAIL,,2690,2695,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
+央视,高尔夫网球,2,FAIL,,,6005,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/gefwq.m3u8
+央视,高尔夫网球,3,FAIL,,825,829,,,0,HTTP 404,http://104.152.209.49:8181/720p/gefwq.m3u8
+央视,高尔夫网球,4,FAIL,,963,968,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/708857.m3u8
+央视,风云足球,1,FAIL,,779,781,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyzq
+央视,风云足球,2,FAIL,,807,810,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
+央视,风云足球,3,FAIL,,,6003,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/fyzq.m3u8
+央视,电视指南,1,FAIL,,724,726,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dszn
+央视,世界地理,1,FAIL,,711,713,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sjdl
+央视,世界地理,2,FAIL,,1865,1867,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub
+央视,兵器科技,1,FAIL,,863,866,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub
+央视,兵器科技,2,FAIL,,769,771,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gfjs
+央视,兵器科技,3,FAIL,,1225,1286,,,0,连接超时/不可达,https://live.264788.xyz/channel/bingqikeji?streamid=530cb4e58bbc48b7fc26f5e0a2e47966&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,兵器科技,4,FAIL,,1046,1098,,,0,连接超时/不可达,https://live.264788.xyz/channel/bingqikeji?streamid=6fc55a0966bdad1e1cdf39a4d37dd776&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+央视,兵器科技,5,FAIL,,,6003,,,0,连接超时/不可达,http://207.56.13.146:81/cdnlive/gfjs.m3u8
+卫视,湖南卫视,1,OK,40.33,105,108,,,524288,,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+卫视,湖南卫视,2,OK,41.12,77,80,,,524288,,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+卫视,湖南卫视,3,OK,15.03,201,250,,,524288,,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+卫视,湖南卫视,4,FAIL,,732,734,,,0,HTTP 404,http://107.150.60.122/live/hnwshd.m3u8
+卫视,湖南卫视,5,FAIL,,797,800,,,0,"非HLS内容: {""error"":""\u9891\u9053 hnwsmd \u6ca1\u6709\u914d\u7f6e\u4efb",http://74.91.26.218:82/live/hnwshd.m3u8
+卫视,湖南卫视,6,FAIL,,809,814,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd
+卫视,浙江卫视,1,OK,32.02,45,50,,,524288,,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
+卫视,浙江卫视,2,OK,21.08,121,124,,,524288,,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+卫视,浙江卫视,3,OK,34.38,47,51,,,524288,,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+卫视,浙江卫视,4,FAIL,,786,791,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
+卫视,浙江卫视,5,FAIL,,738,740,,,0,HTTP 404,http://107.150.60.122/live/zjwshd.m3u8
+卫视,浙江卫视,6,FAIL,,4156,4158,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
+卫视,浙江卫视,7,OK,27.96,69,72,,,524288,,http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
+卫视,江苏卫视,1,OK,1.98,238,242,,,524288,,http://8.138.7.223/tv/jsws4k.php
+卫视,江苏卫视,2,FAIL,,781,783,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd
+卫视,江苏卫视,3,FAIL,,760,763,,,0,HTTP 404,http://107.150.60.122/live/jswshd.m3u8
+卫视,江苏卫视,4,FAIL,,1754,1757,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009
+卫视,江苏卫视,5,FAIL,,828,830,,,0,HTTP 404,http://104.152.209.49:8181/720p/jsws.m3u8
+卫视,江苏卫视,6,FAIL,,866,869,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/jswshd.m3u8?auth=testpub
+卫视,山东卫视,1,FAIL,,80,83,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000099.m3u8
+卫视,山东卫视,2,FAIL,,763,766,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd
+卫视,山东卫视,3,FAIL,,730,733,,,0,HTTP 404,http://107.150.60.122/live/sdwshd.m3u8
+卫视,山东卫视,4,FAIL,,814,818,,,0,HTTP 404,http://198.204.228.26/live/sdwshd.m3u8
+卫视,山东卫视,5,FAIL,,841,843,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub
+卫视,山东卫视,6,FAIL,,69,72,,,0,HTTP 404,http://101.35.240.114:88/live.php?id=山东卫视4K
+卫视,广东卫视,1,FAIL,,194,198,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000092.m3u8
+卫视,广东卫视,2,FAIL,,756,760,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
+卫视,广东卫视,3,FAIL,,756,759,,,0,HTTP 404,http://107.150.60.122/live/gdwshd.m3u8
+卫视,广东卫视,4,FAIL,,851,855,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub
+卫视,广东卫视,5,FAIL,,59,62,,,0,HTTP 404,http://101.35.240.114:88/live.php?id=广东卫视4K
+卫视,广东卫视,6,FAIL,,1048,1054,,,0,HTTP 403,https://hls-gateway.vpstv.net/streams/476943.m3u8
+卫视,东方卫视,1,OK,2.83,152,154,,,524288,,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
+卫视,东方卫视,2,FAIL,,1634,1637,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/dfwshd.m3u8?auth=test20251009
+卫视,东方卫视,3,FAIL,,864,868,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
+卫视,东方卫视,4,FAIL,,795,800,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd
+卫视,东方卫视,5,FAIL,,774,777,,,0,HTTP 404,http://107.150.60.122/live/dfwshd.m3u8
+卫视,东方卫视,6,FAIL,,64,67,,,0,HTTP 404,http://101.35.240.114:88/live.php?id=东方卫视4K
+卫视,东方卫视,7,FAIL,,216,255,,,0,HTTP 404,https://txmov2.a.kwimgs.com/bs3/video-hls/5219953535631090825_hlsb.m3u8
+卫视,北京卫视,1,FAIL,,74,76,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000083.m3u8
+卫视,北京卫视,2,FAIL,,799,802,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=bjwshd
+卫视,北京卫视,3,FAIL,,751,755,,,0,HTTP 404,http://107.150.60.122/live/bjwshd.m3u8
+卫视,北京卫视,4,FAIL,,819,821,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009
+卫视,北京卫视,5,FAIL,,815,817,,,0,HTTP 404,http://104.152.209.49:8181/720p/bjws.m3u8
+卫视,北京卫视,6,FAIL,,426,428,,,0,HTTP 403,http://8.138.7.223/tv/btime.php?id=bjws4k
+卫视,安徽卫视,1,FAIL,,832,835,,,0,HTTP 404,http://104.152.209.49:8181/720p/ahws.m3u8
+卫视,安徽卫视,2,FAIL,,729,731,,,0,HTTP 404,http://107.150.60.122/live/ahwshd.m3u8
+卫视,安徽卫视,3,FAIL,,676,679,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
+卫视,安徽卫视,4,FAIL,,734,737,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/ahws.m3u8
+卫视,安徽卫视,5,FAIL,,774,776,,,0,HTTP 404,http://198.204.228.26/live/ahwshd.m3u8
+卫视,湖北卫视,1,FAIL,,75,79,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000102.m3u8
+卫视,湖北卫视,2,FAIL,,761,764,,,0,HTTP 404,http://107.150.60.122/live/hbwshd.m3u8
+卫视,湖北卫视,3,FAIL,,788,793,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd
+卫视,湖北卫视,4,FAIL,,,6002,,,0,连接超时/不可达,http://iptv.huuc.edu.cn/hls/hbhd.m3u8
+卫视,湖北卫视,5,FAIL,,,416,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221225729/index.m3u8
+卫视,河南卫视,1,FAIL,,722,724,,,0,HTTP 404,http://107.150.60.122/live/hawshd.m3u8
+卫视,河南卫视,2,FAIL,,1514,1516,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd
+卫视,河南卫视,3,FAIL,,848,850,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub
+卫视,河南卫视,4,SLOW,0.0,1765,1765,,,166,直链,http://173.208.212.130:8181/720p/haws.m3u8
+卫视,河南卫视,5,FAIL,,,6003,,,0,连接超时/不可达,http://111.59.139.82:11888/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,四川卫视,1,FAIL,,747,750,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd
+卫视,四川卫视,2,FAIL,,1634,1637,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub
+卫视,四川卫视,3,FAIL,,788,790,,,0,HTTP 404,http://107.150.60.122/live/scwshd.m3u8
+卫视,四川卫视,4,FAIL,,1004,1069,,,0,连接超时/不可达,https://live.264788.xyz/channel/sichuanweishi4k?streamid=21be5901ee81559c827dc84e46f26452&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,四川卫视,5,FAIL,,972,1025,,,0,连接超时/不可达,https://live.264788.xyz/channel/sichuanweishi4k?streamid=401bf692a1a8b91298f26077d53316d6&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,辽宁卫视,1,FAIL,,709,711,,,0,HTTP 404,http://107.150.60.122/live/lnwshd.m3u8
+卫视,辽宁卫视,2,FAIL,,792,797,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnwshd
+卫视,辽宁卫视,3,FAIL,,776,780,,,0,HTTP 404,http://198.204.228.26/live/lnwshd.m3u8
+卫视,辽宁卫视,4,FAIL,,769,772,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/lnws.m3u8
+卫视,辽宁卫视,5,FAIL,,1641,1643,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/lnwshd.m3u8?auth=testpub
+卫视,天津卫视,1,FAIL,,715,719,,,0,HTTP 404,http://107.150.60.122/live/tjwshd.m3u8
+卫视,天津卫视,2,FAIL,,776,779,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
+卫视,天津卫视,3,FAIL,,1037,1040,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub
+卫视,天津卫视,4,FAIL,,,6002,,,0,连接超时/不可达,http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,重庆卫视,1,FAIL,,727,729,,,0,HTTP 404,http://107.150.60.122/live/cqwshd.m3u8
+卫视,重庆卫视,2,FAIL,,823,829,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
+卫视,重庆卫视,3,FAIL,,,6002,,,0,连接超时/不可达,http://iptv.huuc.edu.cn/hls/cqhd.m3u8
+卫视,重庆卫视,4,FAIL,,,443,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226171/index.m3u8
+卫视,重庆卫视,5,FAIL,,15,19,,,0,HTTP 502,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226963/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EjTXsJprEx2nE38tdvu5lhA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND
+卫视,江西卫视,1,SLOW,0.88,3606,3608,,,524288,,http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,江西卫视,2,FAIL,,774,777,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd
+卫视,江西卫视,3,FAIL,,734,736,,,0,HTTP 404,http://107.150.60.122/live/jxwshd.m3u8
+卫视,江西卫视,4,FAIL,,1016,1020,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub
+卫视,江西卫视,5,FAIL,,1035,2045,,,0,连接超时/不可达,https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,河北卫视,1,FAIL,,80,82,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000108.m3u8
+卫视,河北卫视,2,OK,14.03,199,201,,,524288,,https://event.pull.hebtv.com/live/live101.m3u8
+卫视,河北卫视,3,OK,28.93,109,113,,,524288,,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8
+卫视,河北卫视,4,FAIL,,831,835,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hewshd
+卫视,河北卫视,5,FAIL,,868,872,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/hewshd.m3u8?auth=testpub
+卫视,河北卫视,6,FAIL,,750,753,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/hews.m3u8
+卫视,陕西卫视,1,FAIL,,723,726,,,0,HTTP 404,http://192.151.150.154/live/snwshd.m3u8
+卫视,陕西卫视,2,FAIL,,874,879,,,0,HTTP 404,http://107.150.60.122/live/snwshd.m3u8
+卫视,陕西卫视,3,FAIL,,720,723,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd
+卫视,陕西卫视,4,FAIL,,1398,1454,,,0,连接超时/不可达,https://live.264788.xyz/channel/shaanxiweishi?streamid=9dc887dba8ecb4e4143baf4f2373800c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,陕西卫视,5,FAIL,,14,16,,,0,HTTP 502,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226999/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EsGLKaSqf0wDZMbAjeQtfyw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND
+卫视,云南卫视,1,FAIL,,66,67,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000482.m3u8
+卫视,云南卫视,2,FAIL,,720,724,,,0,HTTP 404,http://192.151.150.154/live/ynwshd.m3u8
+卫视,云南卫视,3,FAIL,,717,724,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd
+卫视,云南卫视,4,FAIL,,714,716,,,0,HTTP 404,http://107.150.60.122/live/ynwshd.m3u8
+卫视,云南卫视,5,FAIL,,,432,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226109/index.m3u8
+卫视,贵州卫视,1,FAIL,,1520,1530,,,0,HTTP 404,http://107.150.60.122/live/gzwshd.m3u8
+卫视,贵州卫视,2,FAIL,,759,763,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/gzws.m3u8
+卫视,贵州卫视,3,FAIL,,788,813,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd
+卫视,贵州卫视,4,FAIL,,1633,1641,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gzwshd.m3u8?auth=testpub
+卫视,贵州卫视,5,FAIL,,774,1774,,,0,连接超时/不可达,https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,广西卫视,1,FAIL,,85,111,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000116.m3u8
+卫视,广西卫视,2,FAIL,,766,768,,,0,HTTP 404,http://107.150.60.122/live/gxwshd.m3u8
+卫视,广西卫视,3,FAIL,,1016,1018,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd
+卫视,广西卫视,4,FAIL,,763,768,,,0,HTTP 404,http://198.204.228.26/live/gxwshd.m3u8
+卫视,广西卫视,5,FAIL,,858,861,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gxwshd.m3u8?auth=testpub
+卫视,东南卫视,1,FAIL,,135,138,,,0,分片超时/不可达,http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
+卫视,东南卫视,2,FAIL,,83,88,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000483.m3u8
+卫视,东南卫视,3,FAIL,,863,868,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+卫视,东南卫视,4,FAIL,,759,762,,,0,HTTP 404,http://107.150.60.122/live/dnwshd.m3u8
+卫视,东南卫视,5,FAIL,,867,875,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
+卫视,东南卫视,6,FAIL,,,6002,,,0,连接超时/不可达,http://iptv.huuc.edu.cn/hls/dnhd.m3u8
+卫视,深圳卫视,1,FAIL,,82,86,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000100.m3u8
+卫视,深圳卫视,2,FAIL,,741,747,,,0,HTTP 404,http://107.150.60.122/live/szwshd.m3u8
+卫视,深圳卫视,3,FAIL,,790,796,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
+卫视,深圳卫视,4,FAIL,,877,925,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
+卫视,深圳卫视,5,FAIL,,73,84,,,0,HTTP 404,http://101.35.240.114:88/live.php?id=深圳卫视4K
+卫视,深圳卫视,6,FAIL,,457,620,,,0,HTTP 404,http://38.64.72.148:80/hls/modn/list/4007/playlist.m3u8
+卫视,深圳卫视,7,FAIL,,,6002,,,0,连接超时/不可达,http://iptv.huuc.edu.cn/hls/szhd.m3u8
+卫视,深圳卫视,8,FAIL,,,891,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221225728/index.m3u8
+卫视,深圳卫视,9,FAIL,,,517,,,0,连接超时/不可达,http://php.jdshipin.com/TVOD/hnyd.php?id=200000001898/460000089800010068
+卫视,深圳卫视,10,FAIL,,,31,,,0,连接超时/不可达,https://smart.pendy.dpdns.org/Smart.php?id=shenzhen
+卫视,深圳卫视,11,FAIL,,,428,,,0,连接超时/不可达,http://z.b.bkpcp.top/m.php?id=szws
+卫视,黑龙江卫视,1,OK,7.22,346,348,,,524288,,https://idclive.hljtv.com:4430/live/hljws_own.m3u8
+卫视,黑龙江卫视,2,FAIL,,241,288,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000095.m3u8
+卫视,黑龙江卫视,3,FAIL,,789,940,,,0,HTTP 404,http://107.150.60.122/live/hljwshd.m3u8
+卫视,黑龙江卫视,4,FAIL,,1514,1517,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd
+卫视,黑龙江卫视,5,FAIL,,847,850,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub
+卫视,黑龙江卫视,6,FAIL,,766,769,,,0,HTTP 404,http://198.204.228.26/live/hljwshd.m3u8
+卫视,吉林卫视,1,OK,14.36,68,71,,,524288,,http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,吉林卫视,2,FAIL,,773,776,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd
+卫视,吉林卫视,3,FAIL,,702,705,,,0,HTTP 404,http://107.150.60.122/live/jlwshd.m3u8
+卫视,吉林卫视,4,FAIL,,861,863,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/jlwshd.m3u8?auth=testpub
+卫视,吉林卫视,5,FAIL,,,448,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226149/index.m3u8
+卫视,内蒙古卫视,1,OK,32.76,201,205,,,1727908,,http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
+卫视,内蒙古卫视,2,FAIL,,760,763,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nmgws
+卫视,内蒙古卫视,3,FAIL,,752,757,,,0,HTTP 404,http://107.150.60.122/live/nmgws.m3u8
+卫视,内蒙古卫视,4,FAIL,,1300,1370,,,0,连接超时/不可达,https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,内蒙古卫视,5,FAIL,,1219,1292,,,0,连接超时/不可达,https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,新疆卫视,1,OK,3.28,155,158,,,524288,,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd
+卫视,新疆卫视,2,FAIL,,800,814,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xjws
+卫视,新疆卫视,3,FAIL,,729,735,,,0,HTTP 404,http://107.150.60.122/live/xjws.m3u8
+卫视,新疆卫视,4,FAIL,,800,803,,,0,HTTP 404,http://198.204.228.26/live/xjws.m3u8
+卫视,新疆卫视,5,FAIL,,831,838,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/xjws.m3u8?auth=testpub
+卫视,新疆卫视,6,FAIL,,961,1900,,,0,连接超时/不可达,https://live.264788.xyz/channel/xinjiangweishi?streamid=4f481f56ae39ce5d24203471de9df635&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,三沙卫视,1,FAIL,,526,529,,,0,"非HLS内容: {""error"":""\u9891\u9053 sswshd \u6ca1\u6709\u914d\u7f6e\u4efb",http://sagrad.org:8181/3m1080p/ssws.m3u8
+卫视,三沙卫视,2,FAIL,,720,722,,,0,HTTP 404,http://107.150.60.122/live/ssws.m3u8
+卫视,三沙卫视,3,FAIL,,782,786,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws
+卫视,三沙卫视,4,FAIL,,771,774,,,0,HTTP 404,http://198.204.228.26/live/ssws.m3u8
+卫视,三沙卫视,5,FAIL,,868,872,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub
+卫视,人间卫视,1,OK,2.05,732,734,,,524288,,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
+卫视,人间卫视,2,OK,2.67,193,338,,,524288,,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
+卫视,兵团卫视,1,FAIL,,496,498,,,0,"非HLS内容: {""error"":""\u9891\u9053 btwshd \u6ca1\u6709\u914d\u7f6e\u4efb",http://sagrad.org:8181/3m1080p/btws.m3u8
+卫视,农林卫视,1,FAIL,,109,112,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000122.m3u8
+卫视,农林卫视,2,FAIL,,754,756,,,0,HTTP 404,http://sagrad.org:8181/3m1080p/snnl.m3u8
+卫视,南方卫视,1,OK,4.11,108,110,,,524288,,http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
+卫视,厦门卫视,1,FAIL,,714,717,,,0,HTTP 404,http://107.150.60.122/live/xmws.m3u8
+卫视,大湾区卫视,1,FAIL,,754,758,,,0,HTTP 404,http://107.150.60.122/live/nfws.m3u8
+卫视,大湾区卫视,2,FAIL,,793,796,,,0,HTTP 404,http://198.204.228.26/live/nfws.m3u8
+卫视,大湾区卫视,3,FAIL,,780,783,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws
+卫视,大湾区卫视,4,FAIL,,1893,1896,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/nfws.m3u8?auth=testpub
+卫视,宁夏卫视,1,FAIL,,98,101,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000118.m3u8
+卫视,宁夏卫视,2,FAIL,,754,756,,,0,HTTP 404,http://107.150.60.122/live/nxws.m3u8
+卫视,宁夏卫视,3,FAIL,,795,797,,,0,HTTP 404,http://198.204.228.26/live/nxws.m3u8
+卫视,宁夏卫视,4,FAIL,,993,1053,,,0,连接超时/不可达,https://live.264788.xyz/channel/ningxiaweishi?streamid=e1236348f815c36a0429357e5b5c5f10&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,宁夏卫视,5,FAIL,,1104,1176,,,0,连接超时/不可达,https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,宁夏卫视,6,FAIL,,1051,1107,,,0,连接超时/不可达,https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,安多卫视,1,OK,7.37,63,66,,2560,267148,master分档,http://play.kankanlive.com/live/1711956137852982.m3u8
+卫视,山西卫视,1,OK,4.37,135,140,,,524288,,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8
+卫视,山西卫视,2,OK,6.2,327,329,,,524288,,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
+卫视,山西卫视,3,FAIL,,796,799,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd
+卫视,山西卫视,4,FAIL,,737,741,,,0,HTTP 404,http://107.150.60.122/live/sxwshd.m3u8
+卫视,山西卫视,5,FAIL,,734,740,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/sxws.m3u8
+卫视,山西卫视,6,FAIL,,1083,1143,,,0,连接超时/不可达,https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,山西卫视,7,FAIL,,1957,2016,,,0,连接超时/不可达,https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,康巴卫视,1,OK,15.42,69,72,,,524288,,http://110.185.237.164:8888/hls/30/index.m3u8
+卫视,延边卫视,1,OK,29.96,102,105,,,524288,,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
+卫视,延边卫视,2,OK,17.62,181,185,,,524288,,https://srs.iyb983.cn/video/CYS/index.m3u8
+卫视,延边卫视,3,OK,18.56,148,150,,,524288,,https://srs.iyb983.cn:443/video/CYS/index.m3u8
+卫视,延边卫视,4,FAIL,,209,212,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000117.m3u8
+卫视,海峡卫视,1,FAIL,,61,63,,8200,0,master分档;播放列表无分片,http://8.138.7.223/tv/hxws.m3u8
+卫视,甘肃卫视,1,FAIL,,78,81,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000119.m3u8
+卫视,甘肃卫视,2,OK,2.19,90,94,,,524288,,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
+卫视,甘肃卫视,3,FAIL,,2948,2951,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
+卫视,甘肃卫视,4,FAIL,,791,794,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
+卫视,甘肃卫视,5,FAIL,,,508,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226090/index.m3u8
+卫视,甘肃卫视,6,FAIL,,6,9,,,0,HTTP 502,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227020/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Err-CLugPnTcUinEM8JeySg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND
+卫视,西藏卫视,1,FAIL,,84,91,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000121.m3u8
+卫视,西藏卫视,2,OK,2.01,1590,1593,,,524288,,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,西藏卫视,3,OK,15.92,246,248,,,1456624,,https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8
+卫视,西藏卫视,4,FAIL,,755,757,,,0,HTTP 404,http://107.150.60.122/live/xzws.m3u8
+卫视,西藏卫视,5,FAIL,,814,816,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xzws
+卫视,西藏卫视,6,FAIL,,1105,1161,,,0,连接超时/不可达,https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+卫视,青海卫视,1,FAIL,,208,210,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000111.m3u8
+卫视,青海卫视,2,FAIL,,734,736,,,0,HTTP 404,http://107.150.60.122/live/qhws.m3u8
+卫视,青海卫视,3,FAIL,,785,788,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws
+卫视,青海卫视,4,OK,5.02,326,328,,,165816,,https://hls-qhmh.lanzhousobey.cn/qhmh/mhds.m3u8
+卫视,青海卫视,5,FAIL,,,454,,,0,连接超时/不可达,https://zby.130519.xyz/PLTV/11/224/3221226105/index.m3u8
+少儿,卡酷少儿,1,FAIL,,736,739,,,0,HTTP 404,http://sagrad.org:8181/3m1080p/btvkk.m3u8
+少儿,优漫卡通,1,FAIL,,799,802,,,0,HTTP 404,http://192.151.150.154/live/ymkt.m3u8
+少儿,嘉佳卡通,1,FAIL,,752,755,,,0,HTTP 404,http://sagrad.org:8181/3m1080p/gdjjkt.m3u8
+少儿,卡通频道,1,SLOW,1.03,1922,1926,1920x1080,3559,524288,master分档,https://cartooncartoons.thatsoretro.com/hls/stream.m3u8
+少儿,[地灵曲] 动画版鬼吹灯,1,OK,2.6,3618,6006,,,2283225,直链,https://live.metshop.top/huya/30080216
+少儿,山东少儿频道,1,SLOW,0.0,70,73,,,10,直链,http://121.199.48.54/live1/sdxw.m3u8?id=sdse&usign=okOUUIUIlJLMkm6gnRh8kQ
+少儿,极限动画,1,SLOW,0.0,1211,1214,,,196,,https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8
+少儿,河北少儿,1,SLOW,0.0,71,73,,,10,直链,http://121.199.48.54/live1/hetv.m3u8?id=hese&usign=okOUUIUIlJLMkm6gnRh8kQ
+少儿,浙江少儿,1,OK,20.36,123,126,,,524288,,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?
+少儿,浙江少儿,2,OK,19.15,103,106,,,524288,,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8
+少儿,甘肃少儿,1,OK,15.95,268,272,,,524288,,https://live.gstv.com.cn/live/456r6be.m3u8
+少儿,黑龙江少儿,1,OK,2.35,176,179,,,81968,,https://ls.qingting.fm/live/4972/64k.m3u8
+少儿,七龙珠,1,OK,2.39,1864,6092,,,2098605,直链,https://live.metshop.top/huya/11601966
+少儿,七龙珠改,1,OK,2.49,2765,6004,,,2181857,直链,https://live.metshop.top/huya/11601966
+少儿,中华小当家,1,SLOW,1.46,2851,6005,,,1278633,直链,https://live.metshop.top/huya/11342413
+少儿,名侦探柯南,1,OK,1.8,1587,6078,,,1584798,直链,https://live.metshop.top/huya/30080236
+少儿,哆啦A梦,1,OK,2.31,2057,6027,,,2028241,直链,https://live.metshop.top/huya/11601963
+少儿,喜羊羊与灰太狼,1,SLOW,1.16,1712,6016,,,1017140,直链,https://live.metshop.top/huya/23865080
+少儿,四川科教,1,OK,40.21,66,141,,,1749340,,http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
+少儿,樱桃小丸子,1,FAIL,,1735,6002,,,0,连接超时/不可达,https://live.metshop.top/huya/11342394
+少儿,浙江教育,1,OK,17.7,148,152,,,524288,,https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8?
+少儿,浙江教育,2,OK,26.21,60,64,,,524288,,http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8
+少儿,海绵宝宝,1,OK,1.73,1598,6004,,,1515426,直链,https://live.metshop.top/huya/11352919
+少儿,湖南教育,1,OK,21.18,152,157,,,524288,,http://218.77.84.102:85/tsfile/live/156/2011_1.m3u8?key=txiptv
+少儿,辽宁青少,1,SLOW,0.0,60,64,,,10,直链,http://121.199.48.54/live1/jsbv2b.m3u8?id=lnjy&usign=okOUUIUIlJLMkm6gnRh8kQ
+少儿,邯郸科教,1,OK,15.74,156,163,,,423000,,https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
+少儿,宝宝第一台西语,1,SLOW,0.0,666,669,,1170,188,master分档,http://168.196.127.137:6001/play/a06j/index.m3u8
+少儿,尼克少儿频道,1,OK,4.22,683,685,,,1284792,,http://88.212.15.50/live/test_nick_jr/playlist.m3u8
+少儿,迪士尼 XD,1,SLOW,0.3,866,869,1048x576,2150,262108,master分档,http://185.227.34.179:8080/disney-xd/index.m3u8
+少儿,迪士尼少儿,1,SLOW,0.0,604,609,,1611,188,master分档,http://190.14.10.19:16000/play/a02d/index.m3u8
+少儿,迪士尼频道,1,OK,2.99,546,549,,,840736,,http://88.212.15.50/live/test_disney/playlist.m3u8
+少儿,韩国EBS少儿,1,OK,10.98,130,134,640x360,620,524288,master分档,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
+影视综艺,👒 李子柒,1,OK,4.44,1777,6021,,,3892187,直链,https://live.metshop.top/huya/21969336
+影视综艺,🍜 华农兄弟（乡村美食）,1,OK,6.51,4424,6060,,,5701362,直链,https://live.metshop.top/huya/20523588
+影视综艺,🏞️ 大美中国·三江源,1,OK,6.21,5857,5999,,,5433360,直链,https://live.metshop.top/huya/27175326
+影视综艺,🏞️ 大美中国·武夷山,1,OK,6.92,3027,6047,,,6098295,直链,https://live.metshop.top/huya/27175324
+影视综艺,🐼 大美自然·熊猫基地,1,OK,6.61,2940,6061,,,5788714,直链,https://live.metshop.top/huya/27175327
+影视综艺,🎭 老家门口唱大戏,1,OK,4.41,2449,6009,,,3858893,直链,https://live.metshop.top/huya/30439802
+影视综艺,🏮 年画版宣传片（非遗年画）,1,OK,4.86,2430,6049,,,4265330,直链,https://live.metshop.top/huya/27175379
+影视综艺,🏞️ 最美中国·精选一,1,OK,5.24,2682,6027,,,4632459,直链,https://live.metshop.top/huya/27949470
+影视综艺,🏞️ 最美中国·精选二,1,OK,5.27,2685,6002,,,4620738,直链,https://live.metshop.top/huya/27949472
+影视综艺,🏞️ 最美中国·精选三,1,OK,5.38,2654,6057,,,4738498,直链,https://live.metshop.top/huya/27949474
+影视综艺,🎵 声在中国音乐纪录片,1,OK,4.53,3064,6100,,,3967539,直链,https://live.metshop.top/huya/17975141
+影视综艺,🍜 风味人间3（舌尖原班·美食纪录片）,1,OK,4.98,2942,6005,,,4441269,直链,https://live.metshop.top/huya/27175380
+影视综艺,🏛️ 首都粮食博物馆,1,OK,6.46,2636,6014,,,5712884,直链,https://live.metshop.top/huya/19743455
+影视综艺,📜 百炼成钢（党史微纪录片）,1,OK,6.52,5242,6040,,,5705749,直链,https://live.metshop.top/huya/19743442
+影视综艺,🎭 国乐大典,1,FAIL,,,6002,,,0,连接超时/不可达,https://live.metshop.top/huya/19743416
+影视综艺,🎭 国乐经典,1,OK,2.44,3655,6115,,,2137354,直链,https://live.metshop.top/huya/25054266
+影视综艺,🎭 邻家诗话,1,OK,1.85,1944,6007,,,1621699,直链,https://live.metshop.top/huya/27949459
+影视综艺,🎭 敦煌仙子,1,OK,4.36,3850,6133,,,3825191,直链,https://live.metshop.top/huya/27949460
+影视综艺,👒 阅中国最中国,1,SLOW,1.02,2889,6022,,,896892,直链,https://live.metshop.top/huya/27175332
+影视综艺,👒 云游博物馆,1,OK,2.48,3198,6118,,,2167210,直链,https://live.metshop.top/huya/19743397
+影视综艺,👒 航拍中国第三季,1,OK,9.21,3840,6007,,,8067037,直链,https://live.metshop.top/huya/22414123
+影视综艺,👒 端午传统中国节,1,OK,1.88,5679,6046,,,1648334,直链,https://live.metshop.top/huya/27175302
+影视综艺,👒 最美中国拾笔绘梦,1,OK,5.6,5534,6009,,,4960356,直链,https://live.metshop.top/huya/27949469
+影视综艺,👒 了不起的中国创造,1,SLOW,1.06,3059,6021,,,927335,直链,https://live.metshop.top/huya/27175370
+影视综艺,🏛️ 云游故宫,1,OK,3.38,3646,6013,,,2997872,直链,https://live.metshop.top/huya/19743452
+影视综艺,📖 只爱评书,1,OK,4.44,4365,6080,,,3889876,直链,https://live.metshop.top/huya/20985827
+影视综艺,⛰️ 登珠峰的人,1,OK,6.78,2675,6020,,,5939087,直链,https://live.metshop.top/huya/19743398
+影视综艺,🎮 黑神话悟空文化交流,1,SLOW,1.36,1475,6007,,,1193654,直链,https://live.metshop.top/huya/26355861
+影视综艺,📜 怪口历史,1,OK,7.4,2468,6018,,,6489512,直链,https://live.metshop.top/huya/22353851
+影视综艺,👒 原始美食与生活,1,OK,5.67,2468,6034,,,4966205,直链,https://live.metshop.top/huya/21356214
+影视综艺,👒 德爷荒岛求生解说,1,OK,2.46,2407,6007,,,2151536,直链,https://live.metshop.top/huya/16289380
+影视综艺,👒 荒野小哥,1,FAIL,,1621,6002,,,0,连接超时/不可达,https://live.metshop.top/huya/24007208
+影视综艺,🎵 音乐石榴,1,OK,4.07,1577,6025,,,3569160,直链,https://live.metshop.top/huya/17091681
+影视综艺,😂 大碗娱乐小品轮播,1,OK,3.09,3207,6048,,,2736141,直链,https://live.metshop.top/yy/1454859415
+影视综艺,😂 宋小宝小品,1,SLOW,0.75,1749,6034,,,662535,直链,https://live.metshop.top/douyu/9817729
+影视综艺,😂 正恒-紫宸【相声木兰】,1,FAIL,,1716,6002,,,0,连接超时/不可达,https://live.metshop.top/huya/859042
+影视综艺,😂 相声,1,SLOW,1.19,1923,6019,,,1045040,直链,https://live.metshop.top/douyu/9273031
+影视综艺,😂 相声搜,1,SLOW,0.95,3252,6178,,,859765,直链,https://live.metshop.top/yy/34025318
+影视综艺,😂 老郭相声,1,FAIL,,3652,6001,,,0,连接超时/不可达,https://live.metshop.top/huya/25343324
+影视综艺,😂 郭德纲于谦精选相声,1,SLOW,0.06,3485,3487,,,49152,,https://live.metshop.top/huya/28274529
+影视综艺,🎬 刘老师说电影,1,OK,3.54,2545,6008,,,3100014,直链,https://live.metshop.top/douyu/8317926
+影视综艺,🎬 发条电影最TOP,1,OK,2.98,1828,6004,,,2608982,直链,https://live.metshop.top/douyu/2164691
+影视综艺,🎬 宇哥讲电影,1,OK,2.8,2440,6004,,,2521730,直链,https://live.metshop.top/douyu/2104744
+影视综艺,🎬 止戈电影,1,OK,6.81,1875,6087,,,5960788,直链,https://live.metshop.top/huya/19863777
+影视综艺,🎬 牛叔说电影,1,SLOW,0.67,2551,6005,,,582925,直链,https://live.metshop.top/douyu/2758565
+影视综艺,🎬 电影最top,1,OK,1.74,1943,6055,,,1534829,直链,https://live.metshop.top/huya/11774959
+影视综艺,🎬 电影迷小雅,1,FAIL,,2535,6007,,,0,分片超时/不可达,https://live.metshop.top/douyu/9639225
+影视综艺,🎞️ 国产大片电影,1,OK,2.73,3262,6087,,,2395005,直链,https://live.metshop.top/yy/1354926655
+影视综艺,🎞️ 国内奇幻电影大片,1,OK,2.25,1655,6060,,,1981301,直链,https://live.metshop.top/yy/1382735627
+影视综艺,🎞️ 星球大战- 宇宙电影的起点,1,OK,3.7,1737,6007,,,3234472,直链,https://live.metshop.top/huya/30080234
+影视综艺,🎞️ 狄仁杰电影,1,OK,6.21,3217,6010,,,5445150,直链,https://live.metshop.top/huya/30080229
+影视综艺,🎞️ 电影,1,OK,2.35,2604,6032,,,2060242,直链,https://live.metshop.top/huya/11352897
+影视综艺,🎞️ 电影_发哥,1,OK,5.95,1426,6090,,,5278202,直链,https://live.metshop.top/huya/11342387
+影视综艺,🎞️ 电影_宇宙,1,OK,1.88,1401,6001,,,1645684,直链,https://live.metshop.top/huya/11342428
+影视综艺,🎞️ 电影_强森,1,OK,2.12,1443,5999,,,1854642,直链,https://live.metshop.top/huya/21059581
+影视综艺,🎞️ 电影_怪兽,1,OK,1.75,2089,6017,,,1529467,直链,https://live.metshop.top/huya/21059577
+影视综艺,🎞️ 电影_推荐,1,OK,2.01,1777,6020,,,1757795,直链,https://live.metshop.top/huya/11602041
+影视综艺,🎞️ 电影_枪战,1,OK,2.79,2563,6078,,,2461379,直链,https://live.metshop.top/huya/21059579
+影视综艺,🎞️ 电影_沈腾,1,OK,4.17,1985,6052,,,3651456,直链,https://live.metshop.top/huya/11601968
+影视综艺,🎞️ 电影_海盗,1,OK,1.91,1587,6087,,,1673113,直链,https://live.metshop.top/huya/21059595
+影视综艺,🎞️ 电影_漫威,1,OK,3.24,3128,6012,,,2845273,直链,https://live.metshop.top/huya/11602034
+影视综艺,🎞️ 电影_罪犯,1,OK,2.63,2728,6092,,,2317153,直链,https://live.metshop.top/huya/11352962
+影视综艺,🎞️ 电影_警匪,1,OK,1.63,1780,6026,,,1428920,直链,https://live.metshop.top/huya/11352886
+影视综艺,🎞️ 电影_黄渤,1,OK,2.3,3078,6019,,,2014111,直链,https://live.metshop.top/huya/11352876
+影视综艺,🎞️ 粤语电影放映厅,1,OK,6.84,2203,6038,,,6019175,直链,https://live.metshop.top/huya/21059572
+影视综艺,🎞️ 精彩玄幻电影,1,FAIL,,5316,5477,,,0,分片超时/不可达,https://live.metshop.top/yy/1382688400
+影视综艺,🎞️ 香港喜剧电影 逃学威龙笑林小子,1,OK,2.03,2427,6077,,,1776760,直链,https://live.metshop.top/huya/20969142
+影视综艺,乐天电影台,1,SLOW,1.2,1219,1226,1920x1080,4584,524288,master分档,https://top-movies-rakuten-tv-pt.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rtv-6741-playout/master.m3u8
+影视综艺,电影轮播,1,OK,9.32,2267,6093,,,8184745,直链,https://live.metshop.top/huya/30631750
+影视综艺,CHC动作电影,1,FAIL,,774,777,,,0,HTTP 404,http://107.150.60.122/live/chcdz.m3u8
+影视综艺,CHC家庭影院,1,FAIL,,788,796,,,0,HTTP 404,http://192.151.150.154/live/chcjt.m3u8
+影视综艺,CHC影迷电影,1,FAIL,,753,757,,,0,HTTP 404,http://107.150.60.122/live/chchd.m3u8
+影视综艺,美亚电影,1,FAIL,,521,544,,,0,"非HLS内容: {""error"":""\u9891\u9053 mydy \u6ca1\u6709\u914d\u7f6e\u4efb\u",http://74.91.26.218:82/live/mydy.m3u8
+影视综艺,纬来电影台,1,OK,2.32,1292,1296,,,524288,,http://50.7.233.114:8278/videolandmovie/playlist.m3u8
+影视综艺,MyTime 电影网,1,OK,2.85,1093,1097,1280x720,3572,524288,master分档,https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8

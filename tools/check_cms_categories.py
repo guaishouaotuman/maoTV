@@ -15,6 +15,13 @@ ac=list 返回的 type_name 里找到，并用该名字拉 ac=videolist&t=<name>
     python tools/check_cms_categories.py --config output/vod_fongmi_v32.json
     python tools/check_cms_categories.py --site yk_portal      # 只查指定源
     python tools/check_cms_categories.py --ci                  # CI 门禁：不一致 exit 1
+    python tools/check_cms_categories.py --ci --baseline config/gate_baseline.json
+                                                              # CI 门禁：只拦「新增/恶化」的缺口
+
+基线机制（--baseline）：
+    v32 存在 16 个源的历史分类缺口（存量欠债）。若一律 exit 1，CI 会永久飘红，
+    门禁就退化成噪音。基线记录每个源当前缺口数，只有「缺口数变大」或
+    「新源出现缺口」才 exit 1；请求失败（网络抖动）只 WARN，不判死源。
 
 产物: reports/cms_category_check.md
 """
@@ -77,6 +84,7 @@ def main():
     ap.add_argument('--config', default=DEFAULT)
     ap.add_argument('--site', action='append')
     ap.add_argument('--ci', action='store_true')
+    ap.add_argument('--baseline', help='基线文件（只拦新增/恶化缺口）')
     args = ap.parse_args()
 
     path = args.config if os.path.isabs(args.config) else os.path.join(ROOT, args.config)
@@ -100,8 +108,37 @@ def main():
     results.sort(key=lambda r: (r.get('key') or ''))
 
     bad = [r for r in results if r.get('missing') or r.get('error')]
+
+    # ---- 基线比对：区分「存量欠债」与「新增/恶化」 ----
+    baseline = {}
+    if args.baseline:
+        bp = args.baseline if os.path.isabs(args.baseline) else os.path.join(ROOT, args.baseline)
+        try:
+            baseline = json.load(open(bp, encoding='utf-8')).get('cms_categories', {})
+        except Exception as e:
+            print(f'⚠ 基线文件读取失败（按无基线处理）: {e}')
+    regressions, errors, debt = [], [], []
+    for r in results:
+        key = r.get('key') or ''
+        if r.get('error'):
+            errors.append(r)          # 网络抖动：只告警，不判死源（铁律：不因一次采样判死）
+            continue
+        cur = len(r.get('missing') or [])
+        if cur == 0:
+            continue
+        allowed = baseline.get(key, 0) if args.baseline else 0
+        if cur > allowed:
+            regressions.append((r, cur, allowed))
+        else:
+            debt.append((r, cur, allowed))
+
     lines = ['# CMS 分类名一致性检查', '', f'配置: `{args.config}`',
              f'检查源数: {len(results)}，异常: {len(bad)}', '']
+    if args.baseline:
+        lines += [f'基线: `{args.baseline}`',
+                  f'- 新增/恶化（拦截）：**{len(regressions)}**',
+                  f'- 存量欠债（放行）：{len(debt)}',
+                  f'- 请求失败（告警）：{len(errors)}', '']
     for r in results:
         flag = '❌' if (r.get('missing') or r.get('error')) else '✅'
         lines.append(f'## {flag} {r.get("name")} ({r.get("key")})')
@@ -117,6 +154,13 @@ def main():
     print(f'检查 {len(results)} 源，异常 {len(bad)}，报告: {out}')
     for r in bad:
         print(f'  ❌ {r.get("name")}: missing={r.get("missing")} error={r.get("error")}')
+    if args.baseline:
+        for r, cur, allowed in regressions:
+            print(f'  ⛔ 新增/恶化: {r.get("name")} 缺口 {cur} > 基线 {allowed}')
+        print(f'  合计：新增/恶化 {len(regressions)} / 存量欠债 {len(debt)} / 请求失败 {len(errors)}')
+        if args.ci and regressions:
+            sys.exit(1)
+        return
     if args.ci and bad:
         sys.exit(1)
 

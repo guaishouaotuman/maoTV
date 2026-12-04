@@ -1,0 +1,113 @@
+﻿分组,频道,线路,状态,Mbps,首字节ms,清单ms,声明分辨率,声明带宽kbps,分片字节,备注,地址
+卫视,湖南卫视,1,OK,42.37,68,73,,,524288,,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+卫视,湖南卫视,2,OK,31.54,104,108,,,524288,,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+卫视,湖南卫视,3,OK,13.27,197,246,,,524288,,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+卫视,浙江卫视,1,OK,23.3,53,57,,,524288,,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
+卫视,浙江卫视,2,OK,16.45,133,136,,,524288,,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+卫视,浙江卫视,3,OK,31.54,40,43,,,524288,,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+卫视,江苏卫视,1,OK,1.75,248,255,,,524288,,http://8.138.7.223/tv/jsws4k.php
+卫视,江苏卫视,2,FAIL,None,774,779,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd
+卫视,江苏卫视,3,FAIL,None,715,718,,,0,HTTP 404,http://107.150.60.122/live/jswshd.m3u8
+卫视,山东卫视,1,FAIL,None,66,71,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000099.m3u8
+卫视,山东卫视,2,FAIL,None,745,748,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd
+卫视,山东卫视,3,FAIL,None,734,736,,,0,HTTP 404,http://107.150.60.122/live/sdwshd.m3u8
+卫视,广东卫视,1,FAIL,None,86,95,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000092.m3u8
+卫视,广东卫视,2,FAIL,None,730,733,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
+卫视,广东卫视,3,FAIL,None,710,713,,,0,HTTP 404,http://107.150.60.122/live/gdwshd.m3u8
+卫视,东方卫视,1,OK,32.26,114,117,,,524288,,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
+卫视,东方卫视,2,FAIL,None,818,821,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqbv/dfwshd.m3u8?auth=test20251009
+卫视,东方卫视,3,FAIL,None,800,803,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
+卫视,北京卫视,1,FAIL,None,70,73,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000083.m3u8
+卫视,北京卫视,2,FAIL,None,695,698,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=bjwshd
+卫视,北京卫视,3,FAIL,None,719,723,,,0,HTTP 404,http://107.150.60.122/live/bjwshd.m3u8
+卫视,安徽卫视,1,FAIL,None,768,772,,,0,HTTP 404,http://104.152.209.49:8181/720p/ahws.m3u8
+卫视,安徽卫视,2,FAIL,None,751,754,,,0,HTTP 404,http://107.150.60.122/live/ahwshd.m3u8
+卫视,安徽卫视,3,FAIL,None,714,717,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
+卫视,湖北卫视,1,FAIL,None,65,68,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000102.m3u8
+卫视,湖北卫视,2,FAIL,None,699,701,,,0,HTTP 404,http://107.150.60.122/live/hbwshd.m3u8
+卫视,湖北卫视,3,FAIL,None,724,727,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd
+卫视,河南卫视,1,FAIL,None,733,735,,,0,HTTP 404,http://107.150.60.122/live/hawshd.m3u8
+卫视,河南卫视,2,FAIL,None,664,667,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd
+卫视,河南卫视,3,FAIL,None,831,834,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub
+卫视,四川卫视,1,FAIL,None,681,683,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd
+卫视,四川卫视,2,FAIL,None,956,958,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub
+卫视,四川卫视,3,FAIL,None,732,735,,,0,HTTP 404,http://107.150.60.122/live/scwshd.m3u8
+卫视,辽宁卫视,1,FAIL,None,748,751,,,0,HTTP 404,http://107.150.60.122/live/lnwshd.m3u8
+卫视,辽宁卫视,2,FAIL,None,694,697,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnwshd
+卫视,辽宁卫视,3,FAIL,None,725,728,,,0,HTTP 404,http://198.204.228.26/live/lnwshd.m3u8
+卫视,天津卫视,1,FAIL,None,710,713,,,0,HTTP 404,http://107.150.60.122/live/tjwshd.m3u8
+卫视,天津卫视,2,FAIL,None,671,673,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
+卫视,天津卫视,3,FAIL,None,987,993,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub
+卫视,重庆卫视,1,FAIL,None,725,727,,,0,HTTP 404,http://107.150.60.122/live/cqwshd.m3u8
+卫视,重庆卫视,2,FAIL,None,691,696,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
+卫视,重庆卫视,3,FAIL,None,,6001,,,0,连接超时/不可达,http://iptv.huuc.edu.cn/hls/cqhd.m3u8
+卫视,江西卫视,1,OK,1.96,407,410,,,524288,,http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,江西卫视,2,FAIL,None,704,706,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd
+卫视,江西卫视,3,FAIL,None,740,742,,,0,HTTP 404,http://107.150.60.122/live/jxwshd.m3u8
+卫视,河北卫视,1,FAIL,None,79,82,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000108.m3u8
+卫视,河北卫视,2,OK,12.6,210,213,,,524288,,https://event.pull.hebtv.com/live/live101.m3u8
+卫视,河北卫视,3,OK,30.84,137,141,,,524288,,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8
+卫视,陕西卫视,1,FAIL,None,720,722,,,0,HTTP 404,http://192.151.150.154/live/snwshd.m3u8
+卫视,陕西卫视,2,FAIL,None,740,743,,,0,HTTP 404,http://107.150.60.122/live/snwshd.m3u8
+卫视,陕西卫视,3,FAIL,None,658,662,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd
+卫视,云南卫视,1,FAIL,None,74,77,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000482.m3u8
+卫视,云南卫视,2,FAIL,None,664,674,,,0,HTTP 404,http://192.151.150.154/live/ynwshd.m3u8
+卫视,云南卫视,3,FAIL,None,673,677,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd
+卫视,贵州卫视,1,FAIL,None,728,732,,,0,HTTP 404,http://107.150.60.122/live/gzwshd.m3u8
+卫视,贵州卫视,2,FAIL,None,733,737,,,0,HTTP 404,http://204.12.221.218:8181/3m1080p/gzws.m3u8
+卫视,贵州卫视,3,FAIL,None,674,677,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd
+卫视,广西卫视,1,FAIL,None,70,73,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000116.m3u8
+卫视,广西卫视,2,FAIL,None,704,707,,,0,HTTP 404,http://107.150.60.122/live/gxwshd.m3u8
+卫视,广西卫视,3,FAIL,None,716,720,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd
+卫视,东南卫视,1,FAIL,None,140,143,,,0,分片超时/不可达,http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
+卫视,东南卫视,2,FAIL,None,84,86,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000483.m3u8
+卫视,东南卫视,3,FAIL,None,701,704,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+卫视,深圳卫视,1,FAIL,None,86,88,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000100.m3u8
+卫视,深圳卫视,2,FAIL,None,727,729,,,0,HTTP 404,http://107.150.60.122/live/szwshd.m3u8
+卫视,深圳卫视,3,FAIL,None,716,718,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
+卫视,黑龙江卫视,1,OK,7.57,248,251,,,524288,,https://idclive.hljtv.com:4430/live/hljws_own.m3u8
+卫视,黑龙江卫视,2,FAIL,None,80,85,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000095.m3u8
+卫视,黑龙江卫视,3,FAIL,None,721,724,,,0,HTTP 404,http://107.150.60.122/live/hljwshd.m3u8
+卫视,吉林卫视,1,OK,15.2,68,71,,,524288,,http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,吉林卫视,2,FAIL,None,686,689,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd
+卫视,吉林卫视,3,FAIL,None,736,740,,,0,HTTP 404,http://107.150.60.122/live/jlwshd.m3u8
+卫视,内蒙古卫视,1,OK,31.3,147,150,,,2120452,,http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
+卫视,内蒙古卫视,2,FAIL,None,685,688,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nmgws
+卫视,内蒙古卫视,3,FAIL,None,695,698,,,0,HTTP 404,http://107.150.60.122/live/nmgws.m3u8
+卫视,新疆卫视,1,OK,2.98,159,161,,,524288,,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd
+卫视,新疆卫视,2,FAIL,None,729,731,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xjws
+卫视,新疆卫视,3,FAIL,None,698,700,,,0,HTTP 404,http://107.150.60.122/live/xjws.m3u8
+卫视,三沙卫视,1,FAIL,None,517,519,,,0,"非HLS内容: {""error"":""\u9891\u9053 sswshd \u6ca1\u6709\u914d\u7f6e\u4efb",http://sagrad.org:8181/3m1080p/ssws.m3u8
+卫视,三沙卫视,2,FAIL,None,743,746,,,0,HTTP 404,http://107.150.60.122/live/ssws.m3u8
+卫视,三沙卫视,3,FAIL,None,679,682,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws
+卫视,人间卫视,1,OK,1.97,722,725,,,524288,,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
+卫视,人间卫视,2,OK,1.86,201,345,,,524288,,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
+卫视,兵团卫视,1,FAIL,None,499,501,,,0,"非HLS内容: {""error"":""\u9891\u9053 btwshd \u6ca1\u6709\u914d\u7f6e\u4efb",http://sagrad.org:8181/3m1080p/btws.m3u8
+卫视,农林卫视,1,FAIL,None,202,205,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000122.m3u8
+卫视,农林卫视,2,FAIL,None,769,772,,,0,HTTP 404,http://sagrad.org:8181/3m1080p/snnl.m3u8
+卫视,南方卫视,1,OK,8.89,86,89,,,524288,,http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
+卫视,厦门卫视,1,FAIL,None,716,719,,,0,HTTP 404,http://107.150.60.122/live/xmws.m3u8
+卫视,大湾区卫视,1,FAIL,None,694,697,,,0,HTTP 404,http://107.150.60.122/live/nfws.m3u8
+卫视,大湾区卫视,2,FAIL,None,699,702,,,0,HTTP 404,http://198.204.228.26/live/nfws.m3u8
+卫视,大湾区卫视,3,FAIL,None,755,759,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws
+卫视,宁夏卫视,1,FAIL,None,79,82,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000118.m3u8
+卫视,宁夏卫视,2,FAIL,None,748,751,,,0,HTTP 404,http://107.150.60.122/live/nxws.m3u8
+卫视,宁夏卫视,3,FAIL,None,772,774,,,0,HTTP 404,http://198.204.228.26/live/nxws.m3u8
+卫视,安多卫视,1,OK,7.29,77,82,,2560,271660,master分档,http://play.kankanlive.com/live/1711956137852982.m3u8
+卫视,山西卫视,1,OK,4.64,128,131,,,524288,,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8
+卫视,山西卫视,2,OK,5.24,215,219,,,524288,,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
+卫视,山西卫视,3,FAIL,None,716,722,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd
+卫视,康巴卫视,1,OK,15.65,74,77,,,524288,,http://110.185.237.164:8888/hls/30/index.m3u8
+卫视,延边卫视,1,OK,30.39,108,111,,,524288,,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
+卫视,延边卫视,2,OK,18.08,193,196,,,524288,,https://srs.iyb983.cn/video/CYS/index.m3u8
+卫视,延边卫视,3,OK,14.51,155,158,,,524288,,https://srs.iyb983.cn:443/video/CYS/index.m3u8
+卫视,海峡卫视,1,FAIL,None,60,64,,8200,0,master分档;播放列表无分片,http://8.138.7.223/tv/hxws.m3u8
+卫视,甘肃卫视,1,FAIL,None,74,79,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000119.m3u8
+卫视,甘肃卫视,2,OK,2.54,95,97,,,524288,,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
+卫视,甘肃卫视,3,FAIL,None,786,789,,,0,HTTP 404,http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
+卫视,西藏卫视,1,FAIL,None,70,72,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000121.m3u8
+卫视,西藏卫视,2,SLOW,1.29,237,240,,,524288,,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
+卫视,西藏卫视,3,OK,37.36,227,230,,,1265616,,https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8
+卫视,青海卫视,1,FAIL,None,205,208,,,0,分片超时/不可达,http://120.76.248.139/live/bfgd/4200000111.m3u8
+卫视,青海卫视,2,FAIL,None,766,768,,,0,HTTP 404,http://107.150.60.122/live/qhws.m3u8
+卫视,青海卫视,3,FAIL,None,724,727,,,0,HTTP 403,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws

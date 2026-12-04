@@ -1,10 +1,10 @@
 name: 更新点播聚合源
 
 on:
-  schedule:
-    # UTC；北京时间 = UTC+8。每 4 小时运行一次，错开直播任务
-    - cron: '25 */4 * * *'
-  workflow_dispatch:      # 允许手动点击运行
+  # 2026-12-04 P0（用户决定）：停用定时触发（原 cron '25 */4 * * *'，每 4 小时一次）。
+  # 原因：该工作流会无人审核地 commit + push 聚合产物，违反「自动化只观察、不改正式配置」。
+  # 保留 workflow_dispatch 供人工按需执行；产物路径在 vod/output/，不覆盖 output/vod_*_vN.json 正式地址。
+  workflow_dispatch:      # 仅手动点击运行
 
 permissions:
   contents: write         # 需要写权限把生成的配置提交回仓库

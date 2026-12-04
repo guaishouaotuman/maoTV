@@ -1,11 +1,12 @@
 name: 更新 IPTV 合并源
 
 on:
-  schedule:
-    # GitHub Actions 使用 UTC。北京时间 = UTC+8。
-    # 每小时运行一次（UTC 每小时第 5 分钟），尽量保持源实时可用
-    - cron: '5 * * * *'
-  workflow_dispatch:      # 允许在 Actions 页面手动点击运行
+  # 2026-12-04 P0（用户决定）：停用定时触发（原 cron '5 * * * *'，每小时一次）。
+  # 原因：该工作流会无人审核地 commit + push 重新聚合的直播/点播产物，
+  #       违反「自动化只观察、不改正式配置」；且其产物是不带版本号的
+  #       output/fongmi_live.json 等，与 v20/v17 正式地址并存易混淆。
+  # 保留 workflow_dispatch 供人工按需执行。
+  workflow_dispatch:      # 仅手动点击运行
 
 permissions:
   contents: write         # 需要写权限才能把生成的 m3u / 源清单提交回仓库

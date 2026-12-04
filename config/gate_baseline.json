@@ -1,0 +1,41 @@
+{
+  "_note": "门禁基线：记录 v32 现存的内容层欠债，避免旧债让 CI 永久飘红。回归判定=当前缺口数 > 基线数。修复后请把对应值下调或删除条目。",
+  "updated": "2026-12-04",
+  "source": "reports/cms_category_check.md (v32, 2026-12-04)",
+  "cms_categories": {
+    "gszy": 4,
+    "heimuer": 3,
+    "jisu": 3,
+    "mdzy": 3,
+    "site_mwek7dk983bmn": 4,
+    "site_mwek92qu36q2c": 22,
+    "site_mwekdvp9jrvf5": 1,
+    "suonizy": 4,
+    "yinghua": 3,
+    "无尽资源": 1,
+    "猫眼资源": 10,
+    "百度": 23,
+    "红牛资源": 4,
+    "虎牙": 3,
+    "速播资源": 2,
+    "金鹰资源": 4
+  },
+  "cms_category_names": {
+    "gszy": "⚡ 光速资源",
+    "heimuer": "⚡ 虎牙资源",
+    "jisu": "⚡ 极速资源",
+    "mdzy": "⚡ 魔都资源",
+    "site_mwek7dk983bmn": "⚡ 火狐资源",
+    "site_mwek92qu36q2c": "⚡ 百度资源",
+    "site_mwekdvp9jrvf5": "⚡ 豪华资源",
+    "suonizy": "⚡ 索尼资源",
+    "yinghua": "⚡ 樱花资源",
+    "无尽资源": "⚡ 无尽资源",
+    "猫眼资源": "⚡ 猫眼资源",
+    "百度": "⚡ 百度",
+    "红牛资源": "⚡ 红牛资源备用",
+    "虎牙": "⚡ 虎牙采集",
+    "速播资源": "⚡ 速播资源",
+    "金鹰资源": "⚡ 金鹰资源"
+  }
+}

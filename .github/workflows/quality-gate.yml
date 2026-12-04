@@ -1,10 +1,15 @@
-name: 质量门禁（观察模式）
+name: 质量门禁
 
-# P0 工程化工具的 CI 接入。设计原则：
-#   1. 与发布链路解耦——本工作流不 push 代码、不改正式配置，绝不阻断 update/update_vod。
-#   2. 观察模式——所有步骤 continue-on-error: true，先跑一个周期看报告，确认无误报后再改强门禁。
-#   3. 报告产物化——每轮生成 artifact + Job Summary，可追溯。
-# 触发：手动 + 每日 UTC 16:00（北京次日 00:00，错开整点更新任务）。
+# P0 修复（2026-12-04）：
+#   1. 版本引用改读 config/current.json —— 不再硬编码 v21/v13，升版自动跟随。
+#   2. 关键门禁转「真拦截」—— 去掉 continue-on-error，失败即红。
+#   3. 新增内容级断言 —— mp4 伪装直播 / 板块空 / 平台源跳广告页（P0-3）。
+#   4. 区分「确定性断言」与「网络采样」：
+#      - 确定性断言（读仓内产物）失败 => 必拦；
+#      - CMS 分类检查带基线，只拦新增/恶化，避免存量欠债把 CI 变噪音；
+#      - 频道归一化等纯报告步骤保留 continue-on-error。
+#
+# 触发：手动 + 每日 UTC 16:00（北京次日 00:00，错开整点更新任务）
 on:
   schedule:
     - cron: '0 16 * * *'
@@ -16,7 +21,7 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -34,48 +39,68 @@ jobs:
       - name: 读取当前正式版本（版本解耦）
         id: ver
         run: |
-          echo "vod_fongmi=$(python3 -c "import json;print(json.load(open('config/current.json'))['vod']['fongmi'])")" >> $GITHUB_OUTPUT
-          echo "merged_txt=$(python3 -c "import json;print(json.load(open('config/current.json'))['live']['merged_txt'])")" >> $GITHUB_OUTPUT
-          echo "### 当前门禁版本" >> $GITHUB_STEP_SUMMARY
-          echo "- 点播: $(python3 -c "import json;print(json.load(open('config/current.json'))['vod']['fongmi'])")" >> $GITHUB_STEP_SUMMARY
-          echo "- 直播: $(python3 -c "import json;print(json.load(open('config/current.json'))['live']['merged_txt'])")" >> $GITHUB_STEP_SUMMARY
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          c = json.load(open('config/current.json'))
+          print('vod_fongmi=' + c['vod']['fongmi'])
+          print('vod_tvbox=' + c['vod']['tvbox'])
+          print('merged_txt=' + c['live']['merged_txt'])
+          PY
+          {
+            echo "### 当前门禁版本"
+            echo "- 点播: ${{ steps.ver.outputs.vod_fongmi }}"
+            echo "- 直播合并层: ${{ steps.ver.outputs.merged_txt }}"
+          } >> $GITHUB_STEP_SUMMARY
 
-      - name: P0-1 csp 类名门禁
-        continue-on-error: true
+      # ================= 拦截级：确定性内容断言 =================
+      - name: 拦截 · 内容级断言（mp4 伪装/板块空/平台源跳转/版本一致性）
+        run: python tools/check_content_assertions.py --ci
+
+      # ================= 拦截级：单元门禁 =================
+      - name: 拦截 · csp 类名门禁
         run: python tools/check_csp_classes.py ${{ steps.ver.outputs.vod_fongmi }} --ci
 
-      - name: P0-2 drpy 三层烟测
-        continue-on-error: true
+      - name: 拦截 · drpy 三层烟测（真实引擎）
         run: node tools/smoke_drpy.mjs
 
-      - name: P0-3 合规拦截扫描
-        continue-on-error: true
+      - name: 拦截 · 合规/NSFW 拦截扫描
         run: python tools/check_blocklist.py --ci
 
-      - name: P0-4 直播内容级验证（轻量，不开帧解码）
-        continue-on-error: true
-        run: python tools/check_live_content.py ${{ steps.ver.outputs.merged_txt }}
+      - name: 拦截 · CMS 分类一致性（带基线，只拦新增/恶化）
+        run: |
+          python tools/check_cms_categories.py \
+            --config ${{ steps.ver.outputs.vod_fongmi }} \
+            --baseline config/gate_baseline.json --ci
 
-      - name: P0-5 频道名归一化与缺口检测
+      - name: 拦截 · 发布产物指纹守卫
+        run: python tools/guard_publish.py --ci
+
+      - name: 拦截 · 点播链路体检（详情可取 + 播放地址非赌博域）
+        run: python tools/check_vod_chain.py --word 庆余年 --ci
+
+      # ================= 拦截级：直播内容（死链阈值）=================
+      - name: 拦截 · 直播内容级验证（死链占比阈值）
+        run: python tools/check_live_content.py ${{ steps.ver.outputs.merged_txt }} --ci
+
+      # ================= 观察级：只报告，不拦 =================
+      - name: 观察 · 频道名归一化与缺口检测
         continue-on-error: true
         run: python tools/normalize_channel.py ${{ steps.ver.outputs.merged_txt }}
-
-      - name: P0-6 CMS源分类名一致性检查（防优酷坑复发）
-        continue-on-error: true
-        run: python tools/check_cms_categories.py --config ${{ steps.ver.outputs.vod_fongmi }} --ci
-
-      - name: 发布产物指纹守卫
-        continue-on-error: true
-        run: python tools/guard_publish.py --ci
 
       - name: 汇总报告到 Job Summary
         if: always()
         run: |
-          echo "## 质量门禁报告（观察模式）" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "本工作流仅生成报告，不阻断发布。详见 reports/ 与 Artifacts。" >> $GITHUB_STEP_SUMMARY
-          for f in reports/csp_class_check.md reports/blocklist_hits.md reports/channel_normalize_*.md reports/live_content_check_*.md; do
-            [ -f "$f" ] && { echo "" >> $GITHUB_STEP_SUMMARY; echo "### $f" >> $GITHUB_STEP_SUMMARY; head -12 "$f" >> $GITHUB_STEP_SUMMARY; }
+          {
+            echo "## 质量门禁报告"
+            echo ""
+            echo "拦截级步骤失败即本次门禁失败；观察级步骤只产出报告。"
+          } >> $GITHUB_STEP_SUMMARY
+          for f in reports/csp_class_check.md reports/blocklist_hits.md \
+                   reports/channel_normalize_*.md reports/live_content_check_*.md \
+                   reports/cms_category_check.md
+            reports/vod_chain_*.md
+            reports/vod_chain_*.csv; do
+            [ -f "$f" ] && { echo "" >> $GITHUB_STEP_SUMMARY; echo "### $f" >> $GITHUB_STEP_SUMMARY; head -14 "$f" >> $GITHUB_STEP_SUMMARY; }
           done
 
       - name: 上传报告产物
@@ -85,9 +110,12 @@ jobs:
           name: quality-gate-reports
           path: |
             reports/csp_class_check.md
-            output/csp_quarantine.json
-            reports/drpy_smoke.json
+            reports/cms_category_check.md
+            reports/vod_chain_*.md
+            reports/vod_chain_*.csv
             reports/blocklist_hits.md
             reports/channel_normalize_*.md
             reports/live_content_check_*.md
+            reports/drpy_smoke.json
+            output/csp_quarantine.json
           if-no-files-found: warn

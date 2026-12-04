@@ -13,11 +13,17 @@
   3. 静帧/黑屏：连续多帧解码哈希相同（可选，需 PyAV；CI 已装 av）
 
 用法：
-  python tools/check_live_content.py                       # 检查 output/iptv2_v13.m3u
-  python tools/check_live_content.py <m3u> [并发数]
+  python tools/check_live_content.py                       # 检查当前正式合并层
+  python tools/check_live_content.py <m3u|txt> [并发数]
+  python tools/check_live_content.py <txt> --ci            # 门禁：解析 0 频道或死链超阈值 → exit 1
   DRPY_LIVE_DECODE=1 python tools/check_live_content.py     # 开启帧解码（慢，需 av）
 产物：
   reports/live_content_check_YYYYMMDD.csv / .md
+
+门禁判据（--ci）：
+  - 解析到 0 个频道 → FAIL（说明传入格式与解析器不匹配，门禁形同虚设）
+  - DEAD 占比 > 阈值（默认 10%，读 config/probe.json 的 content_gate.dead_ratio_max）→ FAIL
+  - SUSPECT 只报告不拦截：短循环/广告词可能是正常台标画面，需人工复核
 """
 import concurrent.futures as cf
 import datetime
@@ -29,12 +35,53 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M3U = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else os.path.join(ROOT, 'output', 'iptv2_v13.m3u')
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+CI = '--ci' in sys.argv
+DEFAULT_TXT = os.path.join(ROOT, 'live', 'iptv_merged_v19.txt')
+
+
+def _default_source():
+    """优先读 config/current.json 的合并层，其次退回内置默认"""
+    try:
+        cur = json.load(open(os.path.join(ROOT, 'config', 'current.json'), encoding='utf-8'))
+        return os.path.join(ROOT, cur['live']['merged_txt'])
+    except Exception:
+        return DEFAULT_TXT
+
+
+M3U = ARGS[0] if ARGS else _default_source()
 WORKERS = 8  # 铁律：<=8 并发，避免高并发制造假死链
 UA = 'Mozilla/5.0 (Linux; Android 9) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'
 DECODE = os.environ.get('DRPY_LIVE_DECODE', '0') == '1'
 MAX_SEGMENTS = 3  # #EXT-X-ENDLIST 且分片<=3 → 短循环占位
 AD_KW = re.compile(r'(^|/)(ad|ads|advert|广告|placeholder|no[_ -]?signal|待机|test_pattern)([/._-]|$)', re.I)
+
+
+def parse_txt(path):
+    """TVBox 合并层：`分组,#genre#` + 同名频道多行 `频道名,url`
+    每行算一条线路（同名多行 = 多线路），逐条探测。"""
+    chans = []
+    grp = ''
+    for line in io.open(path, encoding='utf-8', errors='ignore'):
+        line = line.strip()
+        if not line:
+            continue
+        if '#genre#' in line:
+            grp = line.split(',')[0].strip()
+            continue
+        if ',' not in line:
+            continue
+        name, url = line.split(',', 1)
+        name, url = name.strip(), url.strip()
+        if name and url.lower().startswith(('http://', 'https://')):
+            chans.append({'name': name, 'group': grp, 'url': url})
+    return chans
+
+
+def parse_source(path):
+    if path.lower().endswith('.txt'):
+        return parse_txt(path)
+    return parse_m3u(path)
 
 
 def parse_m3u(path):
@@ -57,10 +104,21 @@ def parse_m3u(path):
 
 
 def fetch_body(url):
+    """返回 (http_code, body)。必须带 -w 拿状态码：
+    历史缺陷——只取 body 会把 404/403 的 HTML 错误页当成"可达"，制造 0 死链假象。"""
     r = subprocess.run(
-        ['curl', '-sL', '-m', '8', '-A', UA, url],
+        ['curl', '-sL', '-m', '8', '-A', UA, '-o', '-',
+         '-w', '\n__CODE__%{http_code}', url],
         capture_output=True, timeout=20)
-    return r.stdout
+    out = r.stdout
+    idx = out.rfind(b'\n__CODE__')
+    if idx < 0:
+        return 0, b''
+    try:
+        code = int(out[idx + 9:].strip() or 0)
+    except Exception:
+        code = 0
+    return code, out[:idx]
 
 
 def decode_framehash(url):
@@ -86,8 +144,11 @@ def decode_framehash(url):
 def probe(ch):
     url = ch['url']
     try:
-        body = fetch_body(url)
+        code, body = fetch_body(url)
         text = body.decode('utf-8', errors='ignore')
+        if not (200 <= code < 300):
+            return dict(ch, status='DEAD', signals=f'HTTP {code}' if code else '连接失败/超时',
+                        bytes=len(body), distinct_frames=None)
         signals = []
         # 信号1：短循环占位
         if '#EXT-X-ENDLIST' in text:
@@ -103,6 +164,10 @@ def probe(ch):
             distinct = decode_framehash(url)
             if distinct == 1:
                 signals.append('静帧/黑屏(帧哈希唯一)')
+        # 内容层：既不是 HLS 清单也不是 TS 流 → 错误页/HTML 跳转页
+        head = body[:400]
+        if '#EXTM3U' not in text and not (head[:1] == b'G' or b'#EXTINF' in body):
+            signals.append('非HLS内容(疑似错误页/HTML)')
         status = 'SUSPECT' if signals else 'OK'
         return dict(ch, status=status, signals=';'.join(signals),
                     bytes=len(body), distinct_frames=distinct)
@@ -111,9 +176,15 @@ def probe(ch):
 
 
 def main():
-    chans = parse_m3u(M3U)
-    print(f'=== 直播内容级验证 ===\n频道 {len(chans)} 条，来源 {M3U}')
+    chans = parse_source(M3U)
+    print(f'=== 直播内容级验证 ===\n线路 {len(chans)} 条，来源 {M3U}')
     print(f'并发 {WORKERS}（铁律<=8），帧解码={"开" if DECODE else "关"}')
+    if not chans:
+        print(f'❌ 解析到 0 条线路：文件格式与解析器不匹配或文件为空 -> 门禁失效')
+        print(f'   支持格式：.m3u（#EXTINF） / .txt（分组,#genre# + 频道名,url）')
+        if CI:
+            sys.exit(1)
+        return
     results = []
     with cf.ThreadPoolExecutor(max_workers=WORKERS) as ex:
         for i, r in enumerate(ex.map(probe, chans), 1):
@@ -146,6 +217,23 @@ def main():
     io.open(md_path, 'w', encoding='utf-8', newline='\n').write('\n'.join(md) + '\n')
     print(f'\nOK {len(ok)} / SUSPECT {len(suspect)} / DEAD {len(dead)}')
     print(f'报告: {md_path}\n      {csv_path}')
+
+    total = max(len(results), 1)
+    dead_ratio = len(dead) / total
+    limit = 0.10
+    try:
+        probe_cfg = json.load(open(os.path.join(ROOT, 'config', 'probe.json'), encoding='utf-8'))
+        limit = float(probe_cfg.get('content_gate', {}).get('dead_ratio_max', limit))
+    except Exception:
+        pass
+    verdict = 'FAIL' if dead_ratio > limit else 'PASS'
+    print(f'死链占比 {dead_ratio:.1%}（阈值 {limit:.0%}）-> {verdict}')
+    with io.open(md_path, 'a', encoding='utf-8', newline='\n') as f:
+        f.write(f'\n## 门禁判据\n\n- 死链占比：{dead_ratio:.1%}（阈值 {limit:.0%}）\n'
+                f'- 结论：**{verdict}**\n'
+                f'- SUSPECT 只报告不拦截：短循环/广告词可能是正常台标画面，需人工复核。\n')
+    if CI and dead_ratio > limit:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

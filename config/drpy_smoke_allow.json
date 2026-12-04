@@ -1,0 +1,16 @@
+{
+  "_note": "L1 静态断言的误报白名单。每条必须写清依据；不允许用它让 CI 变绿。改动对应脚本时必须复核并尽量删除条目。",
+  "updated": "2026-12-04",
+  "allow": {
+    "drpy/jinpai.js": {
+      "since": "2026-12-04",
+      "reason": "两处 L1 命中经人工复核为误报：①bug2 的 `var d` 位于 globalThis.jpList 函数体内，函数作用域不会与引擎顶层 `let d` 冲突；②bug4 的 JP_HOST/JP_KEY 虽为顶层 var，但同作用域内的 jpSign/jpRequest/jpList 已挂 globalThis 并闭包捕获这两个常量。该脚本于 2025-11-30 经真机验证可用（TASK_BOARD T-20251130-05）。下次修改此脚本时应改为 globalThis 挂载并删除本条。",
+      "owner": "待下次改脚本时复核"
+    },
+    "drpy/hongguo_duanju.js": {
+      "since": "2026-12-04",
+      "reason": "该文件未被 v32 配置引用（现用 drpy/hongguo_duanju_v2.js，L1 通过），属历史保留文件。若将来要启用，必须先修复 var d 撞名与顶层常量未挂 globalThis。",
+      "owner": "历史文件，不参与发布"
+    }
+  }
+}

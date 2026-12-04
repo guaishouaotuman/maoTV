@@ -32,6 +32,19 @@ const DRPY_DIR = path.join(ROOT, 'drpy');
 const ENGINE = path.join(DRPY_DIR, 'drpy2.min.js');
 const L3 = process.env.DRPY_SMOKE_L3 === '1';
 
+/**
+ * L1 误报白名单（2026-12-04 新增）。
+ * 每条必须写清理由与复核依据；它只用来压制「已确认为误报」的静态命中，
+ * 不允许用来让 CI 变绿。白名单条目应在下次改动该文件时复核并尽量删除。
+ */
+const ALLOW_FILE = path.join(ROOT, 'config', 'drpy_smoke_allow.json');
+let ALLOW = {};
+try {
+  ALLOW = JSON.parse(fs.readFileSync(ALLOW_FILE, 'utf8')).allow || {};
+} catch {
+  ALLOW = {};
+}
+
 // 规则对象必须提供的 9 个方法契约（drpy2 引擎消费）
 const CONTRACT = ['init', 'home', 'homeVod', 'category', 'detail', 'play', 'search'];
 const HOOK_KEYS = ['推荐', '一级', '二级', '搜索', 'lazy', 'home', 'homeVod', 'category', 'detail', 'play', 'search'];
@@ -43,6 +56,7 @@ let files = args.length ? args : fs.readdirSync(DRPY_DIR)
 files = files.map(f => (path.isAbsolute(f) ? f : path.resolve(ROOT, f))).filter(f => fs.existsSync(f));
 
 const REPORT = [];
+let allowedCount = 0;
 let bad = 0;
 
 function checkL1(file) {
@@ -174,12 +188,18 @@ for (const f of files) {
   const l1 = checkL1(f);
   const l2 = await checkL2(f);
   const l3 = L3 ? await probeL3(f) : null;
-  const entry = { file: l1.rel, l1: l1.problems.length ? l1.problems : 'OK', meta: l1.meta, l2, l3 };
+  const allow = l1.problems.length ? ALLOW[l1.rel] : null;
+  const entry = {
+    file: l1.rel, l1: l1.problems.length ? l1.problems : 'OK', meta: l1.meta, l2, l3,
+    allowed: allow ? { reason: allow.reason, since: allow.since } : null,
+  };
   REPORT.push(entry);
-  if (l1.problems.length) bad++;
-  const flag = l1.problems.length ? '✗' : '✓';
+  if (l1.problems.length && !allow) bad++;
+  if (l1.problems.length && allow) allowedCount++;
+  const flag = l1.problems.length ? (allow ? '△' : '✗') : '✓';
   console.log(`${flag} ${l1.rel}${l1.meta ? ` [契约${l1.meta.contract.length} 钩子${l1.meta.hooks}]` : ''}`);
   for (const p of l1.problems) console.log('    - ' + p);
+  if (allow) console.log(`    △ 白名单豁免：${allow.reason}（${allow.since}）`);
   if (l2 && l2.warn) console.log('    ~ ' + l2.warn);
 }
 
@@ -187,11 +207,11 @@ for (const f of files) {
 const outDir = path.join(ROOT, 'reports');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'drpy_smoke.json'), JSON.stringify({
-  generated: new Date().toISOString(), l3: L3, total: files.length, bad, engine: _engineStatus,
-  note: 'L1 不通过=L1 契约错误；L2/L3 失败仅告警。烟测通过 ≠ 真机可播（必须真机验证搜索/播放/清晰度）。',
+  generated: new Date().toISOString(), l3: L3, total: files.length, bad, allowed: allowedCount, engine: _engineStatus,
+  note: 'L1 不通过=L1 契约错误；白名单条目需复核依据。烟测通过 ≠ 真机可播（必须真机验证搜索/播放/清晰度）。',
   results: REPORT,
 }, null, 2));
 
-console.log(bad ? `\n${bad} 个文件 L1 不通过` : `\nL1 全部通过（${files.length} 个文件）`);
+console.log(bad ? `\n${bad} 个文件 L1 不通过` : `\nL1 全部通过（${files.length} 个文件${allowedCount ? `，其中 ${allowedCount} 个白名单豁免` : ''}）`);
 console.log('报告: reports/drpy_smoke.json');
 process.exit(bad ? 1 : 0);
