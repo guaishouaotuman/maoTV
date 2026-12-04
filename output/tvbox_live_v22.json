@@ -1,0 +1,40 @@
+{
+ "lives": [
+  {
+   "name": "央视卫视+全网合并(三级线路优先)",
+   "group": "redirect",
+   "channels": [
+    {
+     "name": "redirect",
+     "urls": [
+      "proxy://do=live&type=txt&ext=https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_merged_v20.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "央视卫视-三轮实测重排",
+   "group": "redirect",
+   "channels": [
+    {
+     "name": "redirect",
+     "urls": [
+      "proxy://do=live&type=txt&ext=https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/live/iptv_cctv_ws_v13.m3u"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "源站-Raw",
+   "group": "redirect",
+   "channels": [
+    {
+     "name": "redirect",
+     "urls": [
+      "proxy://do=live&type=txt&ext=https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/iptv2_v13.m3u"
+     ]
+    }
+   ]
+  }
+ ]
+}
