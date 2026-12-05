@@ -10,20 +10,22 @@
   },
   "live": {
     "fongmi": "output/fongmi_live_v18.json",
-    "tvbox": "output/tvbox_live_v25.json",
-    "merged_txt": "live/iptv_merged_v20.txt",
-    "merged_m3u": "live/iptv_merged_v20.m3u",
-    "channel_count": 264,
-    "line_count": 604,
-    "note": "v25 = 直播 ext 双源容灾，5 个并列 redirect 组（合并层v20 raw+gcore / 重排v13 raw+gcore / 源站Raw）。合并层仍为 v20（264 频道/604 线路，频道与线路集合未变，仅 ext 由单源 raw 扩展为 raw+gcore 双源）。2026-12-05 真机实测：raw 组 0.97s 出流、gcore 组出画正常、base64 ext 与明文 ext 等价；raw 走直读路径不受 goproxy 转发截断影响。fongmi 端保持单源 v18 不变。"
+    "tvbox": "output/tvbox_live_v29.json",
+    "merged_txt": "live/iptv_merged_v24.txt",
+    "merged_m3u": "live/iptv_merged_v24.m3u",
+    "channel_count": 258,
+    "line_count": 1144,
+    "note": "v29 = TVBox 直播正式版；ext 双组：raw 默认 + gcore 备用（真机实测 gcore 组触发 evaluateModule-error #genre 必失败，raw 组正常出画）。合并层 v24（258 频道/1144 线路）：v22 基础上真机判读+加权排序，剔除 9 个实证广告主机、2 条冻结录播线、2 条实证串台误配（山东 L9=SXshengzhou1 实为嵊州台、黑龙江 L4=SXyuyao3 实为姚江文化）。山东卫视 9 条线路本机网络出口均不通运营商源，为已知短板。FongMi 保持 v18 单源不变。"
   },
   "addresses": {
     "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json",
     "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json",
     "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
-    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v25.json"
+    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v29.json"
   },
   "rollbacks": [
+    "output/tvbox_live_v25.json",
+    "live/iptv_merged_v20.txt",
     "output/tvbox_live_v21.json",
     "output/tvbox_live_v20.json",
     "output/fongmi_live_v17.json",
