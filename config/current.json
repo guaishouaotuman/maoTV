@@ -2,11 +2,17 @@
   "_note": "当前正式版本路径的唯一来源。所有门禁/巡检/CI 工作流从此读取，禁止在脚本里硬编码 vN 版本号。升版时第一个改这里。",
   "updated": "2026-12-05",
   "vod": {
-    "fongmi": "output/vod_fongmi_v34.json",
-    "tvbox": "output/vod_tvbox_v34.json",
-    "site_count": 488,
+    "fongmi": "output/vod_fongmi_v35.json",
+    "tvbox": "output/vod_tvbox_v35.json",
+    "site_count": 129,
+    "searchable_count": 119,
     "parses": 72,
-    "note": "v34=v33基础上:门户区扩展到sites[2..21](优酷视频/AYTM/极速/金牌/蜥蜴影视/美剧/蔬菜APP等前移供手工测试);B站视频+KPL从sites[8][9]降到[300][301]降低搜索加权(仍可搜)。488站不变"
+    "backup": {
+      "fongmi": "output/vod_fongmi_backup_v1.json",
+      "tvbox": "output/vod_backup_v1.json",
+      "site_count": 359
+    },
+    "note": "v35=精品主库:488站拆分为主库129(可搜119全部保留+核心门户6+特殊类代表4)与备用库359(关搜索,补位池);站点字段零改动,仅筛选与排序;B站视频/KPL固定在主库末尾降权。补位用 final_release/promote_from_backup.py。"
   },
   "live": {
     "fongmi": "output/fongmi_live_v18.json",
@@ -18,12 +24,16 @@
     "note": "v30/v25 = v29/v24 基础上仅按热度重排卫视组内部频道块顺序(一线湖南起、海南61/海峡62)；258频道/1144线路/URL集合完全不变。raw默认+gcore备用双组结构不变。FongMi保持v18单源。"
   },
   "addresses": {
-    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v34.json",
-    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v34.json",
+    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v35.json",
+    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v35.json",
+    "vod_backup_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_backup_v1.json",
+    "vod_backup_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_backup_v1.json",
     "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
     "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/tvbox_live_v30.json"
   },
   "rollbacks": [
+    "output/vod_tvbox_v34.json",
+    "output/vod_fongmi_v34.json",
     "output/vod_tvbox_v33.json",
     "output/vod_fongmi_v33.json",
     "output/tvbox_live_v29.json",
