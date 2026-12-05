@@ -21,7 +21,7 @@
     "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v33.json",
     "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v33.json",
     "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
-    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v30.json"
+    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/tvbox_live_v30.json"
   },
   "rollbacks": [
     "output/tvbox_live_v29.json",
