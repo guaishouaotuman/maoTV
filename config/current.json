@@ -4,15 +4,15 @@
   "vod": {
     "fongmi": "output/vod_fongmi_v36.json",
     "tvbox": "output/vod_tvbox_v36.json",
-    "site_count": 129,
-    "searchable_count": 119,
+    "site_count": 190,
+    "searchable_count": 120,
     "parses": 72,
     "backup": {
       "fongmi": "output/vod_fongmi_backup_v1.json",
       "tvbox": "output/vod_backup_v1.json",
-      "site_count": 359
+      "site_count": 299
     },
-    "note": "v36=v35基础上仅重排门户带:第一屏只留已确认能出板块内容的11个(豆瓣/360/北漂/腾讯/芒果/爱奇艺/云朵/优酷视频/金牌/蔬菜APP/金牌APP);AYTM/极速/蜥蜴影视/美剧撤出门户带降到主库末尾(仍可浏览)。129站/119可搜/字段零改动不变。"
+    "note": "v36最终版=精品主库190站(可搜120:原119+恢复的优酷门户yk_portal);含用户点名门户优酷视频/优酷门户/金牌/蔬菜APP/金牌APP;从备用库精选补位60个(影视综合23/动漫10/美剧6/体育6/儿童4/音乐3/听书2/短剧2/盘搜2/央视1/官方1);AYTM/极速/蜥蜴/美剧保持降级在末尾,特殊源4个位置不变。备用库299站搜索关。"
   },
   "live": {
     "fongmi": "output/fongmi_live_v18.json",
