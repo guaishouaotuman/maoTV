@@ -2,28 +2,32 @@
   "_note": "当前正式版本路径的唯一来源。所有门禁/巡检/CI 工作流从此读取，禁止在脚本里硬编码 vN 版本号。升版时第一个改这里。",
   "updated": "2026-12-05",
   "vod": {
-    "fongmi": "output/vod_fongmi_v32.json",
-    "tvbox": "output/vod_tvbox_v32.json",
+    "fongmi": "output/vod_fongmi_v33.json",
+    "tvbox": "output/vod_tvbox_v33.json",
     "site_count": 488,
     "parses": 72,
-    "note": "v32 = v31 删除优酷门户源(yk_portal)后，489->488 站；豆瓣[0]/360[1] 不变"
+    "note": "v33 = v32 基础上开放门户源搜索(sites[2..6] searchable/quickSearch 0->1)；真机验证搜源119、北漂/腾讯/芒果/爱奇艺/云朵均进搜索且能出结果。488 站不变"
   },
   "live": {
     "fongmi": "output/fongmi_live_v18.json",
-    "tvbox": "output/tvbox_live_v29.json",
-    "merged_txt": "live/iptv_merged_v24.txt",
-    "merged_m3u": "live/iptv_merged_v24.m3u",
+    "tvbox": "output/tvbox_live_v30.json",
+    "merged_txt": "live/iptv_merged_v25.txt",
+    "merged_m3u": "live/iptv_merged_v25.m3u",
     "channel_count": 258,
     "line_count": 1144,
-    "note": "v29 = TVBox 直播正式版；ext 双组：raw 默认 + gcore 备用（真机实测 gcore 组触发 evaluateModule-error #genre 必失败，raw 组正常出画）。合并层 v24（258 频道/1144 线路）：v22 基础上真机判读+加权排序，剔除 9 个实证广告主机、2 条冻结录播线、2 条实证串台误配（山东 L9=SXshengzhou1 实为嵊州台、黑龙江 L4=SXyuyao3 实为姚江文化）。山东卫视 9 条线路本机网络出口均不通运营商源，为已知短板。FongMi 保持 v18 单源不变。"
+    "note": "v30/v25 = v29/v24 基础上仅按热度重排卫视组内部频道块顺序(一线湖南起、海南61/海峡62)；258频道/1144线路/URL集合完全不变。raw默认+gcore备用双组结构不变。FongMi保持v18单源。"
   },
   "addresses": {
-    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json",
-    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json",
+    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v33.json",
+    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v33.json",
     "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
-    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v29.json"
+    "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v30.json"
   },
   "rollbacks": [
+    "output/tvbox_live_v29.json",
+    "output/vod_tvbox_v32.json",
+    "output/vod_fongmi_v32.json",
+    "live/iptv_merged_v24.txt",
     "output/tvbox_live_v25.json",
     "live/iptv_merged_v20.txt",
     "output/tvbox_live_v21.json",
