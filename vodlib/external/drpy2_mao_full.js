@@ -3,7 +3,7 @@ import "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/
 import "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/jsencrypt.js";
 import "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/node-rsa.js";
 import "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/pako.min.js";
-import 模板 from "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/%E6%A8%A1%E6%9D%BF.js";
+import 模板 from "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/%C3%A6%C2%A8%C2%A1%C3%A6%C2%9D%C2%BF.js";
 import {
     gbkTool
 } from "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/gbk.js";
