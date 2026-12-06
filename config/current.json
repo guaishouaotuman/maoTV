@@ -1,5 +1,5 @@
 {
-  "_note": "版本事实源：点播 v37（含 lives 合并层）/ 直播 v30（双端对齐）/ 备用库 v1",
+  "_note": "版本事实源：点播 v37（含 lives 合并层）/ 直播 v30（双端对齐）/ 备用库 v1；2026-12-06 仓库瘦身 56.24MB->37.26MB，删除 vodlib 冗余副本与 v20-v34 旧产物",
   "updated": "2026-12-06",
   "vod": {
     "fongmi": "output/vod_fongmi_v37.json",
@@ -34,21 +34,8 @@
   "rollbacks": [
     "output/vod_tvbox_v35.json",
     "output/vod_fongmi_v35.json",
-    "output/vod_tvbox_v34.json",
-    "output/vod_fongmi_v34.json",
-    "output/vod_tvbox_v33.json",
-    "output/vod_fongmi_v33.json",
-    "output/tvbox_live_v29.json",
-    "output/vod_tvbox_v32.json",
-    "output/vod_fongmi_v32.json",
-    "live/iptv_merged_v24.txt",
-    "output/tvbox_live_v25.json",
-    "live/iptv_merged_v20.txt",
-    "output/tvbox_live_v21.json",
-    "output/tvbox_live_v20.json",
-    "output/fongmi_live_v17.json",
-    "live/iptv_merged_v19.txt",
-    "output/vod_fongmi_v31.json",
-    "output/vod_tvbox_v31.json"
+    "output/vod_tvbox_v36.json",
+    "output/vod_fongmi_v36.json",
+    "output/tvbox_live_v29.json"
   ]
 }
