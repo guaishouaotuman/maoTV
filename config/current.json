@@ -1,9 +1,9 @@
 {
-  "_note": "当前正式版本路径的唯一来源。所有门禁/巡检/CI 工作流从此读取，禁止在脚本里硬编码 vN 版本号。升版时第一个改这里。",
-  "updated": "2026-12-05",
+  "_note": "版本事实源：点播 v37（含 lives 合并层）/ 直播 v30（双端对齐）/ 备用库 v1",
+  "updated": "2026-12-06",
   "vod": {
-    "fongmi": "output/vod_fongmi_v36.json",
-    "tvbox": "output/vod_tvbox_v36.json",
+    "fongmi": "output/vod_fongmi_v37.json",
+    "tvbox": "output/vod_tvbox_v37.json",
     "site_count": 190,
     "searchable_count": 120,
     "parses": 72,
@@ -15,7 +15,7 @@
     "note": "v36最终版=精品主库190站(可搜120:原119+恢复的优酷门户yk_portal);含用户点名门户优酷视频/优酷门户/金牌/蔬菜APP/金牌APP;从备用库精选补位60个(影视综合23/动漫10/美剧6/体育6/儿童4/音乐3/听书2/短剧2/盘搜2/央视1/官方1);AYTM/极速/蜥蜴/美剧保持降级在末尾,特殊源4个位置不变。备用库299站搜索关。"
   },
   "live": {
-    "fongmi": "output/fongmi_live_v18.json",
+    "fongmi": "output/fongmi_live_v30.json",
     "tvbox": "output/tvbox_live_v30.json",
     "merged_txt": "live/iptv_merged_v25.txt",
     "merged_m3u": "live/iptv_merged_v25.m3u",
@@ -24,11 +24,11 @@
     "note": "v30/v25 = v29/v24 基础上仅按热度重排卫视组内部频道块顺序(一线湖南起、海南61/海峡62)；258频道/1144线路/URL集合完全不变。raw默认+gcore备用双组结构不变。FongMi保持v18单源。"
   },
   "addresses": {
-    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v36.json",
-    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v36.json",
+    "vod_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v37.json",
+    "vod_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v37.json",
     "vod_backup_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_backup_v1.json",
     "vod_backup_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_backup_v1.json",
-    "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v18.json",
+    "live_fongmi": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/fongmi_live_v30.json",
     "live_tvbox": "https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/tvbox_live_v30.json"
   },
   "rollbacks": [
