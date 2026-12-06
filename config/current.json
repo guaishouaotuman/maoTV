@@ -1,18 +1,18 @@
 {
-  "_note": "版本事实源：点播 v37（含 lives 合并层）/ 直播 v30（双端对齐）/ 备用库 v1；2026-12-06 仓库瘦身 56.24MB->37.26MB，删除 vodlib 冗余副本与 v20-v34 旧产物",
+  "_note": "版本事实源：点播 v38（183 站·搜索 113·爬虫源本地化+cdn 去 jsDelivr）/ 直播 v30（双端对齐）/ 备用库 v1",
   "updated": "2026-12-06",
   "vod": {
-    "fongmi": "output/vod_fongmi_v37.json",
-    "tvbox": "output/vod_tvbox_v37.json",
-    "site_count": 190,
-    "searchable_count": 120,
+    "fongmi": "output/vod_fongmi_v38.json",
+    "tvbox": "output/vod_tvbox_v38.json",
+    "site_count": 183,
+    "searchable_count": 113,
     "parses": 72,
     "backup": {
       "fongmi": "output/vod_fongmi_backup_v1.json",
       "tvbox": "output/vod_backup_v1.json",
       "site_count": 299
     },
-    "note": "v37最终版=精品主库190站(可搜120:原119+恢复的优酷门户yk_portal);含用户点名门户优酷视频/优酷门户/金牌/蔬菜APP/金牌APP;从备用库精选补位60个(影视综合23/动漫10/美剧6/体育6/儿童4/音乐3/听书2/短剧2/盘搜2/央视1/官方1);AYTM/极速/蜥蜴/美剧保持降级在末尾,特殊源4个位置不变。备用库299站搜索关。 图标按板块分组（方案A），lives 合并进点播文件。"
+    "note": "v38：撤 7 个死站（yk_portal/drpy_js_akjs/努努影院/夸克影视/WebDAV/csp_Xinsj/百度）；魔都资源、火狐采集改 http；腾讯视频/北漂/芒果TV 爬虫引擎与脚本本地化到本仓库（gh-proxy→raw）；190→183 站全部图标前缀保持随源不变，jsDelivr 依赖清零。"
   },
   "live": {
     "fongmi": "output/fongmi_live_v30.json",
@@ -24,16 +24,17 @@
     "note": "v30/v25 = v29/v24 基础上仅按热度重排卫视组内部频道块顺序；258频道/1144线路/URL集合完全不变。raw默认+gcore备用双组结构不变。FongMi直播已升v30，与TVBox双端对齐。"
   },
   "addresses": {
-    "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v37.json",
-    "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v37.json",
+    "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v38.json",
+    "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v38.json",
     "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
     "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
     "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v30.json",
-    "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v30.json"
+    "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v30.json",
+    "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v38.json"
   },
   "rollbacks": [
-    "output/vod_tvbox_v35.json",
-    "output/vod_fongmi_v35.json",
+    "output/vod_tvbox_v37.json",
+    "output/vod_fongmi_v37.json",
     "output/vod_tvbox_v36.json",
     "output/vod_fongmi_v36.json",
     "output/tvbox_live_v29.json"
