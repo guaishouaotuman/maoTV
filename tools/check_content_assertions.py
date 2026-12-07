@@ -10,7 +10,8 @@
   3. 只拦「配置/产物自相矛盾」，不替人做内容取舍。
 
 覆盖三条 P0 内容级风险：
-  A. mp4 伪装直播 —— 合并层出现 .mp4/.flv/.m4v 直链（12-03 广东卫视药品广告事故）
+  A/A1. mp4 伪装直播 —— 合并层出现 .mp4/.flv/.m4v 直链（12-03 广东卫视药品广告事故）
+  A4. 测试卡画面直播 —— 经人工抓帧确认、虽带视频后缀但实为直播流的条目，单列观察（WARN）
   B. 板块空 —— 由 check_cms_categories.py 带基线拦截，本工具校验其报告存在性
   C. 平台源跳广告页 —— ext 落在广告/跳转黑名单，或 ext 非白名单域（WARN）
 
@@ -40,6 +41,13 @@ CUR = os.path.join(ROOT, 'config', 'current.json')
 
 # 直播层里不允许出现的裸视频后缀（mp4 伪装 = 用点播文件冒充直播）
 BAD_VIDEO_EXT = ('.mp4', '.flv', '.m4v', '.avi', '.mkv')
+
+# 测试卡例外：带上述后缀、但经人工抓帧确认为「真直播流 + 测试卡画面」的线路。
+# 命中者从 A1（点播冒充直播）摘出，单列 A4 测试卡观察项，避免一刀切误判。
+# 判定依据：2026-12-07 PyAV 抓帧，h264 直播流（无 Content-Length），画面为「新闻综合」台标测试卡。
+TESTCARD_LIVES = {
+    '东莞新闻综合': 'http://stream.sun0769.com/dgrtv1/mp4tv1_1500.flv',
+}
 
 # 平台源 ext 的广告/跳转黑名单（命中即 FAIL：历史上优酷官源跳 789 广告页）
 AD_HOST_PATTERNS = [
@@ -231,7 +239,7 @@ def main():
         if multi == 0:
             add('FAIL', 'S5', '没有任何多线路频道——TVBox 多线路会整体失效')
 
-        bad_ext, bad_proto = [], []
+        bad_ext, bad_proto, testcard_hits = [], [], []
         for name, c in chans.items():
             for u in c['urls']:
                 lu = u.lower()
@@ -239,9 +247,15 @@ def main():
                     bad_proto.append(f'{name}: {u[:60]}')
                 path = lu.split('?')[0]
                 if path.endswith(BAD_VIDEO_EXT):
-                    bad_ext.append(f'{name} [{c["group"]}]: {u[:80]}')
+                    if TESTCARD_LIVES.get(name) == u:
+                        testcard_hits.append(f'{name} [{c["group"]}]: {u[:80]}')
+                    else:
+                        bad_ext.append(f'{name} [{c["group"]}]: {u[:80]}')
         add('PASS' if not bad_ext else 'FAIL', 'A1',
             f'mp4/flv 伪装直播 {len(bad_ext)} 条（12-03 广东卫视药品广告事故同类）', bad_ext)
+        add('PASS' if not testcard_hits else 'WARN', 'A4',
+            f'测试卡画面直播 {len(testcard_hits)} 条（已确认为真直播流，需真机复核播出内容）',
+            testcard_hits)
         add('PASS' if not bad_proto else 'FAIL', 'A2', f'非 http(s) 线路 {len(bad_proto)} 条', bad_proto)
 
         # 同名频道跨分组（会导致 TVBox 线路合并混乱）
