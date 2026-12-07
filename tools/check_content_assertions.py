@@ -18,9 +18,9 @@
   S1 current.json 指向的文件必须存在
   S2 站点数 / 解析数与 current.json 完全一致
   S3 豆瓣 sites[0]、360 sites[1] 永不动
-  S4 点播地址不带 @main、直播地址带 @main、无 _test
+  S4 点播/直播地址均不带 @main（12-06 铁律）、无 _test
   S5 直播 txt：频道数/线路数与 current.json 一致，同名多线路存在
-  S6 TVBox 直播必须 proxy://+txt；FongMi 直播必须 m3u 直链
+  S6 TVBox 与 FongMi 直播均须 proxy://+txt，base64 解码后指向 current.json 的 merged_txt
   S7 双端点播文件字节一致（md5）
 
 用法:
@@ -170,15 +170,13 @@ def main():
         add('PASS' if m1 == m2 else 'WARN', 'S7',
             f'双端点播 md5 {m1[:8]} vs {m2[:8]}' + ('' if m1 == m2 else '（不一致，两端口径需确认）'))
 
-    # ---------- S4 地址规则 ----------
+    # ---------- S4 地址规则（12-06 铁律：点播/直播统一不带 @main） ----------
     ad = cur.get('addresses', {})
     for k, u in ad.items():
-        if k.startswith('vod_'):
+        if k.startswith(('vod_', 'live_')):
             ok = '@main' not in u
-            add('PASS' if ok else 'FAIL', 'S4', f'{k} 点播地址{"不带" if ok else "带了"} @main')
-        elif k.startswith('live_'):
-            ok = '@main' in u
-            add('PASS' if ok else 'FAIL', 'S4', f'{k} 直播地址{"带" if ok else "缺"} @main')
+            add('PASS' if ok else 'FAIL', 'S4',
+                f'{k} 地址{"不带" if ok else "带了"} @main（12-06 铁律：均不带）')
     test_files = [v for v in paths.values() if '_test' in v]
     add('PASS' if not test_files else 'FAIL', 'S4',
         '正式版本无 _test 文件' if not test_files else f'正式路径混入 _test: {test_files}')
@@ -200,8 +198,24 @@ def main():
         d = load(fp)
         urls = [u for lv in d.get('lives', []) for c in lv.get('channels', []) for u in c.get('urls', [])]
         urls += [lv.get('url') for lv in d.get('lives', []) if lv.get('url')]
-        ok = any(str(u).endswith('.m3u') for u in urls)
-        add('PASS' if ok else 'FAIL', 'S6', 'FongMi 直播含 m3u 直链' if ok else 'FongMi 直播无 m3u 直链')
+        # 12-06 架构：FongMi 走 proxy://do=live&type=txt&ext=<base64(raw txt url)>，
+        # 不再要求 m3u 直链。校验 proxy 包装 + base64 解码后是否指向 current.json 的 merged_txt。
+        import base64
+        want = os.path.basename(cur['live']['merged_txt'])
+        ok, decoded_urls = False, []
+        for u in urls:
+            m = re.match(r'proxy://do=live&type=txt&ext=([A-Za-z0-9+/=]+)', str(u))
+            if not m:
+                continue
+            try:
+                decoded = base64.b64decode(m.group(1)).decode('utf-8')
+            except Exception:
+                continue
+            decoded_urls.append(decoded)
+            if want in decoded:
+                ok = True
+        add('PASS' if ok else 'FAIL', 'S6',
+            f'FongMi 直播 proxy:// → merged_txt 包装 {"正确" if ok else "异常"}', decoded_urls)
 
     # ---------- S5 + A 合并层 ----------
     tp = os.path.join(ROOT, cur['live']['merged_txt'])
@@ -272,9 +286,9 @@ def finish(args):
     if args.json:
         print(json.dumps({'results': results, 'fails': len(fails), 'warns': len(warns)},
                          ensure_ascii=False, indent=1))
-    if args.ci and fails:
-        print('门禁结论：FAIL —— 阻止发布')
-        sys.exit(1)
+    if fails:
+        print('门禁结论：FAIL —— 阻止发布' + ('' if args.ci else '（非 CI 模式，退出码保持 0）'))
+        sys.exit(1 if args.ci else 0)
     print('门禁结论：通过' + ('（含 WARN，需人工确认）' if warns else ''))
     sys.exit(0)
 
