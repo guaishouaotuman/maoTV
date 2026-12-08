@@ -141,6 +141,8 @@ def main():
     for k, v in cur['live'].items():
         if k in ('fongmi', 'tvbox', 'merged_txt', 'merged_m3u'):
             paths[k] = v
+    for i, rel in enumerate(cur.get('rollbacks', [])):
+        paths[f'rollback_{i}'] = rel
     missing = [v for v in paths.values() if not os.path.exists(os.path.join(ROOT, v))]
     if missing:
         add('FAIL', 'S1', f'current.json 指向的文件缺失 {len(missing)} 个', missing)
