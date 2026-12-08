@@ -51,9 +51,10 @@ WATCH = _load_watch()
 # 判定文件类型与关键计数
 def count_key(path, data=None):
     name = os.path.basename(path)
+    full = path if os.path.isabs(path) else os.path.join(ROOT, path)
     try:
         if name.endswith('.json'):
-            d = data if data is not None else json.load(open(path, encoding='utf-8'))
+            d = data if data is not None else json.load(open(full, encoding='utf-8'))
             out = {}
             if 'sites' in d:
                 out['sites'] = len(d['sites'])
@@ -66,7 +67,7 @@ def count_key(path, data=None):
                 out['lives_urls'] = sum(len(g.get('urls', [])) for g in d['lives'])
             return out
         if name.endswith('.m3u'):
-            txt = open(path, encoding='utf-8').read()
+            txt = open(full, encoding='utf-8').read()
             return {'channels': sum(1 for l in txt.splitlines() if l.startswith('#EXTINF'))}
     except Exception as e:
         return {'_error': str(e)[:80]}
