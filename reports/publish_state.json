@@ -1,30 +1,113 @@
 {
-  "updated": "2026-12-02T22:42:11",
+  "updated": "2026-12-08T09:08:41",
   "threshold_pct": 20,
   "fingerprint": {
-    "output/vod_fongmi_v21.json": {
-      "sha256": "eaf8673eb0d08cdfa6d44b6c7084a1641148bb103ae2381558e655a05e9cf207",
-      "size": 269302,
-      "sites": 751,
+    "output/vod_fongmi_v39.json": {
+      "sha256": "62fe0a0337330497dabfd904d6742c66f1bbffb9e71205c2ddc633997992d74a",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/vod_tvbox_v39.json": {
+      "sha256": "62fe0a0337330497dabfd904d6742c66f1bbffb9e71205c2ddc633997992d74a",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/fongmi_live_v30.json": {
+      "sha256": "57021860ef85dca2d0232aa34ba0ea31308648a055301134fdac53d27dadef61",
+      "size": 669,
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/tvbox_live_v30.json": {
+      "sha256": "57021860ef85dca2d0232aa34ba0ea31308648a055301134fdac53d27dadef61",
+      "size": 669,
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "live/iptv_merged_v25.txt": {
+      "sha256": "94ac511e9f0b1c69906f64788f57c5887c0ab78e7568049117f037dabbf69f47",
+      "size": 90742
+    },
+    "live/iptv_merged_v25.m3u": {
+      "sha256": "360881dd1f70963e6a5b6a2c73ec4d9ae57fab405b3e1d38b36c35af4a776b32",
+      "size": 158787,
+      "channels": 1144
+    },
+    "output/vod_tvbox_v38.json": {
+      "sha256": "3a300a92079552ddba1c5fc67289565ab592323a02eef9ddd7417f76feb53ecb",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/vod_fongmi_v38.json": {
+      "sha256": "3a300a92079552ddba1c5fc67289565ab592323a02eef9ddd7417f76feb53ecb",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "v38.json": {
+      "sha256": "3a300a92079552ddba1c5fc67289565ab592323a02eef9ddd7417f76feb53ecb",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "v38fm.json": {
+      "sha256": "3a300a92079552ddba1c5fc67289565ab592323a02eef9ddd7417f76feb53ecb",
+      "size": 92273,
+      "sites": 183,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/vod_tvbox_v37.json": {
+      "sha256": "80aebe9c721d5b8d181df29b7b740c9139dfa7b35852a2acd939cef9a9eb217a",
+      "size": 87010,
+      "sites": 190,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/vod_fongmi_v37.json": {
+      "sha256": "80aebe9c721d5b8d181df29b7b740c9139dfa7b35852a2acd939cef9a9eb217a",
+      "size": 87010,
+      "sites": 190,
+      "parses": 72,
+      "first_site": "csp_Douban",
+      "lives_groups": 2,
+      "lives_urls": 0
+    },
+    "output/vod_tvbox_v36.json": {
+      "sha256": "772b8016014b4e9e6599e74e03c64796a074ebd5ef0e10a83968f6150a281797",
+      "size": 86570,
+      "sites": 190,
       "parses": 72,
       "first_site": "csp_Douban"
     },
-    "output/vod_tvbox_v21.json": {
-      "_missing": true
-    },
-    "output/fongmi_live_v13.json": {
-      "_missing": true
-    },
-    "output/tvbox_live_v13.json": {
-      "_missing": true
-    },
-    "output/iptv2_v13.m3u": {
-      "sha256": "43d78dbc5f33c89ff5e82bfc93c5453f681764bc9384b9b549c1240adf1a9794",
-      "size": 138243,
-      "channels": 335
-    },
-    "output/htv_v13.m3u": {
-      "_missing": true
+    "output/vod_fongmi_v36.json": {
+      "sha256": "772b8016014b4e9e6599e74e03c64796a074ebd5ef0e10a83968f6150a281797",
+      "size": 86570,
+      "sites": 190,
+      "parses": 72,
+      "first_site": "csp_Douban"
     }
   }
 }
