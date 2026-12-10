@@ -225,6 +225,39 @@ def main():
         add('PASS' if ok else 'FAIL', 'S6',
             f'FongMi 直播 proxy:// → merged_txt 包装 {"正确" if ok else "异常"}', decoded_urls)
 
+    # ---------- S8 点播单文件内嵌 lives 版本一致性 ----------
+    # 用户长期只用 single 一个地址（vod_tvbox_vXX.json），该文件顶层内嵌 lives。
+    # 重建点播时若只替换 sites 而不同步 lives，直播改动在用户端完全不生效。
+    # 2026-12-11 实证：v40 单文件内嵌仍是 v25，CCTV-1 提档/凤凰移除/删伪装直播全部落空。
+    import base64 as _b64
+    want_m = os.path.basename(cur['live']['merged_txt'])
+    for tag in ('tvbox', 'fongmi'):
+        vp = os.path.join(ROOT, cur['vod'][tag])
+        if not os.path.exists(vp):
+            continue
+        d = load(vp)
+        lv = d.get('lives') or []
+        if not lv:
+            add('WARN', 'S8', f'{tag} 点播单文件未内嵌 lives（单文件用法将只有点播）', [])
+            continue
+        dec_all, hit = [], False
+        for l in lv:
+            for c in l.get('channels', []):
+                for u in c.get('urls', []):
+                    m = re.match(r'proxy://do=live&type=txt&ext=([A-Za-z0-9+/=]+)', str(u))
+                    if not m:
+                        continue
+                    try:
+                        dec = _b64.b64decode(m.group(1)).decode('utf-8')
+                    except Exception:
+                        continue
+                    dec_all.append(dec)
+                    if want_m in dec:
+                        hit = True
+        add('PASS' if hit else 'FAIL', 'S8',
+            f'{tag} 点播单文件内嵌 lives → {want_m} {"正确" if hit else "未同步（用户端直播改动不生效）"}',
+            dec_all[:4])
+
     # ---------- S5 + A 合并层 ----------
     tp = os.path.join(ROOT, cur['live']['merged_txt'])
     if os.path.exists(tp):
