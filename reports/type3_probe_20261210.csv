@@ -1,0 +1,162 @@
+﻿源名,key,规则,目标站,可达数,判定
+🔍 搜索豆瓣jar,豆瓣,200/20411B,,0,规则内无外站域名·不可判
+🏆 360资源,plat_360zy,200/13467B,www.360zy.com,1,目标站可达
+🌀 北漂,白嫖鸭,200/20368B,,0,规则内无外站域名·不可判
+🌀 腾讯视频,js_腾讯视频,200/32306B,v.qq.com;node.video.qq.com;zq0143yimmi.xian.zxtongshuo.cn,4,目标站可达
+🌀 芒果TV,MG,200/10792B,pianku.api;mobileso.bz;mobileso.bz.mgtv.com,3,目标站可达
+🌀 爱奇艺,AQY,200/45892B,www.iqiyi.com;pcw-api.iqiyi.com;search.video.iqiyi.com,3,目标站可达
+🌀 云朵,yunduo1,dict,duoduosdf12223234334.top;com.web.player,1,目标站可达
+🌀 优酷视频,YK,200/66029B,www.youku.com;dm.qxq6.com;search.youku.com,3,目标站可达
+🌀 金牌,drpy_js_jinpai,200/5062B,m.gs4x7nq4.com,1,目标站可达
+🌀 蔬菜APP,蔬菜,404/392B,,0,规则取不到
+⚡ CNFLIX,plat_cnflix,200/9554B,www.cnflix.tv,1,目标站可达
+⚡ 聚短视频1,聚短视频js,200/1822B,www.sharenice.net;m.sharenice.net,2,目标站可达
+⚡ 蜜蜂,小蜜蜂,none,,0,ext 空·本地不可判
+⚡ ANF动漫,anfuns,200/5040B,www.anfuns.cc,1,目标站可达
+⚡ 博看听书js,drpy_js_博看听书,200/2039B,api.bookan.com.cn;es.bookan.com.cn,2,目标站可达
+⚡ 美视网js,drpy_js_美视网,200/16001B,www.mgtv.fun,0,目标站全不可达
+⚡ 米诺,mnyy,none,,0,ext 空·本地不可判
+⚡ 聚短视频2,csp_聚短视频,200/1822B,www.sharenice.net;m.sharenice.net,2,目标站可达
+⚡ 爱壹帆js,drpy_js_爱壹帆[飞],200/18775B,www.iyf1.tv,1,目标站可达
+⚡ 首播影院js,drpy_js_首播影院,200/34595B,www.23zhui.com,1,目标站可达
+⚡ 斗鱼直播,csp_XYQBiu_斗鱼,200/37110B,m.douyu.com;live.yj1211.work;epg.112114.xyz,1,目标站可达
+⚡ 路漫漫js,drpy_js_路漫漫,200/16510B,www.lmm85.com;yun.366day.site,1,目标站可达
+⚡ 海兔影院js,drpy_js_海兔影院,200/8956B,www.haitu.tv,1,目标站可达
+⚡ 影侠,电影侠.py,none,,0,ext 空·本地不可判
+⚡ EmBy,Easy-EmbyJS,none,,0,ext 空·本地不可判
+⚡ 糖豆,TangDou_Spider,none,,0,ext 空·本地不可判
+⚡ 97tvsjs,drpy_js_97tvs,200/5479B,www.97tvs.com;www.aliyundrive.com;www.alipan.com,3,目标站可达
+⚡ 电影先生js,drpy_js_电影先生,200/11120B,dyxs29.com,1,目标站可达
+⚡ 马猴,大马猴,none,,0,ext 空·本地不可判
+⚡ TVB云播js,drpy_js_TVB云播,200/10934B,www.tvyb03.com,0,目标站全不可达
+⚡ 333影视js,drpy_js_333影视,200/12932B,www.ylwt33.com;www.333ys.me,1,目标站可达
+⚡ 好趣网js,drpy_js_好趣网,200/2330B,tv.haoqu99.com;m.haoqu99.com,2,目标站可达
+⚡ 胖虎js,drpy_js_胖虎,200/20097B,cdnkan.top;www.physkan.com,2,目标站可达
+⚡ Fun4Kjs,drpy_js_Fun4K,200/14485B,www.fun4k.com,0,目标站全不可达
+⚡ 高清,高清点播,none,,0,ext 空·本地不可判
+⚡ 华视,华视影视.py,none,,0,ext 空·本地不可判
+⚡ 皮皮鸭js,drpy_js_皮皮鸭,200/18723B,www.ppydy.com;pipiya.cc,0,目标站全不可达
+⚡ dydhhyjs,drpy_js_dydhhy,200/3820B,www.dydhhy.com;www.aliyundrive.com;www.alipan.com,4,目标站可达
+⚡ 菠菜,菠菜_py,none,,0,ext 空·本地不可判
+⚡ libviojs,drpy_js_libvio,200/7798B,libvio.app;www.libvio.pro;libvio.cc,3,目标站可达
+⚡ 短视频js,drpy_js_短视频,200/1822B,www.sharenice.net;m.sharenice.net,2,目标站可达
+⚡ 996影视js,drpy_js_996影视,200/18596B,www.cs1369.com,0,目标站全不可达
+⚡ 厂长资源js,drpy_js_厂长资源,200/7108B,www.czzy.site;cz01.vip;www.czzymovie.com,4,目标站可达
+⚡ 播客js,drpy_js_播客,200/2008B,getpodcast.xyz,1,目标站可达
+⚡ 蜻蜓FMjs,drpy_js_蜻蜓FM,200/1225B,www.qingting.fm,1,目标站可达
+⚡ i275听书js,drpy_js_i275听书,200/2612B,m.ting275.com,1,目标站可达
+⚡ 影探V2,drpy_js_影探[V2],200/36106B,ytcms.lyyytv.cn;vipcms.lyyytv.cn;jx.xmflv.com,5,目标站可达
+⚡ 海洋听书js,drpy_js_海洋听书,200/2068B,m.ychy.cc;m.ychy.com,1,目标站可达
+⚡ 两个BTjs,drpy_js_两个BT,200/8495B,www.bttwo.vip;www.bttwo.net,1,目标站可达
+⚡ 有声小说js,drpy_js_有声小说,200/1830B,m.ysxs8.vip,0,目标站全不可达
+⚡ 有声小说,有声小说js,200/1830B,m.ysxs8.vip,0,目标站全不可达
+⚡ 迅腾,tx_py,none,,0,ext 空·本地不可判
+⚡ 斗鱼直播,drpy_js_斗鱼直播,200/40417B,m.douyu.com;live.yj1211.work;epg.112114.xyz,1,目标站可达
+⚡ 曲奇影视V2,drpy_js_曲奇影视[V2],200/16734B,1234567.weixiaolove.cn;jx.xmflv.com;jx.777jiexi.com,3,目标站可达
+⚡ 爱弹幕js,drpy_js_爱弹幕,200/10216B,anime.girigirilove.com,1,目标站可达
+⚡ 牛牛,nn,none,,0,ext 空·本地不可判
+⚡ 量子资源js,drpy_js_量子资源,200/3058B,cj.lzcaiji.com,0,目标站全不可达
+⚡ 路人甲V2,drpy_js_路人甲[V2],200/18822B,dytt996.com;jx.xmflv.com;jx.777jiexi.com,3,目标站可达
+⚡ Lib影视,js_Lib,200/7798B,libvio.app;www.libvio.pro;libvio.cc,3,目标站可达
+⚡ 哔哩影视js,drpy_js_哔哩影视,200/10776B,ghproxy.net;api.bilibili.com;www.bilibili.com,3,目标站可达
+⚡ 映迷影院js,drpy_js_映迷影院,200/18324B,www.inmi.app,1,目标站可达
+⚡ NY影院js,drpy_js_NY影院,200/14794B,www.nycvod.com,0,目标站全不可达
+⚡ 素白白js,drpy_js_素白白,200/12262B,subaibai.vip;www.subaibaiys.com,1,目标站可达
+⚡ 影视工场js,drpy_js_影视工场,200/9493B,www.ysgc.fun,1,目标站可达
+⚡ 懂片,懂骗_py,none,,0,ext 空·本地不可判
+⚡ 特工影视,js_007,200/10174B,www.007ts.me;jx.m3u8.tv,2,目标站可达
+⚡ B站影视,js_bzys,200/9659B,bzhanys.com;bzhanyy.com,1,目标站可达
+⚡ 奇艺,爱奇艺,none,,0,ext 空·本地不可判
+⚡ 奈飞狗V2,drpy_js_奈飞狗[V2],200/17828B,netflixdog.club;jx.xmflv.com;jx.777jiexi.com,4,目标站可达
+⚡ 童趣播视,dr_童趣,200/8198B,www.boosj.com;search.boosj.com;gslb.boosj.com,0,目标站全不可达
+⚡ 团长影视js,drpy_js_tzfile,200/3443B,t-rex.tzfile.com;www.aliyundrive.com;www.alipan.com,4,目标站可达
+⚡ 六月听书js,drpy_js_六月听书,200/1649B,m.6yueting.com;img.6yueting.com,1,目标站可达
+⚡ 哔哩合集js,drpy_js_我的哔哩,200/79302B,ghproxy.net;api.bilibili.com;www.bilibili.com,4,目标站可达
+⚡ 童趣js,drpy_js_童趣,200/8198B,www.boosj.com;search.boosj.com;gslb.boosj.com,0,目标站全不可达
+⚡ 圣城影视,圣城影视,200/14572B,sc1080.top,1,目标站可达
+⚡ 人人影视搜js,drpy_js_yyets,200/2786B,yyets.click,1,目标站可达
+⚡ 点播,直播转点播,200/1603B,3650000.xyz;mirror.ghproxy.com;live.fanmingming.com,2,目标站可达
+⚡ 新视觉影视js,drpy_js_新视觉影视,200/12429B,www.5280.fun;www.6080dy4.com,1,目标站可达
+⚡ UM电影V2,drpy_js_UM电影[V2],200/19455B,www.umkan.cc;jx.xmflv.com;jx.777jiexi.com,3,目标站可达
+⚡ 抓饭体育js,drpy_js_抓饭体育,200/1234B,www.zhuafan.xin;www.zhuafantiyu.co;m.justmi.cn,3,目标站可达
+⚡ NyaFunjs,drpy_js_NyaFun,200/469B,www.nyafun.net,1,目标站可达
+⚡ 直播2,js_好趣,200/2330B,tv.haoqu99.com;m.haoqu99.com,2,目标站可达
+⚡ 双星,双星,200/2815B,1.star2.cn;fs-im-kefu.7moor-fs1.com,2,目标站可达
+⚡ 综艺,央视综艺,none,,0,ext 空·本地不可判
+⚡ 巴卜,歪比巴卜,none,,0,ext 空·本地不可判
+⚡ 有声小说吧,drpy_js_有声小说吧,200/1830B,m.ysxs8.vip,0,目标站全不可达
+⚡ 网易,py_网易云音乐,none,,0,ext 空·本地不可判
+⚡ 爱听,py_爱听,none,,0,ext 空·本地不可判
+⚡ 米盘搜索,py_米盘搜,none,,0,ext 空·本地不可判
+⚡ 360官源,csp_SP360,builtin:csp_SP360,,0,内置源·本地不可判
+⚡ 应用商店,应用商店,200/6309B,ghfast.top;zjay.myds.me,1,目标站可达
+⚡ 新6V,csp_New6v,200/51739B,www.w3.org;gmpg.org;www.hao6v.com,5,目标站可达
+⚡ 快车资源,plat_kuaiche,200/3917B,www.kuaichezy.com,1,目标站可达
+⚡ 达达龟js,drpy_js_达达龟,200/7471B,www.dadagui.me,1,目标站可达
+⚡ 北川影视js,drpy_js_北川影视,200/12368B,www.bcyingshi.ink;bczhuiju.com;jx.xmflv.com,2,目标站可达
+⚡ 小白菜电影js,drpy_js_小白菜电影,200/19462B,www.xbcdy.com,1,目标站可达
+⚡ 哔嘀影视js,drpy_js_哔嘀影视,200/4478B,www.bdys.me;www.bdys10.com,2,目标站可达
+⚡ 星辰影院js,drpy_js_星辰影院,200/1364B,www.40yb.com,0,目标站全不可达
+⚡ 在线之家js,drpy_js_在线之家,200/8786B,www.zxzj.site;www.zxzja.com,2,目标站可达
+⚡ 南瓜影视js,drpy_js_南瓜影视,200/12581B,ys.changmengyun.com;com.app.nanguatv,1,目标站可达
+⚡ 荐片js,drpy_js_荐片,200/8428B,api2.rinhome.com,1,目标站可达
+📦 小宝影院js,drpy_js_小宝影院[飞],200/16841B,xiaobaotv.net,1,目标站可达
+📦 大师兄影视js,drpy_js_大师兄影视,200/11731B,dsxys.com;dsxys.pro,2,目标站可达
+📦 时光影视js,drpy_js_时光影视,200/14099B,www.shigys.com,1,目标站可达
+📦 555电影V2,drpy_js_555电影[V2],200/20920B,www.555dyy.top;jx.xmflv.com;jx.777jiexi.com,4,目标站可达
+📦 被窝电影js,drpy_js_被窝电影,200/7604B,www.bei5dy.com,0,目标站全不可达
+📦 4K电影网js,drpy_js_4K电影网,200/15822B,xn--4k-ms3d190f0rl.com;4kdyw.qsclub.cn,0,目标站全不可达
+📦 独播库js,drpy_js_独播库[飞],200/22588B,www.duboku.tv;u.duboku.io;w.duboku.io,1,目标站可达
+📦 楚门影院js,drpy_js_楚门影院,200/14203B,www.chumenys.com,1,目标站可达
+📦 KOK影院js,drpy_js_KOK影院,200/15406B,www.kokyy.com;www.pzjzyy.com,0,目标站全不可达
+📦 AGE动漫,AGE动漫,200/16750B,m.agemys.org;api.agemys.org;zj.sp-flv.com,1,目标站可达
+📦 58动漫js,drpy_js_58动漫,200/3921B,www.ting38.com,1,目标站可达
+📦 妮可动漫1,妮可动漫,200/3058B,www.nicotv.me,0,目标站全不可达
+📦 喵次元js,drpy_js_喵次元,200/7503B,cym.zhui.la,0,目标站全不可达
+📦 NT动漫js,drpy_js_NT动漫,200/25827B,www.ntdm.tv;www.ntdm8.com,0,目标站全不可达
+📦 奇米动漫js,drpy_js_奇米动漫,200/14645B,www.qimiqimi.net,1,目标站可达
+📦 怡萱动漫js,drpy_js_怡萱动漫,200/9730B,acgfans.org;www.yxdmlove.com,1,目标站可达
+📦 Anime1动畫js,drpy_js_Anime1动畫,200/4910B,anime1.me;v.anime1.me;d1zquzjgwo9yb.cloudfront.net,0,目标站全不可达
+📦 动漫岛js,drpy_js_动漫岛,200/11462B,www.dmd85.com;www.88dmw.com;www.dmand5.com,1,目标站可达
+📦 MiFunP,py_ MiFunP动漫,none,,0,ext 空·本地不可判
+📦 人人影视js,drpy_js_人人影视,200/10130B,www.rttks.com,1,目标站可达
+📦 奈飞中文js,drpy_js_奈飞中文,200/21547B,www.naifei.io;www.naifei.art,2,目标站可达
+📦 网飞TVjs,drpy_js_网飞.TV,200/21284B,www.wangfei.tv,1,目标站可达
+📦 在线外剧,zxzj,0/0B,,0,规则取不到
+📦 美剧网js,drpy_js_美剧网,200/18370B,www.meiju56.com,0,目标站全不可达
+📦 69美剧V2,drpy_js_69美剧[V2],200/8507B,www.69mj.com,1,目标站可达
+📦 虎牙视频·站内点播,plat_huya,200/8458B,www.huya.com,1,目标站可达
+📦 B站直播,plat_bililive,200/4652B,api.live.bilibili.com;live.bilibili.com,2,目标站可达
+📦 JRKAN直播,drpy_js_JRKAN直播,200/1943B,gitcode.net;freedrpy.run.goorm.io;haikuo.lanzoui.com,4,目标站可达
+📦 看球体育,Kanqiu,200/123156B,www.88kanqiu.one;www.googletagmanager.com;sd.qunliao.info,6,目标站可达
+📦 Jrs球迷,csp_qiumi,200/1769B,www.jrkan2022.com,0,目标站全不可达
+📦 企鹅体育,py_qie,200/3246B,live.qq.com;m.live.qq.com,2,目标站可达
+📦 兔小贝js,drpy_js_兔小贝,200/1009B,www.tuxiaobei.com,1,目标站可达
+📦 央视少儿,py_cctv_少儿,200/8322B,api.cntv.cn;vdn.apps.cntv.cn;tv.cctv.com,3,目标站可达
+📦 儿童启蒙1,dr_兔小贝,200/1009B,www.tuxiaobei.com,1,目标站可达
+📦 有声绘本js,drpy_js_有声绘本网,200/550B,www.youshenghuiben.com,1,目标站可达
+📦 酷我,py_酷我,none,,0,ext 空·本地不可判
+📦 枫叶,py_枫叶音乐,none,,0,ext 空·本地不可判
+📦 爱听音乐,爱听音乐py,none,,0,ext 空·本地不可判
+📦 评书随身听js,drpy_js_评书随身听,200/6612B,www.psmp3.com,1,目标站可达
+📦 广播迷FMjs,drpy_js_广播迷FM,200/2691B,www.guangbomi.com,1,目标站可达
+📦 星芽短剧,星芽短剧,none,,0,ext 空·本地不可判
+📦 短剧,聚合短剧_async,none,,0,ext 空·本地不可判
+📦 趣盘搜js,drpy_js_趣盤搜,200/2169B,v.funletu.com;pan.funletu.com,2,目标站可达
+📦 爱盘搜js,drpy_js_愛盤搜,200/3248B,aipanso.com,1,目标站可达
+📦 央视大全,cctv,200/1506B,,0,规则内无外站域名·不可判
+📦 B站影视js,drpy_js_B站影视,200/10742B,bzhanys.com;bzhanyy.com,1,目标站可达
+🏆 哔哩小品,哔哩哔哩小品,dict,,0,规则内无外站域名·不可判
+🏆 戏曲,一曲肝肠断,200/5272B,fly.daoran.tv;zheshiyitaiojialianjie.com;img0.baidu.com,2,目标站可达
+🏆 七星短剧,七星短剧,none,,0,ext 空·本地不可判
+🏆 AGE动漫js,drpy_js_AGE动漫,200/16750B,m.agemys.org;api.agemys.org;zj.sp-flv.com,1,目标站可达
+🌀 AYTM,腾爱优b站.js,none,,0,ext 空·本地不可判
+🌀 极速,py_极速,none,,0,ext 空·本地不可判
+🌀 蜥蜴影视js,drpy_js_蜥蜴影视,200/18128B,,0,规则内无外站域名·不可判
+🌀 美剧,美剧侠.py,none,,0,ext 空·本地不可判
+🌀 金牌APP,金牌影院,dict,muouapp.oss-cn-hangzhou.aliyuncs.com,1,目标站可达
+🌀 腾讯官,dr_qq,200/13204B,v.qq.com;node.video.qq.com;node.video,3,目标站可达
+🌀 芒果官,dr_mgtv,200/10455B,pianku.api.mgtv.com;mobileso.bz.mgtv.com;pcweb.api.mgtv.com,4,目标站可达
+🌀 腾讯js,drpy_js_腾云驾雾,200/13214B,node.video;s.video.qq.com;cache.json.icu,3,目标站可达
+🏆 B站视频·站内点播,plat_bili,200/13609B,api.bilibili.com;www.bilibili.com;search.bilibili.com,3,目标站可达
+🏆 王者荣耀KPL赛事·原画,plat_kpl,200/12806B,www.huya.com;api.bilibili.com;www.bilibili.com,3,目标站可达
