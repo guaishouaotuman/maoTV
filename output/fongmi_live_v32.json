@@ -1,0 +1,28 @@
+{
+ "lives": [
+  {
+   "name": "合并v27(raw·默认)",
+   "group": "redirect",
+   "channels": [
+    {
+     "name": "redirect",
+     "urls": [
+      "proxy://do=live&type=txt&ext=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2d1YWlzaG91YW90dW1hbi9tYW9UVi9tYWluL2xpdmUvaXB0dl9tZXJnZWRfdjI3LnR4dA=="
+     ]
+    }
+   ]
+  },
+  {
+   "name": "合并v27(gcore·备用)",
+   "group": "redirect",
+   "channels": [
+    {
+     "name": "redirect",
+     "urls": [
+      "proxy://do=live&type=txt&ext=aHR0cHM6Ly9nY29yZS5qc2RlbGl2ci5uZXQvZ2gvZ3VhaXNob3Vhb3R1bWFuL21hb1RWQDYxMTQ3Y2IwYjg5YWNmYWJmZmUyNTc2MWMxNDZlMDY2ZmE4YjBkNzAvbGl2ZS9pcHR2X21lcmdlZF92MjcudHh0"
+     ]
+    }
+   ]
+  }
+ ]
+}
