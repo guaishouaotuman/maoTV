@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-11",
+ "words": [
+  "哪吒",
+  "庆余年",
+  "花儿与少年"
+ ],
+ "result": {
+  "⚡ 巨量资源": {
+   "ms": 1341,
+   "hits": "3/3",
+   "detail": "哪吒:20 庆余年:11 花儿与少年:8",
+   "api": "https://api.juliang.live/api/provide/vod/"
+  },
+  "⚡ 爱奇艺资源站": {
+   "ms": 2031,
+   "hits": "3/3",
+   "detail": "哪吒:14 庆余年:2 花儿与少年:5",
+   "api": "https://iqiyizyapi.com/api.php/provide/vod"
+  }
+ }
+}
