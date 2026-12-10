@@ -1,46 +1,45 @@
 {
- "_note": "版本事实源：点播 v39（183 站·搜索 183·爬虫源本地化+cdn 去 jsDelivr）/ 直播 v30（双端对齐）/ 备用库 v1",
- "updated": "2026-12-07",
+ "_note": "版本事实源：点播 v40（158 站·搜索 158·剔猫眼与 25 实证死源·恢复爱奇艺资源站·并入巨量资源·首屏门户站不动）/ 直播 v32（合并层 v27）/ 备用库 v1",
+ "updated": "2026-12-10",
  "vod": {
-  "fongmi": "output/vod_fongmi_v39.json",
-  "tvbox": "output/vod_tvbox_v39.json",
-  "site_count": 183,
-  "searchable_count": 183,
+  "fongmi": "output/vod_fongmi_v40.json",
+  "tvbox": "output/vod_tvbox_v40.json",
+  "site_count": 158,
+  "searchable_count": 158,
   "parses": 72,
   "backup": {
    "fongmi": "output/vod_fongmi_backup_v1.json",
    "tvbox": "output/vod_backup_v1.json",
    "site_count": 299
   },
-  "note": "v39：搜索全开 183/183；继承 v38：撤 7 个死站（yk_portal/drpy_js_akjs/努努影院/夸克影视/WebDAV/csp_Xinsj/百度）；魔都资源、火狐采集改 http；腾讯视频/北漂/芒果TV 爬虫引擎与脚本本地化到本仓库（gh-proxy→raw）；190→183 站全部图标前缀保持随源不变，jsDelivr 依赖清零。"
+  "note": "v40：基线 v39（183 站）净变更 183-26+1=158 站。①剔除猫眼资源（实机可看板块不可播，门禁 0/0B）；②剔除 25 实证死源（type1 五源：闪电/丫丫/无尽/天涯/极速 两轮 3 词全 0 命中；type3 二十源：规则可下载但目标站 https×http×3UA×Referer 全通道失败）；③恢复爱奇艺资源站（赌博门禁已拆 HARD/SOFT，play.ly166.com 由阻断降为告警，用户实机确认正片可播、仅片头有贴片广告）；④并入巨量资源（api.juliang.live，6/6 命中 1157ms，vod_play_url 直给 m3u8，TS 分片 200/803700B，categories 取源站真名并剔 3 个空分类后 69 个）。排序：首屏 0-9（豆瓣+360+🌀×8）与尾部 14 个门户/官方站位置不动，采集源按实测耗时提权。"
  },
  "live": {
-  "fongmi": "output/fongmi_live_v30.json",
-  "tvbox": "output/tvbox_live_v30.json",
-  "merged_txt": "live/iptv_merged_v25.txt",
-  "merged_m3u": "live/iptv_merged_v25.m3u",
+  "fongmi": "output/fongmi_live_v32.json",
+  "tvbox": "output/tvbox_live_v32.json",
+  "merged_txt": "live/iptv_merged_v27.txt",
+  "merged_m3u": "live/iptv_merged_v27.m3u",
   "channel_count": 258,
-  "line_count": 1144,
-  "note": "v30/v25 = v29/v24 基础上仅按热度重排卫视组内部频道块顺序；258频道/1144线路/URL集合完全不变。raw默认+gcore备用双组结构不变。FongMi直播已升v30，与TVBox双端对齐。"
+  "line_count": 1137,
+  "note": "v32/v27：在 v30/v25 基础上累计三处改动 —— ①CCTV-1 综合第 12 条线路提为第 1 条、删第 2 条（liveplay-srs.voc.com.cn 实为湖南地方台）；②港澳台组移除凤凰电影（4 线路画面与频道名不符），保留源1 改名「🎵 车载DJ舞曲」并入影视综艺组音乐区；③删除 3 条 mp4/flv 伪装直播（广东卫视 kwimgs .mp4、大湾区卫视 yximgs .flv、美亚电影 yximgs .flv）。1144→1137 线路，频道数 258 不变；A4 测试卡例外（东莞新闻综合）为真直播流，保留。"
  },
  "addresses": {
-  "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v39.json",
-  "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v39.json",
+  "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v40.json",
+  "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v40.json",
   "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
   "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
-  "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v30.json",
-  "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v30.json",
-  "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v39.json"
+  "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json",
+  "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json",
+  "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v40.json"
  },
  "rollbacks": [
+  "output/vod_tvbox_v39.json",
+  "output/vod_fongmi_v39.json",
+  "output/tvbox_live_v30.json",
+  "output/fongmi_live_v30.json",
+  "v39.json",
+  "v39fm.json",
   "output/vod_tvbox_v38.json",
-  "output/vod_fongmi_v38.json",
-  "v38.json",
-  "v38fm.json",
-  "output/vod_tvbox_v37.json",
-  "output/vod_fongmi_v37.json",
-  "output/vod_tvbox_v36.json",
-  "output/vod_fongmi_v36.json",
-  "output/tvbox_live_v29.json"
+  "output/vod_fongmi_v38.json"
  ]
 }
