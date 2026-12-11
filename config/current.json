@@ -1,18 +1,18 @@
 {
- "_note": "版本事实源：点播 v40（158 站·搜索 158·剔猫眼与 25 实证死源·恢复爱奇艺资源站·并入巨量资源·首屏门户站不动）/ 直播 v32（合并层 v27）/ 备用库 v1",
- "updated": "2026-12-10",
+ "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1",
+ "updated": "2026-12-11",
  "vod": {
-  "fongmi": "output/vod_fongmi_v40.json",
-  "tvbox": "output/vod_tvbox_v40.json",
-  "site_count": 158,
-  "searchable_count": 158,
+  "fongmi": "output/vod_fongmi_v41.json",
+  "tvbox": "output/vod_tvbox_v41.json",
+  "site_count": 57,
+  "searchable_count": 57,
   "parses": 72,
   "backup": {
    "fongmi": "output/vod_fongmi_backup_v1.json",
    "tvbox": "output/vod_backup_v1.json",
    "site_count": 299
   },
-  "note": "v40：基线 v39（183 站）净变更 183-26+1=158 站。①剔除猫眼资源（实机可看板块不可播，门禁 0/0B）；②剔除 25 实证死源（type1 五源：闪电/丫丫/无尽/天涯/极速 两轮 3 词全 0 命中；type3 二十源：规则可下载但目标站 https×http×3UA×Referer 全通道失败）；③恢复爱奇艺资源站（赌博门禁已拆 HARD/SOFT，play.ly166.com 由阻断降为告警，用户实机确认正片可播、仅片头有贴片广告）；④并入巨量资源（api.juliang.live，6/6 命中 1157ms，vod_play_url 直给 m3u8，TS 分片 200/803700B，categories 取源站真名并剔 3 个空分类后 69 个）。排序：首屏 0-9（豆瓣+360+🌀×8）与尾部 14 个门户/官方站位置不动，采集源按实测耗时提权。"
+  "note": "v41：在 v40（158 站）基础上，①巨量 type=1 → type=3 JS 源（drpy/juliang_js.js，引擎 maoystv 完整分发），五项实机通过（首页/分类/搜索/详情/起播）；②20 个源 api 由缺 drpy-core-lite.min.js 的 vodlib/lib 改指 maoystv 完整分发；③剔除 101 个 TVBox 实机无内容源（68 引擎修复后仍空、26 Python 源 TVBox 不执行、7 分类页 404 占位）；④保留 7 个待复核源（既有证据与单轮实机冲突：爱奇艺资源站/速播/樱花/3 个推送型/非凡影视-转圈超时）。首屏 sites[0]=豆瓣、sites[1]=360 不动。逐源依据见 reports/v41_drop_list.json。"
  },
  "live": {
   "fongmi": "output/fongmi_live_v32.json",
@@ -24,22 +24,20 @@
   "note": "v32/v27：在 v30/v25 基础上累计三处改动 —— ①CCTV-1 综合第 12 条线路提为第 1 条、删第 2 条（liveplay-srs.voc.com.cn 实为湖南地方台）；②港澳台组移除凤凰电影（4 线路画面与频道名不符），保留源1 改名「🎵 车载DJ舞曲」并入影视综艺组音乐区；③删除 3 条 mp4/flv 伪装直播（广东卫视 kwimgs .mp4、大湾区卫视 yximgs .flv、美亚电影 yximgs .flv）。1144→1137 线路，频道数 258 不变；A4 测试卡例外（东莞新闻综合）为真直播流，保留。"
  },
  "addresses": {
-  "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v40.json",
-  "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v40.json",
+  "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json",
+  "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json",
   "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
   "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
   "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json",
   "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json",
-  "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v40.json"
+  "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json"
  },
  "rollbacks": [
+  "output/vod_tvbox_v40.json",
+  "output/vod_fongmi_v40.json",
   "output/vod_tvbox_v39.json",
   "output/vod_fongmi_v39.json",
   "output/tvbox_live_v30.json",
-  "output/fongmi_live_v30.json",
-  "v39.json",
-  "v39fm.json",
-  "output/vod_tvbox_v38.json",
-  "output/vod_fongmi_v38.json"
+  "output/fongmi_live_v30.json"
  ]
 }
