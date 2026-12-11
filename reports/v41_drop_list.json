@@ -1,0 +1,1518 @@
+{
+ "drop_keys": [
+  "聚短视频js",
+  "小蜜蜂",
+  "anfuns",
+  "mnyy",
+  "csp_聚短视频",
+  "drpy_js_爱壹帆[飞]",
+  "drpy_js_首播影院",
+  "drpy_js_路漫漫",
+  "drpy_js_海兔影院",
+  "电影侠.py",
+  "TangDou_Spider",
+  "drpy_js_97tvs",
+  "drpy_js_电影先生",
+  "大马猴",
+  "drpy_js_333影视",
+  "drpy_js_胖虎",
+  "高清点播",
+  "华视影视.py",
+  "菠菜_py",
+  "drpy_js_libvio",
+  "drpy_js_短视频",
+  "drpy_js_厂长资源",
+  "drpy_js_播客",
+  "drpy_js_i275听书",
+  "drpy_js_影探[V2]",
+  "drpy_js_海洋听书",
+  "drpy_js_两个BT",
+  "tx_py",
+  "drpy_js_曲奇影视[V2]",
+  "drpy_js_爱弹幕",
+  "nn",
+  "drpy_js_路人甲[V2]",
+  "js_Lib",
+  "drpy_js_映迷影院",
+  "drpy_js_素白白",
+  "drpy_js_影视工场",
+  "懂骗_py",
+  "js_007",
+  "js_bzys",
+  "爱奇艺",
+  "drpy_js_奈飞狗[V2]",
+  "drpy_js_六月听书",
+  "drpy_js_我的哔哩",
+  "圣城影视",
+  "drpy_js_yyets",
+  "drpy_js_新视觉影视",
+  "drpy_js_UM电影[V2]",
+  "drpy_js_抓饭体育",
+  "drpy_js_NyaFun",
+  "央视综艺",
+  "歪比巴卜",
+  "py_网易云音乐",
+  "py_爱听",
+  "py_米盘搜",
+  "csp_New6v",
+  "drpy_js_达达龟",
+  "drpy_js_北川影视",
+  "drpy_js_小白菜电影",
+  "drpy_js_哔嘀影视",
+  "drpy_js_星辰影院",
+  "drpy_js_在线之家",
+  "drpy_js_南瓜影视",
+  "drpy_js_荐片",
+  "drpy_js_小宝影院[飞]",
+  "drpy_js_大师兄影视",
+  "drpy_js_时光影视",
+  "drpy_js_555电影[V2]",
+  "drpy_js_被窝电影",
+  "drpy_js_独播库[飞]",
+  "drpy_js_楚门影院",
+  "AGE动漫",
+  "drpy_js_58动漫",
+  "drpy_js_奇米动漫",
+  "drpy_js_怡萱动漫",
+  "drpy_js_动漫岛",
+  "py_ MiFunP动漫",
+  "drpy_js_奈飞中文",
+  "zxzj",
+  "drpy_js_69美剧[V2]",
+  "drpy_js_JRKAN直播",
+  "py_qie",
+  "py_cctv_少儿",
+  "dr_兔小贝",
+  "py_酷我",
+  "py_枫叶音乐",
+  "爱听音乐py",
+  "星芽短剧",
+  "drpy_js_趣盤搜",
+  "drpy_js_愛盤搜",
+  "drpy_js_B站影视",
+  "哔哩哔哩小品",
+  "七星短剧",
+  "drpy_js_AGE动漫",
+  "腾爱优b站.js",
+  "py_极速",
+  "drpy_js_蜥蜴影视",
+  "美剧侠.py",
+  "金牌影院",
+  "dr_qq",
+  "dr_mgtv",
+  "drpy_js_腾云驾雾"
+ ],
+ "keep": [
+  {
+   "key": "豆瓣",
+   "name": "🔍 搜索豆瓣jar",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_360zy",
+   "name": "🏆 360资源",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "白嫖鸭",
+   "name": "🌀 北漂",
+   "type": 3,
+   "why": "分类页补测｜404差异99.6% 内容66.7%"
+  },
+  {
+   "key": "js_腾讯视频",
+   "name": "🌀 腾讯视频",
+   "type": 3,
+   "why": "分类页补测｜404差异100.0% 内容65.8%"
+  },
+  {
+   "key": "MG",
+   "name": "🌀 芒果TV",
+   "type": 3,
+   "why": "分类页补测｜404差异71.0% 内容74.3%"
+  },
+  {
+   "key": "AQY",
+   "name": "🌀 爱奇艺",
+   "type": 3,
+   "why": "分类页补测｜404差异99.7% 内容72.9%"
+  },
+  {
+   "key": "yunduo1",
+   "name": "🌀 云朵",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "YK",
+   "name": "🌀 优酷视频",
+   "type": 3,
+   "why": "分类页补测｜404差异85.3% 内容71.4%"
+  },
+  {
+   "key": "drpy_js_jinpai",
+   "name": "🌀 金牌",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "蔬菜",
+   "name": "🌀 蔬菜APP",
+   "type": 3,
+   "why": "分类页补测｜404差异100.0% 内容47.3%"
+  },
+  {
+   "key": "suonizy",
+   "name": "⚡ 索尼资源",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异53.3% 分类9.94%（OK）"
+  },
+  {
+   "key": "taopian",
+   "name": "⚡ 淘片采集",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异59.4% 分类13.89%（OK）"
+  },
+  {
+   "key": "mdzy",
+   "name": "⚡ 魔都资源",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异66.6% 分类12.78%（OK）"
+  },
+  {
+   "key": "爬虫影视",
+   "name": "⚡ 爬虫",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异48.0% 分类4.52%（OK）"
+  },
+  {
+   "key": "金鹰资源",
+   "name": "⚡ 金鹰资源",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异53.3% 分类11.29%（OK）"
+  },
+  {
+   "key": "site_mwekdvp9jrvf5",
+   "name": "⚡ 豪华资源",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异71.4% 分类11.10%（OK）"
+  },
+  {
+   "key": "火狐",
+   "name": "⚡ 火狐采集",
+   "type": 1,
+   "why": "实机首页｜豆瓣标签差异71.4% 分类11.10%（OK）"
+  },
+  {
+   "key": "plat_cnflix",
+   "name": "⚡ CNFLIX",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "spider_2097848346373787648",
+   "name": "⚡ 热播",
+   "type": 4,
+   "why": "实机首页｜豆瓣标签差异71.2% 分类10.05%（OK）"
+  },
+  {
+   "key": "spider_2097848347502055424",
+   "name": "⚡ 天堂",
+   "type": 4,
+   "why": "实机首页｜豆瓣标签差异68.2% 分类5.60%（OK）"
+  },
+  {
+   "key": "drpy_js_博看听书",
+   "name": "⚡ 博看听书js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "csp_XYQBiu_斗鱼",
+   "name": "⚡ 斗鱼直播",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "Easy-EmbyJS",
+   "name": "⚡ EmBy",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_好趣网",
+   "name": "⚡ 好趣网js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_dydhhy",
+   "name": "⚡ dydhhyjs",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_蜻蜓FM",
+   "name": "⚡ 蜻蜓FMjs",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_CAT"
+  },
+  {
+   "key": "drpy_js_斗鱼直播",
+   "name": "⚡ 斗鱼直播",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_哔哩影视",
+   "name": "⚡ 哔哩影视js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_tzfile",
+   "name": "⚡ 团长影视js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "直播转点播",
+   "name": "⚡ 点播",
+   "type": 3,
+   "why": "分类页补测｜404差异97.1% 内容64.2%"
+  },
+  {
+   "key": "js_好趣",
+   "name": "⚡ 直播2",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "双星",
+   "name": "⚡ 双星",
+   "type": 3,
+   "why": "分类页补测｜404差异83.4% 内容71.0%"
+  },
+  {
+   "key": "csp_SP360",
+   "name": "⚡ 360官源",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "应用商店",
+   "name": "⚡ 应用商店",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_kuaiche",
+   "name": "⚡ 快车资源",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_人人影视",
+   "name": "📦 人人影视js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_网飞.TV",
+   "name": "📦 网飞TVjs",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "plat_huya",
+   "name": "📦 虎牙视频·站内点播",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_bililive",
+   "name": "📦 B站直播",
+   "type": 3,
+   "why": "分类页补测｜404差异96.0% 内容73.4%"
+  },
+  {
+   "key": "Kanqiu",
+   "name": "📦 看球体育",
+   "type": 3,
+   "why": "分类页补测｜404差异45.9% 内容65.4%"
+  },
+  {
+   "key": "drpy_js_兔小贝",
+   "name": "📦 兔小贝js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_CAT"
+  },
+  {
+   "key": "drpy_js_有声绘本网",
+   "name": "📦 有声绘本js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_评书随身听",
+   "name": "📦 评书随身听js",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_广播迷FM",
+   "name": "📦 广播迷FMjs",
+   "type": 3,
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "聚合短剧_async",
+   "name": "📦 短剧",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "cctv",
+   "name": "📦 央视大全",
+   "type": 3,
+   "why": "分类页补测｜404差异95.8% 内容69.9%"
+  },
+  {
+   "key": "一曲肝肠断",
+   "name": "🏆 戏曲",
+   "type": 3,
+   "why": "分类页补测｜404差异98.6% 内容77.7%"
+  },
+  {
+   "key": "plat_bili",
+   "name": "🏆 B站视频·站内点播",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_kpl",
+   "name": "🏆 王者荣耀KPL赛事·原画",
+   "type": 3,
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  }
+ ],
+ "pending": [
+  "ffzy",
+  "爱奇艺资源站",
+  "速播资源",
+  "yinghua",
+  "123推送",
+  "UC推送",
+  "夸克推送"
+ ],
+ "rows": [
+  {
+   "key": "豆瓣",
+   "name": "🔍 搜索豆瓣jar",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_360zy",
+   "name": "🏆 360资源",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "白嫖鸭",
+   "name": "🌀 北漂",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异99.6% 内容66.7%"
+  },
+  {
+   "key": "js_腾讯视频",
+   "name": "🌀 腾讯视频",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异100.0% 内容65.8%"
+  },
+  {
+   "key": "MG",
+   "name": "🌀 芒果TV",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异71.0% 内容74.3%"
+  },
+  {
+   "key": "AQY",
+   "name": "🌀 爱奇艺",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异99.7% 内容72.9%"
+  },
+  {
+   "key": "yunduo1",
+   "name": "🌀 云朵",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "YK",
+   "name": "🌀 优酷视频",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异85.3% 内容71.4%"
+  },
+  {
+   "key": "drpy_js_jinpai",
+   "name": "🌀 金牌",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "蔬菜",
+   "name": "🌀 蔬菜APP",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异100.0% 内容47.3%"
+  },
+  {
+   "key": "juliang",
+   "name": "⚡ 巨量资源",
+   "type": 1,
+   "action": "REPLACE",
+   "why": "type=1 详情页在 TVBox 恒失败，原位换成 type=3 巨量 JS 源"
+  },
+  {
+   "key": "suonizy",
+   "name": "⚡ 索尼资源",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异53.3% 分类9.94%（OK）"
+  },
+  {
+   "key": "ffzy",
+   "name": "⚡ 非凡影视",
+   "type": 1,
+   "action": "PENDING",
+   "why": "实机首页｜豆瓣标签差异43.8% 分类0.00%（NORULE）／两次均超时转圈"
+  },
+  {
+   "key": "taopian",
+   "name": "⚡ 淘片采集",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异59.4% 分类13.89%（OK）"
+  },
+  {
+   "key": "mdzy",
+   "name": "⚡ 魔都资源",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异66.6% 分类12.78%（OK）"
+  },
+  {
+   "key": "爬虫影视",
+   "name": "⚡ 爬虫",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异48.0% 分类4.52%（OK）"
+  },
+  {
+   "key": "爱奇艺资源站",
+   "name": "⚡ 爱奇艺资源站",
+   "type": 1,
+   "action": "PENDING",
+   "why": "待复核｜本轮NORULE，但 用户 12-10 实机确认正片可播（v40 恢复该源的依据）"
+  },
+  {
+   "key": "金鹰资源",
+   "name": "⚡ 金鹰资源",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异53.3% 分类11.29%（OK）"
+  },
+  {
+   "key": "速播资源",
+   "name": "⚡ 速播资源",
+   "type": 1,
+   "action": "PENDING",
+   "why": "待复核｜本轮NORULE，但 v40 记录为「8s 连接超时频发」，本轮空白不足以判死"
+  },
+  {
+   "key": "site_mwekdvp9jrvf5",
+   "name": "⚡ 豪华资源",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异71.4% 分类11.10%（OK）"
+  },
+  {
+   "key": "火狐",
+   "name": "⚡ 火狐采集",
+   "type": 1,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异71.4% 分类11.10%（OK）"
+  },
+  {
+   "key": "yinghua",
+   "name": "⚡ 樱花资源",
+   "type": 1,
+   "action": "PENDING",
+   "why": "待复核｜本轮FEEDFALL，但 12-10 HTTP 3/3 命中、0 字节门禁通过"
+  },
+  {
+   "key": "plat_cnflix",
+   "name": "⚡ CNFLIX",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "spider_2097848346373787648",
+   "name": "⚡ 热播",
+   "type": 4,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异71.2% 分类10.05%（OK）"
+  },
+  {
+   "key": "spider_2097848347502055424",
+   "name": "⚡ 天堂",
+   "type": 4,
+   "action": "KEEP",
+   "why": "实机首页｜豆瓣标签差异68.2% 分类5.60%（OK）"
+  },
+  {
+   "key": "123推送",
+   "name": "⚡ 123推送",
+   "type": 4,
+   "action": "PENDING",
+   "why": "待复核｜本轮NORULE，但 推送型源，首页空属设计行为（需用户推送后才出内容）"
+  },
+  {
+   "key": "UC推送",
+   "name": "⚡ 优熙推送",
+   "type": 4,
+   "action": "PENDING",
+   "why": "待复核｜本轮NORULE，但 推送型源，首页空属设计行为"
+  },
+  {
+   "key": "夸克推送",
+   "name": "⚡ 推送",
+   "type": 4,
+   "action": "PENDING",
+   "why": "待复核｜本轮NORULE，但 推送型源，首页空属设计行为"
+  },
+  {
+   "key": "聚短视频js",
+   "name": "⚡ 聚短视频1",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "小蜜蜂",
+   "name": "⚡ 蜜蜂",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "anfuns",
+   "name": "⚡ ANF动漫",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_博看听书",
+   "name": "⚡ 博看听书js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "mnyy",
+   "name": "⚡ 米诺",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "csp_聚短视频",
+   "name": "⚡ 聚短视频2",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异0.0% 内容8.6%"
+  },
+  {
+   "key": "drpy_js_爱壹帆[飞]",
+   "name": "⚡ 爱壹帆js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_首播影院",
+   "name": "⚡ 首播影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "csp_XYQBiu_斗鱼",
+   "name": "⚡ 斗鱼直播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_路漫漫",
+   "name": "⚡ 路漫漫js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_海兔影院",
+   "name": "⚡ 海兔影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "电影侠.py",
+   "name": "⚡ 影侠",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "Easy-EmbyJS",
+   "name": "⚡ EmBy",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "TangDou_Spider",
+   "name": "⚡ 糖豆",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_97tvs",
+   "name": "⚡ 97tvsjs",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_电影先生",
+   "name": "⚡ 电影先生js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "大马猴",
+   "name": "⚡ 马猴",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_333影视",
+   "name": "⚡ 333影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_好趣网",
+   "name": "⚡ 好趣网js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_胖虎",
+   "name": "⚡ 胖虎js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "高清点播",
+   "name": "⚡ 高清",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "华视影视.py",
+   "name": "⚡ 华视",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_dydhhy",
+   "name": "⚡ dydhhyjs",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "菠菜_py",
+   "name": "⚡ 菠菜",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_libvio",
+   "name": "⚡ libviojs",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_短视频",
+   "name": "⚡ 短视频js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_厂长资源",
+   "name": "⚡ 厂长资源js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_播客",
+   "name": "⚡ 播客js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_蜻蜓FM",
+   "name": "⚡ 蜻蜓FMjs",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_CAT"
+  },
+  {
+   "key": "drpy_js_i275听书",
+   "name": "⚡ i275听书js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_影探[V2]",
+   "name": "⚡ 影探V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_海洋听书",
+   "name": "⚡ 海洋听书js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_两个BT",
+   "name": "⚡ 两个BTjs",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "tx_py",
+   "name": "⚡ 迅腾",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_斗鱼直播",
+   "name": "⚡ 斗鱼直播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_曲奇影视[V2]",
+   "name": "⚡ 曲奇影视V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_爱弹幕",
+   "name": "⚡ 爱弹幕js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "nn",
+   "name": "⚡ 牛牛",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_路人甲[V2]",
+   "name": "⚡ 路人甲V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "js_Lib",
+   "name": "⚡ Lib影视",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_哔哩影视",
+   "name": "⚡ 哔哩影视js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_映迷影院",
+   "name": "⚡ 映迷影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_素白白",
+   "name": "⚡ 素白白js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_影视工场",
+   "name": "⚡ 影视工场js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "懂骗_py",
+   "name": "⚡ 懂片",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "js_007",
+   "name": "⚡ 特工影视",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "js_bzys",
+   "name": "⚡ B站影视",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "爱奇艺",
+   "name": "⚡ 奇艺",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_奈飞狗[V2]",
+   "name": "⚡ 奈飞狗V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_tzfile",
+   "name": "⚡ 团长影视js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_六月听书",
+   "name": "⚡ 六月听书js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_我的哔哩",
+   "name": "⚡ 哔哩合集js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "圣城影视",
+   "name": "⚡ 圣城影视",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_yyets",
+   "name": "⚡ 人人影视搜js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "直播转点播",
+   "name": "⚡ 点播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异97.1% 内容64.2%"
+  },
+  {
+   "key": "drpy_js_新视觉影视",
+   "name": "⚡ 新视觉影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_UM电影[V2]",
+   "name": "⚡ UM电影V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_抓饭体育",
+   "name": "⚡ 抓饭体育js",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异37.7% 内容8.9%"
+  },
+  {
+   "key": "drpy_js_NyaFun",
+   "name": "⚡ NyaFunjs",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "js_好趣",
+   "name": "⚡ 直播2",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "双星",
+   "name": "⚡ 双星",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异83.4% 内容71.0%"
+  },
+  {
+   "key": "央视综艺",
+   "name": "⚡ 综艺",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "歪比巴卜",
+   "name": "⚡ 巴卜",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "py_网易云音乐",
+   "name": "⚡ 网易",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "py_爱听",
+   "name": "⚡ 爱听",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "py_米盘搜",
+   "name": "⚡ 米盘搜索",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "csp_SP360",
+   "name": "⚡ 360官源",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "应用商店",
+   "name": "⚡ 应用商店",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "csp_New6v",
+   "name": "⚡ 新6V",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "plat_kuaiche",
+   "name": "⚡ 快车资源",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_达达龟",
+   "name": "⚡ 达达龟js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_北川影视",
+   "name": "⚡ 北川影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_小白菜电影",
+   "name": "⚡ 小白菜电影js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_哔嘀影视",
+   "name": "⚡ 哔嘀影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_星辰影院",
+   "name": "⚡ 星辰影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_在线之家",
+   "name": "⚡ 在线之家js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_南瓜影视",
+   "name": "⚡ 南瓜影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_荐片",
+   "name": "⚡ 荐片js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_小宝影院[飞]",
+   "name": "📦 小宝影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_大师兄影视",
+   "name": "📦 大师兄影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_时光影视",
+   "name": "📦 时光影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_555电影[V2]",
+   "name": "📦 555电影V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_被窝电影",
+   "name": "📦 被窝电影js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_独播库[飞]",
+   "name": "📦 独播库js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_楚门影院",
+   "name": "📦 楚门影院js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "AGE动漫",
+   "name": "📦 AGE动漫",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异0.0% 内容8.6%"
+  },
+  {
+   "key": "drpy_js_58动漫",
+   "name": "📦 58动漫js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_奇米动漫",
+   "name": "📦 奇米动漫js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_怡萱动漫",
+   "name": "📦 怡萱动漫js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_动漫岛",
+   "name": "📦 动漫岛js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "py_ MiFunP动漫",
+   "name": "📦 MiFunP",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_人人影视",
+   "name": "📦 人人影视js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_奈飞中文",
+   "name": "📦 奈飞中文js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_网飞.TV",
+   "name": "📦 网飞TVjs",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "zxzj",
+   "name": "📦 在线外剧",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_69美剧[V2]",
+   "name": "📦 69美剧V2",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "plat_huya",
+   "name": "📦 虎牙视频·站内点播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_bililive",
+   "name": "📦 B站直播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异96.0% 内容73.4%"
+  },
+  {
+   "key": "drpy_js_JRKAN直播",
+   "name": "📦 JRKAN直播",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异0.0% 内容8.6%"
+  },
+  {
+   "key": "Kanqiu",
+   "name": "📦 看球体育",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异45.9% 内容65.4%"
+  },
+  {
+   "key": "py_qie",
+   "name": "📦 企鹅体育",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_兔小贝",
+   "name": "📦 兔小贝js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_CAT"
+  },
+  {
+   "key": "py_cctv_少儿",
+   "name": "📦 央视少儿",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "dr_兔小贝",
+   "name": "📦 儿童启蒙1",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异55.5% 内容4.6%"
+  },
+  {
+   "key": "drpy_js_有声绘本网",
+   "name": "📦 有声绘本js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "py_酷我",
+   "name": "📦 酷我",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "py_枫叶音乐",
+   "name": "📦 枫叶",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "爱听音乐py",
+   "name": "📦 爱听音乐",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_评书随身听",
+   "name": "📦 评书随身听js",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "drpy_js_广播迷FM",
+   "name": "📦 广播迷FMjs",
+   "type": 3,
+   "action": "KEEP",
+   "why": "引擎修复后实机｜OK_HOME"
+  },
+  {
+   "key": "星芽短剧",
+   "name": "📦 星芽短剧",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "聚合短剧_async",
+   "name": "📦 短剧",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "drpy_js_趣盤搜",
+   "name": "📦 趣盘搜js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "drpy_js_愛盤搜",
+   "name": "📦 爱盘搜js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "cctv",
+   "name": "📦 央视大全",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异95.8% 内容69.9%"
+  },
+  {
+   "key": "drpy_js_B站影视",
+   "name": "📦 B站影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "哔哩哔哩小品",
+   "name": "🏆 哔哩小品",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "一曲肝肠断",
+   "name": "🏆 戏曲",
+   "type": 3,
+   "action": "KEEP",
+   "why": "分类页补测｜404差异98.6% 内容77.7%"
+  },
+  {
+   "key": "七星短剧",
+   "name": "🏆 七星短剧",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_AGE动漫",
+   "name": "🏆 AGE动漫js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "腾爱优b站.js",
+   "name": "🌀 AYTM",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "py_极速",
+   "name": "🌀 极速",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "drpy_js_蜥蜴影视",
+   "name": "🌀 蜥蜴影视js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "美剧侠.py",
+   "name": "🌀 美剧",
+   "type": 3,
+   "action": "DROP",
+   "why": "Python 源，TVBox spider 不执行"
+  },
+  {
+   "key": "金牌影院",
+   "name": "🌀 金牌APP",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "dr_qq",
+   "name": "🌀 腾讯官",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异100.0% 内容0.6%"
+  },
+  {
+   "key": "dr_mgtv",
+   "name": "🌀 芒果官",
+   "type": 3,
+   "action": "DROP",
+   "why": "分类页补测｜404差异100.0% 内容0.6%"
+  },
+  {
+   "key": "drpy_js_腾云驾雾",
+   "name": "🌀 腾讯js",
+   "type": 3,
+   "action": "DROP",
+   "why": "引擎修复后实机｜FAIL"
+  },
+  {
+   "key": "plat_bili",
+   "name": "🏆 B站视频·站内点播",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  },
+  {
+   "key": "plat_kpl",
+   "name": "🏆 王者荣耀KPL赛事·原画",
+   "type": 3,
+   "action": "KEEP",
+   "why": "12-11 首轮实机（模板重判）｜真OK"
+  }
+ ]
+}
