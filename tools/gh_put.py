@@ -18,8 +18,10 @@ def token():
     sys.exit('缺少 .gh_token')
 
 
-def api(path, method='GET', body=None):
+def api(path, method='GET', body=None, ref=None):
     url = 'https://api.github.com/repos/%s/contents/%s' % (REPO, urllib.parse.quote(path))
+    if ref:
+        url += '?ref=' + ref
     req = urllib.request.Request(url, method=method)
     req.add_header('Authorization', 'Bearer ' + token())
     req.add_header('Accept', 'application/vnd.github+json')
@@ -38,7 +40,7 @@ def push(local, repo_path, msg):
     raw = open(local, 'rb').read()
     body = {'message': msg, 'branch': BRANCH,
             'content': base64.b64encode(raw).decode()}
-    cur = api(repo_path + '?ref=' + BRANCH)
+    cur = api(repo_path, ref=BRANCH)
     if isinstance(cur, dict) and cur.get('sha'):
         body['sha'] = cur['sha']
     r = api(repo_path, 'PUT', body)
