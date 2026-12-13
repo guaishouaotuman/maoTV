@@ -2,30 +2,30 @@
 
 > **这是本项目的最高优先级交接文档。** 目标：新启一个对话框的 AI / 新接手端，只要完整读这一份，就能全面了解项目全貌、不丢失任何经验教训、并能立即继续后续调优。
 > **生成时间**：2026-12-04 08:30（北京）
-> **当前正式版本**：点播 **v32**（488 站 / 72 解析）/ 直播 **v20(TVBox, txt) + v17(FongMi, m3u)**，基于合并层 v19（306 频道 / 644 线路）。仓库 HEAD 以 GitHub 为准（本档案生成时为 `88fd2d9a7164`）。
+> **当前正式版本**（2026-12-13 更新）：点播 **v41**（57 站 / 72 解析）/ 直播 **v32（TVBox+FongMi）**，基于合并层 v27（258 频道 / 1137 线路）。仓库 HEAD 以 GitHub 为准（`69bacf7`，2026-12-11）；v41 = v40（158 站）剔 101 个 TVBox 实机无内容源 + 巨量改 type=3 + 修 30 个缺依赖引擎，逐源依据见 `reports/v41_drop_list.json`。本档案生成于 2026-12-04，版本链历史保留，当前状态以本节与 `config/current.json` 为准。
 > **配套文档**：`PROJECT_HANDOFF.md`（综合报告与优化指导）、`TASK_BOARD.md`（任务流水账）、`HANDOFF_LEARNINGS.md`（36 条经验库）、`交接报告_12月2日三端总结.md`、`交接报告_12月4日_v32收口总结.md`、`交接流程改进_多端踩坑与检查清单_20261204.md`、`仓库资源与自动化深度分析_20261204.md`。本档案是这些文档的**索引 + 去重收敛**，细节按需回原文查。
 
 ---
 
 ## 0. 30 秒速览（新对话框先读这段）
 
-**项目是什么**：私人家庭电视盒子订阅源仓库 `guaishouaotuman/maoTV`，给 TVBox / FongMi 两种 App 提供「点播配置 JSON + 直播配置 JSON + 直播源 txt/m3u」。点播=聚合 488 个影视采集站，直播=聚合公网可播的电视频道线路。目标是**长期稳定 + 高质量内容**。
+**项目是什么**：私人家庭电视盒子订阅源仓库 `guaishouaotuman/maoTV`，给 TVBox / FongMi 两种 App 提供「点播配置 JSON + 直播配置 JSON + 直播源 txt/m3u」。点播=聚合 57 个影视采集站（v41），直播=聚合公网可播的电视频道线路（v32/v27）。目标是**长期稳定 + 高质量内容**。
 
 **谁在维护**：云端 WorkBuddy（云电脑）、本地端 WorkBuddy（小区宽带电脑）、家庭端/电视实测，三端接力。**执行端由用户对话指令指定，不设固定排班、不设定时任务**。仓库 `PROJECT_HANDOFF.md` 是唯一事实源。
 
 **最重要的 5 条铁律**（违反即返工）：
 1. 豆瓣永远 `sites[0]`、360 永远 `sites[1]`；门户型源优先置 sites[2..6]；其余按权重排序。
-2. 点播地址**不带** `@main`、直播地址**带** `@main`；只发正式版号，不发 `_test` 候选。
+2. 地址以 `config/current.json.addresses` 为准：当前点播/直播均走 gh-proxy raw、**不带** `@main`（历史规则点播不带、直播带 `@main`，v40 起统一）；只发正式版号，不发 `_test` 候选。
 3. HTTP 200 ≠ 可播 ≠ 内容合规；type3(drpy) 源必须真机验证搜索/播放。
 4. 推送后必须 **purge CDN + 复测 HTTP 200 + 内容体检**，绝不"发版即收工"。
 5. 多端交接先校验基线（读最新实测端文档 + md5 校验本地线上一致）；地址只从文件出（MD+HTML，HTML 带一键复制）；真机结论优先于无头。
 
-**当前唯一有效订阅地址**（v32/v20/v17，v31 及更早全部作废）：
+**当前唯一有效订阅地址**（v41/v32，前缀 gh-proxy，以 `config/current.json.addresses` 为准；v40 及更早全部作废）：
 ```
-点播 FongMi: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json
-点播 TVBox : https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json
-直播 FongMi: https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json
-直播 TVBox : https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v20.json
+点播 FongMi: https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json
+点播 TVBox : https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json
+直播 FongMi: https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json
+直播 TVBox : https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json
 ```
 
 **接手第一步**：核对线上 HEAD → 读本档案 §1/§4/§6 → 按 §8 检查清单打勾 → 再动手。
@@ -57,7 +57,7 @@
 | 点播配置 | `vod_fongmi_vN.json` | `vod_tvbox_vN.json` |
 | 直播配置 | `fongmi_live_vN.json` → m3u | `tvbox_live_vN.json` → txt |
 | 直播多线路 | m3u 同名频道多行 url | **必须 txt**（`分组,#genre#` + 同名频道多行 url）——m3u 同名频道 TVBox 不合并线路 |
-| 订阅地址 `@main` | 直播带 | 直播带 |
+| 订阅地址前缀 | gh-proxy raw（不带 `@main`） | gh-proxy raw（不带 `@main`） |
 | 版本序列 | 与 TVBox 共用同一递增序列，但直播版本号独立（点播 v32 / 直播 FongMi v17 / TVBox v20） |
 
 ### 1.3 版本链（完整演进，理解"为什么"）
@@ -95,7 +95,7 @@
 | # | 铁律 | 来源教训 |
 |---|---|---|
 | 1 | 豆瓣永远 `sites[0]`、360 永远 `sites[1]` 不动；其余按权重排序，门户型源（板块齐全+有内容+响应快）优先 sites[2..6] | 豆瓣第一定律被改过；门户源排序反复调 |
-| 2 | 点播地址不带 `@main`、只递增末尾版本号；直播带 `@main`；平台 ext 钉版不得改回 `@main` | `@main` 缓存旧文件致"六站全空" |
+| 2 | 地址以 `config/current.json.addresses` 为准：当前点播/直播均 gh-proxy raw、不带 `@main`（历史规则点播不带、直播带 `@main`，v40 起统一）；只递增末尾版本号；平台 ext 钉版不得改回 `@main` | `@main` 缓存旧文件致"六站全空" |
 | 3 | HTTP 200 ≠ 可播 ≠ 内容合规；type3 必须真机验证 | 猫眼 HTTP PASS 却涉黄；广东卫视 mp4 广告 HTTP 206 判可达 |
 | 4 | drpy 钩子四禁：注释里 `var rule`、钩子内 `var d` 撞引擎 `let d`、缺 `detailUrl`、常量未挂 `globalThis`；模板正则双写反斜杠；推前过 `smoke_drpy.mjs` | LRN-20251202-003 真机全崩 |
 | 5 | 升版流程：候选→实测→发布→文档回写→主动输出新地址→旧地址作废 | 多次地址格式违规 |
@@ -118,9 +118,9 @@
 
 | 项 | 状态 |
 |---|---|
-| 点播 v32 | 488 站 / 72 解析；sites[0]=豆瓣、sites[1]=360、sites[2..6]=门户（北漂/腾讯/芒果/爱奇艺/云朵），优酷已删；猫眼尾部降权保留；虎牙系关搜索 |
-| 直播 v20/v17 | 合并层 v19：306 频道 / 644 线路；默认首线路=实测可达线路（首切命中 100%，原 80.6%）；65 死频道全删、死线沉底保留备用 |
-| 仓库 HEAD | `88fd2d9a7164`（docs: 补 v32 收口总结+任务板+3 条经验） |
+| 点播 v41 | 57 站 / 72 解析；sites[0]=豆瓣、sites[1]=360 不动；巨量 type=3 JS 源（五项 TVBox 实机通过）；剔除 101 个 TVBox 实机无内容源；7 个待复核源保留观察 |
+| 直播 v32 | 合并层 v27：258 频道 / 1137 线路；首切命中 100%；CCTV-1 源12 提档、凤凰电影移除、3 条 mp4/flv 伪装直播删除 |
+| 仓库 HEAD | `69bacf7`（2026-12-11 chore: current.json 指向 v41） |
 | CDN 状态 | 4 个正式地址 purge 后 HTTP 200；注意 jsDelivr 对大仓库偶发 "Package size exceeded 50MB" 403（见 §6） |
 | 凭证 | PAT 用完即删，未入仓 |
 
@@ -228,7 +228,7 @@
 - [ ] 逐线路探测 json 本地可读，不需重新拉或让用户重测
 
 ### C. 动手约束（防格式违规）
-- [ ] 点播地址不带 `@main`、直播带；只发正式版号
+- [ ] 地址以 `config/current.json.addresses` 为准（当前 gh-proxy 前缀、不带 `@main`）；只发正式版号
 - [ ] 改 type1 CMS 源前过 `check_cms_categories.py`（分类名对齐）
 - [ ] 改 drpy 源前过 `smoke_drpy.mjs`（真实引擎）
 - [ ] 豆瓣[0]/360[1] 不动；并发 ≤8

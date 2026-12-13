@@ -3,7 +3,7 @@
 > **🚨 新启对话框 / 首次接手：请先读 `项目全景交接档案_MASTER_HANDOFF.md`**（自包含全景，覆盖版本链/铁律全集/36条经验索引/三端踩坑/当前状态/下一步方向/接手清单）。本文是综合指导，MASTER 是索引与去重收敛，两者冲突以 MASTER 的「当前状态」为准。
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v32 / 直播 v17(FongMi,m3u)+v20(TVBox,txt)**。仓库 HEAD 以 GitHub 为准；v32 = v31 删除优酷门户源(yk_portal，分类名不匹配致板块全空)后 489→488 站；直播 v20/v17 = 基于合并层 v19（删除65个全失败频道、默认首线路改为实测可达线路，首切命中80.6%→100%）（12-04 01:xx 北京）；平台源 ext 钉版 `733e95ca`。
+> 当前正式版本：**点播 v41（57 站）/ 直播 v32（FongMi+TVBox）/ 合并层 v27（258 频道·1137 线路）**。仓库 HEAD 以 GitHub 为准，基线 `69bacf7`（2026-12-11）；v41 = 在 v40（158 站）基础上巨量 type=1→type=3、修复 30 个缺依赖引擎、剔除 101 个 TVBox 实机无内容源（57 站），逐源依据见 `reports/v41_drop_list.json`。地址前缀统一 gh-proxy，以 `config/current.json.addresses` 为准。
 
 ---
 
@@ -11,8 +11,8 @@
 
 - **任务目标**：维护电视盒子订阅源仓库 `guaishouaotuman/maoTV`；云端/本地/家庭三端 WorkBuddy 接力，执行端由用户对话指令，动手前读本文 + `TASK_BOARD.md`，完成后回写推仓库。
 - **实机测试必读**：`reports/实机测试方法与总结_20261203.md`——adb daemon 子进程保活、截图 CRLF 坑、三帧差判据、熄屏防护、遥控 9978 接口、UI 自动化、直播 txt 格式、ext 必须 raw<5s 等全套可复现方法，接手实机工作前必读。
-- **当前正式**：点播 v31（489 站；豆瓣[0]+360[1]固定，门户区[2..6]=北漂/腾讯视频/芒果TV/爱奇艺/云朵，sites[7]=优酷门户(m3u8直链采集源，替换原优酷官)，平台源[8..13]按实测响应，猫眼[488]尾部降权，虎牙系关搜索，全站 emoji 分区统一）· 直播 v19(TVBox,txt)/v16(FongMi,m3u)，基于合并层 v18=837→752 线路（删 mp4 广告伪装2+时间戳伪频道1+重复82）。
-- **作废**：点播 v19~v30（含 v28、v30 候选、所有 _test 测试版）、直播 v11~v18（tvbox）/v13~v15（fongmi）、合并层 iptv_merged_v17，仅回滚锚点。
+- **当前正式**：点播 v41（57 站；豆瓣[0]+360[1]固定，门户区不动；巨量 type=3 JS 源，剔除 101 个 TVBox 实机无内容源，7 个待复核源保留观察）· 直播 v32（FongMi+TVBox），基于合并层 v27=258 频道/1137 线路。
+- **作废**：点播 v19~v40（含 v28、v30 候选、所有 _test 测试版；v39/v40 仅回滚锚点）、直播 v11~v30（tvbox/fongmi，v30 仅回滚锚点）、合并层 iptv_merged_v17~v25，仅回滚锚点。当前唯一正式：v41 / v32 / v27。
 - **12-03 完成**：假搜索剔除(v23)→猫眼P0发现与降权回归(v24/v25)→门户源加权(v26/v27)→emoji分区统一(v28)；直播结构性bug修复(v14/v16 txt化)→三级线路合并(v17/v18,837线路)；红果真机全链路可用、MG/AQY引擎本地化、全站icon统一、实机测试方法论沉淀。
 - **待办 P0**：网飞猫搜索0结果排查（家庭网络优先）；实机复测常态化（多关键词×多轮2/3判据）。
 - **待办 P1**：合并层837线路逐条探活；直播ext多CDN容错；猫眼内容污染监控；搜索聚合去重。
@@ -25,14 +25,14 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v32（488 站 / 优酷源已删） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json` |
-| FongMi 直播 | v17（合并层 v19 m3u，65死源清理） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json` |
-| TVBox 点播 | v32（488 站） | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json` |
-| TVBox 直播 | **v20（合并层 v19 txt 版，65死源清理）** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v20.json` |
+| FongMi 点播 | v41（57 站） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json` |
+| FongMi 直播 | v32（合并层 v27） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json` |
+| TVBox 点播 | v41（57 站） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json` |
+| TVBox 直播 | **v32（合并层 v27 txt 版）** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json` |
 
-- 点播地址**不带 `@main`**，只递增文件名末尾版本号（新文件名=新路径，绕开 jsDelivr 旧缓存）；直播用 `@main`。
+- 地址一律以 `config/current.json.addresses` 为准：当前点播与直播均走 gh-proxy raw 前缀、不带 `@main`（历史 jsdelivr 时代点播不带、直播带 `@main`，v40 起统一）；只递增文件名末尾版本号绕旧缓存。
 - 回滚锚点保留在 `output/`：`vod_*_v28.json`（v31 上一版）、`vod_*_v22.json`、`vod_*_v21.json`、`fongmi_live_v15.json`、`tvbox_live_v18.json`、`iptv2_v11.m3u`。**v19~v30（含 v28/v30/_test）/fongmi_live_v13~v15/tvbox_live_v13~v18 地址全部作废、禁止再发布，仅作回滚。**
-- 订阅地址报告按「版本号+时间戳」命名：当前唯一有效 `maoTV订阅地址_V32_20261204.md/.html`（MD+HTML 同步，含正式地址/作废清单/换源说明）；V28 及更早作历史保留，"最新版"命名已废弃。
+- 订阅地址报告按「版本号+时间戳」命名：当前唯一有效为资料库 `maoTV_发版文件_V41_20261211.md`（MD，含正式地址/作废清单/换源说明）；`maoTV订阅地址_V32_20261204.md/.html` 及更早全部作废，"最新版"命名已废弃。
 
 ## 2. 项目构成速览
 
@@ -58,7 +58,7 @@
 ## 4. 必须遵守的铁律（违反即返工）
 
 1. **豆瓣永远 `sites[0]`、360 永远 `sites[1]` 不动**（12-03 铁律调整：平台源不再固定顺序）；**其余按权重排序——门户型源（板块分类齐全+板块有内容+响应快，如芒果TV/爱奇艺/腾讯视频/北漂/云朵）优先置前（当前 sites[2..6]）**。
-2. **点播地址不带 `@main`**，只递增末尾版本号；直播用 `@main`；`tpl_*`/平台 ext 钉版不得改回 `@main`。
+2. **地址以 `config/current.json.addresses` 为准**：当前点播/直播均 gh-proxy raw、不带 `@main`（历史规则点播不带、直播带 `@main`，v40 起统一）；只递增末尾版本号；`tpl_*`/平台 ext 钉版不得改回 `@main`。
 3. **HTTP 200 ≠ 可播**；type3（drpy）源的搜索与播放必须真机验证，HTTP 层结果一律标注"仅可达"。
 4. **drpy 钩子四禁**（历史 4 个致命 bug）：注释里出现 `var rule`；钩子内 `var d` 与引擎 `let d` 撞名；缺 `detailUrl`；常量未挂 `globalThis`。**模板字符串里正则必须双写反斜杠**（`\/` 会被转义成 `/` 导致钩子静默失效）。推 drpy 前必须过 `tools/smoke_drpy.mjs`（原 check_hooks.js 已并入，接入推送门禁）。
 5. **升版流程**：改动先出测试订阅/候选 → 实测确认 → 才发布 v(N+1) 两端文件 → 全套文档回写 → 主动输出新地址 → 旧地址作废。

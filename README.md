@@ -2,13 +2,13 @@
 
 
 
-> **一句话**：给 TVBox 与 FongMi 提供长期可用的点播/直播订阅配置，聚合 488 个影视采集站与 306 个直播频道，并持续实测淘汰坏源。
+> **一句话**：给 TVBox 与 FongMi 提供长期可用的点播/直播订阅配置，聚合 57 个影视采集站与 258 个直播频道，并持续实测淘汰坏源。
 
 >
 
-> **当前正式版**：点播 **v40**（158 站 / 72 解析）｜直播 **v32**，合并层 v27（258 频道 / 1137 线路）
+> **当前正式版**：点播 **v41**（57 站 / 72 解析）｜直播 **v32**，合并层 v27（258 频道 / 1137 线路）
 
-> **基线日期**：2026-12-11　**文档基线 HEAD**：`2321b430`（以仓库最新提交为准）
+> **基线日期**：2026-12-11　**文档基线 HEAD**：`69bacf7`（以仓库最新提交为准）
 
 > **接手先读**：本文件 → [`docs/迭代升级要求.md`](docs/迭代升级要求.md)（强制交付契约） → [`项目全景交接档案_MASTER_HANDOFF.md`](项目全景交接档案_MASTER_HANDOFF.md)
 
@@ -30,13 +30,13 @@
 
 |---|---|---|
 
-| **FongMi 影视** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_fongmi_v32.json` | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/fongmi_live_v17.json` |
+| **FongMi 影视** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json` | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json` |
 
-| **TVBox / TVBoxOSC** | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV/output/vod_tvbox_v32.json` | `https://cdn.jsdelivr.net/gh/guaishouaotuman/maoTV@main/output/tvbox_live_v29.json` |
+| **TVBox / TVBoxOSC** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json` | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json` |
 
 
 
-**规则**：点播地址**不带** `@main`；直播地址**带** `@main`。直播与点播是两个独立入口，分开填，不能互串。
+**规则**：当前所有正式地址统一走 `gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/` 前缀（既不带 `@main`，也不经 jsDelivr），一律以 `config/current.json` 的 `addresses` 为准。直播与点播是两个独立入口，分开填，不能互串。
 
 
 
@@ -154,19 +154,19 @@
 
 |---|---|---|
 
-| 点播 | **v32** | 488 站 / 72 解析 |
+| 点播 | **v41** | 57 站 / 72 解析（巨量改 type=3、剔 101 源） |
 
-| 直播 TVBox | **v20** | 指向合并层 v19 txt |
+| 直播 TVBox | **v32** | 指向合并层 v27 txt |
 
-| 直播 FongMi | **v17** | 指向合并层 v19 m3u |
+| 直播 FongMi | **v32** | 指向合并层 v27 m3u |
 
-| 合并层 | **v19** | 306 频道 / 644 线路；首切命中 100% |
+| 合并层 | **v27** | 258 频道 / 1137 线路 |
 
-| 仓库 HEAD | `97840b2` | 2026-12-04 |
+| 仓库 HEAD | `69bacf7` | 2026-12-11 |
 
 
 
-**v31 及更早全部作废**，只保留在 `output/` 作为回滚锚点，禁止再作为正式地址发布。
+**v40 及更早全部作废**，仅 `vod_*_v40.json`（158 站）、`vod_*_v39.json`、`*_live_v30.json` 保留为回滚锚点，禁止再作为正式地址发布。当前唯一正式版本为点播 v41 / 直播 v32 / 合并层 v27。
 
 
 
@@ -188,7 +188,7 @@ v19(744) → v21(751) → v22(493,隔离242坏源) → v23(489,剔假搜索)
 
 → v29(排序误判,作废) → v30(门户最终排序) → v31(优酷换m3u8源)
 
-→ v32(删优酷门户源,488) ← 当前
+→ v32(删优酷门户源,488) → v33…v39 → v40(158站) → v41(57站,巨量type3+剔101源) ← 当前
 
 ```
 
@@ -204,7 +204,7 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 
 → v16(txt化) → v17(三级合并,837线路) → v18(清广告/重复,752)
 
-→ v19(删65死频道,306频道/644线路) → v20(TVBox)/v17(FongMi) ← 当前
+→ v19(删65死频道,306频道/644线路) → v20(TVBox)/v17(FongMi) → … → v27(258频道/1137线路) → v32(TVBox+FongMi) ← 当前
 
 ```
 
@@ -221,6 +221,8 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 - **v24 / v25**：猫眼资源真机播放涉黄，P0 剔除；用户多轮未复现后，降权到尾部保留，记录不删。
 
 - **v31 / v32**：优酷官源标题党、跳广告页，换 m3u8 直链源；随后发现其分类名与源站 `type_name` 不一致、板块全空，v32 删除。
+
+- **v40 / v41**：v40 剔实证死源至 158 站、修单文件内嵌直播为 v27；v41 把巨量从 type=1 改为 type=3 JS 源（五项 TVBox 实机通过）、修复 30 个缺依赖引擎、剔除 101 个 TVBox 实机无内容源，158→57 站。逐源依据见 `reports/v41_drop_list.json`、`reports/maoTV_v41源清单_20261211.md`。
 
 - **v19 直播**：65 个频道全部无可达线路（付费境外台、CCTV 付费数字、单源失败地方台），无优质可顶，全删；死线沉底保留备用。
 
@@ -278,7 +280,7 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 
 | 1 | 豆瓣永远 `sites[0]`、360 永远 `sites[1]`；其余按权重排序，门户型源优先 `sites[2..6]` |
 
-| 2 | 点播地址不带 `@main`、只递增文件名末尾 N；直播带 `@main`；平台 ext 钉版不得改回 `@main` |
+| 2 | 地址一律以 `config/current.json.addresses` 为准。历史规则是点播不带 `@main`、直播带 `@main`；自 v40 起正式地址统一走 gh-proxy raw 前缀（直播也不再带 `@main`、不经 jsDelivr）；文件名末尾 N 递增；平台 ext 钉版不得改回 `@main` |
 
 | 3 | HTTP 200 ≠ 可播 ≠ 内容合规；type3（drpy）必须真机验证 |
 
@@ -326,9 +328,9 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 
 
 
-- 点播：`vod_fongmi_vN.json` / `vod_tvbox_vN.json`，只递增 N，不加 `@main`。
+- 点播：`vod_fongmi_vN.json` / `vod_tvbox_vN.json`，只递增 N；当前正式地址走 gh-proxy 前缀、无 `@main`。
 
-- 直播：`fongmi_live_vN.json` / `tvbox_live_vN.json`，地址带 `@main`。
+- 直播：`fongmi_live_vN.json` / `tvbox_live_vN.json`；历史用 `@main`，v40 起统一 gh-proxy raw 前缀、不带 `@main`，以 `config/current.json.addresses` 为准。
 
 - 合并层：`live/iptv_merged_vN.txt` / `.m3u`，版本号可与直播配置不同。
 
@@ -392,7 +394,7 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 
 | 多线路 | m3u 同名多行可合并 | 必须 txt 同名多行 |
 
-| 地址 | 直播带 `@main` | 直播带 `@main` |
+| 地址 | gh-proxy raw（不带 `@main`） | gh-proxy raw（不带 `@main`） |
 
 
 
@@ -438,7 +440,7 @@ v11 → v12 → v13(五层容灾) → v14(修复裸m3u/超时)
 
 - [ ] 豆瓣 `[0]` / 360 `[1]` 未动
 
-- [ ] 点播地址不带 `@main`，直播带
+- [ ] 地址以 `config/current.json.addresses` 为准（当前 gh-proxy 前缀，不带 `@main`）
 
 - [ ] 只发正式版号，无 `_test`
 
@@ -644,7 +646,7 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 |---|---|
 
-| `quality-gate.yml` | 引用 `vod_fongmi_v21.json`、`iptv2_v13.m3u` 等作废路径；全步骤 `continue-on-error`，对 v32 零保护 |
+| `quality-gate.yml` | 已改读 `config/current.json`（不再硬编码旧版本）；关键门禁已去 `continue-on-error` 转真拦截，仅 1 处纯报告步骤保留容错 |
 
 | `update_vod.yml` | 引用 `auto_sync.py`、`vod/merge_vod.py`、`vod/vod_rank.py`，本地无这些脚本；每 4 小时自动 push 无人审核结果 |
 
@@ -688,7 +690,7 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 | 8 | GitHub Actions 失效 | 见 §9；update 系列待定 |
 
-| 9 | 网飞猫搜索 0 结果 | 当前 v32 已无此源；若重启，优先家庭网络复测 |
+| 9 | 网飞猫搜索 0 结果 | 当前 v41 已无此源；若重启，优先家庭网络复测 |
 
 | 10 | 红果个别影片黑屏 | `vodcnd*.tix8opu.cn` 无 DNS，源站问题 |
 
@@ -696,7 +698,7 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 | 12 | CCTV-5 / 缺口卫视 | HTTP 直链死路，需组播/UDPROXY |
 
-| 13 | v32 尚待真机 GUI 验收 | 现有证据为 CDN 200 + 内容体检；接手 P0 补真机 |
+| 13 | v41 尚待真机 GUI 验收 | 巨量 type=3 已五项 TVBox 实机通过；其余以 CDN 200 + 内容体检为主，接手按真机规范补验 |
 
 
 
@@ -712,7 +714,7 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 
 
-1. **v32 / v20 / v17 真机 GUI 验收**：加载、搜索计数、门户板块、直播多线路与首切。
+1. **v41 / v32 真机 GUI 验收**：57 站点播加载、搜索计数、门户板块、巨量 type=3 起播、直播 v27 多线路与首切；7 个保留观察源多轮真机确认。
 
 2. **修复 GitHub Actions**：`quality-gate.yml` 读 `config/current.json` 并转真拦截；`update_*` 改手动触发或停用（待用户确认）。
 
@@ -786,6 +788,8 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 | 12-04 v32 发版细节 | `交接报告_12月4日_v32收口总结.md` |
 
+| 12-11 v41 变更与源清单 | `reports/maoTV_v41变更清单_20261211.md` + `reports/maoTV_v41源清单_20261211.md` |
+
 | 多端交接踩坑清单 | `交接流程改进_多端踩坑与检查清单_20261204.md` |
 
 | 工具链 / 自动化分析 | `仓库资源与自动化深度分析_20261204.md` |
@@ -804,7 +808,7 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 
 | 直播死源清单 | `reports/直播死源清理清单_v19_20261204.json` |
 
-| 订阅地址页 | `maoTV订阅地址_V32_20261204.md/.html` |
+| 订阅地址页 | 资料库 `maoTV_发版文件_V41_20261211.md`（当前唯一有效）；`maoTV订阅地址_V32_20261204.md/.html` 已作废 |
 
 
 
@@ -835,6 +839,8 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 ## 14. 更新记录
 
 
+
+- **2026-12-13 23:22**：修复 P0/P1 文档滞后——四个正式地址由 v32 死链更新为 v41/v32 gh-proxy 地址；版本头对齐 v41/57 站；补全 §2 当前版本表、铁律 2 地址口径、v41 源清单与 TASK_BOARD 记录；PR #3 基线标注见交接文档。
 
 - **2026-12-04 09:15**：README 重写为当前版本的项目说明书与操作指导。同步 v32 / v20 / v17 状态、13 条铁律、发版 SOP、实机方法、已知问题与路线图；修正旧 README 中「每小时自动更新」「地址不带版本号」等过期表述。
 
