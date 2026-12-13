@@ -97,9 +97,9 @@ jobs:
           } >> $GITHUB_STEP_SUMMARY
           for f in reports/csp_class_check.md reports/blocklist_hits.md \
                    reports/channel_normalize_*.md reports/live_content_check_*.md \
-                   reports/cms_category_check.md
-            reports/vod_chain_*.md
-            reports/vod_chain_*.csv; do
+                   reports/cms_category_check.md \
+                   reports/vod_chain_*.md \
+                   reports/vod_chain_*.csv; do
             [ -f "$f" ] && { echo "" >> $GITHUB_STEP_SUMMARY; echo "### $f" >> $GITHUB_STEP_SUMMARY; head -14 "$f" >> $GITHUB_STEP_SUMMARY; }
           done
 
