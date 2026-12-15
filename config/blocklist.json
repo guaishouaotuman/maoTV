@@ -1,7 +1,7 @@
 {
-  "_note": "Compliance blocklist. Private family project: block adult/piracy/scam sources. Match -> CI warning for human review. Keywords stored base64 (UTF-8, pipe-separated) to keep config plain ASCII.",
-  "version": "1.1",
-  "updated": "2026-12-02",
+  "_note": "Compliance blocklist. Private family project: block adult/piracy/scam sources. Match -> CI warning for human review. Keywords stored base64 (UTF-8, pipe-separated) to keep config plain ASCII. 2026-12-15: 新增 keywords_plain 明文镜像，仅供人工审计；脚本仍读 keywords_b64。",
+  "version": "1.2",
+  "updated": "2026-12-15",
   "categories": {
     "nsfw": {
       "description_b64": "5oiQ5Lq65LiO6Im+5Lya5LiO6I235Zyo5Zyw5Zy65Zyw5LiUeOS4u",
@@ -12,19 +12,22 @@
         "jav",
         "nsfw"
       ],
-      "domains": []
+      "domains": [],
+      "keywords_plain": "成人|色情|18禁|十八禁|福利姬|番号|擦边|成人向|里番|无码|有码|麻豆|蜜桃|偷拍|艳照|av女优|成人漫画|成人影视|成人直播|夜间福利"
     },
     "dmca": {
       "description": "Known high-risk piracy/unauthorized aggregate domains. Explicit list only, no generalization.",
       "keywords_b64": "",
       "keywords_word_boundary": [],
-      "domains": []
+      "domains": [],
+      "keywords_plain": ""
     },
     "scam": {
       "description": "Scam/phishing/paid-recharge sources. Avoid in family environment.",
       "keywords_b64": "5YWF5YC8fOWNmuW9qXzlvannpah86LWM5Y2afOi0t+asvnzliLfljZU=",
       "keywords_word_boundary": [],
-      "domains": []
+      "domains": [],
+      "keywords_plain": "充值|博彩|彩票|赌博|贷款|刷单"
     }
   },
   "scan_fields": [
