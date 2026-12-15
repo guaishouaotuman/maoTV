@@ -17,8 +17,10 @@
   python tools/check_live_content.py <m3u|txt> [并发数]
   python tools/check_live_content.py <txt> --ci            # 门禁：解析 0 频道或死链超阈值 → exit 1
   DRPY_LIVE_DECODE=1 python tools/check_live_content.py     # 开启帧解码（慢，需 av）
+  DRPY_SEG_CHECK=0 python tools/check_live_content.py       # 关闭分片层抽样观察
 产物：
   reports/live_content_check_YYYYMMDD.csv / .md
+  reports/live_segment_check_YYYYMMDD.md（分片层抽样观察，报告级）
 
 门禁判据（--ci）：
   - 解析到 0 个频道 → FAIL（说明传入格式与解析器不匹配，门禁形同虚设）
@@ -55,6 +57,22 @@ UA = 'Mozilla/5.0 (Linux; Android 9) AppleWebKit/537.36 Chrome/120 Mobile Safari
 DECODE = os.environ.get('DRPY_LIVE_DECODE', '0') == '1'
 MAX_SEGMENTS = 3  # #EXT-X-ENDLIST 且分片<=3 → 短循环占位
 AD_KW = re.compile(r'(^|/)(ad|ads|advert|广告|placeholder|no[_ -]?signal|待机|test_pattern)([/._-]|$)', re.I)
+
+
+def _seg_config():
+    """读 config/probe.json 的 content_gate.segment_check，缺省值保持观察级。"""
+    defaults = {'enabled': True, 'sample_size': 20, 'min_segment_bytes': 500,
+                'timeout_sec': 12, 'workers': 5, 'report_only': True}
+    try:
+        cfg = json.load(open(os.path.join(ROOT, 'config', 'probe.json'), encoding='utf-8'))
+        defaults.update(cfg.get('content_gate', {}).get('segment_check', {}))
+    except Exception:
+        pass
+    return defaults
+
+SEG_CFG = _seg_config()
+# 铁律14/16：分片层抽样只为观察，开关由环境变量与配置共同决定
+SEG_CHECK = (os.environ.get('DRPY_SEG_CHECK', '1') == '1' and bool(SEG_CFG.get('enabled', True)))
 
 
 def parse_txt(path):
@@ -169,8 +187,13 @@ def probe(ch):
         if '#EXTM3U' not in text and not (head[:1] == b'G' or b'#EXTINF' in body):
             signals.append('非HLS内容(疑似错误页/HTML)')
         status = 'SUSPECT' if signals else 'OK'
+        # 铁律14：列表层证据仅够判「可达」，把分片 URL 留待分片层观察，不在此下可播结论
+        seg_urls = []
+        if status == 'OK' and text.lstrip().startswith('#EXTM3U'):
+            seg_urls = [l.strip() for l in text.splitlines()
+                        if l.strip() and not l.startswith('#')][:2]
         return dict(ch, status=status, signals=';'.join(signals),
-                    bytes=len(body), distinct_frames=distinct)
+                    bytes=len(body), distinct_frames=distinct, seg_urls=seg_urls)
     except Exception as e:
         return dict(ch, status='DEAD', signals='ERR:' + str(e)[:40], bytes=0, distinct_frames=None)
 
@@ -234,6 +257,55 @@ def main():
                 f'- SUSPECT 只报告不拦截：短循环/广告词可能是正常台标画面，需人工复核。\n')
     if CI and dead_ratio > limit:
         sys.exit(1)
+
+    # ===== 分片层抽样观察（铁律14/16）：只报告，不改门禁判定 =====
+    if SEG_CHECK:
+        import random
+        from urllib.parse import urljoin
+        ok_with_seg = [r for r in results if r['status'] == 'OK' and r.get('seg_urls')]
+        sample_n = min(int(SEG_CFG.get('sample_size', 20)), len(ok_with_seg))
+        random.seed(int(stamp))
+        sample = random.sample(ok_with_seg, sample_n) if sample_n else []
+
+        def check_segment(r):
+            seg = r['seg_urls'][min(1, len(r['seg_urls']) - 1)]
+            seg_url = seg if seg.startswith('http') else urljoin(r['url'], seg)
+            try:
+                p = subprocess.run(
+                    ['curl', '-sL', '-m', str(SEG_CFG.get('timeout_sec', 12)), '-A', UA,
+                     '-o', '-', '-w', '\n__CODE__%{http_code}', seg_url],
+                    capture_output=True, timeout=int(SEG_CFG.get('timeout_sec', 12)) + 5)
+                buf = p.stdout
+                idx = buf.rfind(b'\n__CODE__')
+                scode = int(buf[idx + 9:].strip() or 0) if idx >= 0 else 0
+                sbody = buf[:idx] if idx >= 0 else b''
+                playable = (200 <= scode < 300 and len(sbody) >= int(SEG_CFG.get('min_segment_bytes', 500)))
+                return (r, 'PLAYABLE' if playable else 'SEG_FAIL', scode, len(sbody), seg_url)
+            except Exception:
+                return (r, 'SEG_FAIL', 0, 0, seg_url)
+
+        seg_results = []
+        if sample:
+            workers = min(int(SEG_CFG.get('workers', 5)), 8)  # 铁律：<=8
+            with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+                seg_results = list(ex.map(check_segment, sample))
+
+        playable_n = sum(1 for x in seg_results if x[1] == 'PLAYABLE')
+        seg_rate = playable_n / len(seg_results) if seg_results else 0.0
+        seg_path = os.path.join(ROOT, 'reports', f'live_segment_check_{stamp}.md')
+        lines = [f'# 分片层抽样观察 {stamp}', '',
+                 f'- 列表层判 OK 且提供分片 URL：{len(ok_with_seg)} 条',
+                 f'- 抽样：{len(seg_results)} 条（并发 {min(int(SEG_CFG.get("workers", 5)), 8)}，铁律<=8）',
+                 f'- PLAYABLE：{playable_n}',
+                 f'- SEG_FAIL：{len(seg_results) - playable_n}',
+                 f'- 分片层可播率：{seg_rate:.1%}', '',
+                 '> 观察级：只报告不拦截，不改 dead_ratio_max，不进 --ci 退出码。',
+                 '> 列表层 HTTP 200 ≠ TS 分片可取 ≠ 真机出画（铁律14）。', '',
+                 '| 频道 | 结果 | HTTP | 字节 | 分片 URL |', '|---|---|---|---|---|']
+        for r, st, scode, sbytes, surl in seg_results:
+            lines.append(f"| {r['name']} | {st} | {scode} | {sbytes} | {surl[:80]} |")
+        io.open(seg_path, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
+        print(f'分片层抽样：{playable_n}/{len(seg_results)} PLAYABLE（{seg_rate:.1%}）-> {seg_path}')
 
 
 if __name__ == '__main__':

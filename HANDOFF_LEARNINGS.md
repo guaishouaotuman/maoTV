@@ -841,3 +841,24 @@ jsDelivr 用默认分支/`@main` 引用**新推送的文件名**时，边缘节�
 - Source: 仓库资源与自动化深度分析（用户第6项指令）
 - Related Files: /workspace/config/current.json, /workspace/tools/guard_publish.py, /workspace/.github/workflows/quality-gate.yml, /workspace/仓库资源与自动化深度分析_20261204.md
 - Tags: 版本解耦, 单一事实源, current.json, 门禁形同虚设, 版本硬编码, 按内容特征识别, 自动化长期稳定
+
+## [LRN-20261214-001] best_practice
+
+**Logged**: 2026-12-14T13:10:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: live
+
+### Summary
+直播死链验证分三层：m3u8 列表可达 ≠ TS 分片可取 ≠ 真机出画；真机判据不能只看帧差。
+
+### Details
+本机按门禁同口径全量复跑 v27 合并层 1137 条线路，DEAD 644（56.64%），高于境外门禁的 47.2%，"境外误判"假设不成立。分层验证发现门禁盲区：check_live_content.py 只判 m3u8 列表 HTTP 状态，不判 TS 分片。深圳卫视线路1 列表可达（880B）但分片 HTTP 502，真机 27 秒黑屏转圈。20 条判 OK 线路抽分片，13 条 PLAYABLE、6 条 SEG_FAIL、1 条 LIST_FAIL，真实可播率 65%。真机侧，加载转圈动画产生亮度 0↔7、帧差 6.9~7.5 周期跳变，8 个频道初判 playing=True 全为误判；24 秒长时观察视频区亮度始终 0。CCTV-1 综合 11 线中 8 线 DEAD 但首线 OK，真机首切命中，说明死链是线路级而非频道级指标。
+
+### Suggested Action
+直播验证结论必须标注层级与环境；"可播"至少要有分片层证据。真机出画判定用视频区亮度+方差+内容抽验，帧差仅作必要条件。报告同时给线路级死链率与首切命中率，禁止用线路级数据推导频道不可看率。并发继续 ≤8，adb daemon 子进程保活。
+
+### Metadata
+- Source: user_task
+- Related Files: reports/maoTV_P1直播死链_实机验证报告_20261214.md, local_live_check_20261214.csv, segment_check.json
+- Tags: maoTV, 直播, 死链, 分层验证, 分片, 真机, 帧差, 门禁盲区

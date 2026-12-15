@@ -1,0 +1,25 @@
+{
+  "source": "iptv_merged_v27.txt",
+  "total": 1137,
+  "ok": 403,
+  "suspect": 90,
+  "dead": 644,
+  "dead_ratio": 0.5664,
+  "threshold": 0.1,
+  "verdict": "FAIL",
+  "elapsed_sec": 415.4,
+  "network": "本机国内网络",
+  "finished": "2026-12-14T13:01:05.821763",
+  "csv": "local_live_check_20261214.csv",
+  "group_dead": {
+    "央视": 193,
+    "卫视": 237,
+    "地方": 51,
+    "港澳台": 10,
+    "新闻": 26,
+    "少儿": 68,
+    "游戏": 2,
+    "影视综艺": 55,
+    "国际": 2
+  }
+}

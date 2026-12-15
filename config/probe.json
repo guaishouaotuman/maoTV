@@ -34,10 +34,19 @@
     "SD": 0.0
   },
   "content_gate": {
-    "_note": "内容级门禁阈值（P0-3）。DEAD 指取流失败；SUSPECT 为短循环/广告词疑似假流，只报告不拦截。",
+    "_note": "内容级门禁阈值（P0-3）。DEAD 指取流失败；SUSPECT 为短循环/广告词疑似假流，只报告不拦截。2026-12-14 实测补充：列表层 200 ≠ 分片可取，分片层为观察级不拦截。",
     "dead_ratio_max": 0.1,
     "suspect_report_only": true,
     "mp4_passthrough_max": 0,
-    "cms_category_regression_only": true
+    "cms_category_regression_only": true,
+    "segment_check": {
+      "_note": "分片层抽样观察（铁律14/16）：列表层 OK 的线路中抽查 TS 分片，识别「列表可达但分片 502/404」的假 OK。只报告不拦截，不改 dead_ratio_max。",
+      "enabled": true,
+      "sample_size": 20,
+      "min_segment_bytes": 500,
+      "timeout_sec": 12,
+      "workers": 5,
+      "report_only": true
+    }
   }
 }

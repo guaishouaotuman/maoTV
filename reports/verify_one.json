@@ -1,0 +1,78 @@
+t= 0s br=  0.00 std=  0.00 outer_std=  0.00 diff=  0.00 video=False
+t= 3s br=  7.08 std= 20.04 outer_std= 23.76 diff=  7.08 video=False
+t= 6s br=  0.11 std=  2.97 outer_std=  0.00 diff=  7.18 video=False
+t= 9s br=  0.00 std=  0.00 outer_std=  0.00 diff=  0.11 video=False
+t=12s br=  7.18 std= 20.22 outer_std= 23.76 diff=  7.18 video=False
+t=15s br=  7.07 std= 20.03 outer_std= 23.76 diff=  0.18 video=False
+t=18s br=  0.00 std=  0.00 outer_std=  0.00 diff=  7.07 video=False
+t=21s br=  7.08 std= 20.04 outer_std= 23.77 diff=  7.08 video=False
+{
+  "samples": [
+    {
+      "i": 0,
+      "brightness": 0.0,
+      "std": 0.0,
+      "outer_std": 0.0,
+      "diff": 0.0,
+      "is_video_frame": false
+    },
+    {
+      "i": 1,
+      "brightness": 7.08,
+      "std": 20.04,
+      "outer_std": 23.76,
+      "diff": 7.08,
+      "is_video_frame": false
+    },
+    {
+      "i": 2,
+      "brightness": 0.11,
+      "std": 2.97,
+      "outer_std": 0.0,
+      "diff": 7.18,
+      "is_video_frame": false
+    },
+    {
+      "i": 3,
+      "brightness": 0.0,
+      "std": 0.0,
+      "outer_std": 0.0,
+      "diff": 0.11,
+      "is_video_frame": false
+    },
+    {
+      "i": 4,
+      "brightness": 7.18,
+      "std": 20.22,
+      "outer_std": 23.76,
+      "diff": 7.18,
+      "is_video_frame": false
+    },
+    {
+      "i": 5,
+      "brightness": 7.07,
+      "std": 20.03,
+      "outer_std": 23.76,
+      "diff": 0.18,
+      "is_video_frame": false
+    },
+    {
+      "i": 6,
+      "brightness": 0.0,
+      "std": 0.0,
+      "outer_std": 0.0,
+      "diff": 7.07,
+      "is_video_frame": false
+    },
+    {
+      "i": 7,
+      "brightness": 7.08,
+      "std": 20.04,
+      "outer_std": 23.77,
+      "diff": 7.08,
+      "is_video_frame": false
+    }
+  ],
+  "any_video": false,
+  "note": "真视频判据: 亮度>10 且 排除中央转圈区后外围std>15"
+}

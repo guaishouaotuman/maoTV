@@ -1,0 +1,82 @@
+ch0 diff=6.99 bright=0.0/7.0 playing=True
+ch1 diff=7.53 bright=7.4/0.1 playing=True
+ch2 diff=6.94 bright=7.0/0.1 playing=True
+ch3 diff=7.18 bright=7.1/0.1 playing=True
+ch4 diff=7.18 bright=7.3/0.1 playing=True
+ch5 diff=6.96 bright=7.0/0.0 playing=True
+ch6 diff=7.06 bright=7.1/0.1 playing=True
+ch7 diff=7.10 bright=7.2/0.1 playing=True
+[
+  {
+    "idx": 0,
+    "frame_diff": 6.993,
+    "brightness": [
+      0.0,
+      6.99
+    ],
+    "playing": true
+  },
+  {
+    "idx": 1,
+    "frame_diff": 7.527,
+    "brightness": [
+      7.42,
+      0.11
+    ],
+    "playing": true
+  },
+  {
+    "idx": 2,
+    "frame_diff": 6.942,
+    "brightness": [
+      7.02,
+      0.11
+    ],
+    "playing": true
+  },
+  {
+    "idx": 3,
+    "frame_diff": 7.18,
+    "brightness": [
+      7.07,
+      0.11
+    ],
+    "playing": true
+  },
+  {
+    "idx": 4,
+    "frame_diff": 7.182,
+    "brightness": [
+      7.26,
+      0.11
+    ],
+    "playing": true
+  },
+  {
+    "idx": 5,
+    "frame_diff": 6.964,
+    "brightness": [
+      6.96,
+      0.0
+    ],
+    "playing": true
+  },
+  {
+    "idx": 6,
+    "frame_diff": 7.064,
+    "brightness": [
+      7.14,
+      0.11
+    ],
+    "playing": true
+  },
+  {
+    "idx": 7,
+    "frame_diff": 7.104,
+    "brightness": [
+      7.19,
+      0.11
+    ],
+    "playing": true
+  }
+]
