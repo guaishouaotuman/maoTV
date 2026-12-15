@@ -1,43 +1,43 @@
 {
- "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1",
- "updated": "2026-12-11",
- "vod": {
-  "fongmi": "output/vod_fongmi_v41.json",
-  "tvbox": "output/vod_tvbox_v41.json",
-  "site_count": 57,
-  "searchable_count": 57,
-  "parses": 72,
-  "backup": {
-   "fongmi": "output/vod_fongmi_backup_v1.json",
-   "tvbox": "output/vod_backup_v1.json",
-   "site_count": 299
+  "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1",
+  "updated": "2026-12-11",
+  "vod": {
+    "fongmi": "output/vod_fongmi_v41.json",
+    "tvbox": "output/vod_tvbox_v41.json",
+    "site_count": 57,
+    "searchable_count": 57,
+    "parses": 72,
+    "backup": {
+      "fongmi": "output/vod_fongmi_backup_v1.json",
+      "tvbox": "output/vod_backup_v1.json",
+      "site_count": 299
+    },
+    "note": "v41：在 v40（158 站）基础上，①巨量 type=1 → type=3 JS 源（drpy/juliang_js.js，引擎 maoystv 完整分发），五项实机通过（首页/分类/搜索/详情/起播）；②20 个源 api 由缺 drpy-core-lite.min.js 的 vodlib/lib 改指 maoystv 完整分发；③剔除 101 个 TVBox 实机无内容源（68 引擎修复后仍空、26 Python 源 TVBox 不执行、7 分类页 404 占位）；④保留 7 个待复核源（既有证据与单轮实机冲突：爱奇艺资源站/速播/樱花/3 个推送型/非凡影视-转圈超时）。首屏 sites[0]=豆瓣、sites[1]=360 不动。逐源依据见 reports/v41_drop_list.json。"
   },
-  "note": "v41：在 v40（158 站）基础上，①巨量 type=1 → type=3 JS 源（drpy/juliang_js.js，引擎 maoystv 完整分发），五项实机通过（首页/分类/搜索/详情/起播）；②20 个源 api 由缺 drpy-core-lite.min.js 的 vodlib/lib 改指 maoystv 完整分发；③剔除 101 个 TVBox 实机无内容源（68 引擎修复后仍空、26 Python 源 TVBox 不执行、7 分类页 404 占位）；④保留 7 个待复核源（既有证据与单轮实机冲突：爱奇艺资源站/速播/樱花/3 个推送型/非凡影视-转圈超时）。首屏 sites[0]=豆瓣、sites[1]=360 不动。逐源依据见 reports/v41_drop_list.json。"
- },
- "live": {
-  "fongmi": "output/fongmi_live_v32.json",
-  "tvbox": "output/tvbox_live_v32.json",
-  "merged_txt": "live/iptv_merged_v27.txt",
-  "merged_m3u": "live/iptv_merged_v27.m3u",
-  "channel_count": 258,
-  "line_count": 1137,
-  "note": "v32/v27：在 v30/v25 基础上累计三处改动 —— ①CCTV-1 综合第 12 条线路提为第 1 条、删第 2 条（liveplay-srs.voc.com.cn 实为湖南地方台）；②港澳台组移除凤凰电影（4 线路画面与频道名不符），保留源1 改名「🎵 车载DJ舞曲」并入影视综艺组音乐区；③删除 3 条 mp4/flv 伪装直播（广东卫视 kwimgs .mp4、大湾区卫视 yximgs .flv、美亚电影 yximgs .flv）。1144→1137 线路，频道数 258 不变；A4 测试卡例外（东莞新闻综合）为真直播流，保留。"
- },
- "addresses": {
-  "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json",
-  "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json",
-  "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
-  "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
-  "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json",
-  "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json",
-  "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json"
- },
- "rollbacks": [
-  "output/vod_tvbox_v40.json",
-  "output/vod_fongmi_v40.json",
-  "output/vod_tvbox_v39.json",
-  "output/vod_fongmi_v39.json",
-  "output/tvbox_live_v30.json",
-  "output/fongmi_live_v30.json"
- ]
+  "live": {
+    "fongmi": "output/fongmi_live_v33.json",
+    "tvbox": "output/tvbox_live_v33.json",
+    "merged_txt": "live/iptv_merged_v28.txt",
+    "merged_m3u": "live/iptv_merged_v28.m3u",
+    "channel_count": 153,
+    "line_count": 941,
+    "note": "v33/v28：基于 2026-12-14 与 12-15 两轮国内网络实测交叉，删除 105 个两轮均无任何 OK 线路的频道（612 条两轮全 DEAD 线路），合并层 1137→941 线路、258→153 频道。保留 153 个至少一轮 OK 的频道，死线沉底设计不变；A4 测试卡例外（东莞新闻综合）保留。依据见 reports/maoTV_P1直播死链_实机验证报告_20261214.md 与 live_v28_candidate_report.json。"
+  },
+  "addresses": {
+    "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json",
+    "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json",
+    "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
+    "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
+    "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v33.json",
+    "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v33.json",
+    "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json"
+  },
+  "rollbacks": [
+    "output/vod_tvbox_v40.json",
+    "output/vod_fongmi_v40.json",
+    "output/vod_tvbox_v39.json",
+    "output/vod_fongmi_v39.json",
+    "output/tvbox_live_v30.json",
+    "output/fongmi_live_v30.json"
+  ]
 }
