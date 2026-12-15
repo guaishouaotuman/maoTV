@@ -20,8 +20,9 @@ ac=list 返回的 type_name 里找到，并用该名字拉 ac=videolist&t=<name>
 
 基线机制（--baseline）：
     v32 存在 16 个源的历史分类缺口（存量欠债）。若一律 exit 1，CI 会永久飘红，
-    门禁就退化成噪音。基线记录每个源当前缺口数，只有「缺口数变大」或
-    「新源出现缺口」才 exit 1；请求失败（网络抖动）只 WARN，不判死源。
+    门禁就退化成噪音。基线记录每个源当前缺口数；2026-12-15 起回归判定改为
+    「相对增幅 + 绝对增量」双条件（cur-allowed>=5 且 cur>allowed*1.5），
+    避免源站波动导致持续误报。请求失败（网络抖动）只 WARN，不判死源。
 
 产物: reports/cms_category_check.md
 """
@@ -117,6 +118,12 @@ def main():
             baseline = json.load(open(bp, encoding='utf-8')).get('cms_categories', {})
         except Exception as e:
             print(f'⚠ 基线文件读取失败（按无基线处理）: {e}')
+    # 2026-12-15 修正：静态数字 + 单点比较在源站波动时会持续误报。
+    # 三轮实测同一源缺口数 5/7/9、25/超时/30，故改「相对增幅 + 绝对增量」双条件：
+    #   判回归需同时满足 cur > allowed、cur-allowed >= MIN_ABS_DELTA、cur > allowed*REL_FACTOR。
+    # allowed=0 的新源缺口仍需 MIN_ABS_DELTA 才拦截，避免偶发一次小缺口判死。
+    MIN_ABS_DELTA = 5
+    REL_FACTOR = 1.5
     regressions, errors, debt = [], [], []
     for r in results:
         key = r.get('key') or ''
@@ -127,7 +134,10 @@ def main():
         if cur == 0:
             continue
         allowed = baseline.get(key, 0) if args.baseline else 0
-        if cur > allowed:
+        is_regression = (cur > allowed and
+                         cur - allowed >= MIN_ABS_DELTA and
+                         cur > allowed * REL_FACTOR)
+        if is_regression:
             regressions.append((r, cur, allowed))
         else:
             debt.append((r, cur, allowed))
@@ -156,7 +166,7 @@ def main():
         print(f'  ❌ {r.get("name")}: missing={r.get("missing")} error={r.get("error")}')
     if args.baseline:
         for r, cur, allowed in regressions:
-            print(f'  ⛔ 新增/恶化: {r.get("name")} 缺口 {cur} > 基线 {allowed}')
+            print(f'  ⛔ 新增/恶化: {r.get("name")} 缺口 {cur} > 基线 {allowed}（增幅≥{MIN_ABS_DELTA}且>{REL_FACTOR}倍）')
         print(f'  合计：新增/恶化 {len(regressions)} / 存量欠债 {len(debt)} / 请求失败 {len(errors)}')
         if args.ci and regressions:
             sys.exit(1)
