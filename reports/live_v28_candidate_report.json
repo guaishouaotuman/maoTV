@@ -1,0 +1,28 @@
+{
+  "_note": "P0-1 候选：两轮国内网络实测（12-14 56.64% / 12-15 59.37%）交叉，删除两轮均无任何 OK 线路的频道。未改正式配置。",
+  "source": "iptv_merged_v27.txt",
+  "probe_rounds": [
+    "local_live_check_20261214.csv",
+    "local_live_check_round2_20261215.csv"
+  ],
+  "channels_before": 258,
+  "channels_removed": 105,
+  "channels_after": 153,
+  "lines_before": 1137,
+  "lines_removed": 196,
+  "lines_after": 941,
+  "removed_by_group": {
+    "央视": 39,
+    "卫视": 16,
+    "地方": 6,
+    "新闻": 1,
+    "少儿": 33,
+    "游戏": 10,
+    "影视综艺": 91
+  },
+  "candidate_files": [
+    "iptv_merged_v28_candidate.txt",
+    "iptv_merged_v28_candidate.m3u"
+  ],
+  "approval_required": "升版 v28 + 双端产物重生成 + purge + 复测；用户拍板前不动 output/ 与 current.json"
+}
