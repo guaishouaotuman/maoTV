@@ -2,13 +2,13 @@
 
 
 
-> **一句话**：给 TVBox 与 FongMi 提供长期可用的点播/直播订阅配置，聚合 57 个影视采集站与 258 个直播频道，并持续实测淘汰坏源。
+> **一句话**：给 TVBox 与 FongMi 提供长期可用的点播/直播订阅配置，聚合 57 个影视采集站与 186 个直播频道，并持续实测淘汰坏源。
 
 >
 
-> **当前正式版**：点播 **v41**（57 站 / 72 解析）｜直播 **v32**，合并层 v27（258 频道 / 1137 线路）
+> **当前正式版**：点播 **v42**（57 站 / 72 解析）｜直播 **v34**，合并层 v29（186 频道 / 979 线路）
 
-> **基线日期**：2026-12-11　**文档基线 HEAD**：`69bacf7`（以仓库最新提交为准）
+> **基线日期**：2026-12-31　**文档基线 HEAD**：以仓库最新提交为准
 
 > **接手先读**：本文件 → [`docs/迭代升级要求.md`](docs/迭代升级要求.md)（强制交付契约） → [`项目全景交接档案_MASTER_HANDOFF.md`](项目全景交接档案_MASTER_HANDOFF.md)
 
@@ -30,13 +30,13 @@
 
 |---|---|---|
 
-| **FongMi 影视** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json` | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json` |
+| **FongMi 影视** | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json` | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v34.json` |
 
-| **TVBox / TVBoxOSC** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json` | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json` |
+| **TVBox / TVBoxOSC** | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json` | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v34.json` |
 
 
 
-**规则**：当前所有正式地址统一走 `gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/` 前缀（既不带 `@main`，也不经 jsDelivr），一律以 `config/current.json` 的 `addresses` 为准。直播与点播是两个独立入口，分开填，不能互串。
+**规则**：当前所有正式地址统一走 `gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/` 前缀（既不带 `@main`，也不经 jsDelivr），一律以 `config/current.json` 的 `addresses` 为准。直播与点播是两个独立入口，分开填，不能互串。
 
 
 
@@ -851,6 +851,8 @@ adb daemon 被杀 / screencap 直出被 CRLF 污染 / 熄屏致帧差全 0 / 只
 - **2026-12-13 23:22**：修复 P0/P1 文档滞后——四个正式地址由 v32 死链更新为 v41/v32 gh-proxy 地址；版本头对齐 v41/57 站；补全 §2 当前版本表、铁律 2 地址口径、v41 源清单与 TASK_BOARD 记录；PR #3 已于 2026-12-13 加说明评论后关闭（未合并，因基于过时 v39、与 main 冲突且含正式配置改动）；后续如需工具类修复，另开以 v41 为基线的新 PR。
 
 - **2026-12-04 09:15**：README 重写为当前版本的项目说明书与操作指导。同步 v32 / v20 / v17 状态、13 条铁律、发版 SOP、实机方法、已知问题与路线图；修正旧 README 中「每小时自动更新」「地址不带版本号」等过期表述。
+
+- **2026-12-31 19:xx**：直播 v34 / 合并层 v29 发布——合入 `mymsnn/DailyIPTV` `tier_a.m3u`（A级官方 CDN），按列表+分片双通过筛出 50 条逐频道置顶，新增 33 频道、55 频道首线路为 DailyIPTV 源；原有 941 条线路一条未删，死线沉底不变；正式地址前缀同步 12-31 原地修复后的 gh-proxy.com；点播 v42 sites 57 / parses 72 不变，单文件内嵌 lives 同步 v34/v29。依据见 `reports/直播v34发版报告_20261231.md`。
 
 - **2026-12-04 08:30**：云端生成 `项目全景交接档案_MASTER_HANDOFF.md`。
 

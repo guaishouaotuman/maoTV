@@ -862,3 +862,18 @@ jsDelivr 用默认分支/`@main` 引用**新推送的文件名**时，边缘节�
 - Source: user_task
 - Related Files: reports/maoTV_P1直播死链_实机验证报告_20261214.md, local_live_check_20261214.csv, segment_check.json
 - Tags: maoTV, 直播, 死链, 分层验证, 分片, 真机, 帧差, 门禁盲区
+
+---
+
+## 2026-12-31 · 外部直播源合入的筛选与置顶口径
+
+### Observation
+按用户要求把 `mymsnn/DailyIPTV` `tier_a.m3u` 合入正式合并层并逐频道置顶。63 条候选中列表层 62 OK、分片层 54 PLAYABLE、4 条春晚录播回看；最终仅列表+分片双通过且非录播的 50 条合入，6 条原位、6 条提档、38 条新增线路，29 个新频道；v28 原 941 条线路一条未删。同口径门禁境外列表层死链率 v28 64.8% → v29 63.2%（未恶化）。
+
+### Suggested Action
+外部源合入前必须以「列表 HTTP 200 + TS 分片 ≥500B + 排除点播录播伪装」三重筛选；同名同 URL 只提档不重复插入；升级合并层时同步双端 lives 与点播单文件内嵌 lives，避免用户使用单文件时直播改动不生效；门禁存量红灯按铁律 16 四要素对比前后差值，不放宽阈值、不掩盖存量欠债。
+
+### Metadata
+- Source: user_task
+- Related Files: reports/直播v34发版报告_20261231.md, config/current.json, live/iptv_merged_v29.txt
+- Tags: maoTV, 直播, DailyIPTV, tier_a, 合并层, 置顶, 分片层, 发版

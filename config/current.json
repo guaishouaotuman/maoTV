@@ -1,5 +1,5 @@
 {
-  "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1 2026-12-31 原地修复：84 处 gh-proxy.org 镜像引用与正式地址切换至 gh-proxy.com（版本号仍为 v42）；单文件内嵌直播追加 gh-proxy 备用线。",
+  "_note": "版本事实源：点播 v42（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v34（合并层 v29，合入 DailyIPTV tier_a 并逐频道置顶）/ 备用库 v1 2026-12-31 原地修复：84 处 gh-proxy.org 镜像引用与正式地址切换至 gh-proxy.com（版本号仍为 v42）；单文件内嵌 lives 同步 v34/v29。",
   "updated": "2026-12-31",
   "vod": {
     "fongmi": "output/vod_fongmi_v42.json",
@@ -15,21 +15,21 @@
     "note": "v42：在 v40（158 站）基础上，①巨量 type=1 → type=3 JS 源（drpy/juliang_js.js，引擎 maoystv 完整分发），五项实机通过（首页/分类/搜索/详情/起播）；②20 个源 api 由缺 drpy-core-lite.min.js 的 vodlib/lib 改指 maoystv 完整分发；③剔除 101 个 TVBox 实机无内容源（68 引擎修复后仍空、26 Python 源 TVBox 不执行、7 分类页 404 占位）；④保留 7 个待复核源（既有证据与单轮实机冲突：爱奇艺资源站/速播/樱花/3 个推送型/非凡影视-转圈超时）。首屏 sites[0]=豆瓣、sites[1]=360 不动。逐源依据见 reports/v41_drop_list.json。 v42 相对 v41：仅把单文件内嵌 lives 从 v27 同步到 v33/v28（合并层 941 线/153 频道），sites 57 与 parses 72 不变。"
   },
   "live": {
-    "fongmi": "output/fongmi_live_v33.json",
-    "tvbox": "output/tvbox_live_v33.json",
-    "merged_txt": "live/iptv_merged_v28.txt",
-    "merged_m3u": "live/iptv_merged_v28.m3u",
-    "channel_count": 153,
-    "line_count": 941,
-    "note": "v33/v28：基于 2026-12-14 与 12-15 两轮国内网络实测交叉，删除 105 个两轮均无任何 OK 线路的频道（612 条两轮全 DEAD 线路），合并层 1137→941 线路、258→153 频道。保留 153 个至少一轮 OK 的频道，死线沉底设计不变；A4 测试卡例外（东莞新闻综合）保留。依据见 reports/maoTV_P1直播死链_实机验证报告_20261214.md 与 live_v28_candidate_report.json。"
+    "fongmi": "output/fongmi_live_v34.json",
+    "tvbox": "output/tvbox_live_v34.json",
+    "merged_txt": "live/iptv_merged_v29.txt",
+    "merged_m3u": "live/iptv_merged_v29.m3u",
+    "channel_count": 186,
+    "line_count": 979,
+    "note": "v33/v28：基于 2026-12-14 与 12-15 两轮国内网络实测交叉，删除 105 个两轮均无任何 OK 线路的频道（612 条两轮全 DEAD 线路），合并层 1137→941 线路、258→153 频道。保留 153 个至少一轮 OK 的频道，死线沉底设计不变；A4 测试卡例外（东莞新闻综合）保留。依据见 reports/maoTV_P1直播死链_实机验证报告_20261214.md 与 live_v28_candidate_report.json。 v29 相对 v28：合入 mymsnn/DailyIPTV tier_a.m3u（A级官方CDN，2026-12-31 05:00 UTC 清单），按「列表 HTTP 200 + TS 分片 ≥500B 可播 + 剔除春晚录播回看」筛出 50 条，逐频道置顶（6 条原位、6 条提档、38 条新增线路、新增 33 个频道），死线沉底设计不变；186 频道 / 979 线路，55 频道首线路为 DailyIPTV A 级源。依据见 reports/直播v34发版报告_20261231.md。"
   },
   "addresses": {
     "vod_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json",
     "vod_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json",
     "vod_backup_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
     "vod_backup_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
-    "live_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v33.json",
-    "live_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v33.json",
+    "live_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v34.json",
+    "live_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v34.json",
     "single": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json"
   },
   "rollbacks": [

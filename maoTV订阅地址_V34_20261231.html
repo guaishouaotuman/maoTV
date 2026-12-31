@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>maoTV 订阅地址 V34/V42</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:32px auto;padding:0 16px;line-height:1.6}
+table{width:100%%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:left}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;word-break:break-all}
+button{cursor:pointer;padding:4px 10px}</style></head><body>
+<h1>maoTV 订阅地址 · V34 直播 / V42 点播（2026-12-31）</h1>
+<p>直播 v34 / 合并层 v29（186 频道 / 979 线路，合入 DailyIPTV tier_a 逐频道置顶）；点播 v42（57 站 / 72 解析）。以 <code>config/current.json.addresses</code> 为准。</p>
+<table><tr><th>端</th><th>类型</th><th>地址</th><th>操作</th></tr>
+<tr><td>FongMi</td><td>点播 v42</td><td><code>https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json</code></td><td><button onclick="cp(this)">复制</button></td></tr><tr><td>TVBox</td><td>点播 v42</td><td><code>https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json</code></td><td><button onclick="cp(this)">复制</button></td></tr><tr><td>FongMi</td><td>直播 v34</td><td><code>https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v34.json</code></td><td><button onclick="cp(this)">复制</button></td></tr><tr><td>TVBox</td><td>直播 v34</td><td><code>https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v34.json</code></td><td><button onclick="cp(this)">复制</button></td></tr>
+</table><h2>合并层直连（备用）</h2>
+<ul><li>TVBox txt：<code>https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_merged_v29.txt</code></li>
+<li>FongMi m3u：<code>https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/live/iptv_merged_v29.m3u</code></li></ul>
+<script>function cp(b){var t=b.parentNode.parentNode.querySelector('code').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1500)})}</script>
+</body></html>

@@ -3,7 +3,7 @@
 > **🚨 新启对话框 / 首次接手：请先读 `项目全景交接档案_MASTER_HANDOFF.md`**（自包含全景，覆盖版本链/铁律全集/36条经验索引/三端踩坑/当前状态/下一步方向/接手清单）。本文是综合指导，MASTER 是索引与去重收敛，两者冲突以 MASTER 的「当前状态」为准。
 > **云端 WorkBuddy 接手请以本文为唯一入口。** 历史细节全部在 `archive/docs-history/` 与 `reports/`，正文不再重复。
 > 本报告合并了三方工作：**本地端**（上午，平台源修复与巡检）、**家庭端**（晚间，小区宽带实测与 v21/v13 发布）、**云端**（清晨点播源修复 + 深夜 v22 发布）。
-> 当前正式版本：**点播 v41（57 站）/ 直播 v32（FongMi+TVBox）/ 合并层 v27（258 频道·1137 线路）**。仓库 HEAD 以 GitHub 为准，基线 `69bacf7`（2026-12-11）；v41 = 在 v40（158 站）基础上巨量 type=1→type=3、修复 30 个缺依赖引擎、剔除 101 个 TVBox 实机无内容源（57 站），逐源依据见 `reports/v41_drop_list.json`。地址前缀统一 gh-proxy，以 `config/current.json.addresses` 为准。
+> 当前正式版本：**点播 v42（57 站）/ 直播 v34（FongMi+TVBox）/ 合并层 v29（186 频道·979 线路，合入 DailyIPTV tier_a 逐频道置顶）**。仓库 HEAD 以 GitHub 为准；v41 = 在 v40（158 站）基础上巨量 type=1→type=3、修复 30 个缺依赖引擎、剔除 101 个 TVBox 实机无内容源（57 站），逐源依据见 `reports/v41_drop_list.json`。地址前缀统一 gh-proxy，以 `config/current.json.addresses` 为准。
 
 ---
 
@@ -25,9 +25,9 @@
 
 | 端 | 版本 | 正式地址 |
 |---|---|---|
-| FongMi 点播 | v41（57 站） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v41.json` |
-| FongMi 直播 | v32（合并层 v27） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v32.json` |
-| TVBox 点播 | v41（57 站） | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v41.json` |
+| FongMi 点播 | v42（57 站） | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json` |
+| FongMi 直播 | v34（合并层 v29） | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v34.json` |
+| TVBox 点播 | v42（57 站） | `https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json` |
 | TVBox 直播 | **v32（合并层 v27 txt 版）** | `https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v32.json` |
 
 - 地址一律以 `config/current.json.addresses` 为准：当前点播与直播均走 gh-proxy raw 前缀、不带 `@main`（历史 jsdelivr 时代点播不带、直播带 `@main`，v40 起统一）；只递增文件名末尾版本号绕旧缓存。
