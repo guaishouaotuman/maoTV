@@ -1,6 +1,6 @@
 {
-  "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1",
-  "updated": "2026-12-11",
+  "_note": "版本事实源：点播 v41（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v32（合并层 v27）/ 备用库 v1 2026-12-31 原地修复：84 处 gh-proxy.org 镜像引用与正式地址切换至 gh-proxy.com（版本号仍为 v42）；单文件内嵌直播追加 gh-proxy 备用线。",
+  "updated": "2026-12-31",
   "vod": {
     "fongmi": "output/vod_fongmi_v42.json",
     "tvbox": "output/vod_tvbox_v42.json",
@@ -24,13 +24,13 @@
     "note": "v33/v28：基于 2026-12-14 与 12-15 两轮国内网络实测交叉，删除 105 个两轮均无任何 OK 线路的频道（612 条两轮全 DEAD 线路），合并层 1137→941 线路、258→153 频道。保留 153 个至少一轮 OK 的频道，死线沉底设计不变；A4 测试卡例外（东莞新闻综合）保留。依据见 reports/maoTV_P1直播死链_实机验证报告_20261214.md 与 live_v28_candidate_report.json。"
   },
   "addresses": {
-    "vod_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json",
-    "vod_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json",
-    "vod_backup_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
-    "vod_backup_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
-    "live_fongmi": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v33.json",
-    "live_tvbox": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v33.json",
-    "single": "https://gh-proxy.org/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json"
+    "vod_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_v42.json",
+    "vod_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json",
+    "vod_backup_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_backup_v1.json",
+    "vod_backup_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_fongmi_backup_v1.json",
+    "live_fongmi": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/fongmi_live_v33.json",
+    "live_tvbox": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/tvbox_live_v33.json",
+    "single": "https://gh-proxy.com/https://raw.githubusercontent.com/guaishouaotuman/maoTV/main/output/vod_tvbox_v42.json"
   },
   "rollbacks": [
     "output/vod_tvbox_v40.json",
