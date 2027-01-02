@@ -1,6 +1,6 @@
 {
-  "_note": "版本事实源：点播 v42（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v34（合并层 v29，合入 DailyIPTV tier_a 并逐频道置顶）/ 备用库 v1 2026-12-31 原地修复：84 处 gh-proxy.org 镜像引用与正式地址切换至 gh-proxy.com（版本号仍为 v42）；单文件内嵌 lives 同步 v34/v29。",
-  "updated": "2026-12-31",
+  "_note": "版本事实源：点播 v42（57 站·巨量改 type=3 JS 源·修复缺依赖引擎·剔除 101 个 TVBox 实机无内容源）/ 直播 v34（合并层 v29，合入 DailyIPTV tier_a 并逐频道置顶）/ 备用库 v1 2026-12-31 原地修复：84 处 gh-proxy.org 镜像引用与正式地址切换至 gh-proxy.com（版本号仍为 v42）；单文件内嵌 lives 同步 v34/v29。 2027-01-02 修复门户无分类：30 个 drpy 门户站引擎由远程多文件分发（maoystv/api drpy2.min.js + 7 个相对依赖）切换至仓库内单文件自包含引擎 vodlib/engine/drpy2.bundle.js（内置 cheerio/crypto-js/jsencrypt/node-rsa/pako/json5/jinja/gbk/模板），消除 9 次额外请求与外部仓库依赖。",
+  "updated": "2027-01-02",
   "vod": {
     "fongmi": "output/vod_fongmi_v42.json",
     "tvbox": "output/vod_tvbox_v42.json",
